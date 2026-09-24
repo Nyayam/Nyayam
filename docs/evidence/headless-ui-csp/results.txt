@@ -1,0 +1,4 @@
+aria   strict  dialog opened: true | CSP violations: 1 style-src-elem
+aria   nonce   dialog opened: true | CSP violations: 0 
+radix  strict  dialog opened: true | CSP violations: 1 style-src-elem
+radix  nonce   dialog opened: true | CSP violations: 1 style-src-elem
