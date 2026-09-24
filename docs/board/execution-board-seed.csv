@@ -1,0 +1,138 @@
+id,week,month,title,workstreams,depends_on,done_when,estimate,ref,labels,status
+W01-01,W01,Month 1: Foundation,"Record approval outcomes (D1–D10, T1–T9, M4, review #2) in docs/DECISIONS.md; team updates ADR statuses",WS6,G0,Every §25 row has a recorded outcome; ADR statuses match,S,§25.1 N1/N5/N6/N9,ws6,Todo
+W01-02,W01,Month 1: Foundation,Spec sync per baseline §14: remove TypeScript; React Flow accessible approach; local-only rules into SECURITY/TECH/TESTING/BACKLOG/ADR-0009/0012,WS6,W01-01,PRs merged; no TypeScript left in implementation docs,M,N2/N3,ws6,Todo
+W01-03,W01,Month 1: Foundation,"Create repository: git init, monorepo layout, hosting, protected main, PR template, CODEOWNERS, labels",WS6,G0,Clone + README boots the docs; main protected,S,E0-1,ws6,Todo
+W01-04,W01,Month 1: Foundation,Verify Docker Desktop + WSL2 on all six laptops; document fixes and fallback,WS5,—,6/6 status table,S,E0-5,ws5,Todo
+W01-05,W01,Month 1: Foundation,"Backend skeleton: FastAPI, uv, ruff, mypy, pytest, import-linter (journey ⟂ ML)",WS2,W01-03,Tests green; contract A1 enforced,M,E0-2,ws2,Todo
+W01-06,W01,Month 1: Foundation,"Frontend skeleton: Vite, React, JSX, Tailwind, React Router, ESLint (react-hooks, jsx-a11y), Vitest, Playwright; headless library chosen (T6)",WS1,W01-03,"Build, lint and test green",M,E0-3 (revised),ws1,Todo
+W01-07,W01,Month 1: Foundation,"Test plan, DoD checklist, board seeded from §26, calendar mapping, ethics-approval check for studies",WS6,W01-03,Board live; weeks mapped to dates,S,E9-1,ws6,Todo
+W01-08,W01,Month 1: Foundation,"Consumer source register: CPA 2019 Gazette, operative pecuniary-jurisdiction rules, E-Commerce Rules 2020, NCH pages (version, date, review date, hash)",WS4,—,"Entries recorded, files hashed",M,E2-1,ws4,Todo
+W01-09,W01,Month 1: Foundation,Freeze classifier dataset v1 + card; write the v2 data-writing guide,WS3,—,Card and guide merged,S,E3-1,ws3,Todo
+W01-10,W01,Month 1: Foundation,"Model registry: every product file with revision, SHA-256, re-checked licence, expected local path",WS3 WS5,—,"e5-small, bge-m3, TF-IDF artifact, Qwen3-1.7B GGUF complete",S,E0-8,ws3;ws5,Todo
+W01-11,W01,Month 1: Foundation,"Phone-first wireframes: input, decision, questions, journey rail + step card, decision point, checklist, explanation, citation",WS1,—,Reviewed by WS4 and WS6,M,§11.3,ws1,Todo
+W02-01,W02,Month 1: Foundation,"Compose: PostgreSQL + pgvector (digest-pinned), API, frontend; profiles default, explainer, offline",WS5,"W01-04, W01-05",docker compose up from a clean checkout,M,E0-6,ws5,Todo
+W02-02,W02,Month 1: Foundation,"CI: ESLint, ruff, mypy, unit, integration (Postgres service), gitleaks, pip-audit, npm audit, bundle report",WS5,"W01-05, W01-06",CI green on main,M,E0-4 (revised),ws5,Todo
+W02-03,W02,Month 1: Foundation,"Pydantic models: 9 object types, relations, Condition expressions",WS2,W01-05,All KNOWLEDGE_MODEL examples validate,M,E1-1,ws2,Todo
+W02-04,W02,Month 1: Foundation,"Alembic migration v1 (knowledge/app/audit schemas, triggers, relation_rule seed)",WS5,W02-03,Up/down on CI; T-KG-02/04/05,L,E1-2,ws5,Todo
+W02-05,W02,Month 1: Foundation,YAML format + ks validate + JSON Schema for editor autocompletion,WS2,W02-03,Negative fixtures rejected with field + rule,M,E1-4,ws2,Todo
+W02-06,W02,Month 1: Foundation,Graph integrity rules G1–G9 as pure functions + fixtures,WS2,W02-03,T-KG-03,M,E1-5,ws2,Todo
+W02-07,W02,Month 1: Foundation,Offline profile smoke: every network internal; in-network runner hits /healthz,WS5,W02-01,T-OFF-01 (skeleton),S,§12A,ws5,Todo
+W02-08,W02,Month 1: Foundation,"Design tokens + motion module (src/motion/, tokens, reduced-motion hook + toggle, lint: motion/GSAP import restriction, popLayout ban)",WS1,W01-06,Merged with tests,M,§11.2,ws1,Todo
+W02-09,W02,Month 1: Foundation,Research every slice [VERIFY] item (one issue each),WS4,W01-08,Each item has an official source or is escalated,L,E2-2,ws4,Todo
+W02-10,W02,Month 1: Foundation,Start dataset v2 (≥ 4 authors; separate test authors),WS3,W01-09,First 300 rows,L,E3-2,ws3,Todo
+W02-11,W02,Month 1: Foundation,Golden-journey format + scenario template (H4),WS4 WS6,W02-05,Template merged,S,T-JG-01,ws4;ws6,Todo
+W02-12,W02,Month 1: Foundation,Gate 1 + Gate 2 review,WS6,W02-01…W02-07,PASS recorded in DECISIONS,S,§15,ws6;gate,Todo
+W03-01,W03,Month 1: Foundation,"Repository layer (SQLAlchemy 2.0) for objects, relations, sources, passages, releases",WS2,W02-04,Integration tests green,L,E1-3,ws2,Todo
+W03-02,W03,Month 1: Foundation,"YAML → DB draft import (ks import, based_on_version guard)",WS2,"W03-01, W02-05",Drafts appear in DB; guard tested,M,E1-6,ws2,Todo
+W03-03,W03,Month 1: Foundation,Condition evaluator (3-valued) + property tests,WS2,W02-03,T-JG-05,M,E4-1,ws2,Todo
+W03-04,W03,Month 1: Foundation,"Staff auth: Argon2id, server sessions, CSRF, lockout, first-admin CLI",WS5,W02-04,T-SEC-03/04/05,M,E8-1,ws5,Todo
+W03-05,W03,Month 1: Foundation,Audit log with hash chain + verification job,WS5,W02-04,T-SEC-07,M,E8-4,ws5,Todo
+W03-06,W03,Month 1: Foundation,"Consumer YAML drafts (life event, questions, steps, rights, duties, documents, authorities, timelines, conditions)",WS4,"W02-05, W02-09",Validate in CI; open facts carry verify:,L,E2-3,ws4,Todo
+W03-07,W03,Month 1: Foundation,"Model path resolver: SHA-256 check, offline env vars, fail fast; no Hub names",WS3,W01-10,T-OFF-03; T-OFF-05 lint,M,§12A L1,ws3,Todo
+W03-08,W03,Month 1: Foundation,"Classifier package: e5-small + LR, TF-IDF fallback, versioning",WS3,W03-07,Sprint metrics reproduced,M,E3-3,ws3,Todo
+W03-09,W03,Month 1: Foundation,ML service interfaces classify / search / explain (H3),WS2 WS3,W02-03,Interface doc merged,S,§5,ws2;ws3,Todo
+W03-10,W03,Month 1: Foundation,"UI on fixtures: situation input, decision screens, first-use disclaimer",WS1,"W02-08, W01-11",Component tests + axe,M,E6-1/2/8,ws1,Todo
+W03-11,W03,Month 1: Foundation,Slice API contract draft incl. A1–A3 + journey JSON fixtures,WS1 WS2,W02-03,Fixtures committed,S,Baseline §9,ws1;ws2,Todo
+W03-12,W03,Month 1: Foundation,PII scrubber + synthetic PII test set,WS3 WS5,W01-05,Recall on the synthetic set recorded,M,E3-7,ws3;ws5,Todo
+W04-01,W04,Month 1: Foundation,"Lifecycle: transitions, two-person rule, immutability",WS2,W03-01,T-KG-04/05/06,M,E1-7,ws2,Todo
+W04-02,W04,Month 1: Foundation,"Source upload, SHA-256, text extraction",WS2,W03-01,Hashed files; draft passages,M,E1-10,ws2,Todo
+W04-03,W04,Month 1: Foundation,Section-aware chunker,WS3,W04-02,CPA 2019 → 182 passages reproduced,M,E1-11,ws3,Todo
+W04-04,W04,Month 1: Foundation,Injection / foreign-URL scanner at ingestion,WS5,W04-02,T-SEC-09 fixtures,S,E1-12,ws5,Todo
+W04-05,W04,Month 1: Foundation,"Journey builder on fixture graphs (ordering, decision points, may_apply, A2/A3)",WS2,W03-03,Fixture goldens pass,L,E4-3,ws2,Todo
+W04-06,W04,Month 1: Foundation,Review #1 round of consumer drafts (checklist §7.3),WS4,"W03-06, W03-02",Every draft reviewed; findings are issues,M,E2-4,ws4,Todo
+W04-07,W04,Month 1: Foundation,Golden journeys S1–S6,WS4 WS6,"W03-06, W02-11",Signed by WS4,M,E2-5,ws4;ws6,Todo
+W04-08,W04,Month 1: Foundation,Exhaustive enumeration harness,WS6,W04-05,T-JG-02 on fixtures,M,E4-6,ws6,Todo
+W04-09,W04,Month 1: Foundation,/situations + /confirm with classifier and policy; out-of-scope returns options,WS2 WS3,"W03-08, W03-09",T-FB-01/02; T-CL-07,M,E3-4/5,ws2;ws3,Todo
+W04-10,W04,Month 1: Foundation,Question flow UI + journey list skeleton (fixtures),WS1,"W03-10, W03-11",Component tests,M,E6-3,ws1,Todo
+W04-11,W04,Month 1: Foundation,Contract tests T-API-01 + T-API-05 (Zod fixtures),WS2 WS6,W03-11,In CI,M,E9-2,ws2;ws6,Todo
+W04-12,W04,Month 1: Foundation,Rate limiting + bounded explainer queue,WS5,W01-05,429 tests,M,E8-3,ws5,Todo
+W04-13,W04,Month 1: Foundation,Freeze slice API contract (H2),WS1 WS2,"W04-09, W04-11",Spec PR merged,S,§5,ws1;ws2,Todo
+W05-01,W05,Month 2: First vertical slice,"Releases: preview (G1–G9), activate, roll back",WS2,"W04-01, W02-06",T-KG-07,M,E1-8,ws2,Todo
+W05-02,W05,Month 2: First vertical slice,In-memory graph loader per active release,WS2,W05-01,Cached by release_id,M,E4-2,ws2,Todo
+W05-03,W05,Month 2: First vertical slice,"Aggregation (rights, duties, documents, authorities, timelines, citations) + A1–A3 + checklist",WS2,"W05-02, W04-05",T-JG-04/06,M,E4-4/5,ws2,Todo
+W05-04,W05,Month 2: First vertical slice,Review #2 + fixes → consumer content approved,WS4,W04-06,No verify: flags; approvals stored,M,E2-4,ws4,Todo
+W05-05,W05,Month 2: First vertical slice,Index build job at release activation,WS3,"W05-01, W04-03",index_version recorded,M,E5-1,ws3,Todo
+W05-06,W05,Month 2: First vertical slice,Staging VM + reverse proxy + TLS (per T8),WS5,"W02-01, D9, T8",Staging URL live (BLOCKED until D9/T8 known; laptop staging fallback),M,E0-7,ws5,Todo
+W05-07,W05,Month 2: First vertical slice,Security headers + CSP default-src 'self',WS5,W02-01,T-SEC-08; CSP-violation E2E,S,E8-5,ws5,Todo
+W05-08,W05,Month 2: First vertical slice,"Tier-A journey UI on fixtures: rail, ""you are here"", step cards, decision point, M0",WS1,"W04-10, W02-08","T-UX-03, T-MO-01 on fixtures",L,E6-4,ws1,Todo
+W05-09,W05,Month 2: First vertical slice,Life event 2 (salary) source research,WS4,W04-06,Sources registered,M,E2-6,ws4,Todo
+W05-10,W05,Month 2: First vertical slice,E2E harness skeleton; T-KG suite complete,WS6,W02-02,Runs in CI,M,§14,ws6,Todo
+W05-11,W05,Month 2: First vertical slice,"Admin endpoints: sources, objects, review, imports, releases, review-due",WS2,"W04-01, W03-04",T-SEC-01 route enumeration,M,API §8,ws2,Todo
+W06-01,W06,Month 2: First vertical slice,Publish release 1 (consumer) → Gate 3,WS4,"W05-04, W05-01",G3 criteria met,S,§15,ws4;gate,Todo
+W06-02,W06,Month 2: First vertical slice,Retrieval service: dense + graph cross-check + release filter + exact-reference keyword,WS3,W05-05,T-RT-03/04,M,E5-2/3,ws3,Todo
+W06-03,W06,Month 2: First vertical slice,Sufficiency threshold + unanswerable set for the slice,WS3 WS4,W06-02,T-RT-05 (slice),M,E5-4/5,ws3;ws4,Todo
+W06-04,W06,Month 2: First vertical slice,Reviewed-template explainer + validator library,WS2 WS3,W06-02,T-GR-01/05,M,E5-8/9,ws2;ws3,Todo
+W06-05,W06,Month 2: First vertical slice,"Secondary React Flow map: lazy, node labels, focus styles, skip link, no aria-hidden wrapper",WS1,W05-08,axe clean (no aria-hidden-focus),L,E6-5; N3,ws1,Todo
+W06-06,W06,Month 2: First vertical slice,Checklist UI + citation dialog,WS1,W05-08,T-UX-04,M,E6-6,ws1,Todo
+W06-07,W06,Month 2: First vertical slice,"Admin console: login, source register, object editor",WS1,"W05-11, W03-04",Admin E2E flows,L,E7-1/2/3,ws1,Todo
+W06-08,W06,Month 2: First vertical slice,Staging deploy incl. offline profile,WS5,"W05-06, W02-07",T-OFF-01 on staging,M,§12A,ws5,Todo
+W06-09,W06,Month 2: First vertical slice,Journey tests on release 1 (T-JG-01…07),WS2 WS6,"W06-01, W05-03",All pass,M,§14,ws2;ws6,Todo
+W06-10,W06,Month 2: First vertical slice,Life event 2 drafts; life event 3 (tenant) sources + jurisdiction decision,WS4,W05-09,Drafts validate; jurisdiction recorded,L,E2-6/7,ws4,Todo
+W07-01,W07,Month 2: First vertical slice,"/explanations orchestration, fallback reasons, gap logging; /feedback endpoint",WS2,W06-04,T-API-04; T-FB-03…07,M,E5-10,ws2,Todo
+W07-02,W07,Month 2: First vertical slice,"Explanation panel UI (reviewed summary first, excerpts, citation chips)",WS1,W07-01,Component + E2E,M,E6-7,ws1,Todo
+W07-03,W07,Month 2: First vertical slice,"Admin review screen, release preview/activate, review-due; stale detection",WS1 WS2,W06-07,T-KG-08; admin E2E,M,"E7-4/5/6, E1-9",ws1;ws2,Todo
+W07-04,W07,Month 2: First vertical slice,Slice E2E + axe + fallback tests on staging under strict CSP,WS6,"W06-08, W07-02",Green,M,E9-3/4,ws6,Todo
+W07-05,W07,Month 2: First vertical slice,Security tests T-SEC-01…09,WS5,W06-08,Pass,M,§13.3,ws5,Todo
+W07-06,W07,Month 2: First vertical slice,"(P1) LLM explainer container: llama-server -m <local GGUF>, prompt v2, internal network, flag off",WS3 WS5,"W06-04, W06-08",Starts offline; T-OFF-02,L,E5-11,ws3;ws5,Todo
+W07-07,W07,Month 2: First vertical slice,Embedding model decision on staging (e5-small vs bge-m3),WS3,W06-08,Recorded in DECISIONS,S,E5-6,ws3,Todo
+W07-08,W07,Month 2: First vertical slice,Life event 2 → review; life event 3 drafts; life event 4 (cyber) sources + urgent-cue draft,WS4,W06-10,Per §9.4,L,E2-6/7/8,ws4,Todo
+W07-09,W07,Month 2: First vertical slice,Log hygiene (allow-listed fields),WS5,W03-04,T-SEC-06,S,E8-6,ws5,Todo
+W08-01,W08,Month 2: First vertical slice,"Slice UX/a11y/motion pass (T-UX-01…06, T-MO-01…03, T-A11Y-01…05) + fixes",WS1 WS6,W07-04,All pass,M,§14,ws1;ws6,Todo
+W08-02,W08,Month 2: First vertical slice,Pilot usability (≥ 5) + comprehension-study pilot,WS6,W07-04,Findings logged,M,E9-5,ws6,Todo
+W08-03,W08,Month 2: First vertical slice,Backups (per T9) + restore drill,WS5,W06-08,Drill recorded,S,E8-8,ws5,Todo
+W08-04,W08,Month 2: First vertical slice,"LLM benchmark on staging (p50, p95, RAM)",WS3,W07-06,Numbers in DECISIONS,S,E5-12,ws3,Todo
+W08-05,W08,Month 2: First vertical slice,Offline E2E T-OFF-01…05 on the slice,WS5 WS6,W07-04,Pass,S,§12A.6,ws5;ws6,Todo
+W08-06,W08,Month 2: First vertical slice,Life event 2 review; life event 3 drafts done; life event 4 drafts; life event 5 (police) sources,WS4,W07-08,Per §9.4,L,E2-6…9,ws4,Todo
+W08-07,W08,Month 2: First vertical slice,DoD evidence pack → Gate 4 (report M2),WS6,W08-01…W08-05,G4 PASS,S,§15,ws6;gate,Todo
+W09-01,W09,Month 3: Five non-AI workflows,Release 2 (salary) + golden journeys + E2E,WS4 WS6,"W08-06, W08-07",Release checks pass,M,E2-6,ws4;ws6,Todo
+W09-02,W09,Month 3: Five non-AI workflows,Comprehension study main run (conditions A–D),WS1 WS6,W08-02,Sessions complete,M,§11.8,ws1;ws6,Todo
+W09-03,W09,Month 3: Five non-AI workflows,Classifier v2: retrain; evaluate on the non-author test set,WS3,"W02-10, W08-07",T-CL-01…09 recorded,M,E3-2,ws3,Todo
+W09-04,W09,Month 3: Five non-AI workflows,Query sets for life events 1–2,WS3 WS4,W09-01,Files frozen,M,E5-5,ws3;ws4,Todo
+W09-05,W09,Month 3: Five non-AI workflows,Life event 3 review; life event 4 drafts done; life event 5 drafts,WS4,W08-06,Per §9.4,L,E2-7…9,ws4,Todo
+W09-06,W09,Month 3: Five non-AI workflows,Verify life event 2 renders through unchanged components,WS1,W09-01,T-UX-01; no per-event code,S,C9,ws1,Todo
+W10-01,W10,Month 3: Five non-AI workflows,"Release 3 (tenant, one stated jurisdiction) + golden journeys + E2E",WS4 WS6,W09-05,Release checks pass,M,E2-7,ws4;ws6,Todo
+W10-02,W10,Month 3: Five non-AI workflows,Comprehension analysis → motion decision (keep or drop M1),WS1 WS6,W09-02,Report + DECISIONS entry,S,§11.8,ws1;ws6,Todo
+W10-03,W10,Month 3: Five non-AI workflows,Reviewed urgent-cue rules for cyber and police,WS3 WS4,W08-06,Deterministic tests,M,E3-6,ws3;ws4,Todo
+W10-04,W10,Month 3: Five non-AI workflows,Life event 4 review; life event 5 drafts done,WS4,W09-05,Per §9.4,L,E2-8/9,ws4,Todo
+W10-05,W10,Month 3: Five non-AI workflows,Deploy classifier v2 if not worse than v1 on the new test set,WS3,W09-03,classifier_version bumped,S,§10,ws3,Todo
+W11-01,W11,Month 3: Five non-AI workflows,Release 4 (cyber) + urgent cues + golden journeys + E2E,WS4 WS6,"W10-04, W10-03",Release checks pass,M,E2-8,ws4;ws6,Todo
+W11-02,W11,Month 3: Five non-AI workflows,Life event 5 review,WS4,W10-04,Done,M,E2-9,ws4,Todo
+W11-03,W11,Month 3: Five non-AI workflows,Container hardening; egress blocked on every runtime container,WS5,W06-08,"T-OFF-01 on staging, all networks internal",M,E8-7,ws5,Todo
+W11-04,W11,Month 3: Five non-AI workflows,"Real-user evaluation set (consented, scrubbed)",WS3 WS6,W09-02,T-CL-10 reported,M,E3-8,ws3;ws6,Todo
+W11-05,W11,Month 3: Five non-AI workflows,"Admin P1 screens: feedback queue, coverage gaps",WS1,W07-03,Admin E2E,M,E7-6,ws1,Todo
+W12-01,W12,Month 3: Five non-AI workflows,Release 5 (police) + golden journeys + E2E,WS4 WS6,W11-02,Release checks pass,M,E2-9,ws4;ws6,Todo
+W12-02,W12,Month 3: Five non-AI workflows,Five workflows E2E on staging + offline → Gate 5 (report M3),WS6,"W12-01, W11-01, W10-01, W09-01",G5 PASS,M,§15,ws6;gate,Todo
+W12-03,W12,Month 3: Five non-AI workflows,(P1) Mentor/expert content sample per life event,WS4,W12-01,Feedback logged,M,E2-10,ws4,Todo
+W12-04,W12,Month 3: Five non-AI workflows,Consolidated nightly regression suite,WS6,W12-02,Nightly green,S,§14,ws6,Todo
+W13-01,W13,Month 4: AI/RAG and trust,"Query sets for life events 3–5; retrieval evaluation ×5 (T-RT-01…07, keyword value test)",WS3 WS4,W12-02,Metrics recorded per corpus,L,E5-3/5,ws3;ws4,Todo
+W13-02,W13,Month 4: AI/RAG and trust,Sufficiency calibration per corpus,WS3,W13-01,≤ 10% false-sufficient per corpus,M,E5-4,ws3,Todo
+W13-03,W13,Month 4: AI/RAG and trust,"Advanced A: data-driven ""Show how this connects"" (only if W10-02 supports it)",WS1,"W10-02, W12-02",T-MO pass; T-A11Y-06,M,§11.4,ws1,Todo
+W13-04,W13,Month 4: AI/RAG and trust,Explanation cache,WS2,W07-01,Cache tests,S,E5-14,ws2,Todo
+W13-05,W13,Month 4: AI/RAG and trust,"Grounding study preparation: ≥ 50 samples, two raters, rubric",WS3 WS6,W12-02,Protocol merged,S,E9-7,ws3;ws6,Todo
+W14-01,W14,Month 4: AI/RAG and trust,Two-rater grounding study (template explanations ×5 life events; LLM if built),WS3 WS6,"W13-05, W13-02",Ratings complete,M,"E5-12, E9-7",ws3;ws6,Todo
+W14-02,W14,Month 4: AI/RAG and trust,Advanced B: shared-element step transition; CSS scroll-driven overview (if kept),WS1,W13-03,T-MO pass; budgets met,M,§11.4,ws1,Todo
+W14-03,W14,Month 4: AI/RAG and trust,"(P1, if approved) LLM authoring assistant for plain_summary drafts",WS3 WS4,W07-06,Drafts go through review,M,E5-16,ws3;ws4,Todo
+W14-04,W14,Month 4: AI/RAG and trust,Staging performance test (TESTING_STRATEGY §14),WS5 WS6,W12-02,Targets measured,M,E9-8,ws5;ws6,Todo
+W15-01,W15,Month 4: AI/RAG and trust,"Grounding analysis, κ, LLM enablement recommendation",WS3 WS6,W14-01,Report merged,S,ADR-0008,ws3;ws6,Todo
+W15-02,W15,Month 4: AI/RAG and trust,"(P1, only if P0 green) Feedback widget, print checklist",WS1,W12-02,E2E,S,E6-9/10,ws1,Todo
+W15-03,W15,Month 4: AI/RAG and trust,(P1) TOTP for reviewer/admin,WS5,W03-04,Tests,M,E8-9,ws5,Todo
+W15-04,W15,Month 4: AI/RAG and trust,ML regression thresholds fixed in CI,WS3,"W13-01, W10-05",CI job live,S,§14,ws3,Todo
+W16-01,W16,Month 4: AI/RAG and trust,Gate 6 review (report M4),WS3 WS6,"W15-01, W13-02",G6 recorded (LLM on or off),S,§15,ws3;ws6;gate,Todo
+W16-02,W16,Month 4: AI/RAG and trust,Feature freeze announced,WS6,W16-01,Announced,S,§6,ws6,Todo
+W16-03,W16,Month 4: AI/RAG and trust,Full-system test deployment (RC0),WS5,W16-01,Staging RC0,S,Report M4,ws5,Todo
+W17-01,W17,"Month 5: Hardening, deployment, delivery","ZAP baseline, OWASP Top 10 review, dependency and image scans",WS5 WS6,W16-03,Report; P0 findings fixed or tracked,M,E8-10,ws5;ws6,Todo
+W17-02,W17,"Month 5: Hardening, deployment, delivery",Final usability session (all life events),WS6,W16-03,Findings triaged,M,E9-6,ws6,Todo
+W17-03,W17,"Month 5: Hardening, deployment, delivery",Full accessibility pass + real low-end Android performance,WS1 WS6,W16-03,Report,M,E9-4; C12,ws1;ws6,Todo
+W17-04,W17,"Month 5: Hardening, deployment, delivery","Legal re-validation: review-due items, source currency",WS4,W12-01,No overdue items,M,§9.1,ws4,Todo
+W18-01,W18,"Month 5: Hardening, deployment, delivery",Fix window; motion freeze; bundle budget verified,WS1,W17-01…W17-04,All P0 findings closed,L,§15 G7,ws1,Todo
+W18-02,W18,"Month 5: Hardening, deployment, delivery",Security retest + all T-OFF tests,WS5,W18-01,Pass,S,§13.3,ws5,Todo
+W18-03,W18,"Month 5: Hardening, deployment, delivery",Gate 7,WS6,W18-02,G7 PASS,S,§15,ws6;gate,Todo
+W19-01,W19,"Month 5: Hardening, deployment, delivery","Final deployment on the target VM from a clean checkout, via the guide",WS5,W18-03,Deployed,M,§15 G8,ws5,Todo
+W19-02,W19,"Month 5: Hardening, deployment, delivery",Manual offline run (T-OFF-06) + restore drill,WS5 WS6,W19-01,Recorded,S,§12A.6,ws5;ws6,Todo
+W19-03,W19,"Month 5: Hardening, deployment, delivery",Tag release candidate; freeze content release,WS4 WS6,W19-01,Tag created,S,§24,ws4;ws6,Todo
+W19-04,W19,"Month 5: Hardening, deployment, delivery","Deployment guide, module READMEs, final report inputs",WS6,W18-03,Merged,M,E9-9,ws6,Todo
+W19-05,W19,"Month 5: Hardening, deployment, delivery",Gate 8,WS6,"W19-02, W19-03",G8 PASS,S,§15,ws6;gate,Todo
+W20-01,W20,"Month 5: Hardening, deployment, delivery","Final report (incl. approved deviations, N8)",WS6,W19-04,Reviewed by the team,L,§24,ws6,Todo
+W20-02,W20,"Month 5: Hardening, deployment, delivery",Two demo rehearsals incl. offline + backup video,WS6,W19-05,Two clean runs,M,§23,ws6,Todo
+W20-03,W20,"Month 5: Hardening, deployment, delivery",Submission pack per §24,WS6,W20-01,Checklist complete,M,§24,ws6,Todo
+W20-04,W20,"Month 5: Hardening, deployment, delivery",Gate 9 / report M5 — final release,Team + mentor,"W20-02, W20-03",Submitted,S,§15,gate,Todo
