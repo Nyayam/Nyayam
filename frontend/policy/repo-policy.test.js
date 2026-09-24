@@ -2,6 +2,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { PRODUCTION_CSP } from '../vite.config.js';
 
 // Vitest runs from the frontend directory (npm test); fail loudly if not.
 const ROOT = process.cwd();
@@ -38,5 +39,11 @@ describe('frontend repository policy', () => {
       return urls.map((u) => `${f}: ${u}`);
     });
     expect(offenders).toEqual([]);
+  });
+
+  it('C6: the reverse proxy sends exactly the production CSP that the E2E suite tests', () => {
+    const caddyfile = readFileSync(join(ROOT, '..', 'deploy', 'proxy', 'Caddyfile'), 'utf8');
+    const sent = caddyfile.match(/Content-Security-Policy "([^"]+)"/g) ?? [];
+    expect(sent).toEqual([`Content-Security-Policy "${PRODUCTION_CSP}"`]);
   });
 });

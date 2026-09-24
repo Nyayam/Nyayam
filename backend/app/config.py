@@ -10,6 +10,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Literal
 
+from pydantic import SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from app import __version__
@@ -23,6 +24,15 @@ class Settings(BaseSettings):
     app_name: str = "KanoonSetu API"
     environment: Literal["development", "test", "staging", "production"] = "development"
     version: str = __version__
+    # SQLAlchemy URL, e.g. ``postgresql+psycopg://kanoon_app:<password>@db:5432/kanoonsetu``. Kept secret so
+    # it never appears in logs or reprs. Required outside development and test (DATABASE_SCHEMA §5).
+    database_url: SecretStr | None = None
+
+    @model_validator(mode="after")
+    def _database_required_when_deployed(self) -> Settings:
+        if self.environment in ("staging", "production") and self.database_url is None:
+            raise ValueError("KS_DATABASE_URL is required in staging and production")
+        return self
 
 
 @lru_cache(maxsize=1)
