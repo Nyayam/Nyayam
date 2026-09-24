@@ -1,5 +1,6 @@
 import { Link, Outlet } from 'react-router';
 import { DISCLAIMER } from '../content/disclaimer.js';
+import { ReducedMotionToggle } from '../motion/index.js';
 
 /** Page frame: skip link, header, main landmark, and the disclaimer on every page (FR14). */
 export default function AppShell() {
@@ -23,9 +24,12 @@ export default function AppShell() {
         <Outlet />
       </main>
       <footer className="border-t border-slate-200 bg-white">
-        <p className="mx-auto max-w-3xl px-4 py-3 text-sm text-slate-700" data-testid="disclaimer">
-          {DISCLAIMER}
-        </p>
+        <div className="mx-auto max-w-3xl px-4 py-3">
+          <p className="text-sm text-slate-700" data-testid="disclaimer">
+            {DISCLAIMER}
+          </p>
+          <ReducedMotionToggle />
+        </div>
       </footer>
     </div>
   );
