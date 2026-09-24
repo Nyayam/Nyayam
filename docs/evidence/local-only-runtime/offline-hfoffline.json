@@ -1,0 +1,59 @@
+{
+ "mode": "hfoffline",
+ "tasks": {
+  "1_classifier": {
+   "status": "ok",
+   "seconds": 8.29,
+   "blocked_attempts": [],
+   "n_attempts": 0,
+   "result": [
+    "The seller refuses to refund my broken mixer -> accept:consumer_refund",
+    "makaan malik deposit nahi lauta raha -> accept:tenant_deposit",
+    "how do I get a divorce -> out_of_scope:salary_unpaid"
+   ]
+  },
+  "2_retrieval": {
+   "status": "ok",
+   "seconds": 5.06,
+   "blocked_attempts": [],
+   "n_attempts": 0,
+   "result": [
+    "CPA2019-S17",
+    "CPA2019-S89",
+    "CPA2019-S81"
+   ]
+  },
+  "3_template_explanation": {
+   "status": "ok",
+   "seconds": 1.8,
+   "blocked_attempts": [],
+   "n_attempts": 0,
+   "result": "Check the time limit for filing your complaint.\nWhat the law says, in brief:\n- The District Commission, the State Commission or the National Commission must not"
+  },
+  "4_validator_rules": {
+   "status": "ok",
+   "seconds": 0.01,
+   "blocked_attempts": [],
+   "n_attempts": 0,
+   "result": {
+    "template_passes": true,
+    "planted_bad_output_passes": false
+   }
+  },
+  "5_nli_advisory_model": {
+   "status": "ok",
+   "seconds": 0.98,
+   "blocked_attempts": [],
+   "n_attempts": 0,
+   "result": "[-3.481851   3.1900048 -0.6186264]"
+  },
+  "6_llamacpp_explanation": {
+   "status": "FAILED",
+   "seconds": 0.08,
+   "blocked_attempts": [],
+   "n_attempts": 0,
+   "result": "OfflineModeIsEnabled: Cannot reach https://huggingface.co/api/models/unsloth/Qwen3-1.7B-GGUF: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable."
+  }
+ },
+ "all_attempts": []
+}

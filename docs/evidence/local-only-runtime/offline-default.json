@@ -1,0 +1,55 @@
+{
+ "mode": "default",
+ "tasks": {
+  "1_classifier": {
+   "status": "FAILED",
+   "seconds": 423.17,
+   "blocked_attempts": [],
+   "n_attempts": 0,
+   "result": "AttributeError: 'Decision' object has no attribute 'outcome'"
+  },
+  "2_retrieval": {
+   "status": "ok",
+   "seconds": 358.27,
+   "blocked_attempts": [],
+   "n_attempts": 0,
+   "result": [
+    "CPA2019-S17",
+    "CPA2019-S89",
+    "CPA2019-S81"
+   ]
+  },
+  "3_template_explanation": {
+   "status": "ok",
+   "seconds": 353.99,
+   "blocked_attempts": [],
+   "n_attempts": 0,
+   "result": "Check the time limit for filing your complaint.\nWhat the law says, in brief:\n- The District Commission, the State Commission or the National Commission must not"
+  },
+  "4_validator_rules": {
+   "status": "ok",
+   "seconds": 0.03,
+   "blocked_attempts": [],
+   "n_attempts": 0,
+   "result": {
+    "template_passes": true,
+    "planted_bad_output_passes": false
+   }
+  },
+  "5_nli_advisory_model": {
+   "status": "ok",
+   "seconds": 262.9,
+   "blocked_attempts": [],
+   "n_attempts": 0,
+   "result": "[-3.481851   3.1900048 -0.6186264]"
+  },
+  "6_llamacpp_explanation": {
+   "status": "FAILED",
+   "seconds": 2.21,
+   "blocked_attempts": [],
+   "n_attempts": 0,
+   "result": "ConnectError: [WinError 10061] No connection could be made because the target machine actively refused it"
+  }
+ },
+ "all_attempts": []
+}

@@ -1,0 +1,6230 @@
+[
+ {
+  "page": "normal",
+  "profile": "desktop",
+  "errors": [],
+  "load": {
+   "fcp": 428,
+   "lcp": 428,
+   "visibleAt": 352.70000000298023,
+   "dcl": 317.20000000298023,
+   "js_kb": 64,
+   "css_kb": 4,
+   "load_longtask_ms": 0,
+   "tbt": 0
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 290,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.299999999999955,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "current_step": {
+    "frames": 334,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 4.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "answer_change": {
+    "frames": 340,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 4.400000000000546,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "branch": {
+    "frames": 291,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 4.799999999999272,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "story": {
+    "frames": 750,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000000182,
+    "max": 5.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 279,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 5.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "scroll": {
+    "frames": 600,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 3,
+  "heap_mb_end": 4.6,
+  "dom_nodes_end": 1114,
+  "scenario": {
+   "script_ms": 76,
+   "layout_ms": 4,
+   "style_ms": 35,
+   "task_ms": 944,
+   "layouts": 9,
+   "style_recalcs": 563
+  },
+  "rep": 0
+ },
+ {
+  "page": "fm",
+  "profile": "desktop",
+  "errors": [],
+  "load": {
+   "fcp": 488,
+   "lcp": 488,
+   "visibleAt": 606.7000000029802,
+   "dcl": 428.59999999403954,
+   "js_kb": 110,
+   "css_kb": 4,
+   "load_longtask_ms": 0,
+   "tbt": 0
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 288,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.400000000000091,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "current_step": {
+    "frames": 334,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 5.800000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "answer_change": {
+    "frames": 334,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 5.400000000000546,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "branch": {
+    "frames": 293,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 5.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "story": {
+    "frames": 745,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000000182,
+    "max": 5.600000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 278,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.300000000001091,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "scroll": {
+    "frames": 605,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 5,
+  "heap_mb_end": 7.4,
+  "dom_nodes_end": 2343,
+  "scenario": {
+   "script_ms": 281,
+   "layout_ms": 17,
+   "style_ms": 112,
+   "task_ms": 1215,
+   "layouts": 265,
+   "style_recalcs": 1010
+  },
+  "rep": 0
+ },
+ {
+  "page": "gsap",
+  "profile": "desktop",
+  "errors": [
+   "essential content never fully visible"
+  ],
+  "load": {
+   "fcp": 468,
+   "lcp": 468,
+   "visibleAt": null,
+   "dcl": 411.09999999403954,
+   "js_kb": 113,
+   "css_kb": 4,
+   "load_longtask_ms": 0,
+   "tbt": 0
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 289,
+    "p50": 4.200000000000728,
+    "p95": 4.299999999999272,
+    "max": 25.100000000002183,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "current_step": {
+    "frames": 341,
+    "p50": 4.200000000000728,
+    "p95": 4.299999999999272,
+    "max": 8.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "answer_change": {
+    "frames": 339,
+    "p50": 4.200000000000728,
+    "p95": 4.30000000000291,
+    "max": 16.600000000002183,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "branch": {
+    "frames": 295,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "story": {
+    "frames": 747,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 8.30000000000291,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 277,
+    "p50": 4.19999999999709,
+    "p95": 4.30000000000291,
+    "max": 12.600000000002183,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "scroll": {
+    "frames": 609,
+    "p50": 4.19999999999709,
+    "p95": 4.30000000000291,
+    "max": 4.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 4.6,
+  "heap_mb_end": 5.2,
+  "dom_nodes_end": 1346,
+  "scenario": {
+   "script_ms": 556,
+   "layout_ms": 27,
+   "style_ms": 64,
+   "task_ms": 1560,
+   "layouts": 364,
+   "style_recalcs": 1014
+  },
+  "rep": 0
+ },
+ {
+  "page": "flow",
+  "profile": "desktop",
+  "errors": [],
+  "load": {
+   "fcp": 332,
+   "lcp": 332,
+   "visibleAt": 314.30000001192093,
+   "dcl": 279.1000000089407,
+   "js_kb": 64,
+   "css_kb": 4,
+   "load_longtask_ms": 0,
+   "tbt": 0
+  },
+  "graph": {
+   "ready_ms": 647,
+   "nodes": 8,
+   "transform_after": "translate(198.184px, -402.718px) scale(1.38373)"
+  },
+  "windows": {
+   "reveal": {
+    "frames": 291,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 4.400000000000091,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "current_step": {
+    "frames": 337,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.199999999999818,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "answer_change": {
+    "frames": 341,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "branch": {
+    "frames": 292,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 5.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "story": {
+    "frames": 745,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000000182,
+    "max": 4.899999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 277,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 12.600000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "scroll": {
+    "frames": 607,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 8.200000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "graph_open": {
+    "frames": 474,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 29.099999999998545,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "graph_pan": {
+    "frames": 119,
+    "p50": 4.200000000000728,
+    "p95": 4.299999999999272,
+    "max": 5.399999999997817,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "graph_zoom": {
+    "frames": 174,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 8.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 3,
+  "heap_mb_end": 6.1,
+  "dom_nodes_end": 1305,
+  "scenario": {
+   "script_ms": 147,
+   "layout_ms": 26,
+   "style_ms": 49,
+   "task_ms": 1362,
+   "layouts": 22,
+   "style_recalcs": 586
+  },
+  "rep": 0
+ },
+ {
+  "page": "worst",
+  "profile": "desktop",
+  "errors": [],
+  "load": {
+   "fcp": 804,
+   "lcp": 804,
+   "visibleAt": 920.2999999970198,
+   "dcl": 687.7999999970198,
+   "js_kb": 185,
+   "css_kb": 6,
+   "load_longtask_ms": 60,
+   "tbt": 10
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 287,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.300000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "current_step": {
+    "frames": 334,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "answer_change": {
+    "frames": 339,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 16.800000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "branch": {
+    "frames": 297,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "story": {
+    "frames": 746,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 4.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 275,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "flip3d": {
+    "frames": 313,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 8.200000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "scroll": {
+    "frames": 566,
+    "p50": 4.199999999998909,
+    "p95": 8.299999999999272,
+    "max": 8.600000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 9.2,
+  "heap_mb_end": 7.9,
+  "dom_nodes_end": 883,
+  "scenario": {
+   "script_ms": 929,
+   "layout_ms": 22,
+   "style_ms": 234,
+   "task_ms": 3610,
+   "layouts": 266,
+   "style_recalcs": 2006
+  },
+  "rep": 0
+ },
+ {
+  "page": "three",
+  "profile": "desktop",
+  "errors": [],
+  "load": {
+   "fcp": 956,
+   "lcp": 956,
+   "visibleAt": 900.1000000089407,
+   "dcl": 845,
+   "js_kb": 169,
+   "css_kb": 4,
+   "load_longtask_ms": 53,
+   "tbt": 3
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 287,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 4.400000000000091,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "current_step": {
+    "frames": 331,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 41.70000000000027,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "answer_change": {
+    "frames": 340,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 37.399999999999636,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "branch": {
+    "frames": 292,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 5.600000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "story": {
+    "frames": 716,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000000182,
+    "max": 95.79999999999927,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 273,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 4.799999999999272,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "scroll": {
+    "frames": 609,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 4.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 5.3,
+  "heap_mb_end": 9.1,
+  "dom_nodes_end": 1147,
+  "scenario": {
+   "script_ms": 531,
+   "layout_ms": 5,
+   "style_ms": 34,
+   "task_ms": 1564,
+   "layouts": 11,
+   "style_recalcs": 527
+  },
+  "rep": 0
+ },
+ {
+  "page": "normal",
+  "profile": "mobile4x",
+  "errors": [],
+  "load": {
+   "fcp": 1040,
+   "lcp": 1040,
+   "visibleAt": 1002.4000000059605,
+   "dcl": 808.7999999970198,
+   "js_kb": 64,
+   "css_kb": 4,
+   "load_longtask_ms": 186,
+   "tbt": 136
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 295,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 33.5,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "current_step": {
+    "frames": 338,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 25,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "answer_change": {
+    "frames": 338,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 12.400000000000546,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "branch": {
+    "frames": 288,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "story": {
+    "frames": 745,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000000182,
+    "max": 5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 272,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 12.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "scroll": {
+    "frames": 634,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 3.1,
+  "heap_mb_end": 4.6,
+  "dom_nodes_end": 783,
+  "scenario": {
+   "script_ms": 129,
+   "layout_ms": 18,
+   "style_ms": 78,
+   "task_ms": 1858,
+   "layouts": 9,
+   "style_recalcs": 407
+  },
+  "rep": 0
+ },
+ {
+  "page": "fm",
+  "profile": "mobile4x",
+  "errors": [],
+  "load": {
+   "fcp": 1288,
+   "lcp": 1288,
+   "visibleAt": 1430.4000000059605,
+   "dcl": 1017.9000000059605,
+   "js_kb": 110,
+   "css_kb": 4,
+   "load_longtask_ms": 236,
+   "tbt": 186
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 292,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 29.199999999999818,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "current_step": {
+    "frames": 337,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 33.399999999999636,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "answer_change": {
+    "frames": 341,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 16.800000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "branch": {
+    "frames": 294,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "story": {
+    "frames": 746,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "citation": {
+    "frames": 276,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 16.80000000000109,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "scroll": {
+    "frames": 632,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 4.9,
+  "heap_mb_end": 9.2,
+  "dom_nodes_end": 2065,
+  "scenario": {
+   "script_ms": 394,
+   "layout_ms": 48,
+   "style_ms": 219,
+   "task_ms": 2367,
+   "layouts": 243,
+   "style_recalcs": 839
+  },
+  "rep": 0
+ },
+ {
+  "page": "gsap",
+  "profile": "mobile4x",
+  "errors": [
+   "essential content never fully visible"
+  ],
+  "load": {
+   "fcp": 1412,
+   "lcp": 1412,
+   "visibleAt": null,
+   "dcl": 1077.5,
+   "js_kb": 113,
+   "css_kb": 4,
+   "load_longtask_ms": 353,
+   "tbt": 253
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 289,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 37.400000000001455,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "current_step": {
+    "frames": 340,
+    "p50": 4.200000000000728,
+    "p95": 4.299999999999272,
+    "max": 50,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 56
+   },
+   "answer_change": {
+    "frames": 338,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 29.200000000000728,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "branch": {
+    "frames": 294,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 29.100000000002183,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "story": {
+    "frames": 743,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 8.200000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 276,
+    "p50": 4.200000000000728,
+    "p95": 4.299999999999272,
+    "max": 29.19999999999709,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "scroll": {
+    "frames": 634,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 4.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 4.2,
+  "heap_mb_end": 6.7,
+  "dom_nodes_end": 2380,
+  "scenario": {
+   "script_ms": 807,
+   "layout_ms": 71,
+   "style_ms": 104,
+   "task_ms": 2393,
+   "layouts": 434,
+   "style_recalcs": 755
+  },
+  "rep": 0
+ },
+ {
+  "page": "flow",
+  "profile": "mobile4x",
+  "errors": [],
+  "load": {
+   "fcp": 1056,
+   "lcp": 1056,
+   "visibleAt": 1025.2999999970198,
+   "dcl": 840,
+   "js_kb": 64,
+   "css_kb": 4,
+   "load_longtask_ms": 176,
+   "tbt": 126
+  },
+  "graph": {
+   "ready_ms": 911,
+   "nodes": 8,
+   "transform_after": "translate(25.3467px, -286.636px) scale(1.12831)"
+  },
+  "windows": {
+   "reveal": {
+    "frames": 291,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "current_step": {
+    "frames": 339,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 20.900000000000546,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "answer_change": {
+    "frames": 336,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "branch": {
+    "frames": 291,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.300000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "story": {
+    "frames": 743,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 5.400000000000546,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 274,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "scroll": {
+    "frames": 635,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 4.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "graph_open": {
+    "frames": 456,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 66.69999999999891,
+    "janky": 2,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 80
+   },
+   "graph_pan": {
+    "frames": 194,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 4.30000000000291,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "graph_zoom": {
+    "frames": 147,
+    "p50": 4.200000000000728,
+    "p95": 4.30000000000291,
+    "max": 8.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   }
+  },
+  "heap_mb_after_load": 3.1,
+  "heap_mb_end": 6.6,
+  "dom_nodes_end": 953,
+  "scenario": {
+   "script_ms": 327,
+   "layout_ms": 37,
+   "style_ms": 100,
+   "task_ms": 2698,
+   "layouts": 13,
+   "style_recalcs": 462
+  },
+  "rep": 0
+ },
+ {
+  "page": "worst",
+  "profile": "mobile4x",
+  "errors": [],
+  "load": {
+   "fcp": 1836,
+   "lcp": 1836,
+   "visibleAt": 1946.9000000059605,
+   "dcl": 1427.2000000029802,
+   "js_kb": 185,
+   "css_kb": 6,
+   "load_longtask_ms": 447,
+   "tbt": 297
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 283,
+    "p50": 4.199999999999818,
+    "p95": 8.400000000000091,
+    "max": 54.19999999999982,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 50,
+    "latency": 72
+   },
+   "current_step": {
+    "frames": 326,
+    "p50": 4.199999999999818,
+    "p95": 8.399999999999636,
+    "max": 112.5,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 86,
+    "latency": 136
+   },
+   "answer_change": {
+    "frames": 320,
+    "p50": 4.199999999999818,
+    "p95": 8.300000000000182,
+    "max": 62.399999999999636,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 80
+   },
+   "branch": {
+    "frames": 285,
+    "p50": 4.199999999998909,
+    "p95": 8.299999999999272,
+    "max": 70.89999999999964,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 88
+   },
+   "story": {
+    "frames": 684,
+    "p50": 4.199999999998909,
+    "p95": 8.399999999999636,
+    "max": 33.399999999999636,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 64
+   },
+   "citation": {
+    "frames": 280,
+    "p50": 4.199999999998909,
+    "p95": 8.299999999999272,
+    "max": 58.30000000000109,
+    "janky": 2,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 88
+   },
+   "flip3d": {
+    "frames": 301,
+    "p50": 4.199999999998909,
+    "p95": 8.299999999999272,
+    "max": 29.100000000000364,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "scroll": {
+    "frames": 584,
+    "p50": 4.200000000000728,
+    "p95": 8.300000000001091,
+    "max": 16.80000000000109,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 8.3,
+  "heap_mb_end": 7.9,
+  "dom_nodes_end": 883,
+  "scenario": {
+   "script_ms": 2364,
+   "layout_ms": 71,
+   "style_ms": 888,
+   "task_ms": 10621,
+   "layouts": 165,
+   "style_recalcs": 1889
+  },
+  "rep": 0
+ },
+ {
+  "page": "three",
+  "profile": "mobile4x",
+  "errors": [],
+  "load": {
+   "fcp": 2024,
+   "lcp": 2024,
+   "visibleAt": 1928.5,
+   "dcl": 1628.2000000029802,
+   "js_kb": 169,
+   "css_kb": 4,
+   "load_longtask_ms": 431,
+   "tbt": 281
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 280,
+    "p50": 4.199999999999818,
+    "p95": 8.299999999999272,
+    "max": 45.79999999999973,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "current_step": {
+    "frames": 338,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 29.199999999999818,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "answer_change": {
+    "frames": 316,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 116.5,
+    "janky": 2,
+    "severe": 2,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 72
+   },
+   "branch": {
+    "frames": 292,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "story": {
+    "frames": 728,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 62.29999999999927,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "citation": {
+    "frames": 276,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 20.80000000000109,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "scroll": {
+    "frames": 627,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 16.700000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   }
+  },
+  "heap_mb_after_load": 6.1,
+  "heap_mb_end": 5.7,
+  "dom_nodes_end": 473,
+  "scenario": {
+   "script_ms": 1532,
+   "layout_ms": 16,
+   "style_ms": 83,
+   "task_ms": 4335,
+   "layouts": 11,
+   "style_recalcs": 363
+  },
+  "rep": 0
+ },
+ {
+  "page": "normal",
+  "profile": "mobile6x",
+  "errors": [],
+  "load": {
+   "fcp": 1220,
+   "lcp": 1220,
+   "visibleAt": 1175.9000000059605,
+   "dcl": 869.2000000029802,
+   "js_kb": 64,
+   "css_kb": 4,
+   "load_longtask_ms": 358,
+   "tbt": 258
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 299,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 50.09999999999991,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 72
+   },
+   "current_step": {
+    "frames": 341,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 41.69999999999982,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 56
+   },
+   "answer_change": {
+    "frames": 343,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 21,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "branch": {
+    "frames": 294,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 20.899999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "story": {
+    "frames": 749,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.199999999998909,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "citation": {
+    "frames": 280,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 33.30000000000109,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "scroll": {
+    "frames": 631,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 3.1,
+  "heap_mb_end": 4.5,
+  "dom_nodes_end": 778,
+  "scenario": {
+   "script_ms": 303,
+   "layout_ms": 21,
+   "style_ms": 98,
+   "task_ms": 2737,
+   "layouts": 9,
+   "style_recalcs": 404
+  },
+  "rep": 0
+ },
+ {
+  "page": "fm",
+  "profile": "mobile6x",
+  "errors": [],
+  "load": {
+   "fcp": 1492,
+   "lcp": 1492,
+   "visibleAt": 1635.4000000059605,
+   "dcl": 1093.2000000029802,
+   "js_kb": 110,
+   "css_kb": 4,
+   "load_longtask_ms": 420,
+   "tbt": 320
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 289,
+    "p50": 4.199999999999818,
+    "p95": 8.300000000000182,
+    "max": 83.29999999999973,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 67,
+    "latency": 96
+   },
+   "current_step": {
+    "frames": 321,
+    "p50": 4.199999999999818,
+    "p95": 8.300000000000182,
+    "max": 70.69999999999982,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 61,
+    "latency": 80
+   },
+   "answer_change": {
+    "frames": 337,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 33.399999999999636,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "branch": {
+    "frames": 291,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 25.100000000000364,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "story": {
+    "frames": 752,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 16.600000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "citation": {
+    "frames": 280,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 33.5,
+    "janky": 2,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "scroll": {
+    "frames": 633,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 4.800000000001091,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 4.6,
+  "heap_mb_end": 9.1,
+  "dom_nodes_end": 1609,
+  "scenario": {
+   "script_ms": 600,
+   "layout_ms": 70,
+   "style_ms": 332,
+   "task_ms": 3191,
+   "layouts": 185,
+   "style_recalcs": 779
+  },
+  "rep": 0
+ },
+ {
+  "page": "gsap",
+  "profile": "mobile6x",
+  "errors": [
+   "essential content never fully visible"
+  ],
+  "load": {
+   "fcp": 1580,
+   "lcp": 1580,
+   "visibleAt": null,
+   "dcl": 1121.8999999910593,
+   "js_kb": 113,
+   "css_kb": 4,
+   "load_longtask_ms": 535,
+   "tbt": 385
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 262,
+    "p50": 4.200000000000728,
+    "p95": 12.399999999997817,
+    "max": 295.7000000000007,
+    "janky": 2,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 266,
+    "latency": null
+   },
+   "current_step": {
+    "frames": 327,
+    "p50": 4.200000000000728,
+    "p95": 8.299999999999272,
+    "max": 300.09999999999854,
+    "janky": 3,
+    "severe": 2,
+    "longtasks": 2,
+    "longtask_ms": 351,
+    "latency": null
+   },
+   "answer_change": {
+    "frames": 333,
+    "p50": 4.200000000000728,
+    "p95": 8.299999999999272,
+    "max": 108.5,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 99,
+    "latency": 144
+   },
+   "branch": {
+    "frames": 267,
+    "p50": 4.200000000000728,
+    "p95": 8.399999999997817,
+    "max": 91.70000000000073,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 79,
+    "latency": 112
+   },
+   "story": {
+    "frames": 640,
+    "p50": 4.200000000000728,
+    "p95": 8.400000000001455,
+    "max": 33.29999999999927,
+    "janky": 2,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "citation": {
+    "frames": 268,
+    "p50": 4.19999999999709,
+    "p95": 12.400000000001455,
+    "max": 137.5,
+    "janky": 4,
+    "severe": 2,
+    "longtasks": 1,
+    "longtask_ms": 96,
+    "latency": null
+   },
+   "scroll": {
+    "frames": 572,
+    "p50": 4.19999999999709,
+    "p95": 8.30000000000291,
+    "max": 12.599999999998545,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   }
+  },
+  "heap_mb_after_load": 3.9,
+  "heap_mb_end": 4.8,
+  "dom_nodes_end": 480,
+  "scenario": {
+   "script_ms": 4485,
+   "layout_ms": 203,
+   "style_ms": 277,
+   "task_ms": 10151,
+   "layouts": 320,
+   "style_recalcs": 504
+  },
+  "rep": 0
+ },
+ {
+  "page": "flow",
+  "profile": "mobile6x",
+  "errors": [],
+  "load": {
+   "fcp": 1476,
+   "lcp": 1476,
+   "visibleAt": 1421.7999999970198,
+   "dcl": 1033,
+   "js_kb": 64,
+   "css_kb": 4,
+   "load_longtask_ms": 497,
+   "tbt": 347
+  },
+  "graph": {
+   "ready_ms": 1657,
+   "nodes": 8,
+   "transform_after": "translate(25.3467px, -286.636px) scale(1.12831)"
+  },
+  "windows": {
+   "reveal": {
+    "frames": 283,
+    "p50": 4.199999999999818,
+    "p95": 8.299999999999727,
+    "max": 54.30000000000018,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 96
+   },
+   "current_step": {
+    "frames": 333,
+    "p50": 4.199999999999818,
+    "p95": 8.300000000000182,
+    "max": 120.90000000000055,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 78,
+    "latency": 144
+   },
+   "answer_change": {
+    "frames": 338,
+    "p50": 4.199999999999818,
+    "p95": 8.199999999999818,
+    "max": 24.900000000000546,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "branch": {
+    "frames": 282,
+    "p50": 4.199999999999818,
+    "p95": 8.300000000000182,
+    "max": 29.200000000000728,
+    "janky": 2,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "story": {
+    "frames": 664,
+    "p50": 4.199999999998909,
+    "p95": 8.399999999999636,
+    "max": 25.100000000000364,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "citation": {
+    "frames": 293,
+    "p50": 4.199999999998909,
+    "p95": 8.299999999999272,
+    "max": 79.19999999999891,
+    "janky": 2,
+    "severe": 2,
+    "longtasks": 1,
+    "longtask_ms": 53,
+    "latency": 96
+   },
+   "scroll": {
+    "frames": 570,
+    "p50": 4.199999999998909,
+    "p95": 8.300000000001091,
+    "max": 16.700000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "graph_open": {
+    "frames": 384,
+    "p50": 4.200000000000728,
+    "p95": 8.400000000001455,
+    "max": 237.39999999999782,
+    "janky": 3,
+    "severe": 3,
+    "longtasks": 4,
+    "longtask_ms": 449,
+    "latency": 152
+   },
+   "graph_pan": {
+    "frames": 188,
+    "p50": 4.200000000000728,
+    "p95": 4.30000000000291,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "graph_zoom": {
+    "frames": 98,
+    "p50": 4.200000000000728,
+    "p95": 16.700000000000728,
+    "max": 37.400000000001455,
+    "janky": 2,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 56
+   }
+  },
+  "heap_mb_after_load": 3.1,
+  "heap_mb_end": 6.8,
+  "dom_nodes_end": 932,
+  "scenario": {
+   "script_ms": 1229,
+   "layout_ms": 154,
+   "style_ms": 289,
+   "task_ms": 10628,
+   "layouts": 13,
+   "style_recalcs": 334
+  },
+  "rep": 0
+ },
+ {
+  "page": "worst",
+  "profile": "mobile6x",
+  "errors": [],
+  "load": {
+   "fcp": 2996,
+   "lcp": 2996,
+   "visibleAt": 3044,
+   "dcl": 2225.9000000059605,
+   "js_kb": 185,
+   "css_kb": 6,
+   "load_longtask_ms": 835,
+   "tbt": 685
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 294,
+    "p50": 4.199999999999818,
+    "p95": 4.600000000000364,
+    "max": 25,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "current_step": {
+    "frames": 283,
+    "p50": 4.199999999999818,
+    "p95": 12.300000000000182,
+    "max": 37.70000000000073,
+    "janky": 2,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "answer_change": {
+    "frames": 300,
+    "p50": 4.199999999999818,
+    "p95": 8.400000000000546,
+    "max": 33.400000000000546,
+    "janky": 2,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 72
+   },
+   "branch": {
+    "frames": 267,
+    "p50": 4.199999999998909,
+    "p95": 8.399999999999636,
+    "max": 71,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 96
+   },
+   "story": {
+    "frames": 627,
+    "p50": 4.200000000000728,
+    "p95": 8.399999999999636,
+    "max": 25.100000000000364,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "citation": {
+    "frames": 289,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 54.29999999999927,
+    "janky": 2,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 52,
+    "latency": 72
+   },
+   "flip3d": {
+    "frames": 306,
+    "p50": 4.199999999998909,
+    "p95": 8.299999999999272,
+    "max": 21,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "scroll": {
+    "frames": 633,
+    "p50": 4.200000000000728,
+    "p95": 4.299999999999272,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 7.9,
+  "heap_mb_end": 8.3,
+  "dom_nodes_end": 883,
+  "scenario": {
+   "script_ms": 2540,
+   "layout_ms": 51,
+   "style_ms": 813,
+   "task_ms": 10487,
+   "layouts": 171,
+   "style_recalcs": 1724
+  },
+  "rep": 0
+ },
+ {
+  "page": "three",
+  "profile": "mobile6x",
+  "errors": [],
+  "load": {
+   "fcp": 2216,
+   "lcp": 2216,
+   "visibleAt": 2106,
+   "dcl": 1665.0999999940395,
+   "js_kb": 169,
+   "css_kb": 4,
+   "load_longtask_ms": 617,
+   "tbt": 467
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 284,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 75.19999999999982,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "current_step": {
+    "frames": 341,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 33.19999999999982,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 56
+   },
+   "answer_change": {
+    "frames": 315,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 145.80000000000018,
+    "janky": 2,
+    "severe": 2,
+    "longtasks": 1,
+    "longtask_ms": 61,
+    "latency": 120
+   },
+   "branch": {
+    "frames": 301,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 29.299999999999272,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "story": {
+    "frames": 712,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 137.5,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "citation": {
+    "frames": 282,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 25,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "scroll": {
+    "frames": 630,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 33.29999999999927,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   }
+  },
+  "heap_mb_after_load": 6.2,
+  "heap_mb_end": 5.7,
+  "dom_nodes_end": 473,
+  "scenario": {
+   "script_ms": 1709,
+   "layout_ms": 25,
+   "style_ms": 87,
+   "task_ms": 4792,
+   "layouts": 11,
+   "style_recalcs": 322
+  },
+  "rep": 0
+ },
+ {
+  "page": "normal",
+  "profile": "desktop",
+  "errors": [],
+  "load": {
+   "fcp": 324,
+   "lcp": 324,
+   "visibleAt": 312.3999999910593,
+   "dcl": 278.29999999701977,
+   "js_kb": 64,
+   "css_kb": 4,
+   "load_longtask_ms": 0,
+   "tbt": 0
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 287,
+    "p50": 4.199999999999818,
+    "p95": 4.2999999999999545,
+    "max": 4.400000000000091,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "current_step": {
+    "frames": 341,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.300000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "answer_change": {
+    "frames": 342,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 4.800000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "branch": {
+    "frames": 288,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 4.400000000000546,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "story": {
+    "frames": 745,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000000182,
+    "max": 4.800000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 276,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "scroll": {
+    "frames": 603,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 3,
+  "heap_mb_end": 4.6,
+  "dom_nodes_end": 1128,
+  "scenario": {
+   "script_ms": 91,
+   "layout_ms": 8,
+   "style_ms": 45,
+   "task_ms": 1117,
+   "layouts": 9,
+   "style_recalcs": 565
+  },
+  "rep": 1
+ },
+ {
+  "page": "fm",
+  "profile": "desktop",
+  "errors": [],
+  "load": {
+   "fcp": 480,
+   "lcp": 480,
+   "visibleAt": 601.7000000029802,
+   "dcl": 420.29999999701977,
+   "js_kb": 110,
+   "css_kb": 4,
+   "load_longtask_ms": 0,
+   "tbt": 0
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 292,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "current_step": {
+    "frames": 335,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.400000000000091,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "answer_change": {
+    "frames": 339,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "branch": {
+    "frames": 291,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "story": {
+    "frames": 750,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000000182,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "citation": {
+    "frames": 272,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "scroll": {
+    "frames": 606,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 4.9,
+  "heap_mb_end": 7.3,
+  "dom_nodes_end": 2344,
+  "scenario": {
+   "script_ms": 311,
+   "layout_ms": 24,
+   "style_ms": 129,
+   "task_ms": 1462,
+   "layouts": 263,
+   "style_recalcs": 1008
+  },
+  "rep": 1
+ },
+ {
+  "page": "gsap",
+  "profile": "desktop",
+  "errors": [
+   "essential content never fully visible"
+  ],
+  "load": {
+   "fcp": 468,
+   "lcp": 468,
+   "visibleAt": null,
+   "dcl": 414.09999999403954,
+   "js_kb": 113,
+   "css_kb": 4,
+   "load_longtask_ms": 0,
+   "tbt": 0
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 291,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 16.69999999999709,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "current_step": {
+    "frames": 339,
+    "p50": 4.200000000000728,
+    "p95": 4.299999999999272,
+    "max": 8.100000000002183,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "answer_change": {
+    "frames": 340,
+    "p50": 4.200000000000728,
+    "p95": 4.299999999999272,
+    "max": 12.599999999998545,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "branch": {
+    "frames": 295,
+    "p50": 4.200000000000728,
+    "p95": 4.299999999999272,
+    "max": 16.900000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "story": {
+    "frames": 743,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 5.600000000002183,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 275,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 12.599999999998545,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "scroll": {
+    "frames": 607,
+    "p50": 4.19999999999709,
+    "p95": 4.30000000000291,
+    "max": 8.30000000000291,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 3.9,
+  "heap_mb_end": 5.2,
+  "dom_nodes_end": 1342,
+  "scenario": {
+   "script_ms": 560,
+   "layout_ms": 29,
+   "style_ms": 68,
+   "task_ms": 1580,
+   "layouts": 361,
+   "style_recalcs": 1004
+  },
+  "rep": 1
+ },
+ {
+  "page": "flow",
+  "profile": "desktop",
+  "errors": [],
+  "load": {
+   "fcp": 328,
+   "lcp": 328,
+   "visibleAt": 313.29999999701977,
+   "dcl": 278.59999999403954,
+   "js_kb": 64,
+   "css_kb": 4,
+   "load_longtask_ms": 0,
+   "tbt": 0
+  },
+  "graph": {
+   "ready_ms": 631,
+   "nodes": 8,
+   "transform_after": "translate(198.184px, -402.718px) scale(1.38373)"
+  },
+  "windows": {
+   "reveal": {
+    "frames": 287,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 4.400000000000091,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "current_step": {
+    "frames": 336,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 4.400000000000546,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "answer_change": {
+    "frames": 340,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 4.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "branch": {
+    "frames": 290,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 4.800000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "story": {
+    "frames": 742,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000000182,
+    "max": 4.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 275,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "scroll": {
+    "frames": 601,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "graph_open": {
+    "frames": 480,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 20.700000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "graph_pan": {
+    "frames": 130,
+    "p50": 4.19999999999709,
+    "p95": 4.30000000000291,
+    "max": 5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "graph_zoom": {
+    "frames": 177,
+    "p50": 4.200000000000728,
+    "p95": 4.30000000000291,
+    "max": 8.200000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 3,
+  "heap_mb_end": 6.1,
+  "dom_nodes_end": 1298,
+  "scenario": {
+   "script_ms": 139,
+   "layout_ms": 21,
+   "style_ms": 41,
+   "task_ms": 1344,
+   "layouts": 22,
+   "style_recalcs": 581
+  },
+  "rep": 1
+ },
+ {
+  "page": "worst",
+  "profile": "desktop",
+  "errors": [],
+  "load": {
+   "fcp": 764,
+   "lcp": 764,
+   "visibleAt": 913.2000000029802,
+   "dcl": 679.7999999970198,
+   "js_kb": 185,
+   "css_kb": 6,
+   "load_longtask_ms": 61,
+   "tbt": 11
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 291,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 4.400000000000091,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "current_step": {
+    "frames": 340,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 16.699999999999818,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "answer_change": {
+    "frames": 340,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 12.400000000000546,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "branch": {
+    "frames": 295,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 16.699999999999818,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "story": {
+    "frames": 748,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000000182,
+    "max": 8.300000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "citation": {
+    "frames": 278,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "flip3d": {
+    "frames": 316,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 4.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "scroll": {
+    "frames": 596,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 9.3,
+  "heap_mb_end": 7.9,
+  "dom_nodes_end": 883,
+  "scenario": {
+   "script_ms": 906,
+   "layout_ms": 23,
+   "style_ms": 247,
+   "task_ms": 3589,
+   "layouts": 267,
+   "style_recalcs": 2047
+  },
+  "rep": 1
+ },
+ {
+  "page": "three",
+  "profile": "desktop",
+  "errors": [],
+  "load": {
+   "fcp": 916,
+   "lcp": 916,
+   "visibleAt": 886.4000000059605,
+   "dcl": 832,
+   "js_kb": 169,
+   "css_kb": 4,
+   "load_longtask_ms": 51,
+   "tbt": 1
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 286,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 33.40000000000009,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "current_step": {
+    "frames": 322,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 58.29999999999973,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "answer_change": {
+    "frames": 340,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 37.5,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "branch": {
+    "frames": 292,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 4.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "story": {
+    "frames": 708,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000000182,
+    "max": 162.60000000000036,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 276,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "scroll": {
+    "frames": 612,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 4.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 5.2,
+  "heap_mb_end": 7.9,
+  "dom_nodes_end": 1141,
+  "scenario": {
+   "script_ms": 693,
+   "layout_ms": 6,
+   "style_ms": 40,
+   "task_ms": 2034,
+   "layouts": 11,
+   "style_recalcs": 506
+  },
+  "rep": 1
+ },
+ {
+  "page": "normal",
+  "profile": "mobile4x",
+  "errors": [],
+  "load": {
+   "fcp": 1044,
+   "lcp": 1044,
+   "visibleAt": 1011.2000000029802,
+   "dcl": 820.2000000029802,
+   "js_kb": 64,
+   "css_kb": 4,
+   "load_longtask_ms": 182,
+   "tbt": 132
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 293,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 16.800000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "current_step": {
+    "frames": 338,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 21.100000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "answer_change": {
+    "frames": 334,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "branch": {
+    "frames": 287,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.400000000000546,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "story": {
+    "frames": 747,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 271,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 12.600000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "scroll": {
+    "frames": 632,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 3.1,
+  "heap_mb_end": 4.6,
+  "dom_nodes_end": 784,
+  "scenario": {
+   "script_ms": 98,
+   "layout_ms": 14,
+   "style_ms": 76,
+   "task_ms": 1750,
+   "layouts": 9,
+   "style_recalcs": 411
+  },
+  "rep": 1
+ },
+ {
+  "page": "fm",
+  "profile": "mobile4x",
+  "errors": [],
+  "load": {
+   "fcp": 1308,
+   "lcp": 1308,
+   "visibleAt": 1453,
+   "dcl": 1047.1000000089407,
+   "js_kb": 110,
+   "css_kb": 4,
+   "load_longtask_ms": 229,
+   "tbt": 179
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 292,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 25.100000000000364,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "current_step": {
+    "frames": 338,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 29.300000000000182,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "answer_change": {
+    "frames": 339,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 16.699999999999818,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "branch": {
+    "frames": 287,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "story": {
+    "frames": 745,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.299999999999272,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "citation": {
+    "frames": 270,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 16.700000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "scroll": {
+    "frames": 631,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 4.799999999999272,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 4.9,
+  "heap_mb_end": 9.2,
+  "dom_nodes_end": 2054,
+  "scenario": {
+   "script_ms": 383,
+   "layout_ms": 49,
+   "style_ms": 235,
+   "task_ms": 2348,
+   "layouts": 236,
+   "style_recalcs": 832
+  },
+  "rep": 1
+ },
+ {
+  "page": "gsap",
+  "profile": "mobile4x",
+  "errors": [
+   "essential content never fully visible"
+  ],
+  "load": {
+   "fcp": 1360,
+   "lcp": 1360,
+   "visibleAt": null,
+   "dcl": 1065.6000000089407,
+   "js_kb": 113,
+   "css_kb": 4,
+   "load_longtask_ms": 304,
+   "tbt": 204
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 297,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 29.299999999999272,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "current_step": {
+    "frames": 337,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 54.099999999998545,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 52,
+    "latency": 64
+   },
+   "answer_change": {
+    "frames": 340,
+    "p50": 4.200000000000728,
+    "p95": 4.299999999999272,
+    "max": 25.099999999998545,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "branch": {
+    "frames": 291,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 20.80000000000291,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "story": {
+    "frames": 742,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 8.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 276,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 29.200000000000728,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "scroll": {
+    "frames": 634,
+    "p50": 4.19999999999709,
+    "p95": 4.30000000000291,
+    "max": 5.799999999995634,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 4.3,
+  "heap_mb_end": 6.7,
+  "dom_nodes_end": 2438,
+  "scenario": {
+   "script_ms": 810,
+   "layout_ms": 74,
+   "style_ms": 97,
+   "task_ms": 2442,
+   "layouts": 434,
+   "style_recalcs": 748
+  },
+  "rep": 1
+ },
+ {
+  "page": "flow",
+  "profile": "mobile4x",
+  "errors": [],
+  "load": {
+   "fcp": 1056,
+   "lcp": 1056,
+   "visibleAt": 1025.800000011921,
+   "dcl": 844.5,
+   "js_kb": 64,
+   "css_kb": 4,
+   "load_longtask_ms": 173,
+   "tbt": 123
+  },
+  "graph": {
+   "ready_ms": 863,
+   "nodes": 8,
+   "transform_after": "translate(25.3467px, -286.636px) scale(1.12831)"
+  },
+  "windows": {
+   "reveal": {
+    "frames": 291,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "current_step": {
+    "frames": 341,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 20.800000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "answer_change": {
+    "frames": 339,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "branch": {
+    "frames": 289,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.300000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "story": {
+    "frames": 746,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 272,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "scroll": {
+    "frames": 633,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "graph_open": {
+    "frames": 458,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 40.399999999999636,
+    "janky": 2,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "graph_pan": {
+    "frames": 194,
+    "p50": 4.200000000000728,
+    "p95": 4.200000000000728,
+    "max": 5.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "graph_zoom": {
+    "frames": 151,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 8.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   }
+  },
+  "heap_mb_after_load": 3.1,
+  "heap_mb_end": 7,
+  "dom_nodes_end": 955,
+  "scenario": {
+   "script_ms": 269,
+   "layout_ms": 37,
+   "style_ms": 88,
+   "task_ms": 2583,
+   "layouts": 13,
+   "style_recalcs": 469
+  },
+  "rep": 1
+ },
+ {
+  "page": "worst",
+  "profile": "mobile4x",
+  "errors": [],
+  "load": {
+   "fcp": 1908,
+   "lcp": 1908,
+   "visibleAt": 2016.6000000089407,
+   "dcl": 1478.1000000089407,
+   "js_kb": 185,
+   "css_kb": 6,
+   "load_longtask_ms": 473,
+   "tbt": 323
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 288,
+    "p50": 4.199999999999818,
+    "p95": 8.300000000000182,
+    "max": 37.5,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 64
+   },
+   "current_step": {
+    "frames": 333,
+    "p50": 4.199999999999818,
+    "p95": 8.300000000000182,
+    "max": 66.69999999999982,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 80
+   },
+   "answer_change": {
+    "frames": 346,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 46,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 72
+   },
+   "branch": {
+    "frames": 301,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 41.79999999999927,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 64
+   },
+   "story": {
+    "frames": 749,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.600000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "citation": {
+    "frames": 280,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 29.200000000000728,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "flip3d": {
+    "frames": 315,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.300000000001091,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "scroll": {
+    "frames": 635,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 4.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   }
+  },
+  "heap_mb_after_load": 8.3,
+  "heap_mb_end": 7.9,
+  "dom_nodes_end": 883,
+  "scenario": {
+   "script_ms": 1661,
+   "layout_ms": 51,
+   "style_ms": 598,
+   "task_ms": 7206,
+   "layouts": 187,
+   "style_recalcs": 1957
+  },
+  "rep": 1
+ },
+ {
+  "page": "three",
+  "profile": "mobile4x",
+  "errors": [],
+  "load": {
+   "fcp": 1984,
+   "lcp": 1984,
+   "visibleAt": 1900.1000000089407,
+   "dcl": 1614.4000000059605,
+   "js_kb": 169,
+   "css_kb": 4,
+   "load_longtask_ms": 356,
+   "tbt": 256
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 284,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 58.59999999999991,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "current_step": {
+    "frames": 340,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 20.899999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "answer_change": {
+    "frames": 320,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 91.89999999999964,
+    "janky": 2,
+    "severe": 2,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 72
+   },
+   "branch": {
+    "frames": 294,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000000182,
+    "max": 8.299999999999272,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "story": {
+    "frames": 729,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 87.60000000000036,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "citation": {
+    "frames": 277,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "scroll": {
+    "frames": 631,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   }
+  },
+  "heap_mb_after_load": 6.3,
+  "heap_mb_end": 5.7,
+  "dom_nodes_end": 473,
+  "scenario": {
+   "script_ms": 1030,
+   "layout_ms": 13,
+   "style_ms": 54,
+   "task_ms": 2948,
+   "layouts": 11,
+   "style_recalcs": 366
+  },
+  "rep": 1
+ },
+ {
+  "page": "normal",
+  "profile": "mobile6x",
+  "errors": [],
+  "load": {
+   "fcp": 1164,
+   "lcp": 1164,
+   "visibleAt": 1124.2999999970198,
+   "dcl": 841.8999999910593,
+   "js_kb": 64,
+   "css_kb": 4,
+   "load_longtask_ms": 324,
+   "tbt": 224
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 298,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 25.09999999999991,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "current_step": {
+    "frames": 343,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 37.5,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "answer_change": {
+    "frames": 342,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 20.699999999999818,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "branch": {
+    "frames": 297,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 29.099999999999454,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "story": {
+    "frames": 748,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 279,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 25.100000000000364,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "scroll": {
+    "frames": 631,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.299999999999272,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 3.1,
+  "heap_mb_end": 4.6,
+  "dom_nodes_end": 779,
+  "scenario": {
+   "script_ms": 232,
+   "layout_ms": 21,
+   "style_ms": 88,
+   "task_ms": 2274,
+   "layouts": 9,
+   "style_recalcs": 402
+  },
+  "rep": 1
+ },
+ {
+  "page": "fm",
+  "profile": "mobile6x",
+  "errors": [],
+  "load": {
+   "fcp": 1540,
+   "lcp": 1540,
+   "visibleAt": 1677.2000000029802,
+   "dcl": 1093.4000000059605,
+   "js_kb": 110,
+   "css_kb": 4,
+   "load_longtask_ms": 474,
+   "tbt": 374
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 289,
+    "p50": 4.199999999999818,
+    "p95": 8.299999999999727,
+    "max": 46,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 64
+   },
+   "current_step": {
+    "frames": 328,
+    "p50": 4.199999999999818,
+    "p95": 8.299999999999272,
+    "max": 54.100000000000364,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 50,
+    "latency": 72
+   },
+   "answer_change": {
+    "frames": 338,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 29.200000000000728,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "branch": {
+    "frames": 291,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 25.100000000000364,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "story": {
+    "frames": 748,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 16.600000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "citation": {
+    "frames": 277,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 29.100000000000364,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "scroll": {
+    "frames": 633,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 5.600000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 4.7,
+  "heap_mb_end": 7.5,
+  "dom_nodes_end": 1659,
+  "scenario": {
+   "script_ms": 551,
+   "layout_ms": 65,
+   "style_ms": 304,
+   "task_ms": 2898,
+   "layouts": 201,
+   "style_recalcs": 794
+  },
+  "rep": 1
+ },
+ {
+  "page": "gsap",
+  "profile": "mobile6x",
+  "errors": [
+   "essential content never fully visible"
+  ],
+  "load": {
+   "fcp": 1620,
+   "lcp": 1620,
+   "visibleAt": null,
+   "dcl": 1174.2999999970198,
+   "js_kb": 113,
+   "css_kb": 4,
+   "load_longtask_ms": 499,
+   "tbt": 399
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 297,
+    "p50": 4.200000000000728,
+    "p95": 4.299999999999272,
+    "max": 54.099999999998545,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 72
+   },
+   "current_step": {
+    "frames": 341,
+    "p50": 4.200000000000728,
+    "p95": 4.30000000000291,
+    "max": 87.5,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 80,
+    "latency": 96
+   },
+   "answer_change": {
+    "frames": 342,
+    "p50": 4.19999999999709,
+    "p95": 4.30000000000291,
+    "max": 58.39999999999782,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 53,
+    "latency": 72
+   },
+   "branch": {
+    "frames": 297,
+    "p50": 4.19999999999709,
+    "p95": 4.30000000000291,
+    "max": 41.70000000000073,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 56
+   },
+   "story": {
+    "frames": 745,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 8.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "citation": {
+    "frames": 273,
+    "p50": 4.19999999999709,
+    "p95": 4.799999999999272,
+    "max": 224.90000000000146,
+    "janky": 4,
+    "severe": 2,
+    "longtasks": 3,
+    "longtask_ms": 282,
+    "latency": 264
+   },
+   "scroll": {
+    "frames": 490,
+    "p50": 4.19999999999709,
+    "p95": 12.5,
+    "max": 37.69999999999709,
+    "janky": 6,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   }
+  },
+  "heap_mb_after_load": 4.1,
+  "heap_mb_end": 6.4,
+  "dom_nodes_end": 2063,
+  "scenario": {
+   "script_ms": 2277,
+   "layout_ms": 148,
+   "style_ms": 174,
+   "task_ms": 5579,
+   "layouts": 407,
+   "style_recalcs": 714
+  },
+  "rep": 1
+ },
+ {
+  "page": "flow",
+  "profile": "mobile6x",
+  "errors": [],
+  "load": {
+   "fcp": 1768,
+   "lcp": 1768,
+   "visibleAt": 1721.7000000029802,
+   "dcl": 1398.2999999970198,
+   "js_kb": 64,
+   "css_kb": 4,
+   "load_longtask_ms": 400,
+   "tbt": 300
+  },
+  "graph": {
+   "ready_ms": 1751,
+   "nodes": 8,
+   "transform_after": "translate(25.3467px, -286.636px) scale(1.12831)"
+  },
+  "windows": {
+   "reveal": {
+    "frames": 289,
+    "p50": 4.199999999999818,
+    "p95": 8.300000000000182,
+    "max": 70.80000000000018,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "current_step": {
+    "frames": 315,
+    "p50": 4.199999999999818,
+    "p95": 8.300000000000182,
+    "max": 41.69999999999982,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 64
+   },
+   "answer_change": {
+    "frames": 315,
+    "p50": 4.199999999999818,
+    "p95": 8.299999999999272,
+    "max": 25.100000000000364,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "branch": {
+    "frames": 269,
+    "p50": 4.199999999999818,
+    "p95": 8.399999999999636,
+    "max": 229.1999999999989,
+    "janky": 2,
+    "severe": 1,
+    "longtasks": 2,
+    "longtask_ms": 229,
+    "latency": null
+   },
+   "story": {
+    "frames": 641,
+    "p50": 4.199999999998909,
+    "p95": 8.5,
+    "max": 25.100000000000364,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "citation": {
+    "frames": 276,
+    "p50": 4.199999999998909,
+    "p95": 8.399999999999636,
+    "max": 129,
+    "janky": 3,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 127,
+    "latency": null
+   },
+   "scroll": {
+    "frames": 536,
+    "p50": 4.199999999998909,
+    "p95": 8.400000000001455,
+    "max": 29.200000000000728,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "graph_open": {
+    "frames": 488,
+    "p50": 4.200000000000728,
+    "p95": 8.5,
+    "max": 83.29999999999927,
+    "janky": 5,
+    "severe": 3,
+    "longtasks": 3,
+    "longtask_ms": 212,
+    "latency": 104
+   },
+   "graph_pan": {
+    "frames": 167,
+    "p50": 4.200000000000728,
+    "p95": 8.399999999997817,
+    "max": 25.099999999998545,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "graph_zoom": {
+    "frames": 109,
+    "p50": 4.200000000000728,
+    "p95": 16.69999999999709,
+    "max": 78.5,
+    "janky": 5,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 76,
+    "latency": 96
+   }
+  },
+  "heap_mb_after_load": 3.1,
+  "heap_mb_end": 5.7,
+  "dom_nodes_end": 924,
+  "scenario": {
+   "script_ms": 1248,
+   "layout_ms": 107,
+   "style_ms": 315,
+   "task_ms": 12434,
+   "layouts": 13,
+   "style_recalcs": 253
+  },
+  "rep": 1
+ },
+ {
+  "page": "worst",
+  "profile": "mobile6x",
+  "errors": [],
+  "load": {
+   "fcp": 3668,
+   "lcp": 3668,
+   "visibleAt": 3793.4000000059605,
+   "dcl": 2369.9000000059605,
+   "js_kb": 185,
+   "css_kb": 6,
+   "load_longtask_ms": 1694,
+   "tbt": 1394
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 151,
+    "p50": 8.300000000000182,
+    "p95": 29.199999999999818,
+    "max": 258.1999999999998,
+    "janky": 12,
+    "severe": 2,
+    "longtasks": 2,
+    "longtask_ms": 285,
+    "latency": null
+   },
+   "current_step": {
+    "frames": 152,
+    "p50": 8.300000000001091,
+    "p95": 33.29999999999927,
+    "max": 270.7000000000007,
+    "janky": 10,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 248,
+    "latency": null
+   },
+   "answer_change": {
+    "frames": 153,
+    "p50": 8.300000000001091,
+    "p95": 28.799999999999272,
+    "max": 124.90000000000146,
+    "janky": 9,
+    "severe": 2,
+    "longtasks": 2,
+    "longtask_ms": 125,
+    "latency": null
+   },
+   "branch": {
+    "frames": 157,
+    "p50": 4.300000000001091,
+    "p95": 20.900000000001455,
+    "max": 83.39999999999964,
+    "janky": 5,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 81,
+    "latency": null
+   },
+   "story": {
+    "frames": 361,
+    "p50": 8.199999999998909,
+    "p95": 25,
+    "max": 66.69999999999891,
+    "janky": 16,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 125,
+    "p50": 8.400000000001455,
+    "p95": 41.70000000000073,
+    "max": 129.20000000000073,
+    "janky": 16,
+    "severe": 5,
+    "longtasks": 3,
+    "longtask_ms": 201,
+    "latency": null
+   },
+   "flip3d": {
+    "frames": 123,
+    "p50": 8.400000000001455,
+    "p95": 29.100000000002183,
+    "max": 37.5,
+    "janky": 9,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "scroll": {
+    "frames": 316,
+    "p50": 4.599999999998545,
+    "p95": 20.799999999999272,
+    "max": 41.60000000000218,
+    "janky": 7,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   }
+  },
+  "heap_mb_after_load": 8.1,
+  "heap_mb_end": 14.6,
+  "dom_nodes_end": 2796,
+  "scenario": {
+   "script_ms": 4513,
+   "layout_ms": 95,
+   "style_ms": 1575,
+   "task_ms": 16298,
+   "layouts": 76,
+   "style_recalcs": 1192
+  },
+  "rep": 1
+ },
+ {
+  "page": "three",
+  "profile": "mobile6x",
+  "errors": [],
+  "load": {
+   "fcp": 5092,
+   "lcp": 5092,
+   "visibleAt": 4806,
+   "dcl": 3463.2999999970198,
+   "js_kb": 169,
+   "css_kb": 4,
+   "load_longtask_ms": 1898,
+   "tbt": 1748
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 195,
+    "p50": 4.200000000000728,
+    "p95": 17,
+    "max": 58.399999999999636,
+    "janky": 5,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "current_step": {
+    "frames": 253,
+    "p50": 4.200000000000728,
+    "p95": 16.5,
+    "max": 124.79999999999927,
+    "janky": 4,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 108,
+    "latency": null
+   },
+   "answer_change": {
+    "frames": 226,
+    "p50": 4.200000000000728,
+    "p95": 12.5,
+    "max": 166.6999999999989,
+    "janky": 5,
+    "severe": 2,
+    "longtasks": 1,
+    "longtask_ms": 79,
+    "latency": null
+   },
+   "branch": {
+    "frames": 210,
+    "p50": 4.200000000000728,
+    "p95": 12.699999999998909,
+    "max": 100.09999999999854,
+    "janky": 6,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 62,
+    "latency": null
+   },
+   "story": {
+    "frames": 505,
+    "p50": 4.200000000000728,
+    "p95": 12.600000000002183,
+    "max": 120.89999999999964,
+    "janky": 4,
+    "severe": 2,
+    "longtasks": 1,
+    "longtask_ms": 87,
+    "latency": null
+   },
+   "citation": {
+    "frames": 249,
+    "p50": 4.200000000000728,
+    "p95": 12.5,
+    "max": 54.20000000000073,
+    "janky": 3,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 50,
+    "latency": 64
+   },
+   "scroll": {
+    "frames": 431,
+    "p50": 4.200000000000728,
+    "p95": 12.599999999998545,
+    "max": 20.80000000000291,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   }
+  },
+  "heap_mb_after_load": 5.2,
+  "heap_mb_end": 7.2,
+  "dom_nodes_end": 742,
+  "scenario": {
+   "script_ms": 4546,
+   "layout_ms": 60,
+   "style_ms": 154,
+   "task_ms": 12083,
+   "layouts": 11,
+   "style_recalcs": 171
+  },
+  "rep": 1
+ },
+ {
+  "page": "normal",
+  "profile": "desktop",
+  "errors": [],
+  "load": {
+   "fcp": 600,
+   "lcp": 600,
+   "visibleAt": 579.2999999970198,
+   "dcl": 540,
+   "js_kb": 64,
+   "css_kb": 4,
+   "load_longtask_ms": 0,
+   "tbt": 0
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 294,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "current_step": {
+    "frames": 338,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "answer_change": {
+    "frames": 339,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 4.900000000000546,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "branch": {
+    "frames": 288,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 4.400000000000546,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "story": {
+    "frames": 744,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000000182,
+    "max": 16.699999999999818,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 278,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 8.300000000001091,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "scroll": {
+    "frames": 606,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 3,
+  "heap_mb_end": 4.6,
+  "dom_nodes_end": 1129,
+  "scenario": {
+   "script_ms": 87,
+   "layout_ms": 7,
+   "style_ms": 44,
+   "task_ms": 1081,
+   "layouts": 9,
+   "style_recalcs": 560
+  },
+  "rep": 2
+ },
+ {
+  "page": "fm",
+  "profile": "desktop",
+  "errors": [],
+  "load": {
+   "fcp": 472,
+   "lcp": 472,
+   "visibleAt": 596.1000000089407,
+   "dcl": 414.90000000596046,
+   "js_kb": 110,
+   "css_kb": 4,
+   "load_longtask_ms": 0,
+   "tbt": 0
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 289,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "current_step": {
+    "frames": 335,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.400000000000091,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "answer_change": {
+    "frames": 342,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.600000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "branch": {
+    "frames": 290,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 16.600000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "story": {
+    "frames": 749,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000000182,
+    "max": 8.300000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "citation": {
+    "frames": 282,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 16.700000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "scroll": {
+    "frames": 600,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.300000000001091,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 5,
+  "heap_mb_end": 7.3,
+  "dom_nodes_end": 2342,
+  "scenario": {
+   "script_ms": 380,
+   "layout_ms": 24,
+   "style_ms": 194,
+   "task_ms": 1855,
+   "layouts": 263,
+   "style_recalcs": 1001
+  },
+  "rep": 2
+ },
+ {
+  "page": "gsap",
+  "profile": "desktop",
+  "errors": [
+   "essential content never fully visible"
+  ],
+  "load": {
+   "fcp": 784,
+   "lcp": 784,
+   "visibleAt": null,
+   "dcl": 713.7000000029802,
+   "js_kb": 113,
+   "css_kb": 4,
+   "load_longtask_ms": 0,
+   "tbt": 0
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 297,
+    "p50": 4.19999999999709,
+    "p95": 4.30000000000291,
+    "max": 25,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "current_step": {
+    "frames": 340,
+    "p50": 4.200000000000728,
+    "p95": 4.30000000000291,
+    "max": 45.900000000001455,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 56
+   },
+   "answer_change": {
+    "frames": 337,
+    "p50": 4.200000000000728,
+    "p95": 4.30000000000291,
+    "max": 16.599999999998545,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "branch": {
+    "frames": 289,
+    "p50": 4.200000000000728,
+    "p95": 4.299999999999272,
+    "max": 12.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "story": {
+    "frames": 741,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 4.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 277,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 4.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "scroll": {
+    "frames": 608,
+    "p50": 4.19999999999709,
+    "p95": 4.30000000000291,
+    "max": 8.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 4.5,
+  "heap_mb_end": 6.7,
+  "dom_nodes_end": 3033,
+  "scenario": {
+   "script_ms": 658,
+   "layout_ms": 35,
+   "style_ms": 82,
+   "task_ms": 1908,
+   "layouts": 354,
+   "style_recalcs": 998
+  },
+  "rep": 2
+ },
+ {
+  "page": "flow",
+  "profile": "desktop",
+  "errors": [],
+  "load": {
+   "fcp": 664,
+   "lcp": 664,
+   "visibleAt": 644.3999999910593,
+   "dcl": 606.3999999910593,
+   "js_kb": 64,
+   "css_kb": 4,
+   "load_longtask_ms": 0,
+   "tbt": 0
+  },
+  "graph": {
+   "ready_ms": 634,
+   "nodes": 8,
+   "transform_after": "translate(198.184px, -402.718px) scale(1.38373)"
+  },
+  "windows": {
+   "reveal": {
+    "frames": 296,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.300000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "current_step": {
+    "frames": 333,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 20.90000000000009,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "answer_change": {
+    "frames": 344,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "branch": {
+    "frames": 294,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.199999999999818,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "story": {
+    "frames": 745,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.200000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 283,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.200000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "scroll": {
+    "frames": 600,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "graph_open": {
+    "frames": 473,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 29.299999999999272,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "graph_pan": {
+    "frames": 131,
+    "p50": 4.200000000000728,
+    "p95": 4.299999999999272,
+    "max": 4.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "graph_zoom": {
+    "frames": 178,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 4.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 3,
+  "heap_mb_end": 6,
+  "dom_nodes_end": 1294,
+  "scenario": {
+   "script_ms": 177,
+   "layout_ms": 29,
+   "style_ms": 62,
+   "task_ms": 1791,
+   "layouts": 22,
+   "style_recalcs": 580
+  },
+  "rep": 2
+ },
+ {
+  "page": "worst",
+  "profile": "desktop",
+  "errors": [],
+  "load": {
+   "fcp": 764,
+   "lcp": 764,
+   "visibleAt": 908.7999999970198,
+   "dcl": 677,
+   "js_kb": 185,
+   "css_kb": 6,
+   "load_longtask_ms": 62,
+   "tbt": 12
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 291,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.300000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "current_step": {
+    "frames": 337,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 16.59999999999991,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "answer_change": {
+    "frames": 342,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 12.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "branch": {
+    "frames": 295,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 12.599999999999454,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "story": {
+    "frames": 749,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000000182,
+    "max": 4.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "citation": {
+    "frames": 273,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 16.600000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "flip3d": {
+    "frames": 313,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.200000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "scroll": {
+    "frames": 580,
+    "p50": 4.199999999998909,
+    "p95": 4.400000000001455,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 9.3,
+  "heap_mb_end": 8,
+  "dom_nodes_end": 883,
+  "scenario": {
+   "script_ms": 953,
+   "layout_ms": 24,
+   "style_ms": 251,
+   "task_ms": 3762,
+   "layouts": 269,
+   "style_recalcs": 2027
+  },
+  "rep": 2
+ },
+ {
+  "page": "three",
+  "profile": "desktop",
+  "errors": [],
+  "load": {
+   "fcp": 908,
+   "lcp": 908,
+   "visibleAt": 882.5,
+   "dcl": 828.2000000029802,
+   "js_kb": 169,
+   "css_kb": 4,
+   "load_longtask_ms": 51,
+   "tbt": 1
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 281,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 33.40000000000009,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "current_step": {
+    "frames": 313,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 129.10000000000036,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "answer_change": {
+    "frames": 340,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 53.900000000000546,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 72
+   },
+   "branch": {
+    "frames": 293,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 6.400000000000546,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "story": {
+    "frames": 709,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000000182,
+    "max": 162.60000000000036,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 274,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "scroll": {
+    "frames": 609,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 5.2,
+  "heap_mb_end": 7.9,
+  "dom_nodes_end": 1124,
+  "scenario": {
+   "script_ms": 712,
+   "layout_ms": 8,
+   "style_ms": 41,
+   "task_ms": 2047,
+   "layouts": 11,
+   "style_recalcs": 489
+  },
+  "rep": 2
+ },
+ {
+  "page": "normal",
+  "profile": "mobile4x",
+  "errors": [],
+  "load": {
+   "fcp": 1020,
+   "lcp": 1020,
+   "visibleAt": 990.7000000029802,
+   "dcl": 809.4000000059605,
+   "js_kb": 64,
+   "css_kb": 4,
+   "load_longtask_ms": 174,
+   "tbt": 124
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 292,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 12.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "current_step": {
+    "frames": 337,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 20.799999999999272,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "answer_change": {
+    "frames": 339,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "branch": {
+    "frames": 295,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "story": {
+    "frames": 746,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 4.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 274,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 16.700000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "scroll": {
+    "frames": 633,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 5.800000000001091,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 3.1,
+  "heap_mb_end": 4.5,
+  "dom_nodes_end": 785,
+  "scenario": {
+   "script_ms": 113,
+   "layout_ms": 13,
+   "style_ms": 70,
+   "task_ms": 1962,
+   "layouts": 9,
+   "style_recalcs": 409
+  },
+  "rep": 2
+ },
+ {
+  "page": "fm",
+  "profile": "mobile4x",
+  "errors": [],
+  "load": {
+   "fcp": 1296,
+   "lcp": 1296,
+   "visibleAt": 1437.7999999970198,
+   "dcl": 1008.5,
+   "js_kb": 110,
+   "css_kb": 4,
+   "load_longtask_ms": 256,
+   "tbt": 206
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 294,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 29.199999999999818,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "current_step": {
+    "frames": 331,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 33.29999999999927,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "answer_change": {
+    "frames": 337,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 16.700000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "branch": {
+    "frames": 291,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 20.800000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "story": {
+    "frames": 746,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "citation": {
+    "frames": 277,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 20.80000000000109,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "scroll": {
+    "frames": 635,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 5.600000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 4.8,
+  "heap_mb_end": 9.1,
+  "dom_nodes_end": 1913,
+  "scenario": {
+   "script_ms": 387,
+   "layout_ms": 48,
+   "style_ms": 220,
+   "task_ms": 2433,
+   "layouts": 237,
+   "style_recalcs": 832
+  },
+  "rep": 2
+ },
+ {
+  "page": "gsap",
+  "profile": "mobile4x",
+  "errors": [
+   "essential content never fully visible"
+  ],
+  "load": {
+   "fcp": 1408,
+   "lcp": 1408,
+   "visibleAt": null,
+   "dcl": 1126,
+   "js_kb": 113,
+   "css_kb": 4,
+   "load_longtask_ms": 302,
+   "tbt": 202
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 297,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 33.29999999999927,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "current_step": {
+    "frames": 338,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 50,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 56
+   },
+   "answer_change": {
+    "frames": 341,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 33.39999999999782,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "branch": {
+    "frames": 294,
+    "p50": 4.200000000000728,
+    "p95": 4.299999999999272,
+    "max": 29.200000000000728,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "story": {
+    "frames": 749,
+    "p50": 4.200000000000728,
+    "p95": 4.299999999999272,
+    "max": 5.399999999997817,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 274,
+    "p50": 4.200000000000728,
+    "p95": 4.299999999999272,
+    "max": 29.099999999998545,
+    "janky": 2,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "scroll": {
+    "frames": 631,
+    "p50": 4.19999999999709,
+    "p95": 4.30000000000291,
+    "max": 5.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 4.2,
+  "heap_mb_end": 6.7,
+  "dom_nodes_end": 2455,
+  "scenario": {
+   "script_ms": 816,
+   "layout_ms": 76,
+   "style_ms": 97,
+   "task_ms": 2408,
+   "layouts": 430,
+   "style_recalcs": 751
+  },
+  "rep": 2
+ },
+ {
+  "page": "flow",
+  "profile": "mobile4x",
+  "errors": [],
+  "load": {
+   "fcp": 1008,
+   "lcp": 1008,
+   "visibleAt": 976,
+   "dcl": 796.8000000119209,
+   "js_kb": 64,
+   "css_kb": 4,
+   "load_longtask_ms": 171,
+   "tbt": 121
+  },
+  "graph": {
+   "ready_ms": 887,
+   "nodes": 8,
+   "transform_after": "translate(25.3467px, -286.636px) scale(1.12831)"
+  },
+  "windows": {
+   "reveal": {
+    "frames": 293,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "current_step": {
+    "frames": 337,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 20.799999999999272,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "answer_change": {
+    "frames": 340,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "branch": {
+    "frames": 288,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 8.300000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "story": {
+    "frames": 745,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 6.799999999999272,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 273,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 12.599999999998545,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "scroll": {
+    "frames": 630,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 6.799999999999272,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "graph_open": {
+    "frames": 458,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 41.600000000000364,
+    "janky": 2,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "graph_pan": {
+    "frames": 195,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 4.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "graph_zoom": {
+    "frames": 152,
+    "p50": 4.200000000000728,
+    "p95": 4.30000000000291,
+    "max": 5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   }
+  },
+  "heap_mb_after_load": 3.1,
+  "heap_mb_end": 6.9,
+  "dom_nodes_end": 955,
+  "scenario": {
+   "script_ms": 268,
+   "layout_ms": 38,
+   "style_ms": 85,
+   "task_ms": 2684,
+   "layouts": 13,
+   "style_recalcs": 470
+  },
+  "rep": 2
+ },
+ {
+  "page": "worst",
+  "profile": "mobile4x",
+  "errors": [],
+  "load": {
+   "fcp": 1888,
+   "lcp": 1888,
+   "visibleAt": 1994.5,
+   "dcl": 1496,
+   "js_kb": 185,
+   "css_kb": 6,
+   "load_longtask_ms": 433,
+   "tbt": 283
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 293,
+    "p50": 4.199999999999818,
+    "p95": 8.300000000000182,
+    "max": 54.19999999999982,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 80
+   },
+   "current_step": {
+    "frames": 325,
+    "p50": 4.199999999999818,
+    "p95": 8.300000000000182,
+    "max": 58.400000000000546,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 60,
+    "latency": 80
+   },
+   "answer_change": {
+    "frames": 340,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 49.900000000000546,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 64
+   },
+   "branch": {
+    "frames": 307,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 37.600000000000364,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 56
+   },
+   "story": {
+    "frames": 743,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 12.600000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "citation": {
+    "frames": 285,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 29.100000000000364,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "flip3d": {
+    "frames": 320,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "scroll": {
+    "frames": 633,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 4.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 8.4,
+  "heap_mb_end": 7.9,
+  "dom_nodes_end": 883,
+  "scenario": {
+   "script_ms": 1689,
+   "layout_ms": 57,
+   "style_ms": 606,
+   "task_ms": 7395,
+   "layouts": 184,
+   "style_recalcs": 1954
+  },
+  "rep": 2
+ },
+ {
+  "page": "three",
+  "profile": "mobile4x",
+  "errors": [],
+  "load": {
+   "fcp": 1932,
+   "lcp": 1932,
+   "visibleAt": 1856,
+   "dcl": 1607.7000000029802,
+   "js_kb": 169,
+   "css_kb": 4,
+   "load_longtask_ms": 309,
+   "tbt": 209
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 279,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 66.69999999999982,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "current_step": {
+    "frames": 343,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 20.899999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "answer_change": {
+    "frames": 329,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 62.5,
+    "janky": 2,
+    "severe": 2,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 72
+   },
+   "branch": {
+    "frames": 292,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000000182,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "story": {
+    "frames": 695,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 220.79999999999927,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "citation": {
+    "frames": 276,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 16.69999999999891,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "scroll": {
+    "frames": 632,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 16.69999999999891,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   }
+  },
+  "heap_mb_after_load": 6.2,
+  "heap_mb_end": 5.7,
+  "dom_nodes_end": 473,
+  "scenario": {
+   "script_ms": 1033,
+   "layout_ms": 13,
+   "style_ms": 57,
+   "task_ms": 2981,
+   "layouts": 11,
+   "style_recalcs": 356
+  },
+  "rep": 2
+ },
+ {
+  "page": "normal",
+  "profile": "mobile6x",
+  "errors": [],
+  "load": {
+   "fcp": 1200,
+   "lcp": 1200,
+   "visibleAt": 1155.699999988079,
+   "dcl": 857.0999999940395,
+   "js_kb": 64,
+   "css_kb": 4,
+   "load_longtask_ms": 348,
+   "tbt": 248
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 295,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 29.300000000000182,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "current_step": {
+    "frames": 344,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 37.599999999999454,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 56
+   },
+   "answer_change": {
+    "frames": 343,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 20.800000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "branch": {
+    "frames": 292,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 20.800000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "story": {
+    "frames": 754,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "citation": {
+    "frames": 275,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 25,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "scroll": {
+    "frames": 633,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 3.1,
+  "heap_mb_end": 4.5,
+  "dom_nodes_end": 778,
+  "scenario": {
+   "script_ms": 255,
+   "layout_ms": 22,
+   "style_ms": 94,
+   "task_ms": 2285,
+   "layouts": 9,
+   "style_recalcs": 404
+  },
+  "rep": 2
+ },
+ {
+  "page": "fm",
+  "profile": "mobile6x",
+  "errors": [],
+  "load": {
+   "fcp": 1476,
+   "lcp": 1476,
+   "visibleAt": 1607.199999988079,
+   "dcl": 1061.699999988079,
+   "js_kb": 110,
+   "css_kb": 4,
+   "load_longtask_ms": 424,
+   "tbt": 324
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 298,
+    "p50": 4.199999999999818,
+    "p95": 8.200000000000273,
+    "max": 62.600000000000364,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 88
+   },
+   "current_step": {
+    "frames": 331,
+    "p50": 4.199999999999818,
+    "p95": 8.300000000000182,
+    "max": 54.19999999999982,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 72
+   },
+   "answer_change": {
+    "frames": 339,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 33.5,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "branch": {
+    "frames": 292,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000000182,
+    "max": 29.199999999999818,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "story": {
+    "frames": 748,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 16.69999999999891,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 24
+   },
+   "citation": {
+    "frames": 275,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 33.400000000001455,
+    "janky": 2,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "scroll": {
+    "frames": 633,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 4.6,
+  "heap_mb_end": 7.5,
+  "dom_nodes_end": 1607,
+  "scenario": {
+   "script_ms": 540,
+   "layout_ms": 64,
+   "style_ms": 312,
+   "task_ms": 2939,
+   "layouts": 192,
+   "style_recalcs": 787
+  },
+  "rep": 2
+ },
+ {
+  "page": "gsap",
+  "profile": "mobile6x",
+  "errors": [
+   "essential content never fully visible"
+  ],
+  "load": {
+   "fcp": 1612,
+   "lcp": 1612,
+   "visibleAt": null,
+   "dcl": 1110.8999999910593,
+   "js_kb": 113,
+   "css_kb": 4,
+   "load_longtask_ms": 523,
+   "tbt": 423
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 297,
+    "p50": 4.19999999999709,
+    "p95": 4.30000000000291,
+    "max": 50,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 72
+   },
+   "current_step": {
+    "frames": 345,
+    "p50": 4.200000000000728,
+    "p95": 4.299999999999272,
+    "max": 83.5,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 78,
+    "latency": 96
+   },
+   "answer_change": {
+    "frames": 343,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 45.900000000001455,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 56
+   },
+   "branch": {
+    "frames": 292,
+    "p50": 4.19999999999709,
+    "p95": 4.30000000000291,
+    "max": 46,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 64
+   },
+   "story": {
+    "frames": 749,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "citation": {
+    "frames": 281,
+    "p50": 4.19999999999709,
+    "p95": 4.30000000000291,
+    "max": 45.79999999999927,
+    "janky": 2,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 64
+   },
+   "scroll": {
+    "frames": 633,
+    "p50": 4.19999999999709,
+    "p95": 4.30000000000291,
+    "max": 5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 3.9,
+  "heap_mb_end": 6.7,
+  "dom_nodes_end": 2110,
+  "scenario": {
+   "script_ms": 1108,
+   "layout_ms": 103,
+   "style_ms": 124,
+   "task_ms": 2926,
+   "layouts": 416,
+   "style_recalcs": 728
+  },
+  "rep": 2
+ },
+ {
+  "page": "flow",
+  "profile": "mobile6x",
+  "errors": [],
+  "load": {
+   "fcp": 1216,
+   "lcp": 1216,
+   "visibleAt": 1165,
+   "dcl": 851.5,
+   "js_kb": 64,
+   "css_kb": 4,
+   "load_longtask_ms": 360,
+   "tbt": 260
+  },
+  "graph": {
+   "ready_ms": 948,
+   "nodes": 8,
+   "transform_after": "translate(25.3467px, -286.636px) scale(1.12831)"
+  },
+  "windows": {
+   "reveal": {
+    "frames": 298,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 45.80000000000018,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 64
+   },
+   "current_step": {
+    "frames": 343,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 37.69999999999982,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "answer_change": {
+    "frames": 344,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 20.800000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "branch": {
+    "frames": 294,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 20.899999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "story": {
+    "frames": 747,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 4.899999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "citation": {
+    "frames": 280,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 25,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 32
+   },
+   "scroll": {
+    "frames": 630,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 4.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "graph_open": {
+    "frames": 447,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 66.59999999999854,
+    "janky": 3,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 56
+   },
+   "graph_pan": {
+    "frames": 195,
+    "p50": 4.19999999999709,
+    "p95": 4.299999999999272,
+    "max": 4.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   },
+   "graph_zoom": {
+    "frames": 145,
+    "p50": 4.19999999999709,
+    "p95": 4.30000000000291,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   }
+  },
+  "heap_mb_after_load": 3.1,
+  "heap_mb_end": 6.1,
+  "dom_nodes_end": 947,
+  "scenario": {
+   "script_ms": 506,
+   "layout_ms": 64,
+   "style_ms": 108,
+   "task_ms": 3068,
+   "layouts": 13,
+   "style_recalcs": 457
+  },
+  "rep": 2
+ },
+ {
+  "page": "worst",
+  "profile": "mobile6x",
+  "errors": [],
+  "load": {
+   "fcp": 2220,
+   "lcp": 2220,
+   "visibleAt": 2299,
+   "dcl": 1516.6000000089407,
+   "js_kb": 185,
+   "css_kb": 6,
+   "load_longtask_ms": 772,
+   "tbt": 622
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 288,
+    "p50": 4.199999999999818,
+    "p95": 8.400000000000546,
+    "max": 66.60000000000036,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 51,
+    "latency": 104
+   },
+   "current_step": {
+    "frames": 321,
+    "p50": 4.199999999999818,
+    "p95": 12.399999999999636,
+    "max": 104.39999999999964,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 101,
+    "latency": 120
+   },
+   "answer_change": {
+    "frames": 310,
+    "p50": 4.199999999999818,
+    "p95": 8.399999999999636,
+    "max": 83.40000000000055,
+    "janky": 2,
+    "severe": 1,
+    "longtasks": 1,
+    "longtask_ms": 84,
+    "latency": 104
+   },
+   "branch": {
+    "frames": 264,
+    "p50": 4.199999999998909,
+    "p95": 8.400000000001455,
+    "max": 62.5,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 88
+   },
+   "story": {
+    "frames": 648,
+    "p50": 4.200000000000728,
+    "p95": 8.399999999999636,
+    "max": 25.200000000000728,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "citation": {
+    "frames": 285,
+    "p50": 4.199999999998909,
+    "p95": 4.399999999999636,
+    "max": 54.29999999999927,
+    "janky": 2,
+    "severe": 2,
+    "longtasks": 1,
+    "longtask_ms": 53,
+    "latency": 64
+   },
+   "flip3d": {
+    "frames": 324,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 20.799999999999272,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "scroll": {
+    "frames": 635,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 8.299999999999272,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": null
+   }
+  },
+  "heap_mb_after_load": 7.9,
+  "heap_mb_end": 7.8,
+  "dom_nodes_end": 883,
+  "scenario": {
+   "script_ms": 2638,
+   "layout_ms": 69,
+   "style_ms": 843,
+   "task_ms": 10992,
+   "layouts": 128,
+   "style_recalcs": 1769
+  },
+  "rep": 2
+ },
+ {
+  "page": "three",
+  "profile": "mobile6x",
+  "errors": [],
+  "load": {
+   "fcp": 2132,
+   "lcp": 2132,
+   "visibleAt": 2017.2000000029802,
+   "dcl": 1637,
+   "js_kb": 169,
+   "css_kb": 4,
+   "load_longtask_ms": 548,
+   "tbt": 398
+  },
+  "graph": null,
+  "windows": {
+   "reveal": {
+    "frames": 286,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 58.19999999999982,
+    "janky": 2,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "current_step": {
+    "frames": 343,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 37.5,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 56
+   },
+   "answer_change": {
+    "frames": 326,
+    "p50": 4.199999999999818,
+    "p95": 4.300000000000182,
+    "max": 95.90000000000055,
+    "janky": 2,
+    "severe": 2,
+    "longtasks": 1,
+    "longtask_ms": 85,
+    "latency": 104
+   },
+   "branch": {
+    "frames": 294,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 20.899999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 40
+   },
+   "story": {
+    "frames": 697,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 216.6999999999989,
+    "janky": 1,
+    "severe": 1,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   },
+   "citation": {
+    "frames": 282,
+    "p50": 4.199999999998909,
+    "p95": 4.300000000001091,
+    "max": 29.200000000000728,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 48
+   },
+   "scroll": {
+    "frames": 628,
+    "p50": 4.199999999998909,
+    "p95": 4.299999999999272,
+    "max": 29.299999999999272,
+    "janky": 1,
+    "severe": 0,
+    "longtasks": 0,
+    "longtask_ms": 0,
+    "latency": 16
+   }
+  },
+  "heap_mb_after_load": 6.2,
+  "heap_mb_end": 5.7,
+  "dom_nodes_end": 473,
+  "scenario": {
+   "script_ms": 1606,
+   "layout_ms": 21,
+   "style_ms": 90,
+   "task_ms": 4535,
+   "layouts": 11,
+   "style_recalcs": 341
+  },
+  "rep": 2
+ }
+]

@@ -1,0 +1,1718 @@
+{
+ "normal|desktop": {
+  "page": "normal",
+  "profile": "desktop",
+  "n": 3,
+  "errors": [],
+  "load": {
+   "fcp": 428,
+   "lcp": 428,
+   "visibleAt": 353,
+   "js_kb": 64,
+   "css_kb": 4,
+   "tbt": 0,
+   "load_longtask_ms": 0
+  },
+  "heap_mb_end": 4.6,
+  "heap_mb_after_load": 3,
+  "dom_nodes_end": 1128,
+  "scen": {
+   "script_ms": 87,
+   "layout_ms": 7,
+   "style_ms": 44,
+   "task_ms": 1081,
+   "layouts": 9,
+   "style_recalcs": 563
+  },
+  "win": {
+   "reveal": {
+    "latency": 16,
+    "p95": 4.300000000000182,
+    "max": 8.299999999999955,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "current_step": {
+    "latency": 16,
+    "p95": 4.300000000000182,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "answer_change": {
+    "latency": 16,
+    "p95": 4.300000000000182,
+    "max": 4.800000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "branch": {
+    "latency": 16,
+    "p95": 4.300000000000182,
+    "max": 4.400000000000546,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "story": {
+    "latency": null,
+    "p95": 4.300000000000182,
+    "max": 5.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "citation": {
+    "latency": 16,
+    "p95": 4.299999999999272,
+    "max": 8.300000000001091,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "scroll": {
+    "latency": null,
+    "p95": 4.300000000001091,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   }
+  },
+  "graph": null,
+  "worst_latency": 16,
+  "total_janky": 0,
+  "total_severe": 0
+ },
+ "fm|desktop": {
+  "page": "fm",
+  "profile": "desktop",
+  "n": 3,
+  "errors": [],
+  "load": {
+   "fcp": 480,
+   "lcp": 480,
+   "visibleAt": 602,
+   "js_kb": 110,
+   "css_kb": 4,
+   "tbt": 0,
+   "load_longtask_ms": 0
+  },
+  "heap_mb_end": 7.3,
+  "heap_mb_after_load": 5,
+  "dom_nodes_end": 2343,
+  "scen": {
+   "script_ms": 311,
+   "layout_ms": 24,
+   "style_ms": 129,
+   "task_ms": 1462,
+   "layouts": 263,
+   "style_recalcs": 1008
+  },
+  "win": {
+   "reveal": {
+    "latency": 16,
+    "p95": 4.300000000000182,
+    "max": 8.400000000000091,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "current_step": {
+    "latency": 16,
+    "p95": 4.300000000000182,
+    "max": 8.400000000000091,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "answer_change": {
+    "latency": 16,
+    "p95": 4.300000000000182,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "branch": {
+    "latency": 16,
+    "p95": 4.300000000000182,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "story": {
+    "latency": 16,
+    "p95": 4.300000000000182,
+    "max": 8.300000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "citation": {
+    "latency": 16,
+    "p95": 4.300000000001091,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "scroll": {
+    "latency": null,
+    "p95": 4.300000000001091,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   }
+  },
+  "graph": null,
+  "worst_latency": 16,
+  "total_janky": 0,
+  "total_severe": 0
+ },
+ "gsap|desktop": {
+  "page": "gsap",
+  "profile": "desktop",
+  "n": 3,
+  "errors": [
+   "essential content never fully visible",
+   "essential content never fully visible",
+   "essential content never fully visible"
+  ],
+  "load": {
+   "fcp": 468,
+   "lcp": 468,
+   "visibleAt": 0,
+   "js_kb": 113,
+   "css_kb": 4,
+   "tbt": 0,
+   "load_longtask_ms": 0
+  },
+  "heap_mb_end": 5.2,
+  "heap_mb_after_load": 4.5,
+  "dom_nodes_end": 1346,
+  "scen": {
+   "script_ms": 560,
+   "layout_ms": 29,
+   "style_ms": 68,
+   "task_ms": 1580,
+   "layouts": 361,
+   "style_recalcs": 1004
+  },
+  "win": {
+   "reveal": {
+    "latency": 40,
+    "p95": 4.299999999999272,
+    "max": 25,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "current_step": {
+    "latency": 24,
+    "p95": 4.299999999999272,
+    "max": 8.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "answer_change": {
+    "latency": 24,
+    "p95": 4.30000000000291,
+    "max": 16.599999999998545,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "branch": {
+    "latency": 24,
+    "p95": 4.299999999999272,
+    "max": 12.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "story": {
+    "latency": null,
+    "p95": 4.299999999999272,
+    "max": 5.600000000002183,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "citation": {
+    "latency": 16,
+    "p95": 4.299999999999272,
+    "max": 12.599999999998545,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "scroll": {
+    "latency": null,
+    "p95": 4.30000000000291,
+    "max": 8.30000000000291,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   }
+  },
+  "graph": null,
+  "worst_latency": 40,
+  "total_janky": 0,
+  "total_severe": 0
+ },
+ "flow|desktop": {
+  "page": "flow",
+  "profile": "desktop",
+  "n": 3,
+  "errors": [],
+  "load": {
+   "fcp": 332,
+   "lcp": 332,
+   "visibleAt": 314,
+   "js_kb": 64,
+   "css_kb": 4,
+   "tbt": 0,
+   "load_longtask_ms": 0
+  },
+  "heap_mb_end": 6.1,
+  "heap_mb_after_load": 3,
+  "dom_nodes_end": 1298,
+  "scen": {
+   "script_ms": 147,
+   "layout_ms": 26,
+   "style_ms": 49,
+   "task_ms": 1362,
+   "layouts": 22,
+   "style_recalcs": 581
+  },
+  "win": {
+   "reveal": {
+    "latency": 16,
+    "p95": 4.300000000000182,
+    "max": 4.400000000000091,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "current_step": {
+    "latency": 16,
+    "p95": 4.300000000000182,
+    "max": 8.199999999999818,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "answer_change": {
+    "latency": 16,
+    "p95": 4.300000000000182,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "branch": {
+    "latency": 16,
+    "p95": 4.300000000000182,
+    "max": 5.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "story": {
+    "latency": null,
+    "p95": 4.300000000000182,
+    "max": 4.899999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "citation": {
+    "latency": 16,
+    "p95": 4.300000000001091,
+    "max": 8.200000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "scroll": {
+    "latency": null,
+    "p95": 4.300000000001091,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "graph_open": {
+    "latency": 16,
+    "p95": 4.300000000001091,
+    "max": 29.099999999998545,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "graph_pan": {
+    "latency": null,
+    "p95": 4.299999999999272,
+    "max": 5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "graph_zoom": {
+    "latency": null,
+    "p95": 4.299999999999272,
+    "max": 8.200000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   }
+  },
+  "graph": {
+   "ready_ms": 634,
+   "nodes": 8,
+   "transform_after": [
+    "translate(198.184px, -402.718px) scale(1.38373)",
+    "translate(198.184px, -402.718px) scale(1.38373)",
+    "translate(198.184px, -402.718px) scale(1.38373)"
+   ]
+  },
+  "worst_latency": 16,
+  "total_janky": 1,
+  "total_severe": 0
+ },
+ "worst|desktop": {
+  "page": "worst",
+  "profile": "desktop",
+  "n": 3,
+  "errors": [],
+  "load": {
+   "fcp": 764,
+   "lcp": 764,
+   "visibleAt": 913,
+   "js_kb": 185,
+   "css_kb": 6,
+   "tbt": 11,
+   "load_longtask_ms": 61
+  },
+  "heap_mb_end": 7.9,
+  "heap_mb_after_load": 9.3,
+  "dom_nodes_end": 883,
+  "scen": {
+   "script_ms": 929,
+   "layout_ms": 23,
+   "style_ms": 247,
+   "task_ms": 3610,
+   "layouts": 267,
+   "style_recalcs": 2027
+  },
+  "win": {
+   "reveal": {
+    "latency": 16,
+    "p95": 4.300000000000182,
+    "max": 8.300000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "current_step": {
+    "latency": 24,
+    "p95": 4.300000000000182,
+    "max": 16.59999999999991,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "answer_change": {
+    "latency": 24,
+    "p95": 4.300000000000182,
+    "max": 12.400000000000546,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "branch": {
+    "latency": 24,
+    "p95": 4.300000000000182,
+    "max": 12.599999999999454,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "story": {
+    "latency": 16,
+    "p95": 4.300000000000182,
+    "max": 4.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "citation": {
+    "latency": 16,
+    "p95": 4.299999999999272,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "flip3d": {
+    "latency": 16,
+    "p95": 4.299999999999272,
+    "max": 8.200000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "scroll": {
+    "latency": null,
+    "p95": 4.400000000001455,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   }
+  },
+  "graph": null,
+  "worst_latency": 24,
+  "total_janky": 0,
+  "total_severe": 0
+ },
+ "three|desktop": {
+  "page": "three",
+  "profile": "desktop",
+  "n": 3,
+  "errors": [],
+  "load": {
+   "fcp": 916,
+   "lcp": 916,
+   "visibleAt": 886,
+   "js_kb": 169,
+   "css_kb": 4,
+   "tbt": 1,
+   "load_longtask_ms": 51
+  },
+  "heap_mb_end": 7.9,
+  "heap_mb_after_load": 5.2,
+  "dom_nodes_end": 1141,
+  "scen": {
+   "script_ms": 693,
+   "layout_ms": 6,
+   "style_ms": 40,
+   "task_ms": 2034,
+   "layouts": 11,
+   "style_recalcs": 506
+  },
+  "win": {
+   "reveal": {
+    "latency": 16,
+    "p95": 4.300000000000182,
+    "max": 33.40000000000009,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "current_step": {
+    "latency": 24,
+    "p95": 4.300000000000182,
+    "max": 58.29999999999973,
+    "janky": 1,
+    "severe": 1,
+    "longtask_ms": 0
+   },
+   "answer_change": {
+    "latency": 48,
+    "p95": 4.300000000000182,
+    "max": 37.5,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "branch": {
+    "latency": 16,
+    "p95": 4.300000000000182,
+    "max": 5.600000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "story": {
+    "latency": null,
+    "p95": 4.300000000000182,
+    "max": 162.60000000000036,
+    "janky": 1,
+    "severe": 1,
+    "longtask_ms": 0
+   },
+   "citation": {
+    "latency": 16,
+    "p95": 4.300000000001091,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "scroll": {
+    "latency": null,
+    "p95": 4.300000000001091,
+    "max": 4.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   }
+  },
+  "graph": null,
+  "worst_latency": 48,
+  "total_janky": 4,
+  "total_severe": 2
+ },
+ "normal|mobile4x": {
+  "page": "normal",
+  "profile": "mobile4x",
+  "n": 3,
+  "errors": [],
+  "load": {
+   "fcp": 1040,
+   "lcp": 1040,
+   "visibleAt": 1002,
+   "js_kb": 64,
+   "css_kb": 4,
+   "tbt": 132,
+   "load_longtask_ms": 182
+  },
+  "heap_mb_end": 4.6,
+  "heap_mb_after_load": 3.1,
+  "dom_nodes_end": 784,
+  "scen": {
+   "script_ms": 113,
+   "layout_ms": 14,
+   "style_ms": 76,
+   "task_ms": 1858,
+   "layouts": 9,
+   "style_recalcs": 409
+  },
+  "win": {
+   "reveal": {
+    "latency": 32,
+    "p95": 4.300000000000182,
+    "max": 16.800000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "current_step": {
+    "latency": 32,
+    "p95": 4.300000000000182,
+    "max": 21.100000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "answer_change": {
+    "latency": 24,
+    "p95": 4.300000000000182,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "branch": {
+    "latency": 24,
+    "p95": 4.300000000000182,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "story": {
+    "latency": null,
+    "p95": 4.300000000000182,
+    "max": 5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "citation": {
+    "latency": 24,
+    "p95": 4.300000000001091,
+    "max": 12.600000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "scroll": {
+    "latency": null,
+    "p95": 4.299999999999272,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   }
+  },
+  "graph": null,
+  "worst_latency": 32,
+  "total_janky": 0,
+  "total_severe": 0
+ },
+ "fm|mobile4x": {
+  "page": "fm",
+  "profile": "mobile4x",
+  "n": 3,
+  "errors": [],
+  "load": {
+   "fcp": 1296,
+   "lcp": 1296,
+   "visibleAt": 1438,
+   "js_kb": 110,
+   "css_kb": 4,
+   "tbt": 186,
+   "load_longtask_ms": 236
+  },
+  "heap_mb_end": 9.2,
+  "heap_mb_after_load": 4.9,
+  "dom_nodes_end": 2054,
+  "scen": {
+   "script_ms": 387,
+   "layout_ms": 48,
+   "style_ms": 220,
+   "task_ms": 2367,
+   "layouts": 237,
+   "style_recalcs": 832
+  },
+  "win": {
+   "reveal": {
+    "latency": 48,
+    "p95": 4.300000000000182,
+    "max": 29.199999999999818,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "current_step": {
+    "latency": 40,
+    "p95": 4.300000000000182,
+    "max": 33.29999999999927,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "answer_change": {
+    "latency": 24,
+    "p95": 4.300000000000182,
+    "max": 16.700000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "branch": {
+    "latency": 24,
+    "p95": 4.300000000000182,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "story": {
+    "latency": 16,
+    "p95": 4.300000000001091,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "citation": {
+    "latency": 24,
+    "p95": 4.300000000001091,
+    "max": 16.80000000000109,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "scroll": {
+    "latency": null,
+    "p95": 4.300000000001091,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   }
+  },
+  "graph": null,
+  "worst_latency": 48,
+  "total_janky": 2,
+  "total_severe": 0
+ },
+ "gsap|mobile4x": {
+  "page": "gsap",
+  "profile": "mobile4x",
+  "n": 3,
+  "errors": [
+   "essential content never fully visible",
+   "essential content never fully visible",
+   "essential content never fully visible"
+  ],
+  "load": {
+   "fcp": 1408,
+   "lcp": 1408,
+   "visibleAt": 0,
+   "js_kb": 113,
+   "css_kb": 4,
+   "tbt": 204,
+   "load_longtask_ms": 304
+  },
+  "heap_mb_end": 6.7,
+  "heap_mb_after_load": 4.2,
+  "dom_nodes_end": 2438,
+  "scen": {
+   "script_ms": 810,
+   "layout_ms": 74,
+   "style_ms": 97,
+   "task_ms": 2408,
+   "layouts": 434,
+   "style_recalcs": 751
+  },
+  "win": {
+   "reveal": {
+    "latency": 48,
+    "p95": 4.299999999999272,
+    "max": 33.29999999999927,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "current_step": {
+    "latency": 56,
+    "p95": 4.299999999999272,
+    "max": 50,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "answer_change": {
+    "latency": 40,
+    "p95": 4.299999999999272,
+    "max": 29.200000000000728,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "branch": {
+    "latency": 40,
+    "p95": 4.299999999999272,
+    "max": 29.100000000002183,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "story": {
+    "latency": null,
+    "p95": 4.299999999999272,
+    "max": 8.200000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "citation": {
+    "latency": 40,
+    "p95": 4.299999999999272,
+    "max": 29.19999999999709,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "scroll": {
+    "latency": null,
+    "p95": 4.30000000000291,
+    "max": 5.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   }
+  },
+  "graph": null,
+  "worst_latency": 56,
+  "total_janky": 5,
+  "total_severe": 0
+ },
+ "flow|mobile4x": {
+  "page": "flow",
+  "profile": "mobile4x",
+  "n": 3,
+  "errors": [],
+  "load": {
+   "fcp": 1056,
+   "lcp": 1056,
+   "visibleAt": 1025,
+   "js_kb": 64,
+   "css_kb": 4,
+   "tbt": 123,
+   "load_longtask_ms": 173
+  },
+  "heap_mb_end": 6.9,
+  "heap_mb_after_load": 3.1,
+  "dom_nodes_end": 955,
+  "scen": {
+   "script_ms": 269,
+   "layout_ms": 37,
+   "style_ms": 88,
+   "task_ms": 2684,
+   "layouts": 13,
+   "style_recalcs": 469
+  },
+  "win": {
+   "reveal": {
+    "latency": 32,
+    "p95": 4.300000000000182,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "current_step": {
+    "latency": 32,
+    "p95": 4.300000000000182,
+    "max": 20.800000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "answer_change": {
+    "latency": 24,
+    "p95": 4.300000000000182,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "branch": {
+    "latency": 24,
+    "p95": 4.300000000000182,
+    "max": 8.300000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "story": {
+    "latency": null,
+    "p95": 4.299999999999272,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "citation": {
+    "latency": 24,
+    "p95": 4.299999999999272,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "scroll": {
+    "latency": null,
+    "p95": 4.299999999999272,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "graph_open": {
+    "latency": 32,
+    "p95": 4.300000000001091,
+    "max": 41.600000000000364,
+    "janky": 2,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "graph_pan": {
+    "latency": null,
+    "p95": 4.299999999999272,
+    "max": 4.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "graph_zoom": {
+    "latency": 16,
+    "p95": 4.30000000000291,
+    "max": 8.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   }
+  },
+  "graph": {
+   "ready_ms": 887,
+   "nodes": 8,
+   "transform_after": [
+    "translate(25.3467px, -286.636px) scale(1.12831)",
+    "translate(25.3467px, -286.636px) scale(1.12831)",
+    "translate(25.3467px, -286.636px) scale(1.12831)"
+   ]
+  },
+  "worst_latency": 32,
+  "total_janky": 2,
+  "total_severe": 0
+ },
+ "worst|mobile4x": {
+  "page": "worst",
+  "profile": "mobile4x",
+  "n": 3,
+  "errors": [],
+  "load": {
+   "fcp": 1888,
+   "lcp": 1888,
+   "visibleAt": 1995,
+   "js_kb": 185,
+   "css_kb": 6,
+   "tbt": 297,
+   "load_longtask_ms": 447
+  },
+  "heap_mb_end": 7.9,
+  "heap_mb_after_load": 8.3,
+  "dom_nodes_end": 883,
+  "scen": {
+   "script_ms": 1689,
+   "layout_ms": 57,
+   "style_ms": 606,
+   "task_ms": 7395,
+   "layouts": 184,
+   "style_recalcs": 1954
+  },
+  "win": {
+   "reveal": {
+    "latency": 72,
+    "p95": 8.300000000000182,
+    "max": 54.19999999999982,
+    "janky": 1,
+    "severe": 1,
+    "longtask_ms": 0
+   },
+   "current_step": {
+    "latency": 80,
+    "p95": 8.300000000000182,
+    "max": 66.69999999999982,
+    "janky": 1,
+    "severe": 1,
+    "longtask_ms": 60
+   },
+   "answer_change": {
+    "latency": 72,
+    "p95": 4.300000000000182,
+    "max": 49.900000000000546,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "branch": {
+    "latency": 64,
+    "p95": 4.300000000001091,
+    "max": 41.79999999999927,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "story": {
+    "latency": 32,
+    "p95": 4.300000000001091,
+    "max": 12.600000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "citation": {
+    "latency": 48,
+    "p95": 4.300000000001091,
+    "max": 29.200000000000728,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "flip3d": {
+    "latency": 32,
+    "p95": 4.300000000001091,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "scroll": {
+    "latency": 16,
+    "p95": 4.300000000001091,
+    "max": 4.400000000001455,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   }
+  },
+  "graph": null,
+  "worst_latency": 80,
+  "total_janky": 5,
+  "total_severe": 2
+ },
+ "three|mobile4x": {
+  "page": "three",
+  "profile": "mobile4x",
+  "n": 3,
+  "errors": [],
+  "load": {
+   "fcp": 1984,
+   "lcp": 1984,
+   "visibleAt": 1900,
+   "js_kb": 169,
+   "css_kb": 4,
+   "tbt": 256,
+   "load_longtask_ms": 356
+  },
+  "heap_mb_end": 5.7,
+  "heap_mb_after_load": 6.2,
+  "dom_nodes_end": 473,
+  "scen": {
+   "script_ms": 1033,
+   "layout_ms": 13,
+   "style_ms": 57,
+   "task_ms": 2981,
+   "layouts": 11,
+   "style_recalcs": 363
+  },
+  "win": {
+   "reveal": {
+    "latency": 32,
+    "p95": 4.300000000000182,
+    "max": 58.59999999999991,
+    "janky": 1,
+    "severe": 1,
+    "longtask_ms": 0
+   },
+   "current_step": {
+    "latency": 40,
+    "p95": 4.300000000000182,
+    "max": 20.899999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "answer_change": {
+    "latency": 72,
+    "p95": 4.300000000000182,
+    "max": 91.89999999999964,
+    "janky": 2,
+    "severe": 2,
+    "longtask_ms": 0
+   },
+   "branch": {
+    "latency": 24,
+    "p95": 4.300000000000182,
+    "max": 8.399999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "story": {
+    "latency": 16,
+    "p95": 4.300000000001091,
+    "max": 87.60000000000036,
+    "janky": 1,
+    "severe": 1,
+    "longtask_ms": 0
+   },
+   "citation": {
+    "latency": 32,
+    "p95": 4.300000000001091,
+    "max": 16.69999999999891,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "scroll": {
+    "latency": 16,
+    "p95": 4.300000000001091,
+    "max": 16.69999999999891,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   }
+  },
+  "graph": null,
+  "worst_latency": 72,
+  "total_janky": 4,
+  "total_severe": 4
+ },
+ "normal|mobile6x": {
+  "page": "normal",
+  "profile": "mobile6x",
+  "n": 3,
+  "errors": [],
+  "load": {
+   "fcp": 1200,
+   "lcp": 1200,
+   "visibleAt": 1156,
+   "js_kb": 64,
+   "css_kb": 4,
+   "tbt": 248,
+   "load_longtask_ms": 348
+  },
+  "heap_mb_end": 4.5,
+  "heap_mb_after_load": 3.1,
+  "dom_nodes_end": 778,
+  "scen": {
+   "script_ms": 255,
+   "layout_ms": 21,
+   "style_ms": 94,
+   "task_ms": 2285,
+   "layouts": 9,
+   "style_recalcs": 404
+  },
+  "win": {
+   "reveal": {
+    "latency": 48,
+    "p95": 4.300000000000182,
+    "max": 29.300000000000182,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "current_step": {
+    "latency": 56,
+    "p95": 4.300000000000182,
+    "max": 37.599999999999454,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "answer_change": {
+    "latency": 32,
+    "p95": 4.300000000000182,
+    "max": 20.800000000000182,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "branch": {
+    "latency": 40,
+    "p95": 4.300000000000182,
+    "max": 20.899999999999636,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "story": {
+    "latency": 16,
+    "p95": 4.300000000001091,
+    "max": 8.199999999998909,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "citation": {
+    "latency": 40,
+    "p95": 4.300000000001091,
+    "max": 25.100000000000364,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "scroll": {
+    "latency": null,
+    "p95": 4.300000000001091,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   }
+  },
+  "graph": null,
+  "worst_latency": 56,
+  "total_janky": 3,
+  "total_severe": 0
+ },
+ "fm|mobile6x": {
+  "page": "fm",
+  "profile": "mobile6x",
+  "n": 3,
+  "errors": [],
+  "load": {
+   "fcp": 1492,
+   "lcp": 1492,
+   "visibleAt": 1635,
+   "js_kb": 110,
+   "css_kb": 4,
+   "tbt": 324,
+   "load_longtask_ms": 424
+  },
+  "heap_mb_end": 7.5,
+  "heap_mb_after_load": 4.6,
+  "dom_nodes_end": 1609,
+  "scen": {
+   "script_ms": 551,
+   "layout_ms": 65,
+   "style_ms": 312,
+   "task_ms": 2939,
+   "layouts": 192,
+   "style_recalcs": 787
+  },
+  "win": {
+   "reveal": {
+    "latency": 88,
+    "p95": 8.299999999999727,
+    "max": 62.600000000000364,
+    "janky": 1,
+    "severe": 1,
+    "longtask_ms": 0
+   },
+   "current_step": {
+    "latency": 72,
+    "p95": 8.300000000000182,
+    "max": 54.19999999999982,
+    "janky": 1,
+    "severe": 1,
+    "longtask_ms": 50
+   },
+   "answer_change": {
+    "latency": 48,
+    "p95": 4.300000000000182,
+    "max": 33.399999999999636,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "branch": {
+    "latency": 40,
+    "p95": 4.300000000001091,
+    "max": 25.100000000000364,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "story": {
+    "latency": 32,
+    "p95": 4.300000000001091,
+    "max": 16.600000000000364,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "citation": {
+    "latency": 48,
+    "p95": 4.300000000001091,
+    "max": 33.400000000001455,
+    "janky": 2,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "scroll": {
+    "latency": null,
+    "p95": 4.300000000001091,
+    "max": 5.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   }
+  },
+  "graph": null,
+  "worst_latency": 88,
+  "total_janky": 6,
+  "total_severe": 2
+ },
+ "gsap|mobile6x": {
+  "page": "gsap",
+  "profile": "mobile6x",
+  "n": 3,
+  "errors": [
+   "essential content never fully visible",
+   "essential content never fully visible",
+   "essential content never fully visible"
+  ],
+  "load": {
+   "fcp": 1612,
+   "lcp": 1612,
+   "visibleAt": 0,
+   "js_kb": 113,
+   "css_kb": 4,
+   "tbt": 399,
+   "load_longtask_ms": 523
+  },
+  "heap_mb_end": 6.4,
+  "heap_mb_after_load": 3.9,
+  "dom_nodes_end": 2063,
+  "scen": {
+   "script_ms": 2277,
+   "layout_ms": 148,
+   "style_ms": 174,
+   "task_ms": 5579,
+   "layouts": 407,
+   "style_recalcs": 714
+  },
+  "win": {
+   "reveal": {
+    "latency": 72,
+    "p95": 4.30000000000291,
+    "max": 54.099999999998545,
+    "janky": 1,
+    "severe": 1,
+    "longtask_ms": 0
+   },
+   "current_step": {
+    "latency": 96,
+    "p95": 4.30000000000291,
+    "max": 87.5,
+    "janky": 1,
+    "severe": 1,
+    "longtask_ms": 80
+   },
+   "answer_change": {
+    "latency": 72,
+    "p95": 4.30000000000291,
+    "max": 58.39999999999782,
+    "janky": 1,
+    "severe": 1,
+    "longtask_ms": 53
+   },
+   "branch": {
+    "latency": 64,
+    "p95": 4.30000000000291,
+    "max": 46,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "story": {
+    "latency": 16,
+    "p95": 4.299999999999272,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "citation": {
+    "latency": 64,
+    "p95": 4.799999999999272,
+    "max": 137.5,
+    "janky": 4,
+    "severe": 2,
+    "longtask_ms": 96
+   },
+   "scroll": {
+    "latency": 16,
+    "p95": 8.30000000000291,
+    "max": 12.599999999998545,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   }
+  },
+  "graph": null,
+  "worst_latency": 96,
+  "total_janky": 8,
+  "total_severe": 5
+ },
+ "flow|mobile6x": {
+  "page": "flow",
+  "profile": "mobile6x",
+  "n": 3,
+  "errors": [],
+  "load": {
+   "fcp": 1476,
+   "lcp": 1476,
+   "visibleAt": 1422,
+   "js_kb": 64,
+   "css_kb": 4,
+   "tbt": 300,
+   "load_longtask_ms": 400
+  },
+  "heap_mb_end": 6.1,
+  "heap_mb_after_load": 3.1,
+  "dom_nodes_end": 932,
+  "scen": {
+   "script_ms": 1229,
+   "layout_ms": 107,
+   "style_ms": 289,
+   "task_ms": 10628,
+   "layouts": 13,
+   "style_recalcs": 334
+  },
+  "win": {
+   "reveal": {
+    "latency": 64,
+    "p95": 8.299999999999727,
+    "max": 54.30000000000018,
+    "janky": 1,
+    "severe": 1,
+    "longtask_ms": 0
+   },
+   "current_step": {
+    "latency": 64,
+    "p95": 8.300000000000182,
+    "max": 41.69999999999982,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "answer_change": {
+    "latency": 40,
+    "p95": 8.199999999999818,
+    "max": 24.900000000000546,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "branch": {
+    "latency": 40,
+    "p95": 8.300000000000182,
+    "max": 29.200000000000728,
+    "janky": 2,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "story": {
+    "latency": 16,
+    "p95": 8.399999999999636,
+    "max": 25.100000000000364,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "citation": {
+    "latency": 32,
+    "p95": 8.299999999999272,
+    "max": 79.19999999999891,
+    "janky": 2,
+    "severe": 1,
+    "longtask_ms": 53
+   },
+   "scroll": {
+    "latency": 16,
+    "p95": 8.300000000001091,
+    "max": 16.700000000000728,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "graph_open": {
+    "latency": 104,
+    "p95": 8.400000000001455,
+    "max": 83.29999999999927,
+    "janky": 3,
+    "severe": 3,
+    "longtask_ms": 212
+   },
+   "graph_pan": {
+    "latency": 16,
+    "p95": 4.30000000000291,
+    "max": 12.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "graph_zoom": {
+    "latency": 56,
+    "p95": 16.69999999999709,
+    "max": 37.400000000001455,
+    "janky": 2,
+    "severe": 0,
+    "longtask_ms": 0
+   }
+  },
+  "graph": {
+   "ready_ms": 1657,
+   "nodes": 8,
+   "transform_after": [
+    "translate(25.3467px, -286.636px) scale(1.12831)",
+    "translate(25.3467px, -286.636px) scale(1.12831)",
+    "translate(25.3467px, -286.636px) scale(1.12831)"
+   ]
+  },
+  "worst_latency": 104,
+  "total_janky": 12,
+  "total_severe": 5
+ },
+ "worst|mobile6x": {
+  "page": "worst",
+  "profile": "mobile6x",
+  "n": 3,
+  "errors": [],
+  "load": {
+   "fcp": 2996,
+   "lcp": 2996,
+   "visibleAt": 3044,
+   "js_kb": 185,
+   "css_kb": 6,
+   "tbt": 685,
+   "load_longtask_ms": 835
+  },
+  "heap_mb_end": 8.3,
+  "heap_mb_after_load": 7.9,
+  "dom_nodes_end": 883,
+  "scen": {
+   "script_ms": 2638,
+   "layout_ms": 69,
+   "style_ms": 843,
+   "task_ms": 10992,
+   "layouts": 128,
+   "style_recalcs": 1724
+  },
+  "win": {
+   "reveal": {
+    "latency": 48,
+    "p95": 8.400000000000546,
+    "max": 66.60000000000036,
+    "janky": 1,
+    "severe": 1,
+    "longtask_ms": 51
+   },
+   "current_step": {
+    "latency": 48,
+    "p95": 12.399999999999636,
+    "max": 104.39999999999964,
+    "janky": 2,
+    "severe": 1,
+    "longtask_ms": 101
+   },
+   "answer_change": {
+    "latency": 72,
+    "p95": 8.400000000000546,
+    "max": 83.40000000000055,
+    "janky": 2,
+    "severe": 1,
+    "longtask_ms": 84
+   },
+   "branch": {
+    "latency": 88,
+    "p95": 8.400000000001455,
+    "max": 71,
+    "janky": 1,
+    "severe": 1,
+    "longtask_ms": 0
+   },
+   "story": {
+    "latency": 40,
+    "p95": 8.399999999999636,
+    "max": 25.200000000000728,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "citation": {
+    "latency": 64,
+    "p95": 4.399999999999636,
+    "max": 54.29999999999927,
+    "janky": 2,
+    "severe": 2,
+    "longtask_ms": 53
+   },
+   "flip3d": {
+    "latency": 40,
+    "p95": 8.299999999999272,
+    "max": 21,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "scroll": {
+    "latency": 16,
+    "p95": 4.299999999999272,
+    "max": 8.5,
+    "janky": 0,
+    "severe": 0,
+    "longtask_ms": 0
+   }
+  },
+  "graph": null,
+  "worst_latency": 88,
+  "total_janky": 9,
+  "total_severe": 6
+ },
+ "three|mobile6x": {
+  "page": "three",
+  "profile": "mobile6x",
+  "n": 3,
+  "errors": [],
+  "load": {
+   "fcp": 2216,
+   "lcp": 2216,
+   "visibleAt": 2106,
+   "js_kb": 169,
+   "css_kb": 4,
+   "tbt": 467,
+   "load_longtask_ms": 617
+  },
+  "heap_mb_end": 5.7,
+  "heap_mb_after_load": 6.2,
+  "dom_nodes_end": 473,
+  "scen": {
+   "script_ms": 1709,
+   "layout_ms": 25,
+   "style_ms": 90,
+   "task_ms": 4792,
+   "layouts": 11,
+   "style_recalcs": 322
+  },
+  "win": {
+   "reveal": {
+    "latency": 48,
+    "p95": 4.300000000000182,
+    "max": 58.399999999999636,
+    "janky": 2,
+    "severe": 1,
+    "longtask_ms": 0
+   },
+   "current_step": {
+    "latency": 56,
+    "p95": 4.300000000000182,
+    "max": 37.5,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "answer_change": {
+    "latency": 104,
+    "p95": 4.300000000000182,
+    "max": 145.80000000000018,
+    "janky": 2,
+    "severe": 2,
+    "longtask_ms": 79
+   },
+   "branch": {
+    "latency": 40,
+    "p95": 4.300000000001091,
+    "max": 29.299999999999272,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "story": {
+    "latency": 16,
+    "p95": 4.300000000001091,
+    "max": 137.5,
+    "janky": 1,
+    "severe": 1,
+    "longtask_ms": 0
+   },
+   "citation": {
+    "latency": 48,
+    "p95": 4.300000000001091,
+    "max": 29.200000000000728,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   },
+   "scroll": {
+    "latency": 16,
+    "p95": 4.300000000001091,
+    "max": 29.299999999999272,
+    "janky": 1,
+    "severe": 0,
+    "longtask_ms": 0
+   }
+  },
+  "graph": null,
+  "worst_latency": 104,
+  "total_janky": 9,
+  "total_severe": 4
+ }
+}

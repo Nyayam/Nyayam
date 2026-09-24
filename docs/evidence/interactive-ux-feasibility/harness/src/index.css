@@ -1,0 +1,23 @@
+@import "tailwindcss";
+/* motion tokens (prototype) */
+:root { --dur-fast: 150ms; --dur-base: 240ms; --ease-out: cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) { :root { --dur-fast: 0ms; --dur-base: 0ms; } }
+.css-marker { transition: transform var(--dur-base) var(--ease-out); }
+.css-path { transition: stroke-dashoffset var(--dur-base) var(--ease-out); }
+.css-reveal { animation: reveal var(--dur-base) var(--ease-out); }
+@keyframes reveal { from { opacity: .0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.story-on { outline: 3px solid #f59e0b; outline-offset: 2px; transition: outline-color var(--dur-fast); }
+/* zero-JS scroll-driven storytelling (CSS scroll-driven animations) */
+@supports (animation-timeline: view()) {
+  .scroll-stage { animation: stage linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+  @keyframes stage { from { opacity: .35; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .scroll-stage { animation: none; } }
+}
+.flip3d { transition: transform 600ms var(--ease-out); transform-style: preserve-3d; }
+.flip3d.on { transform: perspective(800px) rotateY(12deg) rotateX(4deg); }
+@media (prefers-reduced-motion: reduce) { .flip3d { transition: none; } .flip3d.on { transform: none; } }
+:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+
+html[data-motion="off"] { --dur-fast: 0ms; --dur-base: 0ms; }
+html[data-motion="off"] .scroll-stage { animation: none; }
+html[data-motion="off"] .flip3d { transition: none; }

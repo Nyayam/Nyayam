@@ -1,0 +1,140 @@
+text,label,lang
+"got a juicer that wont switch on, amazon seller denying refund",consumer_refund,en
+"purchased earbuds, one side dead, return rejected",consumer_refund,en
+"The sofa set I paid for has a broken frame and the showroom won't take it back",consumer_refund,en
+"brand new geyser leaking, company not ready to replace",consumer_refund,en
+"item not as shown in pics and they say no refund policy",consumer_refund,en
+"The inverter battery died in 3 weeks. Dealer refuses warranty.",consumer_refund,en
+"I want to take action against a store that sold me spoiled packaged food",consumer_refund,en
+"my tablet has a charging port fault since purchase and the vendor is ignoring emails",consumer_refund,en
+"Paid 30k for a camera that doesnt focus. seller now unreachable on the portal",consumer_refund,en
+"defective product refund denied what to do",consumer_refund,en
+"the company picked up the faulty oven 6 weeks back, still no money credited",consumer_refund,en
+"Showroom sold scooter with a manufacturing defect and refuses to acknowledge it",consumer_refund,en
+"Received a smartwatch that is clearly a duplicate and the site will not reverse the payment",consumer_refund,en
+"electric kettle burnt on first use, retailer blames me",consumer_refund,en
+"damaged goods delivered, complaint closed without solution",consumer_refund,en
+"saman kharab nikla, vapsi ka paisa nahi de rahe",consumer_refund,hinglish
+"naya TV chal hi nahi raha aur dukaan wala bolta hai company se baat karo",consumer_refund,hinglish
+"online mangaya tha, galat aur toota saman aaya refund ka koi jawab nahi",consumer_refund,hinglish
+"warranty card hone ke bawajood repair se inkaar",consumer_refund,hinglish
+"खरीदा हुआ कूलर पहले दिन से खराब है दुकानदार पैसे नहीं लौटा रहा",consumer_refund,hi
+"ऑनलाइन मंगाया सामान टूटा हुआ आया, कंपनी रिफंड से मना कर रही है",consumer_refund,hi
+"havent been paid since july by my employer",salary_unpaid,en
+"The firm owes me two months wages and the owner stopped picking up",salary_unpaid,en
+"resigned in may, F&F still not credited",salary_unpaid,en
+"my manager says payroll issue but its been 60 days",salary_unpaid,en
+"Worked at a restaurant for 3 months, got paid only for one",salary_unpaid,en
+"They deducted a penalty from my pay without any written notice",salary_unpaid,en
+"The agency that placed me as a nurse is not releasing my earnings",salary_unpaid,en
+"no salary credited this month and HR is not replying",salary_unpaid,en
+"Company closed its office and our dues were never cleared",salary_unpaid,en
+"what can a worker do if employer refuses to pay for work done",salary_unpaid,en
+"brick kiln owner kept our payment",salary_unpaid,en
+"Employer withheld my earned wages saying I broke the contract",salary_unpaid,en
+"freelance-like contract but they call me employee and still havent paid",salary_unpaid,en
+"salary rok ke rakhi hai 2 mahine se",salary_unpaid,hinglish
+"seth ne majdoori nahi di poore hafte ki",salary_unpaid,hinglish
+"job chhod di, hisaab abhi tak nahi kiya company ne",salary_unpaid,hinglish
+"tankha nahi aayi is mahine bhi",salary_unpaid,hinglish
+"paise kaat liye bina wajah salary me se",salary_unpaid,hinglish
+"नियोक्ता ने दो महीने की तनख्वाह रोक रखी है",salary_unpaid,hi
+"काम करवाने के बाद मजदूरी नहीं दी गई",salary_unpaid,hi
+"vacated the apartment in june, owner hasn't refunded the security",tenant_deposit,en
+"The flat owner is keeping my 50k advance citing 'wear and tear'",tenant_deposit,en
+"landlady says deposit will come when new tenant comes, its been 4 months",tenant_deposit,en
+"My caution deposit from the girls hostel was never returned",tenant_deposit,en
+"house owner is deducting full rent for notice period from deposit, is that allowed",tenant_deposit,en
+"we left the rented house, keys returned, deposit still pending",tenant_deposit,en
+"Owner of the room I rented is claiming the fan was broken and keeping all my money",tenant_deposit,en
+"Security amount paid at start of the lease is not being refunded",tenant_deposit,en
+"property dealer took deposit on behalf of owner and neither returns it",tenant_deposit,en
+"got back only 20% of my deposit with no breakup of deductions",tenant_deposit,en
+"what can I do if my lessor won't give back the refundable deposit",tenant_deposit,en
+"shifted out, landlord ghosting me about the deposit",tenant_deposit,en
+"ghar khali karne ke baad bhi advance nahi lauta",tenant_deposit,hinglish
+"malik makan ne security me se safai ke paise kaat liye",tenant_deposit,hinglish
+"PG chhod diya ab deposit ke liye ghuma rahe hai",tenant_deposit,hinglish
+"kiraye wale ghar ka jama paisa nahi mil raha",tenant_deposit,hinglish
+"room chhode 3 mahine ho gaye deposit abhi tak nahi aaya",tenant_deposit,hinglish
+"मकान छोड़ दिया पर मालिक एडवांस नहीं लौटा रहा",tenant_deposit,hi
+"किराये के कमरे की जमा राशि मालिक ने रख ली",tenant_deposit,hi
+"someone pretending to be from customer support drained my wallet",cyber_fraud,en
+"lost 12000 after scanning a qr code sent by a buyer",cyber_fraud,en
+"i got a call about my aadhaar being misused and paid a 'fine' to them",cyber_fraud,en
+"My account shows debits at 3 am which I didn't do",cyber_fraud,en
+"A fraud investment group on WhatsApp promised double returns and ran away",cyber_fraud,en
+"Paid a deposit for a rental flat seen online and the 'owner' vanished",cyber_fraud,en
+"my debit card got cloned at an atm",cyber_fraud,en
+"somebody is blackmailing me with private pictures online",cyber_fraud,en
+"phishing mail looked like my bank, entered password, money gone",cyber_fraud,en
+"a fake courier website took my card info",cyber_fraud,en
+"The work from home offer asked for 'security fee' and then deleted the chat",cyber_fraud,en
+"Online gaming app not paying my winnings and blocked my account after I deposited",cyber_fraud,en
+"qr code scan karte hi paise kat gaye",cyber_fraud,hinglish
+"fake call aaya bank se bolke, sab paise nikal liye",cyber_fraud,hinglish
+"double paisa scheme me online thag liya",cyber_fraud,hinglish
+"mera facebook hack karke paise maang rahe",cyber_fraud,hinglish
+"online kisi ne dhoka de ke paise le liye",cyber_fraud,hinglish
+"फोन पर बैंक वाला बनकर किसी ने मेरे खाते से पैसे निकाल लिए",cyber_fraud,hi
+"क्यूआर कोड स्कैन करते ही पैसे कट गए",cyber_fraud,hi
+"thana incharge wont write down my report",police_complaint,en
+"my laptop got stolen from the train, where do i report",police_complaint,en
+"cops told me to come back tomorrow and never registered anything",police_complaint,en
+"somebody broke my car window and took my bag",police_complaint,en
+"I was slapped and abused by a shopkeeper, want to report",police_complaint,en
+"what is the procedure to lodge an FIR",police_complaint,en
+"Station refuses complaint saying area belongs to another thana",police_complaint,en
+"my elderly father has been missing since morning",police_complaint,en
+"Police demanded a bribe to file my case",police_complaint,en
+"Someone keeps following my sister and threatening her",police_complaint,en
+"The police haven't done anything two weeks after my complaint",police_complaint,en
+"got robbed at knifepoint near the metro",police_complaint,en
+"lost passport need police report for reissue",police_complaint,en
+"thane wale report nahi likh rahe",police_complaint,hinglish
+"gadi chori hui hai report kaise hogi",police_complaint,hinglish
+"mere sath mar peet hui hai",police_complaint,hinglish
+"FIR ke liye police paisa maang rahi",police_complaint,hinglish
+"koi gali mein roz pareshan karta hai aur dhamkata hai",police_complaint,hinglish
+"थानेदार रिपोर्ट नहीं लिख रहा",police_complaint,hi
+"मेरी बाइक चोरी हो गई एफआईआर कैसे करें",police_complaint,hi
+"my landlord wants to increase the rent by 20 percent",out_of_scope,en
+"How do I get my PF withdrawal claim approved",out_of_scope,en
+"Employer refuses to give experience letter",out_of_scope,en
+"how to register a rent agreement",out_of_scope,en
+"Can I sue a newspaper for defamation",out_of_scope,en
+"What documents do I need for a marriage certificate",out_of_scope,en
+"How to get a succession certificate",out_of_scope,en
+"Society maintenance charges are too high",out_of_scope,en
+"How to file a case against my school for fee hike",out_of_scope,en
+"Is it legal to fly a drone in my city",out_of_scope,en
+"My ration card application is pending",out_of_scope,en
+"How to become a notary",out_of_scope,en
+"What is anticipatory bail",out_of_scope,en
+"my son was denied admission in a government school",out_of_scope,en
+"How much stamp duty for buying a house",out_of_scope,en
+"Gratuity rules for 5 years of service",out_of_scope,en
+"Can a minor open a bank account",out_of_scope,en
+"How do I apply for legal aid for a court case",out_of_scope,en
+"What is the voting age in India",out_of_scope,en
+"my neighbour's dog barks all night",out_of_scope,en
+"good morning",out_of_scope,en
+"write a poem about rain",out_of_scope,en
+"how many calories in a banana",out_of_scope,en
+"best places to visit in goa",out_of_scope,en
+"convert 100 dollars to rupees",out_of_scope,en
+"who is the prime minister",out_of_scope,en
+"lkjhg poiuy",out_of_scope,en
+"explain photosynthesis",out_of_scope,en
+"shaadi ka registration kaise hota hai",out_of_scope,hinglish
+"zameen ki registry karwani hai",out_of_scope,hinglish
+"PF ka paisa nahi nikal raha",out_of_scope,hinglish
+"bijli ka bill zyada aa gaya",out_of_scope,hinglish
+"kya haal chaal",out_of_scope,hinglish
+"kal chhutti hai kya",out_of_scope,hinglish
+"court me tareekh kab hai kaise pata kare",out_of_scope,hinglish
+"वसीयत कैसे बनाएं",out_of_scope,hi
+"राशन कार्ड कैसे बनवाएं",out_of_scope,hi
+"शादी का पंजीकरण कैसे करें",out_of_scope,hi
+"नमस्ते",out_of_scope,hi
+"जमीन की रजिस्ट्री का खर्च कितना है",out_of_scope,hi

@@ -1,0 +1,44 @@
+{
+ "idle_no_browser_page": {
+  "cpu_cores_avg": 0,
+  "chrome_private_mb_avg": 1745.5,
+  "gpu3d_pct_avg_systemwide": 5.5,
+  "samples": 10
+ },
+ "normal": {
+  "cpu_cores_avg": 0.3,
+  "chrome_private_mb_avg": 1897.7,
+  "gpu3d_pct_avg_systemwide": 6.4,
+  "samples": 10
+ },
+ "fm": {
+  "cpu_cores_avg": 1,
+  "chrome_private_mb_avg": 1965.9,
+  "gpu3d_pct_avg_systemwide": 25.6,
+  "samples": 10
+ },
+ "gsap": {
+  "cpu_cores_avg": 0.5,
+  "chrome_private_mb_avg": 1936.1,
+  "gpu3d_pct_avg_systemwide": 10.9,
+  "samples": 10
+ },
+ "flow": {
+  "cpu_cores_avg": 0.4,
+  "chrome_private_mb_avg": 1926,
+  "gpu3d_pct_avg_systemwide": 8.3,
+  "samples": 10
+ },
+ "worst": {
+  "cpu_cores_avg": 1.3,
+  "chrome_private_mb_avg": 2018.9,
+  "gpu3d_pct_avg_systemwide": 47.8,
+  "samples": 10
+ },
+ "three": {
+  "cpu_cores_avg": 0.8,
+  "chrome_private_mb_avg": 2073.8,
+  "gpu3d_pct_avg_systemwide": 18.4,
+  "samples": 10
+ }
+}

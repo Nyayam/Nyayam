@@ -1,0 +1,59 @@
+qid,query,relevant,style
+Q01,who can file a consumer complaint,S2-5|S35,citizen
+Q02,how do I file a complaint about a defective product,S35|S2-6,citizen
+Q03,can I file the consumer complaint online from home,S35,citizen
+Q04,what is the time limit to file a consumer case,S69,citizen
+Q05,my product is faulty - what legally counts as a defect,S2-10,citizen
+Q06,the service I paid for was very poor - is that a deficiency,S2-11,citizen
+Q07,can the consumer commission order a refund or replacement,S39,citizen
+Q08,which consumer commission do I go to depending on the amount,S34|S47|S58,citizen
+Q09,can I file the case where I live or only where the seller's office is,S34,citizen
+Q10,I am not happy with the district commission order - can I appeal,S41,citizen
+Q11,appeal against a state commission order,S51,legal
+Q12,appeal to the Supreme Court against the National Commission,S67,legal
+Q13,can my dispute with the seller be settled through mediation,S37|S74|S80,citizen
+Q14,what are my rights as a consumer,S2-9,citizen
+Q15,I bought it for my business - am I still a consumer,S2-7,citizen
+Q16,rules for online shopping websites,S2-16|S94,citizen
+Q17,is the manufacturer responsible if a defective product injures me,S84|S2-34|S82|S83,citizen
+Q18,is the shop that sold it also responsible for the defect,S86|S2-37,citizen
+Q19,complaint about a misleading advertisement,S2-28|S21|S17|S89,citizen
+Q20,what is an unfair trade practice,S2-47,legal
+Q21,the shop charged me more than the MRP printed on the pack,S2-6,citizen
+Q22,what happens if the company ignores the commission's order,S72|S71,citizen
+Q23,how long does the consumer commission take to decide a complaint,S38,citizen
+Q24,will my product be sent to a laboratory for testing,S38|S2-2,citizen
+Q25,can many consumers with the same problem file one complaint together,S2-5|S35|S38,citizen
+Q26,can I complain to the Central Consumer Protection Authority,S17|S18,citizen
+Q27,complaint to the district collector about violation of consumer rights,S16|S17,legal
+Q28,can the authority order a product recall,S20,citizen
+Q29,penalty for a false or misleading advertisement,S89|S21,legal
+Q30,punishment for selling adulterated products,S90,legal
+Q31,punishment for selling fake spurious goods,S91|S2-43,citizen
+Q32,do I have to pay a fee to file a consumer complaint,S35,citizen
+Q33,my father bought it and has died - can I file the complaint as his heir,S2-5,citizen
+Q34,the terms and conditions of the contract are one-sided and unfair,S2-46|S47|S49|S59,citizen
+Q35,does consumer law cover services and not just goods,S1|S2-42,citizen
+Q36,compensation for mental harassment caused by the seller,S39,citizen
+Q37,can the commission award punitive damages,S39,legal
+Q38,when is the product seller not liable in a product liability action,S87,legal
+Q39,kharab saman ki shikayat kahan kare,S35|S34,hinglish
+Q40,paisa wapas lene ke liye consumer court mein case kaise kare,S35|S39,hinglish
+Q41,complaint kitne time ke andar file karni hoti hai,S69,hinglish
+Q42,district commission ke faisle ke khilaf appeal kaise kare,S41,hinglish
+Q43,online shopping company ke liye kya niyam hai,S2-16|S94,hinglish
+Q44,उपभोक्ता शिकायत कहाँ दर्ज करें,S35|S34,hindi
+Q45,खराब सामान के लिए मुआवजा कैसे मिलेगा,S39,hindi
+Q46,should I sue the brand or the shop that sold me the product,S84|S86|S2-36|S2-37,citizen
+Q47,does the consumer commission have the powers of a civil court,S38,legal
+Q48,what is e-commerce under the consumer law,S2-16,legal
+U01,my landlord is not returning my security deposit,,unanswerable
+U02,employer has not paid my salary for three months,,unanswerable
+U03,police are refusing to register my FIR,,unanswerable
+U04,how do I report a UPI fraud to the cyber crime portal,,unanswerable
+U05,how do I file for divorce,,unanswerable
+U06,what is the minimum wage in Delhi,,unanswerable
+U07,how to get anticipatory bail,,unanswerable
+U08,notice period for tenant eviction,,unanswerable
+U09,what is the punishment for theft,,unanswerable
+U10,how to register a rent agreement,,unanswerable

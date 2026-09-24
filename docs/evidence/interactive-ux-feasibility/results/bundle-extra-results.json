@@ -1,0 +1,86 @@
+{
+ "x-gsap-core": {
+  "js": {
+   "raw_kb": 283.1,
+   "gz_kb": 92.9,
+   "br_kb": 81.3
+  },
+  "css": {
+   "raw_kb": 0,
+   "gz_kb": 0,
+   "br_kb": 0
+  },
+  "lazy": {}
+ },
+ "x-gsap-st": {
+  "js": {
+   "raw_kb": 324.9,
+   "gz_kb": 109.8,
+   "br_kb": 96.7
+  },
+  "css": {
+   "raw_kb": 0,
+   "gz_kb": 0,
+   "br_kb": 0
+  },
+  "lazy": {}
+ },
+ "x-motion-animate": {
+  "js": {
+   "raw_kb": 270.9,
+   "gz_kb": 88.9,
+   "br_kb": 77.8
+  },
+  "css": {
+   "raw_kb": 0,
+   "gz_kb": 0,
+   "br_kb": 0
+  },
+  "lazy": {}
+ },
+ "x-motion-lazyasync": {
+  "js": {
+   "raw_kb": 255.8,
+   "gz_kb": 81.9,
+   "br_kb": 71.5
+  },
+  "css": {
+   "raw_kb": 0,
+   "gz_kb": 0,
+   "br_kb": 0
+  },
+  "lazy": {
+   "src/x-features.js": {
+    "raw_kb": 38.2,
+    "gz_kb": 15,
+    "br_kb": 13.7
+   }
+  }
+ },
+ "x-motion-mini": {
+  "js": {
+   "raw_kb": 225.2,
+   "gz_kb": 71,
+   "br_kb": 61.4
+  },
+  "css": {
+   "raw_kb": 0,
+   "gz_kb": 0,
+   "br_kb": 0
+  },
+  "lazy": {}
+ },
+ "x-react-hooks": {
+  "js": {
+   "raw_kb": 215.1,
+   "gz_kb": 66.5,
+   "br_kb": 57.4
+  },
+  "css": {
+   "raw_kb": 0,
+   "gz_kb": 0,
+   "br_kb": 0
+  },
+  "lazy": {}
+ }
+}

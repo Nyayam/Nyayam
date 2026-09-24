@@ -1,0 +1,638 @@
+{
+ "axe": [
+  {
+   "page": "normal",
+   "profile": "desktop",
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 9,
+     "sample": ".scroll-stage.shadow[data-stage=\"true\"]:nth-child(1)"
+    }
+   ],
+   "passes": 22
+  },
+  {
+   "page": "normal",
+   "profile": "mobile",
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 9,
+     "sample": ".scroll-stage.shadow[data-stage=\"true\"]:nth-child(1)"
+    }
+   ],
+   "passes": 22
+  },
+  {
+   "page": "fm",
+   "profile": "desktop",
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 9,
+     "sample": ".shadow.p-4[data-stage=\"true\"]:nth-child(1)"
+    }
+   ],
+   "passes": 23
+  },
+  {
+   "page": "fm",
+   "profile": "mobile",
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 9,
+     "sample": ".shadow.p-4[data-stage=\"true\"]:nth-child(1)"
+    }
+   ],
+   "passes": 23
+  },
+  {
+   "page": "gsap",
+   "profile": "desktop",
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 9,
+     "sample": ".shadow.p-4[data-stage=\"true\"]:nth-child(1)"
+    }
+   ],
+   "passes": 23
+  },
+  {
+   "page": "gsap",
+   "profile": "mobile",
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 9,
+     "sample": ".shadow.p-4[data-stage=\"true\"]:nth-child(1)"
+    }
+   ],
+   "passes": 23
+  },
+  {
+   "page": "worst",
+   "profile": "desktop",
+   "violations": [
+    {
+     "id": "aria-hidden-focus",
+     "impact": "serious",
+     "nodes": 1,
+     "sample": "#main > div[aria-hidden=\"true\"]"
+    },
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 16,
+     "sample": "a"
+    }
+   ],
+   "passes": 24
+  },
+  {
+   "page": "worst",
+   "profile": "mobile",
+   "violations": [
+    {
+     "id": "aria-hidden-focus",
+     "impact": "serious",
+     "nodes": 1,
+     "sample": "#main > div[aria-hidden=\"true\"]"
+    },
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 16,
+     "sample": "a"
+    }
+   ],
+   "passes": 24
+  },
+  {
+   "page": "three",
+   "profile": "desktop",
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 9,
+     "sample": ".scroll-stage.shadow[data-stage=\"true\"]:nth-child(1)"
+    }
+   ],
+   "passes": 22
+  },
+  {
+   "page": "three",
+   "profile": "mobile",
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 9,
+     "sample": ".scroll-stage.shadow[data-stage=\"true\"]:nth-child(1)"
+    }
+   ],
+   "passes": 22
+  },
+  {
+   "page": "flow&graph=hidden&show",
+   "profile": "desktop",
+   "violations": [
+    {
+     "id": "aria-hidden-focus",
+     "impact": "serious",
+     "nodes": 1,
+     "sample": "#main > div[aria-hidden=\"true\"]"
+    },
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 10,
+     "sample": "a"
+    }
+   ],
+   "passes": 23
+  },
+  {
+   "page": "flow&graph=hidden&show",
+   "profile": "mobile",
+   "violations": [
+    {
+     "id": "aria-hidden-focus",
+     "impact": "serious",
+     "nodes": 1,
+     "sample": "#main > div[aria-hidden=\"true\"]"
+    },
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 10,
+     "sample": "a"
+    }
+   ],
+   "passes": 23
+  },
+  {
+   "page": "flow&graph=native&show",
+   "profile": "desktop",
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 10,
+     "sample": "a"
+    }
+   ],
+   "passes": 26
+  },
+  {
+   "page": "flow&graph=native&show",
+   "profile": "mobile",
+   "violations": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "nodes": 10,
+     "sample": "a"
+    }
+   ],
+   "passes": 26
+  }
+ ],
+ "motion": [
+  {
+   "page": "normal",
+   "reducedMotion": "no-preference",
+   "moving": [
+    {
+     "name": "reveal",
+     "changed_after_60ms": true
+    },
+    {
+     "name": "current_step",
+     "changed_after_60ms": true
+    },
+    {
+     "name": "answer_change",
+     "changed_after_60ms": true
+    },
+    {
+     "name": "branch",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "story",
+     "changed_after_60ms": true
+    }
+   ]
+  },
+  {
+   "page": "normal",
+   "reducedMotion": "reduce",
+   "moving": [
+    {
+     "name": "reveal",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "current_step",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "answer_change",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "branch",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "story",
+     "changed_after_60ms": true
+    }
+   ]
+  },
+  {
+   "page": "fm",
+   "reducedMotion": "no-preference",
+   "moving": [
+    {
+     "name": "reveal",
+     "changed_after_60ms": true
+    },
+    {
+     "name": "current_step",
+     "changed_after_60ms": true
+    },
+    {
+     "name": "answer_change",
+     "changed_after_60ms": true
+    },
+    {
+     "name": "branch",
+     "changed_after_60ms": true
+    },
+    {
+     "name": "story",
+     "changed_after_60ms": true
+    }
+   ]
+  },
+  {
+   "page": "fm",
+   "reducedMotion": "reduce",
+   "moving": [
+    {
+     "name": "reveal",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "current_step",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "answer_change",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "branch",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "story",
+     "changed_after_60ms": true
+    }
+   ]
+  },
+  {
+   "page": "gsap",
+   "reducedMotion": "no-preference",
+   "moving": [
+    {
+     "name": "reveal",
+     "changed_after_60ms": true
+    },
+    {
+     "name": "current_step",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "answer_change",
+     "changed_after_60ms": true
+    },
+    {
+     "name": "branch",
+     "changed_after_60ms": true
+    },
+    {
+     "name": "story",
+     "changed_after_60ms": true
+    }
+   ]
+  },
+  {
+   "page": "gsap",
+   "reducedMotion": "reduce",
+   "moving": [
+    {
+     "name": "reveal",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "current_step",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "answer_change",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "branch",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "story",
+     "changed_after_60ms": true
+    }
+   ]
+  },
+  {
+   "page": "worst",
+   "reducedMotion": "no-preference",
+   "moving": [
+    {
+     "name": "reveal",
+     "changed_after_60ms": true
+    },
+    {
+     "name": "current_step",
+     "changed_after_60ms": true
+    },
+    {
+     "name": "answer_change",
+     "changed_after_60ms": true
+    },
+    {
+     "name": "branch",
+     "changed_after_60ms": true
+    },
+    {
+     "name": "story",
+     "changed_after_60ms": true
+    }
+   ]
+  },
+  {
+   "page": "worst",
+   "reducedMotion": "reduce",
+   "moving": [
+    {
+     "name": "reveal",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "current_step",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "answer_change",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "branch",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "story",
+     "changed_after_60ms": true
+    }
+   ]
+  },
+  {
+   "page": "three",
+   "reducedMotion": "no-preference",
+   "moving": [
+    {
+     "name": "reveal",
+     "changed_after_60ms": true
+    },
+    {
+     "name": "current_step",
+     "changed_after_60ms": true
+    },
+    {
+     "name": "answer_change",
+     "changed_after_60ms": true
+    },
+    {
+     "name": "branch",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "story",
+     "changed_after_60ms": true
+    }
+   ]
+  },
+  {
+   "page": "three",
+   "reducedMotion": "reduce",
+   "moving": [
+    {
+     "name": "reveal",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "current_step",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "answer_change",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "branch",
+     "changed_after_60ms": false
+    },
+    {
+     "name": "story",
+     "changed_after_60ms": true
+    }
+   ]
+  }
+ ],
+ "parity": [
+  {
+   "page": "fm",
+   "text_equal_on_reduced": true,
+   "text_equal_on_off": true,
+   "tree_equal_on_reduced": true,
+   "tree_equal_on_off": true,
+   "text_len": 3538,
+   "diff_sample": null
+  },
+  {
+   "page": "gsap",
+   "text_equal_on_reduced": true,
+   "text_equal_on_off": true,
+   "tree_equal_on_reduced": true,
+   "tree_equal_on_off": true,
+   "text_len": 3538,
+   "diff_sample": null
+  },
+  {
+   "page": "worst",
+   "text_equal_on_reduced": true,
+   "text_equal_on_off": true,
+   "tree_equal_on_reduced": true,
+   "tree_equal_on_off": true,
+   "text_len": 5404,
+   "diff_sample": null
+  }
+ ],
+ "keyboard": [
+  {
+   "page": "normal",
+   "graph": "-",
+   "tab_stops": 155,
+   "step_toggles_reached": 9,
+   "rf_tab_stops": 0,
+   "focus_inside_aria_hidden": 0,
+   "focus_without_visible_indicator": 0,
+   "focus_after_mark_done": "toggle-PR-1",
+   "focus_after_answer_change": "ans-online"
+  },
+  {
+   "page": "fm",
+   "graph": "-",
+   "tab_stops": 155,
+   "step_toggles_reached": 9,
+   "rf_tab_stops": 0,
+   "focus_inside_aria_hidden": 0,
+   "focus_without_visible_indicator": 0,
+   "focus_after_mark_done": "toggle-PR-1",
+   "focus_after_answer_change": "ans-online"
+  },
+  {
+   "page": "gsap",
+   "graph": "-",
+   "tab_stops": 155,
+   "step_toggles_reached": 9,
+   "rf_tab_stops": 0,
+   "focus_inside_aria_hidden": 0,
+   "focus_without_visible_indicator": 0,
+   "focus_after_mark_done": "toggle-PR-1",
+   "focus_after_answer_change": "ans-online"
+  },
+  {
+   "page": "flow",
+   "graph": "hidden",
+   "tab_stops": 155,
+   "step_toggles_reached": 9,
+   "rf_tab_stops": 6,
+   "focus_inside_aria_hidden": 6,
+   "focus_without_visible_indicator": 0,
+   "focus_after_mark_done": "toggle-PR-1",
+   "focus_after_answer_change": "ans-online"
+  },
+  {
+   "page": "flow",
+   "graph": "native",
+   "tab_stops": 156,
+   "step_toggles_reached": 9,
+   "rf_tab_stops": 50,
+   "focus_inside_aria_hidden": 0,
+   "focus_without_visible_indicator": 45,
+   "focus_after_mark_done": "toggle-PR-1",
+   "focus_after_answer_change": "ans-online"
+  },
+  {
+   "page": "worst",
+   "graph": "-",
+   "tab_stops": 156,
+   "step_toggles_reached": 15,
+   "rf_tab_stops": 4,
+   "focus_inside_aria_hidden": 0,
+   "focus_without_visible_indicator": 0,
+   "focus_after_mark_done": "toggle-PR-1",
+   "focus_after_answer_change": "ans-online"
+  }
+ ],
+ "graph_failure": [
+  {
+   "fallback_message_shown": true,
+   "list_still_works": true
+  }
+ ],
+ "targets": [
+  {
+   "page": "normal",
+   "total": 30,
+   "under24": [
+    "ans-online 13x13",
+    "ans-contacted 13x13",
+    "cite-PR-1 235x20",
+    "cite-PR-4 226x20",
+    "INPUT 13x13",
+    "INPUT 13x13",
+    "INPUT 13x13",
+    "INPUT 13x13",
+    "INPUT 13x13",
+    "INPUT 13x13",
+    "INPUT 13x13",
+    "INPUT 13x13"
+   ],
+   "under44": 21
+  },
+  {
+   "page": "flow",
+   "total": 41,
+   "under24": [
+    "ans-online 13x13",
+    "ans-contacted 13x13",
+    "rf__node-PR-2(graph) 116x18",
+    "rf__node-PR-4(graph) 116x18",
+    "rf__node-PR-7(graph) 116x18",
+    "rf__node-PR-8(graph) 116x18",
+    "A(graph) 47x14",
+    "cite-PR-1 235x20",
+    "cite-PR-4 226x20",
+    "INPUT 13x13",
+    "INPUT 13x13",
+    "INPUT 13x13"
+   ],
+   "under44": 32
+  }
+ ],
+ "aria": [
+  {
+   "has_all_titles": true,
+   "expanded_states_exposed": true,
+   "aria_current_count": 1,
+   "snapshot_head": [
+    "- region \"Your journey\":",
+    "  - heading \"Your journey\" [level=2]",
+    "  - list:",
+    "    - listitem:",
+    "      - article:",
+    "        - heading \"Prepare 1. Keep your evidence together These records show what you bought, when, and what went wrong. You are here\" [level=3]:",
+    "          - button \"Prepare 1. Keep your evidence together These records show what you bought, when, and what went wrong. You are here\" [expanded]",
+    "        - heading \"What to do\" [level=4]",
+    "        - paragraph: Collect the bill, product photos, order and chat records and the warranty card.",
+    "        - heading \"Why it matters\" [level=4]",
+    "        - paragraph: Every later step asks you to show proof of purchase and of the defect.",
+    "        - heading \"What you need\" [level=4]",
+    "        - list:",
+    "          - listitem: Invoice or bill — Proves the purchase and the price paid"
+   ]
+  }
+ ]
+}

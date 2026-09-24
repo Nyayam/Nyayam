@@ -1,0 +1,31 @@
+text,acceptable_labels,vague,lang
+"I paid online for a phone that never arrived and the seller is not responding",consumer_refund|cyber_fraud,0,en
+"A seller on Instagram sent me a defective product and blocked me",cyber_fraud|consumer_refund,0,en
+"My landlord kept my deposit and now threatens me when I ask",tenant_deposit|police_complaint,0,en
+"My employer did not pay my salary and beat me when I asked for it",salary_unpaid|police_complaint,0,en
+"Money was stolen from my account and the police station is not helping",cyber_fraud|police_complaint,0,en
+"The shop owner hit me when I asked for a refund of a broken fan",consumer_refund|police_complaint,0,en
+"I paid a rent advance to a fake owner I found online",cyber_fraud|tenant_deposit,0,en
+"My flight was cancelled and the airline will not refund the ticket",consumer_refund|out_of_scope,0,en
+"Hotel booking cancelled but refund refused",consumer_refund|out_of_scope,0,en
+"Online course was useless and they refuse to refund the fee",consumer_refund|out_of_scope,0,en
+"Gym is refusing to refund my membership after closing the branch",consumer_refund|out_of_scope,0,en
+"My employer made me pay a security deposit when I joined and will not return it",salary_unpaid|tenant_deposit|out_of_scope,0,en
+"How do I file a police complaint for online fraud",cyber_fraud|police_complaint,0,en
+"Can I file an FIR for a bounced cheque",police_complaint|out_of_scope,0,en
+"Paid the shop twice by UPI by mistake and they won't return the extra",consumer_refund|cyber_fraud|out_of_scope,0,en
+"House owner locked my room with my belongings inside after I asked for my deposit",tenant_deposit|police_complaint,0,en
+"The delivery agent took cash and handed me an empty box",consumer_refund|cyber_fraud|police_complaint,0,en
+"Company has not paid salary and also not deposited my PF",salary_unpaid,0,en
+"Someone stole my phone and is now using my UPI",police_complaint|cyber_fraud,0,en
+"Contractor took advance for house repair and ran away",consumer_refund|police_complaint|cyber_fraud|out_of_scope,0,en
+"my money is stuck",consumer_refund|salary_unpaid|tenant_deposit|cyber_fraud|out_of_scope,1,en
+"they are not giving my money back",consumer_refund|salary_unpaid|tenant_deposit|cyber_fraud,1,en
+"I need help",out_of_scope,1,en
+"I was cheated",consumer_refund|cyber_fraud|police_complaint|out_of_scope,1,en
+"complaint against my landlord",tenant_deposit|out_of_scope,1,en
+"paise wapas nahi mil rahe",consumer_refund|salary_unpaid|tenant_deposit|cyber_fraud|out_of_scope,1,hinglish
+"dhoka ho gaya",consumer_refund|cyber_fraud|police_complaint|out_of_scope,1,hinglish
+"malik paise nahi de raha",salary_unpaid|tenant_deposit,1,hinglish
+"mere saath fraud hua",cyber_fraud|consumer_refund|police_complaint,1,hinglish
+"मेरे पैसे फंसे हुए हैं",consumer_refund|salary_unpaid|tenant_deposit|cyber_fraud|out_of_scope,1,hi

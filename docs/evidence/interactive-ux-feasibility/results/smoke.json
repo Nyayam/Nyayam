@@ -1,0 +1,147 @@
+[
+ {
+  "page": "normal",
+  "csp": "strict",
+  "extra": "",
+  "errors": [
+   "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "csp_violations": [],
+  "rfStyled": null,
+  "webgl": null
+ },
+ {
+  "page": "fm",
+  "csp": "strict",
+  "extra": "",
+  "errors": [],
+  "csp_violations": [],
+  "rfStyled": null,
+  "webgl": null
+ },
+ {
+  "page": "fm",
+  "csp": "strict",
+  "extra": "&pop=1",
+  "errors": [
+   "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-47DEQpj8H",
+   "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-47DEQpj8H",
+   "console: Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-47DEQpj8H"
+  ],
+  "csp_violations": [
+   {
+    "dir": "style-src-elem",
+    "blocked": "inline",
+    "src": "react-CNetAVpM.js",
+    "line": 1,
+    "sample": ""
+   },
+   {
+    "dir": "style-src-elem",
+    "blocked": "inline",
+    "src": "react-CNetAVpM.js",
+    "line": 1,
+    "sample": ""
+   },
+   {
+    "dir": "style-src-elem",
+    "blocked": "inline",
+    "src": "react-CNetAVpM.js",
+    "line": 1,
+    "sample": ""
+   }
+  ],
+  "rfStyled": null,
+  "webgl": null
+ },
+ {
+  "page": "fm",
+  "csp": "nonce",
+  "extra": "&pop=1",
+  "errors": [],
+  "csp_violations": [],
+  "rfStyled": null,
+  "webgl": null
+ },
+ {
+  "page": "gsap",
+  "csp": "strict",
+  "extra": "",
+  "errors": [],
+  "csp_violations": [],
+  "rfStyled": null,
+  "webgl": null
+ },
+ {
+  "page": "flow",
+  "csp": "strict",
+  "extra": "",
+  "errors": [],
+  "csp_violations": [],
+  "rfStyled": "absolute",
+  "webgl": null
+ },
+ {
+  "page": "flow",
+  "csp": "strict",
+  "extra": "&graph=native",
+  "errors": [],
+  "csp_violations": [],
+  "rfStyled": "absolute",
+  "webgl": null
+ },
+ {
+  "page": "worst",
+  "csp": "strict",
+  "extra": "",
+  "errors": [],
+  "csp_violations": [],
+  "rfStyled": null,
+  "webgl": null
+ },
+ {
+  "page": "three",
+  "csp": "strict",
+  "extra": "",
+  "errors": [],
+  "csp_violations": [],
+  "rfStyled": null,
+  "webgl": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+ },
+ {
+  "page": "lib-motion",
+  "csp": "strict",
+  "extra": "",
+  "errors": [],
+  "csp_violations": [],
+  "rfStyled": null,
+  "webgl": null
+ },
+ {
+  "page": "lib-motion-lazy",
+  "csp": "strict",
+  "extra": "",
+  "errors": [],
+  "csp_violations": [],
+  "rfStyled": null,
+  "webgl": null
+ },
+ {
+  "page": "lib-gsap",
+  "csp": "strict",
+  "extra": "",
+  "errors": [],
+  "csp_violations": [],
+  "rfStyled": null,
+  "webgl": null
+ },
+ {
+  "page": "lib-flow",
+  "csp": "strict",
+  "extra": "",
+  "errors": [],
+  "csp_violations": [],
+  "rfStyled": null,
+  "webgl": null
+ }
+]

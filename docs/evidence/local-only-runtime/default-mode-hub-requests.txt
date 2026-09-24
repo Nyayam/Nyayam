@@ -1,0 +1,11 @@
+     36 requesting HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/preprocessor_config.json
+     36 requesting HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/./config_sentence_transformers.json
+     18 requesting HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/video_preprocessor_config.json
+     18 requesting HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/processor_config.json
+     18 requesting HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/adapter_config.json
+     18 requesting HEAD https://huggingface.co/intfloat/multilingual-e5-small/resolve/main/2_Normalize/config.json
+     12 requesting HEAD https://huggingface.co/cross-encoder/nli-deberta-v3-base/resolve/main/preprocessor_config.json
+      6 requesting HEAD https://huggingface.co/cross-encoder/nli-deberta-v3-base/resolve/main/video_preprocessor_config.json
+      6 requesting HEAD https://huggingface.co/cross-encoder/nli-deberta-v3-base/resolve/main/processor_config.json
+      6 requesting HEAD https://huggingface.co/cross-encoder/nli-deberta-v3-base/resolve/main/adapter_config.json
+      6 requesting HEAD https://huggingface.co/cross-encoder/nli-deberta-v3-base/resolve/main/./modules.json

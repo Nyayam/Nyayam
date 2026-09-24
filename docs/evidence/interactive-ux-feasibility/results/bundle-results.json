@@ -1,0 +1,194 @@
+{
+ "flow": {
+  "js": {
+   "raw_kb": 234.3,
+   "gz_kb": 73.3,
+   "br_kb": 63.1
+  },
+  "css": {
+   "raw_kb": 14.7,
+   "gz_kb": 4,
+   "br_kb": 3.5
+  },
+  "lazy": {
+   "_FlowGraph-C_OCxjx-.js": {
+    "raw_kb": 190.7,
+    "gz_kb": 58.9,
+    "br_kb": 51.3
+   }
+  }
+ },
+ "fm": {
+  "js": {
+   "raw_kb": 381.8,
+   "gz_kb": 122.9,
+   "br_kb": 107.8
+  },
+  "css": {
+   "raw_kb": 14.7,
+   "gz_kb": 4,
+   "br_kb": 3.5
+  },
+  "lazy": {
+   "_FlowGraph-C_OCxjx-.js": {
+    "raw_kb": 190.7,
+    "gz_kb": 58.9,
+    "br_kb": 51.3
+   }
+  }
+ },
+ "gsap": {
+  "js": {
+   "raw_kb": 371.4,
+   "gz_kb": 126.6,
+   "br_kb": 111.4
+  },
+  "css": {
+   "raw_kb": 14.7,
+   "gz_kb": 4,
+   "br_kb": 3.5
+  },
+  "lazy": {
+   "_FlowGraph-C_OCxjx-.js": {
+    "raw_kb": 190.7,
+    "gz_kb": 58.9,
+    "br_kb": 51.3
+   }
+  }
+ },
+ "lib-flow": {
+  "js": {
+   "raw_kb": 389,
+   "gz_kb": 122.1,
+   "br_kb": 105.6
+  },
+  "css": {
+   "raw_kb": 15.1,
+   "gz_kb": 2.5,
+   "br_kb": 2.2
+  },
+  "lazy": {}
+ },
+ "lib-gsap": {
+  "js": {
+   "raw_kb": 349.9,
+   "gz_kb": 119,
+   "br_kb": 104.8
+  },
+  "css": {
+   "raw_kb": 0,
+   "gz_kb": 0,
+   "br_kb": 0
+  },
+  "lazy": {}
+ },
+ "lib-motion-lazy": {
+  "js": {
+   "raw_kb": 340.7,
+   "gz_kb": 107.3,
+   "br_kb": 93.9
+  },
+  "css": {
+   "raw_kb": 0,
+   "gz_kb": 0,
+   "br_kb": 0
+  },
+  "lazy": {}
+ },
+ "lib-motion": {
+  "js": {
+   "raw_kb": 340.8,
+   "gz_kb": 107.5,
+   "br_kb": 94
+  },
+  "css": {
+   "raw_kb": 0,
+   "gz_kb": 0,
+   "br_kb": 0
+  },
+  "lazy": {}
+ },
+ "lib-react": {
+  "js": {
+   "raw_kb": 215.2,
+   "gz_kb": 66.7,
+   "br_kb": 57.4
+  },
+  "css": {
+   "raw_kb": 0,
+   "gz_kb": 0,
+   "br_kb": 0
+  },
+  "lazy": {}
+ },
+ "lib-three": {
+  "js": {
+   "raw_kb": 515.3,
+   "gz_kb": 126.7,
+   "br_kb": 103.9
+  },
+  "css": {
+   "raw_kb": 0,
+   "gz_kb": 0,
+   "br_kb": 0
+  },
+  "lazy": {}
+ },
+ "normal": {
+  "js": {
+   "raw_kb": 234.3,
+   "gz_kb": 73.3,
+   "br_kb": 63.1
+  },
+  "css": {
+   "raw_kb": 14.7,
+   "gz_kb": 4,
+   "br_kb": 3.5
+  },
+  "lazy": {
+   "_FlowGraph-C_OCxjx-.js": {
+    "raw_kb": 190.7,
+    "gz_kb": 58.9,
+    "br_kb": 51.3
+   }
+  }
+ },
+ "three": {
+  "js": {
+   "raw_kb": 750.4,
+   "gz_kb": 200.3,
+   "br_kb": 167.4
+  },
+  "css": {
+   "raw_kb": 14.7,
+   "gz_kb": 4,
+   "br_kb": 3.5
+  },
+  "lazy": {
+   "_FlowGraph-C_OCxjx-.js": {
+    "raw_kb": 190.7,
+    "gz_kb": 58.9,
+    "br_kb": 51.3
+   }
+  }
+ },
+ "worst": {
+  "js": {
+   "raw_kb": 627.2,
+   "gz_kb": 206.6,
+   "br_kb": 181.7
+  },
+  "css": {
+   "raw_kb": 29.8,
+   "gz_kb": 6.4,
+   "br_kb": 5.6
+  },
+  "lazy": {
+   "_FlowGraph-C_OCxjx-.js": {
+    "raw_kb": 0,
+    "gz_kb": 0,
+    "br_kb": 0
+   }
+  }
+ }
+}

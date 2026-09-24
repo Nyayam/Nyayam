@@ -1,0 +1,11 @@
+import { createRoot } from 'react-dom/client';
+import './index.css';
+import { JourneyApp, lazyGraph } from './JourneyApp.jsx';
+import { journey10, journey15 } from './journey.js';
+import { cssA } from './adapter-css.jsx';
+const off = new URLSearchParams(location.search).get('motion') === 'off';
+if (off) document.documentElement.dataset.motion = 'off';
+import { fmA } from './adapter-fm.jsx';
+import FlowGraph from './FlowGraph.jsx';
+import { Particles, Connectors, Flip3DToggle } from './Extras.jsx';
+createRoot(document.getElementById('root')).render(<JourneyApp A={off ? cssA : fmA} journey={journey15} graph={FlowGraph} graphOpen extras={<><Flip3DToggle /><Connectors n={15} /><Particles n={400} /></>} />);

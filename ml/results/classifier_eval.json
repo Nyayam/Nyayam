@@ -1,0 +1,818 @@
+{
+  "keyword_rules": {
+    "test_accuracy": 0.7194244604316546,
+    "macro_precision": 0.8491034571723426,
+    "macro_recall": 0.6828634085213032,
+    "macro_f1": 0.7217813292374696,
+    "per_class": {
+      "consumer_refund": {
+        "precision": 0.9375,
+        "recall": 0.7142857142857143,
+        "f1": 0.8108108108108109,
+        "support": 21
+      },
+      "salary_unpaid": {
+        "precision": 0.8235294117647058,
+        "recall": 0.7,
+        "f1": 0.7567567567567568,
+        "support": 20
+      },
+      "tenant_deposit": {
+        "precision": 0.7894736842105263,
+        "recall": 0.7894736842105263,
+        "f1": 0.7894736842105263,
+        "support": 19
+      },
+      "cyber_fraud": {
+        "precision": 1.0,
+        "recall": 0.3684210526315789,
+        "f1": 0.5384615384615384,
+        "support": 19
+      },
+      "police_complaint": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1": 0.75,
+        "support": 20
+      },
+      "out_of_scope": {
+        "precision": 0.5441176470588235,
+        "recall": 0.925,
+        "f1": 0.6851851851851852,
+        "support": 40
+      }
+    },
+    "confusion_matrix": [
+      [
+        15,
+        0,
+        0,
+        0,
+        0,
+        6
+      ],
+      [
+        0,
+        14,
+        1,
+        0,
+        0,
+        5
+      ],
+      [
+        1,
+        1,
+        15,
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        1,
+        7,
+        0,
+        10
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        12,
+        8
+      ],
+      [
+        0,
+        1,
+        2,
+        0,
+        0,
+        37
+      ]
+    ],
+    "accuracy_by_language": {
+      "en": {
+        "acc": 0.6989247311827957,
+        "n": 93
+      },
+      "hinglish": {
+        "acc": 0.7419354838709677,
+        "n": 31
+      },
+      "hi": {
+        "acc": 0.8,
+        "n": 15
+      }
+    },
+    "thresholds": {
+      "accept": 0.9,
+      "margin": 0.3,
+      "oos": 0.6
+    },
+    "policy_on_test": {
+      "correct_accept": 59,
+      "wrong_accept": 3,
+      "clarify": 6,
+      "correct_oos": 37,
+      "wrong_oos": 31,
+      "oos_accepted_as_supported": 3,
+      "n_supported": 99,
+      "n_oos": 40,
+      "unsafe_rate": 0.04316546762589928,
+      "clarify_rate": 0.04316546762589928,
+      "resolved_correctly_rate": 0.6906474820143885
+    },
+    "ambiguous": {
+      "n": 30,
+      "top1_acceptable_rate_specific": 0.95,
+      "top2_acceptable_rate_specific": 1.0,
+      "clarify_or_oos_rate_on_vague": 0.8,
+      "unsafe_accepts": 0
+    },
+    "latency_ms_single_query_median": 0.03,
+    "latency_ms_single_query_max": 0.04,
+    "artifact_size_kb": 0.6
+  },
+  "tfidf_word_lr": {
+    "test_accuracy": 0.8129496402877698,
+    "macro_precision": 0.806878750703952,
+    "macro_recall": 0.8314954051796156,
+    "macro_f1": 0.8149634222860457,
+    "per_class": {
+      "consumer_refund": {
+        "precision": 0.9047619047619048,
+        "recall": 0.9047619047619048,
+        "f1": 0.9047619047619048,
+        "support": 21
+      },
+      "salary_unpaid": {
+        "precision": 0.8260869565217391,
+        "recall": 0.95,
+        "f1": 0.8837209302325582,
+        "support": 20
+      },
+      "tenant_deposit": {
+        "precision": 0.8181818181818182,
+        "recall": 0.9473684210526315,
+        "f1": 0.8780487804878049,
+        "support": 19
+      },
+      "cyber_fraud": {
+        "precision": 0.7368421052631579,
+        "recall": 0.7368421052631579,
+        "f1": 0.7368421052631579,
+        "support": 19
+      },
+      "police_complaint": {
+        "precision": 0.6521739130434783,
+        "recall": 0.75,
+        "f1": 0.6976744186046512,
+        "support": 20
+      },
+      "out_of_scope": {
+        "precision": 0.9032258064516129,
+        "recall": 0.7,
+        "f1": 0.7887323943661971,
+        "support": 40
+      }
+    },
+    "confusion_matrix": [
+      [
+        19,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        19,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        18,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        14,
+        2,
+        1
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        15,
+        2
+      ],
+      [
+        1,
+        3,
+        1,
+        1,
+        6,
+        28
+      ]
+    ],
+    "accuracy_by_language": {
+      "en": {
+        "acc": 0.8387096774193549,
+        "n": 93
+      },
+      "hinglish": {
+        "acc": 0.8064516129032258,
+        "n": 31
+      },
+      "hi": {
+        "acc": 0.6666666666666666,
+        "n": 15
+      }
+    },
+    "thresholds": {
+      "accept": 0.3,
+      "margin": 0.3,
+      "oos": 0.4
+    },
+    "policy_on_test": {
+      "correct_accept": 47,
+      "wrong_accept": 1,
+      "clarify": 65,
+      "correct_oos": 22,
+      "wrong_oos": 1,
+      "oos_accepted_as_supported": 3,
+      "n_supported": 99,
+      "n_oos": 40,
+      "unsafe_rate": 0.02877697841726619,
+      "clarify_rate": 0.4676258992805755,
+      "resolved_correctly_rate": 0.49640287769784175
+    },
+    "ambiguous": {
+      "n": 30,
+      "top1_acceptable_rate_specific": 1.0,
+      "top2_acceptable_rate_specific": 1.0,
+      "clarify_or_oos_rate_on_vague": 1.0,
+      "unsafe_accepts": 0
+    },
+    "latency_ms_single_query_median": 0.63,
+    "latency_ms_single_query_max": 0.87,
+    "artifact_size_kb": 214.6
+  },
+  "tfidf_wordchar_lr": {
+    "test_accuracy": 0.8848920863309353,
+    "macro_precision": 0.8848076072534278,
+    "macro_recall": 0.8861006683375104,
+    "macro_f1": 0.8817772225666963,
+    "per_class": {
+      "consumer_refund": {
+        "precision": 1.0,
+        "recall": 0.9047619047619048,
+        "f1": 0.95,
+        "support": 21
+      },
+      "salary_unpaid": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8888888888888888,
+        "support": 20
+      },
+      "tenant_deposit": {
+        "precision": 0.8571428571428571,
+        "recall": 0.9473684210526315,
+        "f1": 0.9,
+        "support": 19
+      },
+      "cyber_fraud": {
+        "precision": 0.7894736842105263,
+        "recall": 0.7894736842105263,
+        "f1": 0.7894736842105263,
+        "support": 19
+      },
+      "police_complaint": {
+        "precision": 0.9411764705882353,
+        "recall": 0.8,
+        "f1": 0.8648648648648649,
+        "support": 20
+      },
+      "out_of_scope": {
+        "precision": 0.9210526315789473,
+        "recall": 0.875,
+        "f1": 0.8974358974358975,
+        "support": 40
+      }
+    },
+    "confusion_matrix": [
+      [
+        19,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        18,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        15,
+        1,
+        2
+      ],
+      [
+        0,
+        0,
+        1,
+        2,
+        16,
+        1
+      ],
+      [
+        0,
+        3,
+        1,
+        1,
+        0,
+        35
+      ]
+    ],
+    "accuracy_by_language": {
+      "en": {
+        "acc": 0.8817204301075269,
+        "n": 93
+      },
+      "hinglish": {
+        "acc": 0.9032258064516129,
+        "n": 31
+      },
+      "hi": {
+        "acc": 0.8666666666666667,
+        "n": 15
+      }
+    },
+    "thresholds": {
+      "accept": 0.5,
+      "margin": 0.0,
+      "oos": 0.4
+    },
+    "policy_on_test": {
+      "correct_accept": 62,
+      "wrong_accept": 1,
+      "clarify": 43,
+      "correct_oos": 30,
+      "wrong_oos": 1,
+      "oos_accepted_as_supported": 2,
+      "n_supported": 99,
+      "n_oos": 40,
+      "unsafe_rate": 0.02158273381294964,
+      "clarify_rate": 0.30935251798561153,
+      "resolved_correctly_rate": 0.6618705035971223
+    },
+    "ambiguous": {
+      "n": 30,
+      "top1_acceptable_rate_specific": 1.0,
+      "top2_acceptable_rate_specific": 1.0,
+      "clarify_or_oos_rate_on_vague": 0.9,
+      "unsafe_accepts": 0
+    },
+    "latency_ms_single_query_median": 1.59,
+    "latency_ms_single_query_max": 2.62,
+    "artifact_size_kb": 831.7
+  },
+  "tfidf_wordchar_svm": {
+    "test_accuracy": 0.8776978417266187,
+    "macro_precision": 0.875,
+    "macro_recall": 0.8861424394319131,
+    "macro_f1": 0.877663854236383,
+    "per_class": {
+      "consumer_refund": {
+        "precision": 1.0,
+        "recall": 0.9523809523809523,
+        "f1": 0.975609756097561,
+        "support": 21
+      },
+      "salary_unpaid": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8888888888888888,
+        "support": 20
+      },
+      "tenant_deposit": {
+        "precision": 0.9,
+        "recall": 0.9473684210526315,
+        "f1": 0.9230769230769231,
+        "support": 19
+      },
+      "cyber_fraud": {
+        "precision": 0.8,
+        "recall": 0.8421052631578947,
+        "f1": 0.8205128205128205,
+        "support": 19
+      },
+      "police_complaint": {
+        "precision": 0.8333333333333334,
+        "recall": 0.75,
+        "f1": 0.7894736842105263,
+        "support": 20
+      },
+      "out_of_scope": {
+        "precision": 0.9166666666666666,
+        "recall": 0.825,
+        "f1": 0.868421052631579,
+        "support": 40
+      }
+    },
+    "confusion_matrix": [
+      [
+        20,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        20,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        18,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        16,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        15,
+        3
+      ],
+      [
+        0,
+        3,
+        1,
+        2,
+        1,
+        33
+      ]
+    ],
+    "accuracy_by_language": {
+      "en": {
+        "acc": 0.8817204301075269,
+        "n": 93
+      },
+      "hinglish": {
+        "acc": 0.9032258064516129,
+        "n": 31
+      },
+      "hi": {
+        "acc": 0.8,
+        "n": 15
+      }
+    },
+    "thresholds": {
+      "accept": 0.55,
+      "margin": 0.0,
+      "oos": 0.4
+    },
+    "policy_on_test": {
+      "correct_accept": 70,
+      "wrong_accept": 2,
+      "clarify": 31,
+      "correct_oos": 31,
+      "wrong_oos": 2,
+      "oos_accepted_as_supported": 3,
+      "n_supported": 99,
+      "n_oos": 40,
+      "unsafe_rate": 0.03597122302158273,
+      "clarify_rate": 0.22302158273381295,
+      "resolved_correctly_rate": 0.7266187050359713
+    },
+    "ambiguous": {
+      "n": 30,
+      "top1_acceptable_rate_specific": 1.0,
+      "top2_acceptable_rate_specific": 1.0,
+      "clarify_or_oos_rate_on_vague": 0.6,
+      "unsafe_accepts": 0
+    },
+    "latency_ms_single_query_median": 4.26,
+    "latency_ms_single_query_max": 9.71,
+    "artifact_size_kb": 2008.8
+  },
+  "emb_e5small_lr": {
+    "test_accuracy": 0.935251798561151,
+    "macro_precision": 0.9393341307814992,
+    "macro_recall": 0.9374582289055974,
+    "macro_f1": 0.93724815340669,
+    "per_class": {
+      "consumer_refund": {
+        "precision": 1.0,
+        "recall": 0.9523809523809523,
+        "f1": 0.975609756097561,
+        "support": 21
+      },
+      "salary_unpaid": {
+        "precision": 0.9,
+        "recall": 0.9,
+        "f1": 0.9,
+        "support": 20
+      },
+      "tenant_deposit": {
+        "precision": 0.8636363636363636,
+        "recall": 1.0,
+        "f1": 0.926829268292683,
+        "support": 19
+      },
+      "cyber_fraud": {
+        "precision": 1.0,
+        "recall": 0.9473684210526315,
+        "f1": 0.972972972972973,
+        "support": 19
+      },
+      "police_complaint": {
+        "precision": 0.9473684210526315,
+        "recall": 0.9,
+        "f1": 0.9230769230769231,
+        "support": 20
+      },
+      "out_of_scope": {
+        "precision": 0.925,
+        "recall": 0.925,
+        "f1": 0.925,
+        "support": 40
+      }
+    },
+    "confusion_matrix": [
+      [
+        20,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        18,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        19,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        18,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        18,
+        2
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        1,
+        37
+      ]
+    ],
+    "accuracy_by_language": {
+      "en": {
+        "acc": 0.946236559139785,
+        "n": 93
+      },
+      "hinglish": {
+        "acc": 0.8709677419354839,
+        "n": 31
+      },
+      "hi": {
+        "acc": 1.0,
+        "n": 15
+      }
+    },
+    "thresholds": {
+      "accept": 0.3,
+      "margin": 0.2,
+      "oos": 0.4
+    },
+    "policy_on_test": {
+      "correct_accept": 79,
+      "wrong_accept": 2,
+      "clarify": 18,
+      "correct_oos": 36,
+      "wrong_oos": 3,
+      "oos_accepted_as_supported": 1,
+      "n_supported": 99,
+      "n_oos": 40,
+      "unsafe_rate": 0.02158273381294964,
+      "clarify_rate": 0.12949640287769784,
+      "resolved_correctly_rate": 0.8273381294964028
+    },
+    "ambiguous": {
+      "n": 30,
+      "top1_acceptable_rate_specific": 0.95,
+      "top2_acceptable_rate_specific": 1.0,
+      "clarify_or_oos_rate_on_vague": 1.0,
+      "unsafe_accepts": 0
+    },
+    "latency_ms_single_query_median": 17.05,
+    "latency_ms_single_query_max": 25.85,
+    "artifact_size_kb": 10.8
+  },
+  "emb_mpnet_multi_lr": {
+    "test_accuracy": 0.8848920863309353,
+    "macro_precision": 0.8828774835639824,
+    "macro_recall": 0.8986424394319131,
+    "macro_f1": 0.888837493256098,
+    "per_class": {
+      "consumer_refund": {
+        "precision": 0.9523809523809523,
+        "recall": 0.9523809523809523,
+        "f1": 0.9523809523809523,
+        "support": 21
+      },
+      "salary_unpaid": {
+        "precision": 0.8260869565217391,
+        "recall": 0.95,
+        "f1": 0.8837209302325582,
+        "support": 20
+      },
+      "tenant_deposit": {
+        "precision": 0.8571428571428571,
+        "recall": 0.9473684210526315,
+        "f1": 0.9,
+        "support": 19
+      },
+      "cyber_fraud": {
+        "precision": 0.8,
+        "recall": 0.8421052631578947,
+        "f1": 0.8205128205128205,
+        "support": 19
+      },
+      "police_complaint": {
+        "precision": 0.9473684210526315,
+        "recall": 0.9,
+        "f1": 0.9230769230769231,
+        "support": 20
+      },
+      "out_of_scope": {
+        "precision": 0.9142857142857143,
+        "recall": 0.8,
+        "f1": 0.8533333333333334,
+        "support": 40
+      }
+    },
+    "confusion_matrix": [
+      [
+        20,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        19,
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        18,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        16,
+        0,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        18,
+        0
+      ],
+      [
+        0,
+        2,
+        1,
+        4,
+        1,
+        32
+      ]
+    ],
+    "accuracy_by_language": {
+      "en": {
+        "acc": 0.8924731182795699,
+        "n": 93
+      },
+      "hinglish": {
+        "acc": 0.8387096774193549,
+        "n": 31
+      },
+      "hi": {
+        "acc": 0.9333333333333333,
+        "n": 15
+      }
+    },
+    "thresholds": {
+      "accept": 0.6,
+      "margin": 0.0,
+      "oos": 0.4
+    },
+    "policy_on_test": {
+      "correct_accept": 74,
+      "wrong_accept": 2,
+      "clarify": 26,
+      "correct_oos": 31,
+      "wrong_oos": 2,
+      "oos_accepted_as_supported": 4,
+      "n_supported": 99,
+      "n_oos": 40,
+      "unsafe_rate": 0.04316546762589928,
+      "clarify_rate": 0.18705035971223022,
+      "resolved_correctly_rate": 0.7553956834532374
+    },
+    "ambiguous": {
+      "n": 30,
+      "top1_acceptable_rate_specific": 0.95,
+      "top2_acceptable_rate_specific": 1.0,
+      "clarify_or_oos_rate_on_vague": 0.7,
+      "unsafe_accepts": 0
+    },
+    "latency_ms_single_query_median": 17.19,
+    "latency_ms_single_query_max": 22.92,
+    "artifact_size_kb": 19.8
+  }
+}

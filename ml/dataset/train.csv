@@ -1,0 +1,322 @@
+text,label,lang
+"I bought a mixer grinder online and it stopped working in two days, the seller refuses to refund",consumer_refund,en
+"The phone I ordered arrived with a cracked screen and the company is not giving my money back",consumer_refund,en
+"Shop sold me a defective washing machine and now they deny replacement",consumer_refund,en
+"I returned a faulty laptop but the refund never came",consumer_refund,en
+"The seller on the marketplace app rejected my return request for a broken product",consumer_refund,en
+"My new refrigerator is not cooling and the dealer says no refund or exchange",consumer_refund,en
+"Bought shoes that tore on the first day, store is saying no returns",consumer_refund,en
+"Received a used product instead of a new one and they won't refund",consumer_refund,en
+"The warranty covers the defect but the service center keeps refusing to repair or replace",consumer_refund,en
+"I paid for an air conditioner, it was damaged on delivery and customer care is ignoring me",consumer_refund,en
+"The online store cancelled my refund saying the product was used, but it was defective from the box",consumer_refund,en
+"My television has a dead pixel line since day one and the retailer refuses to take it back",consumer_refund,en
+"Ordered a water purifier, got a leaking unit, no response on refund",consumer_refund,en
+"Company promised a replacement within a week for my defective headphones, it has been two months",consumer_refund,en
+"The e-commerce site marked my return as picked up but never refunded the amount",consumer_refund,en
+"Electronics shop sold me a phone with a faulty battery and now blames me",consumer_refund,en
+"How can I complain against a seller who sold me a defective product",consumer_refund,en
+"The product I bought does not match the description and the seller refuses a refund",consumer_refund,en
+"I want my money back for a broken microwave but the shop owner is refusing",consumer_refund,en
+"Brand service centre says the defect is not covered even though it is under warranty",consumer_refund,en
+"The furniture delivered was broken and the store is not replacing it",consumer_refund,en
+"They charged more than the MRP and also refused to return the item",consumer_refund,en
+"The bike I purchased has an engine problem from the start and the showroom refuses to help",consumer_refund,en
+"Refund request rejected for a damaged parcel, what are my consumer rights",consumer_refund,en
+"The seller keeps saying return window is closed but the product failed inside the warranty",consumer_refund,en
+"I received a fake branded watch from an online seller and they won't refund",consumer_refund,en
+"My gas stove was defective and caught fire, the company refuses compensation",consumer_refund,en
+"Bought a mattress online, it is sagging within a week and the brand refuses return",consumer_refund,en
+"Consumer complaint for defective goods, seller not responding",consumer_refund,en
+"The helmet I bought had a crack and the shop keeper denied exchange",consumer_refund,en
+"Laptop charger stopped working, warranty claim rejected without reason",consumer_refund,en
+"I got the wrong size and a defective zip, the website is not accepting return",consumer_refund,en
+"The medicine packet was expired when delivered and the pharmacy refused refund",consumer_refund,en
+"Product broke within warranty period and the company keeps delaying the refund",consumer_refund,en
+"Seller took back the defective item but has kept my money for 45 days",consumer_refund,en
+"My new mobile keeps restarting, retailer says it is not their problem",consumer_refund,en
+"I bought a cooler that makes loud noise and doesn't cool, dealer refusing refund",consumer_refund,en
+"The e-commerce company closed my complaint about a defective item without resolving it",consumer_refund,en
+"Can I go to consumer court because the seller will not refund a faulty product",consumer_refund,en
+"Received empty box instead of the earphones I ordered and no refund",consumer_refund,en
+"Online order aaya toh product toota hua tha aur seller refund nahi de raha",consumer_refund,hinglish
+"Dukandar ne kharab phone becha aur ab wapas lene se mana kar raha hai",consumer_refund,hinglish
+"Maine fridge kharida tha woh kaam nahi kar raha, company refund nahi de rahi",consumer_refund,hinglish
+"Return request reject kar diya jabki product defective hai",consumer_refund,hinglish
+"Warranty mein hai phir bhi service center repair nahi kar raha",consumer_refund,hinglish
+"Paisa wapas nahi mil raha defective saman ka",consumer_refund,hinglish
+"Kharab product aaya, customer care baar baar call kaat deta hai",consumer_refund,hinglish
+"Laptop ki screen pehle din se kharab hai, shop wale refund ko mana kar rahe",consumer_refund,hinglish
+"Seller bol raha hai return policy khatam ho gayi par product to shuru se kharab tha",consumer_refund,hinglish
+"Nakli saman bheja online aur ab paise wapas nahi kar rahe",consumer_refund,hinglish
+"Replacement ka vaada kiya tha par do mahine ho gaye kuch nahi hua",consumer_refund,hinglish
+"Consumer complaint kaise karein kharab product ke liye",consumer_refund,hinglish
+"मैंने ऑनलाइन फोन खरीदा जो खराब निकला और विक्रेता पैसे वापस नहीं कर रहा",consumer_refund,hi
+"दुकानदार ने खराब सामान बेचा और अब बदलने से मना कर रहा है",consumer_refund,hi
+"वारंटी में होने के बावजूद कंपनी मरम्मत नहीं कर रही",consumer_refund,hi
+"टूटा हुआ सामान डिलीवर हुआ और रिफंड नहीं मिल रहा",consumer_refund,hi
+"उपभोक्ता शिकायत कैसे करें खराब उत्पाद के लिए",consumer_refund,hi
+"My employer has not paid my salary for the last three months",salary_unpaid,en
+"Company is holding my final settlement after I resigned",salary_unpaid,en
+"I left the job but they have not given my last month's pay",salary_unpaid,en
+"The contractor did not pay wages to workers for the whole month",salary_unpaid,en
+"My boss keeps promising salary next week but never pays",salary_unpaid,en
+"Salary delayed again, this is the fourth month in a row",salary_unpaid,en
+"They cut my salary without any reason and did not pay overtime",salary_unpaid,en
+"Startup shut down and nobody paid our pending salaries",salary_unpaid,en
+"My full and final settlement is pending for 90 days",salary_unpaid,en
+"The company deducted money from my wages for a broken machine without telling me",salary_unpaid,en
+"I worked as a delivery helper and the owner refused to pay me",salary_unpaid,en
+"Unpaid wages for construction work, what can I do",salary_unpaid,en
+"Employer is not paying the minimum wage promised",salary_unpaid,en
+"HR says salary will be released only if I withdraw my resignation",salary_unpaid,en
+"My domestic help employer's agency did not pay me for two months",salary_unpaid,en
+"The factory manager stopped paying us after the lockdown",salary_unpaid,en
+"Internship stipend has not been paid for four months",salary_unpaid,en
+"They are withholding my salary because I did not serve the full notice period",salary_unpaid,en
+"Where can I complain if my company is not paying salary",salary_unpaid,en
+"Shop owner paid half of my monthly wages and refused the rest",salary_unpaid,en
+"Pending dues and bonus not paid after termination",salary_unpaid,en
+"The school management has not paid teachers' salary since March",salary_unpaid,en
+"I was fired and my last salary and leave encashment are not paid",salary_unpaid,en
+"My employer pays late every month and sometimes skips a month",salary_unpaid,en
+"Security guard agency is not paying our salary on time",salary_unpaid,en
+"Payroll keeps getting postponed and I have rent to pay",salary_unpaid,en
+"Company is not paying my overtime wages despite written records",salary_unpaid,en
+"How to recover unpaid salary from a private company",salary_unpaid,en
+"Hotel owner has kept three months of wages of kitchen staff",salary_unpaid,en
+"My employer disappeared without paying our wages",salary_unpaid,en
+"They issued the salary slip but the money never reached my account",salary_unpaid,en
+"The company says salary is on hold due to losses",salary_unpaid,en
+"My relieving letter and salary are both being withheld",salary_unpaid,en
+"The daily wage payment for last week was not given",salary_unpaid,en
+"Sir company ne teen mahine se salary nahi di",salary_unpaid,hinglish
+"Naukri chhodne ke baad final settlement nahi mila",salary_unpaid,hinglish
+"Malik ne mazdoori ke paise nahi diye",salary_unpaid,hinglish
+"Har mahine salary late aati hai aur kabhi kabhi aati hi nahi",salary_unpaid,hinglish
+"Company ne bina bataye salary kaat li",salary_unpaid,hinglish
+"Theke wale ne poore mahine ki dihadi nahi di",salary_unpaid,hinglish
+"Notice period poora nahi kiya to salary rok li",salary_unpaid,hinglish
+"Boss bolta hai agle hafte denge par paisa kabhi nahi aata",salary_unpaid,hinglish
+"Stipend nahi mila internship ka",salary_unpaid,hinglish
+"Kaam karwaya par tankhwah nahi di",salary_unpaid,hinglish
+"Salary pending hai kaha complaint karein",salary_unpaid,hinglish
+"Overtime ka paisa nahi diya gaya",salary_unpaid,hinglish
+"मेरी कंपनी ने तीन महीने से वेतन नहीं दिया",salary_unpaid,hi
+"नौकरी छोड़ने के बाद अंतिम भुगतान नहीं मिला",salary_unpaid,hi
+"मालिक ने मजदूरी का पैसा नहीं दिया",salary_unpaid,hi
+"हर महीने तनख्वाह देर से मिलती है",salary_unpaid,hi
+"वेतन न मिलने पर शिकायत कहाँ करें",salary_unpaid,hi
+"My landlord is not returning my security deposit after I vacated the flat",tenant_deposit,en
+"The house owner deducted painting charges from my deposit without proof",tenant_deposit,en
+"I moved out two months ago and still have not received my rent deposit",tenant_deposit,en
+"Landlord says he will keep the advance because I left before the lock-in period",tenant_deposit,en
+"PG owner refused to return my caution money",tenant_deposit,en
+"Owner is making false damage claims to avoid returning my deposit",tenant_deposit,en
+"My rental agreement says the deposit is refundable but the landlord refuses",tenant_deposit,en
+"The broker and landlord both say the other one has my security money",tenant_deposit,en
+"Landlord kept the entire deposit for minor wall scratches",tenant_deposit,en
+"Hostel is not refunding the security amount after checkout",tenant_deposit,en
+"I handed over the keys but the owner is not answering calls about the deposit",tenant_deposit,en
+"How do I get my security deposit back from my landlord",tenant_deposit,en
+"The owner wants to adjust the deposit against the next tenant's delay",tenant_deposit,en
+"Landlord is asking me to pay cleaning charges more than the deposit",tenant_deposit,en
+"No rent agreement was made and now the owner denies I paid any deposit",tenant_deposit,en
+"The landlord sold the flat and the new owner refuses to return my deposit",tenant_deposit,en
+"My advance of two months rent has not been returned",tenant_deposit,en
+"Owner deducted electricity bill arrears that I already paid from deposit",tenant_deposit,en
+"Landlord promised to return the deposit within a week of vacating, it has been three months",tenant_deposit,en
+"Security deposit dispute with landlord after vacating a rented room",tenant_deposit,en
+"I left the rented shop and the owner is holding the deposit",tenant_deposit,en
+"Landlord refusing refund of deposit claiming I damaged the geyser",tenant_deposit,en
+"The flat owner lives abroad and ignores my deposit refund emails",tenant_deposit,en
+"Deposit not returned by paying guest accommodation",tenant_deposit,en
+"I have the receipt for the deposit but the landlord says he never got it",tenant_deposit,en
+"After lease ended the landlord is keeping my security money",tenant_deposit,en
+"Can the landlord deduct one month rent from deposit for no notice",tenant_deposit,en
+"The owner threatened to keep my deposit if I complain",tenant_deposit,en
+"Rent deposit refund pending from the property manager",tenant_deposit,en
+"Landlord is adjusting random repair costs in my deposit",tenant_deposit,en
+"Makaan malik security deposit wapas nahi kar raha",tenant_deposit,hinglish
+"Flat khali kar diya par advance wapas nahi mila",tenant_deposit,hinglish
+"PG wale caution money nahi lauta rahe",tenant_deposit,hinglish
+"Landlord ne painting ke naam pe poora deposit kaat liya",tenant_deposit,hinglish
+"Kiraye ka deposit do mahine se atka hua hai",tenant_deposit,hinglish
+"Chabi de di phir bhi owner deposit ke liye phone nahi uthata",tenant_deposit,hinglish
+"Rent agreement mein refundable likha hai phir bhi mana kar raha",tenant_deposit,hinglish
+"Owner bol raha hai lock in se pehle chhoda isliye deposit nahi milega",tenant_deposit,hinglish
+"Kamra khali karne ke baad jama rashi wapas nahi mili",tenant_deposit,hinglish
+"Makan malik jhoothe damage bata ke paisa rakh raha hai",tenant_deposit,hinglish
+"Hostel ne security amount wapas nahi kiya",tenant_deposit,hinglish
+"Deposit wapas lene ka tareeka kya hai",tenant_deposit,hinglish
+"मकान मालिक सिक्योरिटी डिपॉजिट वापस नहीं कर रहा",tenant_deposit,hi
+"फ्लैट खाली करने के बाद जमा राशि नहीं लौटाई",tenant_deposit,hi
+"किराए का एडवांस वापस नहीं मिला",tenant_deposit,hi
+"मालिक ने पेंटिंग के नाम पर पूरा डिपॉजिट काट लिया",tenant_deposit,hi
+"पीजी वाले सिक्योरिटी मनी नहीं लौटा रहे",tenant_deposit,hi
+"Someone called pretending to be from my bank and took money from my account",cyber_fraud,en
+"I shared an OTP and lost fifty thousand rupees",cyber_fraud,en
+"Money was debited through UPI without my knowledge",cyber_fraud,en
+"I paid for a product on Instagram and the seller blocked me",cyber_fraud,en
+"Got a link on WhatsApp, clicked it and my account was emptied",cyber_fraud,en
+"Fake job offer asked for registration fee and then disappeared",cyber_fraud,en
+"Someone hacked my social media account and is asking my friends for money",cyber_fraud,en
+"My credit card was used for transactions I never made",cyber_fraud,en
+"I invested in an online trading app that turned out to be a scam",cyber_fraud,en
+"A person on a dating app took money from me and vanished",cyber_fraud,en
+"Received a collect request on UPI, approved by mistake and lost money",cyber_fraud,en
+"KYC update call scam, they took my card details",cyber_fraud,en
+"Screen sharing app was installed by a fake customer care and money was stolen",cyber_fraud,en
+"Online loan app is harassing me and morphing my photos",cyber_fraud,en
+"How to report online financial fraud",cyber_fraud,en
+"Someone made a fake profile with my photos and is cheating people",cyber_fraud,en
+"I was told I won a lottery and paid tax to claim it, now they are unreachable",cyber_fraud,en
+"Part time task job on Telegram took my deposit",cyber_fraud,en
+"Fraudster posed as army officer on OLX and took advance payment",cyber_fraud,en
+"My email was hacked and invoices were changed to a fraud account",cyber_fraud,en
+"Unknown transactions in my net banking after a phishing SMS",cyber_fraud,en
+"A caller said my parcel had drugs and made me transfer money for a fake digital arrest",cyber_fraud,en
+"Someone took a loan in my name using my PAN card online",cyber_fraud,en
+"I got a fake electricity bill disconnection message and paid through the link",cyber_fraud,en
+"The seller on Facebook marketplace took payment and never shipped",cyber_fraud,en
+"Sextortion call recorded me and is demanding money",cyber_fraud,en
+"My SIM was swapped and bank money withdrawn",cyber_fraud,en
+"Crypto investment website is not letting me withdraw and asks for more fees",cyber_fraud,en
+"A fake website for train tickets took my payment",cyber_fraud,en
+"Where to file cyber crime complaint for bank fraud",cyber_fraud,en
+"Fake customer care number on Google took my money",cyber_fraud,en
+"Online fraud ho gaya, OTP share kar diya aur paise kat gaye",cyber_fraud,hinglish
+"UPI se bina bataye paise nikal gaye",cyber_fraud,hinglish
+"WhatsApp pe link aaya, click kiya aur account khali ho gaya",cyber_fraud,hinglish
+"Job ke naam pe registration fees le ke gayab ho gaye",cyber_fraud,hinglish
+"Bank wala bankar call aaya aur card details le li",cyber_fraud,hinglish
+"Instagram account hack ho gaya aur dosto se paise maang raha hai",cyber_fraud,hinglish
+"Loan app wale photo edit karke dhamki de rahe hai",cyber_fraud,hinglish
+"Telegram task scam mein paise doob gaye",cyber_fraud,hinglish
+"Cyber crime complaint kaise kare",cyber_fraud,hinglish
+"Credit card se unknown transaction hua",cyber_fraud,hinglish
+"Nakli customer care ne screen share karwa ke paise nikale",cyber_fraud,hinglish
+"Lottery ke naam pe thagi ho gayi online",cyber_fraud,hinglish
+"किसी ने बैंक अधिकारी बनकर ओटीपी लिया और पैसे निकाल लिए",cyber_fraud,hi
+"यूपीआई से बिना जानकारी के पैसे कट गए",cyber_fraud,hi
+"ऑनलाइन ठगी हो गई शिकायत कहाँ करें",cyber_fraud,hi
+"मेरा सोशल मीडिया अकाउंट हैक हो गया",cyber_fraud,hi
+"नकली लिंक पर क्लिक करने से खाते से पैसे निकल गए",cyber_fraud,hi
+"Police are refusing to register my FIR",police_complaint,en
+"How do I file a police complaint for theft of my bike",police_complaint,en
+"My phone was stolen in the market, how do I report it",police_complaint,en
+"The station house officer sent me away without writing my complaint",police_complaint,en
+"Someone broke into my house and stole jewellery",police_complaint,en
+"My neighbour physically assaulted me, I want to file a complaint",police_complaint,en
+"How to get a copy of the FIR",police_complaint,en
+"Police said the incident is not in their jurisdiction and refused to take the complaint",police_complaint,en
+"I lost my documents and need a police report",police_complaint,en
+"Someone is threatening to kill me, what should I do",police_complaint,en
+"A group of people is harassing me on the street every day",police_complaint,en
+"My chain was snatched while walking home",police_complaint,en
+"Police are not taking action on my written complaint",police_complaint,en
+"Can I file an FIR online",police_complaint,en
+"My car was stolen from the parking lot last night",police_complaint,en
+"What is a zero FIR and can I file one",police_complaint,en
+"I want to complain against a person who cheated me in a land deal but police is not listening",police_complaint,en
+"My relative is missing since yesterday",police_complaint,en
+"The police officer asked for money to register my complaint",police_complaint,en
+"What happens after I give a written complaint at the police station",police_complaint,en
+"I was attacked by a stray dog owner who hit me",police_complaint,en
+"Somebody damaged my shop and threatened me",police_complaint,en
+"My wallet with cards and ID was pickpocketed on the bus",police_complaint,en
+"How do I complain to the superintendent of police when the station won't act",police_complaint,en
+"Eve teasing near college and police is ignoring",police_complaint,en
+"I was beaten by some people after a road argument",police_complaint,en
+"Burglary at my house while I was out of town",police_complaint,en
+"Someone stole my cycle from outside my building",police_complaint,en
+"Police station wale FIR nahi likh rahe",police_complaint,hinglish
+"Mera phone chori ho gaya report kaise likhwaye",police_complaint,hinglish
+"Ghar mein chori ho gayi police complaint karni hai",police_complaint,hinglish
+"Padosi ne maar peet ki shikayat karni hai",police_complaint,hinglish
+"Thane mein complaint lene se mana kar diya",police_complaint,hinglish
+"Chain snatching hui hai kya karu",police_complaint,hinglish
+"Koi jaan se maarne ki dhamki de raha hai",police_complaint,hinglish
+"Bike chori ho gayi FIR kaise kare",police_complaint,hinglish
+"Police wale paise maang rahe hai complaint likhne ke",police_complaint,hinglish
+"Zero FIR kya hota hai",police_complaint,hinglish
+"Mera bhai kal se laapata hai",police_complaint,hinglish
+"Written complaint di thi par police ne kuch nahi kiya",police_complaint,hinglish
+"पुलिस मेरी एफआईआर दर्ज नहीं कर रही",police_complaint,hi
+"मेरा मोबाइल चोरी हो गया रिपोर्ट कैसे करें",police_complaint,hi
+"घर में चोरी हो गई पुलिस शिकायत करनी है",police_complaint,hi
+"कोई जान से मारने की धमकी दे रहा है",police_complaint,hi
+"थाने में शिकायत लेने से मना कर दिया",police_complaint,hi
+"How do I file for divorce",out_of_scope,en
+"My brother is not giving me my share in ancestral property",out_of_scope,en
+"I got a traffic challan, how can I contest it",out_of_scope,en
+"How to apply for a passport",out_of_scope,en
+"What is the procedure to change my name legally",out_of_scope,en
+"My wife wants child custody, what are my rights",out_of_scope,en
+"How to register a company in India",out_of_scope,en
+"Income tax notice received, what should I do",out_of_scope,en
+"How do I write a will",out_of_scope,en
+"Neighbour built a wall on my land",out_of_scope,en
+"What is the punishment for murder",out_of_scope,en
+"How to get a driving licence",out_of_scope,en
+"College is not giving my degree certificate",out_of_scope,en
+"Can I get bail for a friend who was arrested",out_of_scope,en
+"How to apply for a trademark",out_of_scope,en
+"My insurance claim for hospital bills was rejected",out_of_scope,en
+"How to transfer property after father's death",out_of_scope,en
+"What are the rules for adopting a child",out_of_scope,en
+"Is dowry illegal",out_of_scope,en
+"How do I get a caste certificate",out_of_scope,en
+"Explain Article 21 of the constitution",out_of_scope,en
+"Can my employer fire me for being pregnant",out_of_scope,en
+"How to file an RTI application",out_of_scope,en
+"The builder has delayed possession of my flat by three years",out_of_scope,en
+"I want to evict my tenant who stopped paying rent",out_of_scope,en
+"My GST registration was cancelled",out_of_scope,en
+"How to get maintenance from husband",out_of_scope,en
+"Cheque bounced, what legal action can I take",out_of_scope,en
+"My land records have wrong name in the revenue office",out_of_scope,en
+"How do I become a lawyer in India",out_of_scope,en
+"What is the best recipe for paneer butter masala",out_of_scope,en
+"What will the weather be tomorrow in Delhi",out_of_scope,en
+"Tell me a joke",out_of_scope,en
+"Who won the cricket match yesterday",out_of_scope,en
+"How do I learn Python programming",out_of_scope,en
+"Recommend a good laptop under 50000",out_of_scope,en
+"What is the capital of Australia",out_of_scope,en
+"Hello",out_of_scope,en
+"asdfgh qwerty",out_of_scope,en
+"Help me write my college essay",out_of_scope,en
+"Which mobile plan is cheapest",out_of_scope,en
+"How to lose weight fast",out_of_scope,en
+"Book me a train ticket to Mumbai",out_of_scope,en
+"What is the meaning of life",out_of_scope,en
+"Translate this sentence into French",out_of_scope,en
+"How to make money online quickly",out_of_scope,en
+"Suggest movies to watch this weekend",out_of_scope,en
+"What are the symptoms of dengue",out_of_scope,en
+"I need a lawyer for my court hearing tomorrow",out_of_scope,en
+"How to appeal a High Court judgment",out_of_scope,en
+"My pension has stopped coming",out_of_scope,en
+"Can I record my boss without consent",out_of_scope,en
+"Domestic violence by my husband, I need protection",out_of_scope,en
+"Medical negligence by a hospital during surgery",out_of_scope,en
+"My vehicle insurance is not paying for accident damage",out_of_scope,en
+"Talaq kaise hota hai",out_of_scope,hinglish
+"Zameen ka batwara karna hai bhai ke saath",out_of_scope,hinglish
+"Challan kat gaya kya karu",out_of_scope,hinglish
+"Passport ke liye apply kaise kare",out_of_scope,hinglish
+"Bhai kya haal hai",out_of_scope,hinglish
+"Aaj ka mausam kaisa hai",out_of_scope,hinglish
+"Cheque bounce ho gaya kya case kar sakte hai",out_of_scope,hinglish
+"Kirayedar kiraya nahi de raha use kaise nikale",out_of_scope,hinglish
+"Builder ne flat ka possession nahi diya",out_of_scope,hinglish
+"Pension band ho gayi",out_of_scope,hinglish
+"Will kaise banaye",out_of_scope,hinglish
+"Gharelu hinsa ho rahi hai",out_of_scope,hinglish
+"तलाक कैसे लें",out_of_scope,hi
+"पैतृक संपत्ति में हिस्सा नहीं मिल रहा",out_of_scope,hi
+"पासपोर्ट के लिए आवेदन कैसे करें",out_of_scope,hi
+"आज मौसम कैसा रहेगा",out_of_scope,hi
+"चेक बाउंस होने पर क्या करें",out_of_scope,hi
+"सूचना का अधिकार आवेदन कैसे लिखें",out_of_scope,hi
