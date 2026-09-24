@@ -223,6 +223,8 @@ Implementation must not start until these are approved or changed:
 | D9 | Deployment target | University server or cloud VM; RAM available? | **Yes** |
 | D10 | Team roles | Keep report §24 allocation (flagged as unconfirmed by the source audit) | No |
 
+> **Addendum — 24 September 2026 (W01-02).** The approval gate above was passed; outcomes are recorded in [DECISIONS.md](DECISIONS.md). **D1 was amended:** the frontend is React + **JavaScript/JSX** (no TypeScript), with Tailwind, Framer Motion (GSAP only for approved complex sequences) and React Flow as an accessible secondary map (DEC-040…DEC-043). The stack row in §7 and D1 above are the sprint-time record and are intentionally left unchanged. D5, D6 and D9 were answered as recorded in DEC-035/036, DEC-030 and DEC-050 (server details: DECISIONS O-1).
+
 ## 10. What must be completed in the first two weeks
 
 | # | Task | Owner | Done when |

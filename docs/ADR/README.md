@@ -4,12 +4,12 @@ Each ADR records one significant decision: its context, the options considered, 
 
 Status values: `Proposed` → `Accepted` / `Rejected` → (later) `Superseded by ADR-XXXX`.
 
-All ADRs below are **Proposed** and require team approval at the end of the feasibility sprint (see [FEASIBILITY_REPORT.md](../FEASIBILITY_REPORT.md) §9).
+All ADRs below were **Accepted on 24 September 2026** (team and mentor approval, recorded in [DECISIONS.md](../DECISIONS.md)). ADR-0002, ADR-0009 and ADR-0012 carry a dated *Revision* section that records the approved implementation baseline; their original reasoning is kept.
 
 | ADR | Decision | Evidence |
 |---|---|---|
 | [0001](ADR-0001-modular-monolith-python-backend.md) | Modular monolith, Python 3.12 + FastAPI backend | Machine audit; ML stack is Python |
-| [0002](ADR-0002-frontend-react-vite.md) | React + TypeScript SPA (Vite), React Flow for the journey graph | Requirements; no SEO need |
+| [0002](ADR-0002-frontend-react-vite.md) | React + JavaScript/JSX SPA (Vite) with Tailwind; Framer Motion (GSAP only for approved complex sequences); React Flow as an accessible secondary map *(revised 24 Sep 2026)* | Requirements; no SEO need; [INTERACTIVE_UX_FEASIBILITY_REPORT.md](../INTERACTIVE_UX_FEASIBILITY_REPORT.md) |
 | [0003](ADR-0003-postgresql-single-datastore.md) | PostgreSQL + pgvector as the only datastore | [DATABASE_DECISION.md](../DATABASE_DECISION.md) |
 | [0004](ADR-0004-knowledge-graph-in-postgres.md) | Knowledge graph as typed node/edge tables, not a graph database | Graph size estimate; traversal needs |
 | [0005](ADR-0005-knowledge-versioning-and-releases.md) | Versioned objects + immutable knowledge releases | Report §17.2 |

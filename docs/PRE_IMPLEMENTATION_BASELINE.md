@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Proposed — awaiting team approval** (items marked *mentor* also need the mentor's written answer) |
+| Status | **Approved — 24 September 2026** (team/mentor approval recorded in [DECISIONS.md](DECISIONS.md)) |
 | Date | 2026-09-24 |
 | Inputs | Approved report (`KanoonSetu_Capstone_Report.md/.pdf`, 18 Sep 2026); [FEASIBILITY_REPORT.md](FEASIBILITY_REPORT.md); Interactive Legal Learning Scope Audit (delivered in the sprint conversation, 24 Sep 2026 — not stored as a file); [TECHNICAL_SPECIFICATION.md](TECHNICAL_SPECIFICATION.md); [ADR/](ADR/README.md); [KNOWLEDGE_MODEL.md](KNOWLEDGE_MODEL.md); [API_SPECIFICATION.md](API_SPECIFICATION.md); [BACKLOG.md](BACKLOG.md); [TESTING_STRATEGY.md](TESTING_STRATEGY.md); [TEAM_WORKSTREAMS.md](TEAM_WORKSTREAMS.md) |
 | New inputs in this pass | (1) Team decision: **no TypeScript**; frontend is React + JavaScript/JSX + Vite + Tailwind + Framer Motion, GSAP and React Flow where justified. (2) Team direction: make the existing visual journey genuinely interactive, without rewriting project history. |
@@ -613,6 +613,8 @@ These are administrative, not intelligence, and none carries citizen data to an 
 ---
 
 ## 13. Open decisions register
+
+> **Update — 24 September 2026.** All items below are now decided and recorded in [DECISIONS.md](DECISIONS.md): T1 → DEC-040; T2 → DEC-019; T3 → DEC-022; T4 → DEC-046; T5 → DEC-047; T6 → DEC-049 (W1 evidence: neither headless library passes the strict CSP); T7 → DEC-018; T8 → DEC-052; T9 → DEC-053; D5/D6/D9 → DEC-035/036, DEC-030, DEC-050; M4 → DEC-045. The table is kept as the historical record.
 
 | # | Decision | Owner | Recommendation |
 |---|---|---|---|

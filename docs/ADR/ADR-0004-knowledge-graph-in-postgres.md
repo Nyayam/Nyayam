@@ -1,6 +1,6 @@
 # ADR-0004: Knowledge graph as typed node and edge tables in PostgreSQL
 
-- **Status:** Proposed
+- **Status:** Accepted — 24 September 2026 (team/mentor approval recorded in [DECISIONS.md](../DECISIONS.md))
 - **Date:** 2026-09-24
 
 ## Context

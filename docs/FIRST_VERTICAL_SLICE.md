@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Proposed — awaiting team approval** |
+| Status | **Approved — 24 September 2026** (team/mentor approval recorded in [DECISIONS.md](DECISIONS.md)) |
 | Selected life event | **Consumer — Defective product / refund refused** (`consumer_refund`, `LE-CONS-0001`) |
 | Target | Complete end to end (per the Definition of Done in [TESTING_STRATEGY.md](TESTING_STRATEGY.md) §15) by the end of Week 8 |
 
@@ -57,7 +57,7 @@ What the slice must prove is not consumer law — it is that **the pipeline work
      ▼
  [7] journey generation ── ordered steps, decision points, rights, duties, documents,
      │                      authorities, timelines, citations  (pure function, no ML)
-     ├──► [8] visual journey ── list/timeline view (default) + React Flow graph view
+     ├──► [8] visual journey ── interactive list/timeline (primary) + React Flow map (secondary, lazy)
      └──► [9] checklist ── derived from REQUIRES / HAS_TIMELINE / first actions
                      │
       citizen taps "Explain this step"
@@ -89,7 +89,7 @@ What the slice must prove is not consumer law — it is that **the pipeline work
 | 5 | Clarifying questions | life event → answers | From `LifeEvent.clarifying_questions` | — |
 | 6 | Graph resolution | (release, answers) → applicable subgraph | Condition evaluator (JSON expressions, 3-valued logic) | — |
 | 7 | Journey generation | subgraph → Journey JSON | Topological order over `NEXT_STEP` with `order` tie-breaks | — |
-| 8 | Visual journey | Journey → UI | React list/timeline + React Flow | — |
+| 8 | Visual journey | Journey → UI | Interactive React list/timeline (primary, phone default); React Flow map as secondary, accessible view (DEC-043) | — |
 | 9 | Checklist | Journey → items | Deterministic derivation | — |
 | 10 | Source retrieval | step → ranked passages | [RAG_SPECIFICATION.md](RAG_SPECIFICATION.md) §4 | See [RETRIEVAL_EVALUATION.md](RETRIEVAL_EVALUATION.md) |
 | 11 | Sufficiency | ranked passages → go / fallback | Threshold on dense score + graph link | See RETRIEVAL_EVALUATION §7 |
@@ -104,7 +104,7 @@ Clarifying questions (≤ 5):
 | key | Question | Options | Changes |
 |---|---|---|---|
 | `purchase_channel` | Where did you buy it? | online / offline / unknown | Adds platform-grievance step for online **[VERIFY: e-commerce rules requirements]** |
-| `contacted_seller` | Have you complained to the seller in writing? | yes / no / unknown | Whether step 2 is "do this now" or "done" |
+| `contacted_seller` | Have you complained to the seller in writing? | yes / no / unknown | Step 2 is shown as a current step (`applies`) or as **already done** (`applicability: already_done`, DEC-019) |
 | `value_band` | Roughly how much did you pay? | bands aligned to Commission limits **[VERIFY current limits under the rules]** | Which Commission (District/State/National) |
 | `within_two_years` | Did the problem start within the last two years? | yes / no / unknown | Adds the "delay — show sufficient cause" note (s. 69(2), read in the Gazette text) |
 | `has_invoice` | Do you have the bill/invoice? | yes / no | Adds "other proof of purchase" document guidance |
@@ -114,7 +114,7 @@ Steps (Procedure objects):
 | Order | Step (draft title) | Kind | Applies if | Cites (draft) |
 |---|---|---|---|---|
 | 1 | Keep your evidence together (bill, photos, order and chat records, warranty card) | prepare | always | **[VERIFY: source for evidence guidance — NCH portal?]** |
-| 2 | Write to the seller/manufacturer asking for repair, replacement or refund; keep a copy | contact | `contacted_seller != yes` | **[VERIFY]** |
+| 2 | Write to the seller/manufacturer asking for repair, replacement or refund; keep a copy | contact | always shown; `already_done` when `contacted_seller = yes` (DEC-019) | **[VERIFY]** |
 | 3 | For online purchases: raise a complaint with the platform's grievance officer | contact | `purchase_channel = online` | **[VERIFY: Consumer Protection (E-Commerce) Rules, 2020]** |
 | 4 | Decision: if not resolved | decide | always | — |
 | 5a | Optional: seek settlement support through the National Consumer Helpline | escalate | branch | **[VERIFY: NCH portal as source]** |

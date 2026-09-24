@@ -4,7 +4,7 @@
 |---|---|
 | Version | 0.1 (feasibility sprint output) |
 | Date | 24 September 2026 |
-| Status | **Proposed — awaiting team approval** (approval gate: [FEASIBILITY_REPORT.md](FEASIBILITY_REPORT.md) §9) |
+| Status | **Approved — 24 September 2026** (team/mentor approval recorded in [DECISIONS.md](DECISIONS.md)) |
 | Product specification | `KanoonSetu_Capstone_Report.md` / `.pdf` (approved report, project root) |
 | Evidence | `ml/` prototypes and `ml/results/`; [RETRIEVAL_EVALUATION.md](RETRIEVAL_EVALUATION.md); [FEASIBILITY_REPORT.md](FEASIBILITY_REPORT.md) |
 
@@ -120,7 +120,7 @@ The layered architecture of report §14 is kept. It is implemented as a **modula
 | Layer | Choice | Main alternative(s) considered | Why this one | ADR |
 |---|---|---|---|---|
 | Backend | Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2.0, Alembic, uv | Node/Express + Python ML service; Django | ML is Python regardless; one runtime; OpenAPI from types | 0001 |
-| Frontend | React 18+ with TypeScript, Vite, React Router, React Flow; accessible headless components | Next.js; htmx | No SEO need; static SPA; team's likely React familiarity | 0002 |
+| Frontend | React 19 with **JavaScript/JSX** (no TypeScript), Vite, Tailwind CSS, React Router; Framer Motion (GSAP only for approved complex sequences); React Flow as a secondary accessible map; native accessible HTML primitives (DEC-049) | Next.js; htmx | No SEO need; static SPA; team's likely React familiarity | 0002 |
 | Database | PostgreSQL 17 + pgvector (Docker) | MongoDB; polyglot (Neo4j/OpenSearch/Qdrant/MinIO); SQLite | Transactions and constraints for publish rules; vector + FTS filtered by release in one query | 0003 |
 | Knowledge graph | Node/edge tables + in-memory traversal per release | Neo4j; Apache AGE | < 500 nodes; determinism and testability | 0004 |
 | Keyword search | PostgreSQL FTS (`tsvector`), only for exact legal references and admin search | OpenSearch; Elasticsearch; equal-weight hybrid fusion | Equal-weight fusion with BM25 lowered Hit@5 in the experiment; no extra service needed | 0007 |
@@ -195,11 +195,11 @@ Single PostgreSQL database with schemas `knowledge`, `retrieval`, `app`, `audit`
 | TF-IDF + LR (team-trained) | Classifier fallback | < 1 MB | own | scikit-learn | API process |
 | `Qwen3-1.7B-Q4_K_M.gguf` (candidate; Qwen3-4B-Instruct Q4 as alternative) | Optional explanation paraphrase (P1, off by default) | 1.1 GB file, ≈ 2.7 GB RSS | Apache-2.0 base model; community GGUF — verify | llama.cpp `llama-server` | Separate container |
 
-Rules: weights downloaded once at build time, pinned by revision and checksum, recorded in `ml/MODEL_REGISTRY.md`; no runtime downloads; no pickle files from the internet.
+Rules: Weights are downloaded once at **build time** (development-time exception X3) and pinned by revision and SHA-256 in `ml/MODEL_REGISTRY.md` / `ml/model_manifest.json`. **At runtime every model loads from an explicit, verified local path**: SHA-256 is checked at start-up and the service fails fast on a missing or mismatched file. The offline environment is set (`HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`, `HF_HUB_DISABLE_TELEMETRY=1`). Models are **never** loaded by Hugging Face Hub ID, and `Llama.from_pretrained` is never used: loading by name made 180 Hub requests in the offline test and `from_pretrained` cannot run offline ([PRE_IMPLEMENTATION_BASELINE.md](PRE_IMPLEMENTATION_BASELINE.md) §12A). No pickle files from the internet.
 
 ## 11. API strategy
 
-REST/JSON, contract-first, path-versioned `/api/v1`, RFC 9457 errors, generated OpenAPI and TypeScript client, every citizen response carrying reproducibility metadata. Full contracts: [API_SPECIFICATION.md](API_SPECIFICATION.md).
+REST/JSON, contract-first, path-versioned `/api/v1`, RFC 9457 errors, generated OpenAPI document (the frontend validates responses with Zod schemas checked against backend fixtures, T-API-05), every citizen response carrying reproducibility metadata. Full contracts: [API_SPECIFICATION.md](API_SPECIFICATION.md).
 
 ## 12. Security strategy
 
@@ -211,7 +211,7 @@ Deterministic parts tested exactly (golden journeys, exhaustive answer enumerati
 
 ## 14. Deployment strategy
 
-Docker Compose on one VM (ADR-0012): reverse proxy, API, PostgreSQL+pgvector, optional explainer. Staging deployed at the end of every two-week iteration. Minimum VM 4 vCPU / 8 GB RAM; 16 GB if the LLM explainer is enabled. No GPU assumed. Backups nightly; restore rehearsed before the final demo.
+Docker Compose on one VM (ADR-0012): reverse proxy, API, PostgreSQL+pgvector, optional explainer. Runtime containers have **no outbound internet**: internal networks only; the proxy alone publishes ports. An `offline` Compose profile runs the full stack with every network internal (tests T-OFF-01…06). Intentional exceptions X1 (TLS certificates), X2 (off-VM backups) and X3 (build-time downloads) are listed in SECURITY_SPECIFICATION §12.1. Staging deployed at the end of every two-week iteration. Minimum VM 4 vCPU / 8 GB RAM; 16 GB if the LLM explainer is enabled. No GPU assumed. Backups nightly; restore rehearsed before the final demo.
 
 ## 15. Development workflow
 

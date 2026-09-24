@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Proposed — awaiting team approval** |
+| Status | **Approved — 24 September 2026** (team/mentor approval recorded in [DECISIONS.md](DECISIONS.md)) |
 | Decision | **PostgreSQL 17 + pgvector, single datastore, run in Docker** ([ADR-0003](ADR/ADR-0003-postgresql-single-datastore.md), [ADR-0004](ADR/ADR-0004-knowledge-graph-in-postgres.md)) |
 | Schema | [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md) |
 

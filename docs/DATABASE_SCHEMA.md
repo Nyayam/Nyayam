@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Proposed — awaiting team approval** |
+| Status | **Approved — 24 September 2026** (team/mentor approval recorded in [DECISIONS.md](DECISIONS.md)) |
 | Engine | PostgreSQL 17 + pgvector ([DATABASE_DECISION.md](DATABASE_DECISION.md)) |
 | Source of truth for semantics | [KNOWLEDGE_MODEL.md](KNOWLEDGE_MODEL.md) |
 

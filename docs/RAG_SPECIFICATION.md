@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Proposed — awaiting team approval** |
+| Status | **Approved — 24 September 2026** (team/mentor approval recorded in [DECISIONS.md](DECISIONS.md)) |
 | Implements | Report §16.4–16.8, FR11–FR13, NFR Reliability/Transparency |
 | Evidence | [RETRIEVAL_EVALUATION.md](RETRIEVAL_EVALUATION.md), [FEASIBILITY_REPORT.md](FEASIBILITY_REPORT.md) §3.3, `ml/explanation/` |
 | Decisions | [ADR-0007](ADR/ADR-0007-local-retrieval.md), [ADR-0008](ADR/ADR-0008-explanation-strategy.md), [ADR-0009](ADR/ADR-0009-model-serving-and-isolation.md) |

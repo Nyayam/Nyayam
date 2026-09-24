@@ -1,6 +1,6 @@
 # ADR-0003: PostgreSQL (with pgvector) as the single datastore
 
-- **Status:** Proposed
+- **Status:** Accepted — 24 September 2026 (team/mentor approval recorded in [DECISIONS.md](../DECISIONS.md))
 - **Date:** 2026-09-24
 - **Full comparison:** [DATABASE_DECISION.md](../DATABASE_DECISION.md)
 

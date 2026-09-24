@@ -1,6 +1,6 @@
 # ADR-0006: Situation classifier — local multilingual embedding + logistic regression, TF-IDF fallback, explicit confirmation
 
-- **Status:** Proposed
+- **Status:** Accepted — 24 September 2026 (team/mentor approval recorded in [DECISIONS.md](../DECISIONS.md))
 - **Date:** 2026-09-24
 - **Evidence:** `ml/results/classifier_eval.json`, `classifier_ci.json`, `classifier_errors.md`, `confusion_*.png`
 

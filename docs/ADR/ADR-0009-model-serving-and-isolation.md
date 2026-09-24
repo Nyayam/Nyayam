@@ -1,6 +1,6 @@
 # ADR-0009: In-process classifier and retrieval; generative model in a separate, network-isolated container
 
-- **Status:** Proposed
+- **Status:** Accepted — 24 September 2026 (team/mentor approval recorded in [DECISIONS.md](../DECISIONS.md))
 - **Date:** 2026-09-24
 
 ## Context
@@ -41,3 +41,12 @@ Isolation gives graceful degradation for free (stop the container → fallback p
 
 - API image includes PyTorch CPU wheels (~1 GB image). Mitigation considered for later: export e5-small to ONNX Runtime to drop PyTorch from the API image (P2).
 - The explainer image bakes in (or mounts read-only) a checksum-verified GGUF file listed in `ml/MODEL_REGISTRY.md`.
+
+## Revision — 24 September 2026 (approved implementation baseline)
+
+The decision stands. Two rules are made explicit after the local-only runtime test ([PRE_IMPLEMENTATION_BASELINE.md](../PRE_IMPLEMENTATION_BASELINE.md) §12A):
+
+1. **In-process encoders (classifier and embeddings) also load from explicit local paths**, verified by SHA-256 at start-up, with `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1` and `HF_HUB_DISABLE_TELEMETRY=1`. They are never loaded by Hugging Face Hub ID: in the test that caused 180 Hub requests and multi-minute stalls when offline.
+2. **The explainer starts with `llama-server -m <local GGUF>`**, never `Llama.from_pretrained`, which fails offline even with the offline flag.
+
+Egress is blocked for **every** runtime container, not only the explainer (DEC-051). See [DECISIONS.md](../DECISIONS.md) DEC-031, DEC-036 and DEC-051.

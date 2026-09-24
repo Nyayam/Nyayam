@@ -1,6 +1,6 @@
 # ADR-0010: Server-side sessions with Argon2id for staff; no citizen accounts in P0
 
-- **Status:** Proposed
+- **Status:** Accepted — 24 September 2026 (team/mentor approval recorded in [DECISIONS.md](../DECISIONS.md))
 - **Date:** 2026-09-24
 
 ## Context

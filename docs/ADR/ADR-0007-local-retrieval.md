@@ -1,6 +1,6 @@
 # ADR-0007: Dense-primary local retrieval, restricted by the knowledge graph; keyword only for exact references
 
-- **Status:** Proposed
+- **Status:** Accepted — 24 September 2026 (team/mentor approval recorded in [DECISIONS.md](../DECISIONS.md))
 - **Date:** 2026-09-24
 - **Evidence:** [RETRIEVAL_EVALUATION.md](../RETRIEVAL_EVALUATION.md); `ml/results/retrieval_eval.json`, `retrieval_fusion_sufficiency.json`
 

@@ -1,6 +1,6 @@
 # ADR-0005: Versioned knowledge objects and immutable knowledge releases
 
-- **Status:** Proposed
+- **Status:** Accepted — 24 September 2026 (team/mentor approval recorded in [DECISIONS.md](../DECISIONS.md))
 - **Date:** 2026-09-24
 
 ## Context

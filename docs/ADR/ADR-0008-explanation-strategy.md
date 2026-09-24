@@ -1,6 +1,6 @@
 # ADR-0008: Reviewed plain-language text is the explanation baseline; a small local LLM is an optional, validated, off-by-default enhancement
 
-- **Status:** Proposed
+- **Status:** Accepted — 24 September 2026 (team/mentor approval recorded in [DECISIONS.md](../DECISIONS.md))
 - **Date:** 2026-09-24
 - **Evidence:** `ml/results/explanation_summary.md`, `explanation_revalidated.json`, `grounding_manual_review.md`; [FEASIBILITY_REPORT.md](../FEASIBILITY_REPORT.md) §3.3
 

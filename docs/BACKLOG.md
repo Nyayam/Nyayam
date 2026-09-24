@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Proposed — awaiting team approval** |
+| Status | **Approved — 24 September 2026** (team/mentor approval recorded in [DECISIONS.md](DECISIONS.md)) |
 | Priorities | **P0** mandatory MVP (report §11.1, FR1–FR17) · **P1** important (quality, extended features the report plans "where feasible" that we expect to reach) · **P2** extended (report §11.2 items with higher risk) · **P3** future (report §11.3 / §29) |
 | Rule | Nothing from report §11.2 (extended) or §11.3/§29 (future) is P0. |
 | Owners | WS1 Frontend · WS2 Backend · WS3 ML · WS4 Legal knowledge · WS5 DB/infra/security · WS6 Integration/QA (see [TEAM_WORKSTREAMS.md](TEAM_WORKSTREAMS.md)) |
@@ -17,8 +17,8 @@
 | E0-F1 | **Repository and tooling** | | | | |
 | E0-1 | Monorepo layout (`backend/`, `frontend/`, `ml/`, `content/`, `deploy/`, `docs/`), git init, branch protection, PR template | P0 | WS6 | S | — |
 | E0-2 | Backend skeleton: FastAPI, uv, ruff, mypy, pytest, import-linter contracts | P0 | WS2 | M | E0-1 |
-| E0-3 | Frontend skeleton: Vite + React + TS, router, component library decision, Vitest, Playwright | P0 | WS1 | M | E0-1 |
-| E0-4 | CI pipeline: lint, type-check, unit, integration (Postgres service), gitleaks, pip-audit, npm audit | P0 | WS5 | M | E0-2, E0-3 |
+| E0-3 | Frontend skeleton: Vite + React + **JavaScript/JSX** + Tailwind, router, ESLint (react-hooks, jsx-a11y), headless-component decision (DEC-049), Vitest, Playwright | P0 | WS1 | M | E0-1 |
+| E0-4 | CI pipeline: ESLint + Ruff + mypy (backend), unit, integration (Postgres service), gitleaks, pip-audit, npm audit, bundle-size report | P0 | WS5 | M | E0-2, E0-3 |
 | E0-F2 | **Environments** | | | | |
 | E0-5 | Verify Docker Desktop + WSL2 on all six laptops; document fallback for any that fail | P0 | WS5 | S | — |
 | E0-6 | Docker Compose: postgres+pgvector, api, frontend dev server, (optional) explainer | P0 | WS5 | M | E0-2 |
@@ -124,7 +124,7 @@
 | E6-2 | Decision screens: confirm / choose option / out-of-scope with options and legal-aid | P0 | WS1 | M | E6-1 |
 | E6-3 | Clarifying question flow (accessible, one question per screen on mobile) | P0 | WS1 | M | E6-2 |
 | E6-4 | Journey list/timeline view (default) with rights/duties, documents, authorities, timelines | P0 | WS1 | L | E6-3 |
-| E6-5 | Journey graph view (React Flow), decision points, same order as list | P0 | WS1 | L | E6-4 |
+| E6-5 | Secondary journey map (React Flow, lazy-loaded): accessible node labels, visible focus, skip link, no `aria-hidden` wrapper; decision points; same order as the list (DEC-043) | P0 | WS1 | L | E6-4 |
 | E6-6 | Checklist with local tick state | P0 | WS1 | S | E6-4 |
 | E6-7 | Explanation panel (explained vs fallback), citation viewer with verbatim passage, last-reviewed, disclaimer | P0 | WS1 | M | E5-10 |
 | E6-8 | Disclaimer at first use (FR14) | P0 | WS1 | S | — |
@@ -156,7 +156,7 @@
 | E8-4 | Audit log with hash chain + verification job | P0 | WS5 | M | E1-2 |
 | E8-5 | Security headers, CSP, HTTPS, no third-party assets | P0 | WS5 | S | E0-7 |
 | E8-6 | Log hygiene: allow-listed fields; test that no situation text is logged | P0 | WS5 | S | E0-2 |
-| E8-7 | Container hardening, internal networks, egress block for explainer | P0 | WS5 | M | E0-6 |
+| E8-7 | Container hardening, internal networks, egress blocked for **every** runtime container; `offline` Compose profile (DEC-051) | P0 | WS5 | M | E0-6 |
 | E8-8 | Backups + restore drill | P0 | WS5 | S | E0-7 |
 | E8-9 | TOTP for reviewer/admin | P1 | WS5 | M | E8-1 |
 | E8-10 | ZAP baseline + OWASP Top 10 review | P0 | WS5 + WS6 | M | E0-7 |

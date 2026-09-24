@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Proposed — awaiting team approval** (feasibility sprint, 24 Sep 2026) |
+| Status | **Approved — 24 September 2026** (team/mentor approval recorded in [DECISIONS.md](DECISIONS.md)) |
 | Owners | Legal knowledge (primary), Backend (schema implementation) |
 | Related | [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md), [ADR-0004](ADR/ADR-0004-knowledge-graph-in-postgres.md), [ADR-0005](ADR/ADR-0005-knowledge-versioning-and-releases.md), [FIRST_VERTICAL_SLICE.md](FIRST_VERTICAL_SLICE.md) |
 
@@ -54,7 +54,7 @@ Every object shares a **common header**; each type then adds its own fields (the
 | **LifeEvent** | A citizen situation the platform supports. | `slug` (e.g. `consumer_refund`), `display_name`, `description`, `clarifying_questions` (list, §2.3), `entry_step` (Procedure id), `out_of_scope_notes` | `synonyms` (for search), `related_life_events` |
 | **Right** | Something the citizen may be entitled to. | `statement` | `limits` (plain text of stated limits), `holder` (e.g. "consumer") |
 | **Duty** | Something the citizen is responsible for doing or providing. | `statement` | `consequence_if_missed` (only if the source states it) |
-| **Procedure** (a *step*) | One step of the process. | `action` (imperative, e.g. "Send a written complaint to the seller"), `step_kind` (`prepare`, `contact`, `file`, `wait`, `decide`, `escalate`, `outcome`), `optional` (bool) | `expected_outcome`, `tips` (reviewed), `channel` (`online`, `offline`, `either`) |
+| **Procedure** (a *step*) | One step of the process. | `action` (imperative, e.g. "Send a written complaint to the seller"), `step_kind` (`prepare`, `contact`, `file`, `wait`, `decide`, `escalate`, `outcome`), `optional` (bool) | `expected_outcome`, `tips` (reviewed), `channel` (`online`, `offline`, `either`), `why_it_matters` (≤ 200 chars, reviewed like `plain_summary`, must be supported by a passage the step cites; if no source supports a reason it stays empty and the UI falls back to `expected_outcome` and linked Timeline/Duty text — added 24 Sep 2026, DEC-022) |
 | **Document** | Evidence or a form the citizen should keep or submit. | `name`, `purpose` | `mandatory` (bool, only if the source says so), `format_notes` |
 | **Authority** | Office, forum, helpline or portal. | `name`, `authority_kind` (`court`, `commission`, `police`, `helpline`, `portal`, `department`, `legal_aid`), `contact_channels` (list of `{kind, value, verified_on}`) | `jurisdiction_rule` (plain text), `hours` |
 | **Timeline** | A time rule stated by a source. | `statement` (e.g. "within two years from the cause of action"), `duration` (`{value, unit}`), `anchor` (what the clock starts from) | `extendable` (bool), `extension_rule` |
@@ -244,6 +244,9 @@ The reviewer — never the author — confirms each item and the checklist is st
 5. Language is neutral ("you may", not "you will win") and free of legal advice.
 6. `next_review_due` is set.
 7. For Authorities: every contact channel was checked on the official site on `verified_on`.
+8. For Procedures with `why_it_matters`: the reason is stated or directly supported by a cited passage (same rules as items 2–5).
+
+**Review #2 (release level, DEC-021).** Before a release is activated, a second member — neither the author nor reviewer #1 — spot-checks every approved object in the release candidate against its source and records a sign-off on the release PR. This is a process gate (Gate 3), not a database rule.
 
 ---
 

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Proposed — awaiting team approval** |
+| Status | **Approved — 24 September 2026** (team/mentor approval recorded in [DECISIONS.md](DECISIONS.md)) |
 | Basis | Report §24 (primary/supporting responsibilities). The source audit notes that the §24 allocation was *proposed by the report author and must be confirmed by the team*; this document keeps that allocation and makes it operational. Change names freely at the approval meeting — the workstream definitions stay the same. |
 | Related | [BACKLOG.md](BACKLOG.md), [FIRST_VERTICAL_SLICE.md](FIRST_VERTICAL_SLICE.md) §6 |
 
@@ -10,7 +10,7 @@
 
 | Workstream | Primary owner | Supporting owner | Owns (code/content paths) | Key interfaces with others |
 |---|---|---|---|---|
-| **WS1 Frontend** (citizen app, admin console UI, accessibility) | Veronica | Hardik Saini (usability), Vishal Baniwal (console UX for content work) | `frontend/` | Consumes OpenAPI types from WS2; journey JSON shape; accessibility tests with WS6 |
+| **WS1 Frontend** (citizen app, admin console UI, accessibility) | Veronica | Hardik Saini (usability), Vishal Baniwal (console UX for content work) | `frontend/` | Validates WS2's API responses with Zod schemas checked against backend fixtures (T-API-05); journey JSON shape; accessibility tests with WS6 |
 | **WS2 Backend** (API, life-event & clarification engine, journey engine, checklist, admin endpoints) | Swastik Singh | Harsh Pawar (ML integration), Mohit (auth) | `backend/app/{api,journey,knowledge,clarify}` | Knowledge schema with WS4; DB schema with WS5; ML service interfaces with WS3 |
 | **WS3 ML** (classifier, retrieval, explanation, validation, evaluation) | Harsh Pawar | Swastik Singh (serving), Vishal Baniwal (datasets) | `ml/`, `backend/app/{classify,retrieval,explain}` | Classifier/retrieval/explainer interfaces to WS2; eval sets with WS4/WS6 |
 | **WS4 Legal knowledge** (source register, knowledge objects, review, golden journeys) | Vishal Baniwal | **every member** reviews ≥ 1 life event (two-person rule) | `content/` (YAML drafts), admin console content | Schema with WS2; golden journeys with WS6; retrieval query sets with WS3 |
@@ -27,7 +27,7 @@
 
 | Workstream | Weeks 1–2 (foundation) | Weeks 3–4 | Weeks 5–6 | Weeks 7–8 |
 |---|---|---|---|---|
-| WS1 | Wireframes for the slice; component library choice; frontend skeleton; generated API client | Input, decision, confirmation, question flow | Journey list + graph views, checklist, explanation panel, citation viewer | Accessibility fixes; admin review screens polish |
+| WS1 | Wireframes for the slice; component library choice; frontend skeleton (JavaScript/JSX); API client module with Zod schemas (W3) | Input, decision, confirmation, question flow | Journey list + graph views, checklist, explanation panel, citation viewer | Accessibility fixes; admin review screens polish |
 | WS2 | Repo layout; FastAPI app; Pydantic knowledge models; YAML validator CLI | Journey engine, condition evaluator, integrity rules G1–G9; `/situations`, `/journeys` | Admin endpoints (objects, review, releases); `/explanations` orchestration | Hardening, performance, error handling |
 | WS3 | Freeze datasets v1; package classifier; `ts_rank` vs BM25 parity; model registry | Classifier in API; index-build job; sufficiency threshold on slice passages | Template explainer + validator in API; retrieval service | LLM explainer experiment on staging VM (P1, behind flag); real-user eval set from pilot |
 | WS4 | Source register for slice; research [VERIFY] items; draft YAML | Complete slice drafts; peer review; golden journeys | Publish release 1; start life event 2 sources | Fix review findings; life event 2 drafts |

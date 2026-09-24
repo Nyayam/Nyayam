@@ -1,6 +1,6 @@
 # ADR-0012: Docker Compose on a single VM; no Kubernetes
 
-- **Status:** Proposed
+- **Status:** Accepted — 24 September 2026 (team/mentor approval recorded in [DECISIONS.md](../DECISIONS.md))
 - **Date:** 2026-09-24
 
 ## Context
@@ -33,3 +33,10 @@ No automatic failover; mitigated by backups, a documented restore, and the fact 
 - `deploy/compose.yaml` with profiles: default (proxy, api, db) and `explainer`.
 - Images pinned by digest; `.env` for secrets; health checks on every service.
 - **Open question for the mentor:** is a university server available, and with how much RAM? This decides whether the LLM explainer can be enabled in the final demo.
+
+## Revision — 24 September 2026 (approved implementation baseline)
+
+- Compose profiles: `default` (proxy, api, db), `explainer` (adds the optional llama.cpp container) and **`offline`** (every network `internal: true`; the test runner joins the internal network). The offline profile is the local-only acceptance environment for tests T-OFF-01…05 (DEC-050, DEC-051).
+- TLS (exception X1): the university's certificate on a university server; Caddy internal CA for offline or on-campus demos; ACME only if neither is available (DEC-052).
+- Backups (exception X2): encrypted `pg_dump` + source-file volume to team-controlled storage reachable without the public internet where available; restore drill before the demo (DEC-053).
+- The target server's identity and size are still to be confirmed (DECISIONS.md O-1). Until then, staging runs on a team laptop from the same Compose file.

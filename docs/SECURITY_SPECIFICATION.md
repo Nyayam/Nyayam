@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Proposed — awaiting team approval** |
+| Status | **Approved — 24 September 2026** (team/mentor approval recorded in [DECISIONS.md](DECISIONS.md)) |
 | Owner | Database / infrastructure / security (primary), Backend (supporting) |
 | Scope | MVP (P0) plus the extended features that change the threat model (P1 accounts) |
 | Related | [API_SPECIFICATION.md](API_SPECIFICATION.md), [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md), [ADR-0009](ADR/ADR-0009-model-serving-and-isolation.md), [ADR-0010](ADR/ADR-0010-admin-auth-sessions.md) |
@@ -126,7 +126,7 @@ Additionally, the explanation worker has a **bounded queue** (max 8 waiting jobs
 
 ## 8. Transport, headers and browser security
 
-- HTTPS only (TLS by the reverse proxy — Caddy with automatic certificates, or the university's certificate); HSTS with `max-age` ≥ 6 months once stable.
+- HTTPS only (TLS by the reverse proxy): the university's certificate if a university server is used; Caddy's internal CA for offline or on-campus demos; ACME automatic certificates only if neither is available (exception X1, DEC-052); HSTS with `max-age` ≥ 6 months once stable.
 - Security headers: `Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy` denying camera/geolocation (microphone allowed only if voice input, P2, is enabled).
 - No third-party scripts, fonts or analytics on any page.
 - CORS: same-origin only; the API does not send `Access-Control-Allow-Origin` for other origins.
@@ -158,8 +158,8 @@ Append-only `audit_log` table (see [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md)):
 
 | Control | Detail |
 |---|---|
-| No third-party AI | All models run inside the deployment. Model weights are downloaded **once at build time**, pinned by revision hash and checksum, and baked into the image or a read-only volume. |
-| Network isolation | The explanation worker container is on an **internal-only** Docker network: no internet egress, reachable only from the API. The API container's egress is also blocked in production except to the DB. |
+| No third-party AI | All models run inside the deployment. No hosted AI, inference, embedding or vector-search service at runtime (DEC-031, constraint C3). Weights are downloaded once at **build time** (development-time exception X3) and pinned by revision and SHA-256 in `ml/MODEL_REGISTRY.md` / `ml/model_manifest.json`. **At runtime every model loads from an explicit, verified local path**: SHA-256 is checked at start-up and the service fails fast on a missing or mismatched file. The offline environment is set (`HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`, `HF_HUB_DISABLE_TELEMETRY=1`). Models are **never** loaded by Hugging Face Hub ID, and `Llama.from_pretrained` is never used: loading by name made 180 Hub requests in the offline test and `from_pretrained` cannot run offline ([PRE_IMPLEMENTATION_BASELINE.md](PRE_IMPLEMENTATION_BASELINE.md) §12A). No pickle files from the internet. Weights are baked into the image or a read-only volume. |
+| Network isolation | The explanation worker container is on an **internal-only** Docker network: no internet egress, reachable only from the API. The API container's egress is also blocked in production except to the DB. **Every** runtime container sits on internal networks with no internet egress; only the reverse proxy publishes ports (DEC-051). |
 | Minimal context | The explainer receives the step id, life event, **closed-choice** clarifying answers, retrieved published passages and source metadata — **never** the citizen's free text (report §16.5). |
 | AI never decides the route | The journey is computed by the deterministic engine before any model runs; the model's output cannot change steps, rights, documents, authorities or ordering. |
 | Output validation | Citations must refer to supplied sources; numbers, dates, section references and URLs must appear in the supplied context or allow-list; otherwise the output is discarded and the fallback is shown ([RAG_SPECIFICATION.md](RAG_SPECIFICATION.md) §9). |
@@ -167,12 +167,24 @@ Append-only `audit_log` table (see [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md)):
 | No training on citizen text by default | Only redacted, opted-in text may be added to the classifier dataset, and only after manual review. |
 | Model supply chain | Only models with a permissive licence recorded in `ml/MODEL_REGISTRY.md` (Apache-2.0 / MIT); weights loaded with `safetensors`/GGUF (no pickle from the internet); scikit-learn artefacts (joblib/pickle) are produced by the team and loaded only from the image. |
 
+## 12.1 Local-only runtime and intentional exceptions (approved 24 Sep 2026)
+
+The runtime must perform every core function with outbound network blocked: classification, clarification, journey, knowledge lookup, retrieval, reviewed explanation, optional local LLM, validation and the frontend. A core feature that needs an external endpoint is an **architecture defect**, never a reason to add the endpoint ([PRE_IMPLEMENTATION_BASELINE.md](PRE_IMPLEMENTATION_BASELINE.md) §12A). The server never fetches legal sources; editors upload them (DEC-023).
+
+| # | Exception (administrative, never AI) | Data leaving the VM | Offline alternative |
+|---|---|---|---|
+| X1 | TLS certificate issuance/renewal | Domain name only | University certificate or Caddy internal CA (DEC-052) |
+| X2 | Off-VM encrypted backups | Encrypted dump | Team-controlled storage on the same network (DEC-053) |
+| X3 | Development and build-time downloads (packages, images, model weights, official PDFs fetched by editors) | None of the citizens' data | Pinned lockfiles, image digests, model SHA-256 |
+
+Tests: T-OFF-01…06 ([TESTING_STRATEGY.md](TESTING_STRATEGY.md) §16).
+
 ## 13. Infrastructure hardening
 
 - Only the reverse proxy publishes ports (443, 80→443). PostgreSQL and the explanation worker are on internal networks with no published ports.
 - Containers run as non-root with read-only root filesystems where possible; resource limits (memory, CPU) set per container so the LLM worker cannot starve the API.
 - Images pinned by digest; dependency scanning (pip-audit, npm audit) and image scanning (Trivy) in CI.
-- Daily encrypted database backups kept off the VM; a restore is tested before the final demo.
+- Daily encrypted database backups kept off the VM (exception X2): to team-controlled storage reachable without the public internet where available (DEC-053); a restore is tested before the final demo.
 
 ## 14. Safe failure
 

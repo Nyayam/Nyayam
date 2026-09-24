@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Proposed — awaiting team approval** |
+| Status | **Approved — 24 September 2026** (team/mentor approval recorded in [DECISIONS.md](DECISIONS.md)) |
 | Owner | Integration/QA (primary); every module owner writes the tests for their module (report §24) |
 | Related | Report §25; [SECURITY_SPECIFICATION.md](SECURITY_SPECIFICATION.md) §15; [RAG_SPECIFICATION.md](RAG_SPECIFICATION.md) §12 |
 
@@ -20,7 +20,7 @@
 |---|---|---|
 | Unit (backend) | pytest, Hypothesis (property tests) | every push |
 | Unit (frontend) | Vitest + React Testing Library | every push |
-| Contract | OpenAPI diff vs [API_SPECIFICATION.md](API_SPECIFICATION.md); generated TS client compile | every push |
+| Contract | OpenAPI diff vs [API_SPECIFICATION.md](API_SPECIFICATION.md) (T-API-01); frontend Zod schemas parse backend response fixtures (T-API-05) | every push |
 | Integration (API + real PostgreSQL) | pytest + httpx + PostgreSQL container | every push |
 | Knowledge validation | schema + graph rules G1–G9 on YAML drafts and on release candidates | every push touching content; every release activation |
 | ML evaluation | scripts in `ml/evaluation`, `ml/retrieval`, `ml/explanation` | on ML/content changes; nightly |
@@ -176,3 +176,16 @@ The slice is **done** only when every item is true and evidenced in the reposito
 14. Deployed to the staging environment with Docker Compose from a clean checkout using the deployment guide.
 15. Pilot usability session with ≥ 5 participants completed; findings logged as issues.
 16. Known limitations of the slice written down in `docs/slices/consumer_refund.md`.
+
+## 16. Additional test families (approved baseline, 24 Sep 2026)
+
+These families are defined in [PRE_IMPLEMENTATION_BASELINE.md](PRE_IMPLEMENTATION_BASELINE.md) and scheduled in [KANOONSETU_MASTER_EXECUTION_PLAN.md](KANOONSETU_MASTER_EXECUTION_PLAN.md) §14. They are part of this strategy.
+
+| Family | IDs | Defined in | Gate |
+|---|---|---|---|
+| **Local-only runtime** | T-OFF-01 (offline Compose E2E), T-OFF-02 (ML smoke with network blocked), T-OFF-03 (missing or corrupt model fails fast, no download), T-OFF-04 (browser makes no non-origin requests), T-OFF-05 (static check: no Hub model IDs, `from_pretrained` or hosted-AI SDKs), T-OFF-06 (manual offline run on the VM) | Baseline §12A.6 | Every merge (01–05); before the demo (06). Any outbound attempt is an architecture defect. |
+| **Interactive UX** | T-UX-01…08 | Baseline §10.1–§10.2 | Merge-blocking from the first journey UI |
+| **Reduced motion** | T-MO-01…03 | Baseline §10.2 | Merge-blocking |
+| **Accessibility (extended)** | T-A11Y-01…06 | Baseline §10.3 | No serious/critical axe issues |
+| **Contract (no TypeScript)** | T-API-05; T-API-06 (only if the preview endpoint is approved) | Baseline §9; API_SPECIFICATION §9 | Every push |
+| **CSP** | E2E fails on any `securitypolicyviolation` event | UX report §7; SECURITY_SPECIFICATION §8 | Every merge |

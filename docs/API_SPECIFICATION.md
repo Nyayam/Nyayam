@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **Proposed — awaiting team approval**. Contract-first: frontend and backend both build against this document; the FastAPI-generated OpenAPI file must match it (contract test T-API-02). |
+| Status | **Approved — 24 September 2026** (team/mentor approval recorded in [DECISIONS.md](DECISIONS.md)). Contract-first: frontend and backend both build against this document; the FastAPI-generated OpenAPI file must match it (contract test T-API-02). |
 | Base URL | `/api/v1` |
 | Format | JSON, UTF-8. Timestamps ISO-8601 UTC. IDs are strings. |
 | Related | [SECURITY_SPECIFICATION.md](SECURITY_SPECIFICATION.md) (auth, limits), [KNOWLEDGE_MODEL.md](KNOWLEDGE_MODEL.md) (object shapes), [RAG_SPECIFICATION.md](RAG_SPECIFICATION.md) (explanation pipeline) |
@@ -311,6 +311,6 @@ Public health endpoints: `GET /healthz` (liveness), `GET /readyz` (DB reachable,
 ## 9. Contract tests
 
 - T-API-01: every endpoint in this document exists in the generated OpenAPI with matching method, path and required fields.
-- T-API-02: generated TypeScript client compiles against the frontend.
+- ~~T-API-02: generated TypeScript client compiles against the frontend.~~ Replaced on 24 Sep 2026 (no TypeScript, DEC-041) by **T-API-05**: every backend response fixture saved by the integration tests parses with the matching frontend Zod schema; a mismatch fails CI.
 - T-API-03: every citizen response carries `meta.release_id` and `meta.disclaimer`.
 - T-API-04: `/explanations` returns 200 with `status: fallback` when the explainer container is stopped.
