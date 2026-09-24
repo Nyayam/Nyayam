@@ -19,6 +19,7 @@ if [[ ! -f .env ]]; then
 fi
 
 compose() { docker compose -p "$project" --profile offline "$@"; }
+# shellcheck disable=SC2329  # invoked by the EXIT trap below
 cleanup() { compose down -v --remove-orphans >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 

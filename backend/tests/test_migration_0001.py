@@ -24,6 +24,8 @@ from sqlalchemy.exc import DBAPIError
 from app.knowledge.model import ALLOWED_TRIPLES, ObjectType, RelType
 
 URL = os.environ.get("KS_TEST_DATABASE_URL")
+if not URL and os.environ.get("KS_REQUIRE_INTEGRATION") == "1":  # CI: never skip silently
+    raise RuntimeError("KS_REQUIRE_INTEGRATION=1 but KS_TEST_DATABASE_URL is not set")
 pytestmark = [
     pytest.mark.integration,
     pytest.mark.skipif(not URL, reason="KS_TEST_DATABASE_URL not set (CI runs these against PostgreSQL)"),

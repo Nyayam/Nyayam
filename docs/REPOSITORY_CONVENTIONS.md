@@ -25,7 +25,7 @@ For `main`:
 | Required approvals | 1 (2 via CODEOWNERS for `journey/`, `knowledge/`, `auth/`, `audit/`, `explain/`, `content/`) |
 | Require review from code owners | on |
 | Dismiss stale approvals on new commits | on |
-| Require status checks to pass | CI jobs: backend (ruff, mypy, pytest, lint-imports), frontend (eslint, vitest, build, playwright), secret scan |
+| Require status checks to pass | CI jobs in `.github/workflows/ci.yml` (W02-02): `backend` (ruff, mypy, lint-imports, pytest incl. PostgreSQL, `ks validate`, schema check), `frontend` (eslint, vitest, build, bundle budget, playwright), `security` (gitleaks history, pip-audit, npm audit), `compose` (default profile boots; offline smoke T-OFF-01) |
 | Require branches to be up to date before merging | on |
 | Require linear history | on (squash or rebase merge) |
 | Allow force pushes / deletions | off |

@@ -1,0 +1,142 @@
+# KanoonSetu CI (W02-02). Runs on every pull request and on pushes to main.
+# Third-party actions are pinned to full commit SHAs, and images to digests. Secrets: none needed. The CI
+# database password below is a throwaway value for a service container that lives only for this job.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PGVECTOR_IMAGE: pgvector/pgvector:pg17@sha256:cf134a767f474095eeba57e0117be8e568e011a63f33fbf252f14c9b760f8e6f
+  GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+
+jobs:
+  backend:
+    name: backend (ruff, mypy, import contracts, unit + PostgreSQL integration, ks validate)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17@sha256:cf134a767f474095eeba57e0117be8e568e011a63f33fbf252f14c9b760f8e6f
+        env:
+          POSTGRES_USER: ks_ci
+          POSTGRES_PASSWORD: ci-throwaway
+          POSTGRES_DB: ks_ci
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ks_ci -d ks_ci"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      KS_TEST_DATABASE_URL: postgresql+psycopg://ks_ci:ci-throwaway@127.0.0.1:5432/ks_ci
+      KS_REQUIRE_INTEGRATION: "1"   # the migration tests must run here, never be skipped
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          version: "0.12.13"
+          python-version: "3.12"
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run lint-imports
+      - name: pytest (unit + integration against PostgreSQL; migration up/down)
+        run: uv run pytest -rs
+      - name: ks validate (knowledge drafts, schema + G1-G9)
+        run: uv run ks validate ../content
+      - name: editor JSON Schemas are current
+        run: uv run ks schema --out ../content/schema --check
+
+  frontend:
+    name: frontend (eslint, vitest, build, bundle budget, playwright under the production CSP)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - name: bundle report (initial JS <= 90 KB brotli, DEC-048)
+        run: npm run bundle-report
+      - name: playwright (uses the runner's Google Chrome; no browser download)
+        run: npx playwright test
+      - if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: playwright-report
+          path: frontend/test-results/
+          retention-days: 7
+
+  security:
+    name: security (gitleaks history, pip-audit, npm audit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0   # gitleaks scans the whole history
+          persist-credentials: false
+      - name: gitleaks (all commits)
+        run: docker run --rm -v "$PWD:/repo" "$GITLEAKS_IMAGE" git /repo --log-opts="--all" --redact --no-banner
+      - uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+        with:
+          version: "0.12.13"
+          python-version: "3.12"
+      - name: pip-audit (locked backend dependencies, all groups)
+        working-directory: backend
+        run: |
+          uv export --frozen --all-groups --format requirements-txt --no-emit-project -o "$RUNNER_TEMP/requirements.txt"
+          uvx pip-audit==2.9.0 -r "$RUNNER_TEMP/requirements.txt" --require-hashes --disable-pip --progress-spinner off
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: "22"
+      - name: npm audit (high and critical fail)
+        working-directory: frontend
+        run: npm audit --audit-level=high
+
+  compose:
+    name: compose (default profile boots; offline profile T-OFF-01 skeleton)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: default profile boots from a clean checkout (Gate 1)
+        working-directory: deploy
+        run: |
+          KS_DB_OWNER_PASSWORD="$(openssl rand -hex 24)"
+          KS_DB_APP_PASSWORD="$(openssl rand -hex 24)"
+          export KS_DB_OWNER_PASSWORD KS_DB_APP_PASSWORD
+          docker compose up -d --build --wait
+          curl -fsS http://127.0.0.1:8080/healthz
+          docker compose exec -T api python -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/readyz').read().decode())"
+          docker compose down -v
+      - name: offline profile (every network internal; no egress; in-network runner)
+        run: bash deploy/scripts/offline-smoke.sh
