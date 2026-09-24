@@ -1,0 +1,101 @@
+[project]
+name = "kanoonsetu-backend"
+version = "0.1.0"
+description = "KanoonSetu API: FastAPI modular monolith (situation-first legal navigation; deterministic journey engine; local-only ML)."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.118",
+    "pydantic>=2.11",
+    "pydantic-settings>=2.10",
+    "uvicorn>=0.37",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28",
+    "import-linter>=2.5",
+    "mypy>=1.18",
+    "pytest>=8.4",
+    "ruff>=0.13",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+# ---------------------------------------------------------------------------------------------
+# Quality gates
+# ---------------------------------------------------------------------------------------------
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "N", "SIM", "RUF", "ASYNC"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S603"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+packages = ["app"]
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+# ---------------------------------------------------------------------------------------------
+# Architecture contracts (import-linter). Constraint C1 / DEC-015 / test T-JG-07:
+# the deterministic journey engine never depends on ML.
+# ---------------------------------------------------------------------------------------------
+[tool.importlinter]
+root_package = "app"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "C1: journey engine is independent of ML modules and ML libraries (T-JG-07)"
+type = "forbidden"
+source_modules = ["app.journey"]
+forbidden_modules = [
+    "app.classify",
+    "app.retrieval",
+    "app.explain",
+    "sklearn",
+    "sentence_transformers",
+    "transformers",
+    "torch",
+    "llama_cpp",
+    "onnxruntime",
+    "numpy",
+    "scipy",
+    "joblib",
+    "huggingface_hub",
+]
+
+[[tool.importlinter.contracts]]
+name = "C1/C2: knowledge platform is independent of ML modules"
+type = "forbidden"
+source_modules = ["app.knowledge"]
+forbidden_modules = ["app.classify", "app.retrieval", "app.explain"]
+
+[[tool.importlinter.contracts]]
+name = "C3: no hosted-AI SDKs and no Hugging Face Hub client anywhere in the API (local-only runtime)"
+type = "forbidden"
+source_modules = ["app"]
+forbidden_modules = [
+    "openai",
+    "anthropic",
+    # google-generativeai / google-genai are blocked by tests/test_dependency_policy.py
+    # (import-linter cannot forbid sub-packages of external packages).
+    "groq",
+    "cohere",
+    "together",
+    "replicate",
+    "huggingface_hub",
+]
