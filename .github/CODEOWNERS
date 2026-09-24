@@ -1,0 +1,35 @@
+# CODEOWNERS — maps paths to the owning workstream (docs/TEAM_WORKSTREAMS.md).
+#
+# Handles use the form @kanoonsetu/<workstream>. They become active only when the Git hosting
+# organisation and its six workstream teams exist: decision register open item O-2, owner WS6.
+# Until then this file documents ownership; branch protection (required reviews) is enabled together
+# with the teams (docs/REPOSITORY_CONVENTIONS.md §3).
+#
+# Team → members (from TEAM_WORKSTREAMS.md):
+#   ws1-frontend   Veronica (primary); Hardik Saini, Vishal Baniwal (supporting)
+#   ws2-backend    Swastik Singh (primary); Harsh Pawar, Mohit (supporting)
+#   ws3-ml         Harsh Pawar (primary); Swastik Singh, Vishal Baniwal (supporting)
+#   ws4-legal      Vishal Baniwal (primary); every member reviews at least one life event
+#   ws5-infra      Mohit (primary); Swastik Singh, Hardik Saini (supporting)
+#   ws6-qa         Hardik Saini (primary); Veronica, Mohit (supporting)
+
+*                               @kanoonsetu/ws6-qa
+
+/frontend/                      @kanoonsetu/ws1-frontend
+/backend/                       @kanoonsetu/ws2-backend
+/backend/app/journey/           @kanoonsetu/ws2-backend @kanoonsetu/ws4-legal
+/backend/app/knowledge/         @kanoonsetu/ws2-backend @kanoonsetu/ws4-legal
+/backend/app/classify/          @kanoonsetu/ws3-ml @kanoonsetu/ws2-backend
+/backend/app/retrieval/         @kanoonsetu/ws3-ml @kanoonsetu/ws2-backend
+/backend/app/explain/           @kanoonsetu/ws3-ml @kanoonsetu/ws2-backend
+/backend/app/auth/              @kanoonsetu/ws5-infra @kanoonsetu/ws2-backend
+/backend/app/audit/             @kanoonsetu/ws5-infra @kanoonsetu/ws2-backend
+/backend/app/privacy/           @kanoonsetu/ws5-infra @kanoonsetu/ws3-ml
+/backend/migrations/            @kanoonsetu/ws5-infra
+/ml/                            @kanoonsetu/ws3-ml
+/content/                       @kanoonsetu/ws4-legal
+/deploy/                        @kanoonsetu/ws5-infra
+/tests/                         @kanoonsetu/ws6-qa
+/docs/                          @kanoonsetu/ws6-qa
+/docs/ADR/                      @kanoonsetu/ws6-qa @kanoonsetu/ws2-backend
+/docs/DECISIONS.md              @kanoonsetu/ws6-qa @kanoonsetu/ws2-backend
