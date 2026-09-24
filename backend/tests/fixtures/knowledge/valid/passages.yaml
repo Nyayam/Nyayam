@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=../../../../../content/schema/passages.schema.json
+# TEST FIXTURE: fictional passages of the fictional SRC-TEST-ACT (not legal content).
+source_id: SRC-TEST-ACT
+source_version: 1
+passages:
+  - id: TESTACT-S1
+    locator: "s. 1"
+    heading: "Fixture heading one"
+    text: "Fixture passage one. This text is fictional and exists only for tests."
+    text_sha256: 9c8b603a5a170119df17836b2ad422ea9fd20f34f1e92ddd2dc025e1ace4e003
+    ordinal: 0
+  - id: TESTACT-S2
+    locator: "s. 2"
+    heading: "Fixture heading two"
+    text: "Fixture passage two. This text is fictional and exists only for tests."
+    text_sha256: be7cc2b478d0e485bf3eed9b057ecebcc942fed7fa2fe23a92c1c7925d6d1499
+    ordinal: 1

@@ -1,0 +1,294 @@
+# yaml-language-server: $schema=../../../../../content/schema/knowledge-objects.schema.json
+#
+# TEST FIXTURE: a complete, fictional knowledge graph that passes the schema and G1-G9.
+# It is NOT legal content. Every text says "Fixture", and the source SRC-TEST-ACT does not exist.
+#
+# Journey: PR-TEST-0001 keep records -> PR-TEST-0002 contact seller
+#   -> (purchase_channel = online) PR-TEST-0003 contact platform -> PR-TEST-0004
+#   -> (always)                    PR-TEST-0004 file complaint
+#        -> (seller_replied = yes)          PR-TEST-0005 outcome
+#        -> (seller_replied = no or unknown) PR-TEST-0006 escalate
+
+- id: LE-TEST-0001
+  type: LifeEvent
+  version: 1
+  status: draft
+  title: "Fixture life event"
+  plain_summary: "Fixture summary for a fictional life event."
+  life_events: [LE-TEST-0001]
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload:
+    slug: fixture_event
+    display_name: "Fixture event"
+    description: "A fictional situation used only by tests."
+    clarifying_questions:
+      - key: purchase_channel
+        text: "Fixture question: where was it bought?"
+        kind: single_choice
+        options: [{value: online, label: "Online"}, {value: offline, label: "In a shop"}]
+        required: true
+        why_we_ask: "Fixture: online purchases add a step."
+      - key: seller_replied
+        text: "Fixture question: did the seller reply?"
+        kind: yes_no
+        required: false
+        why_we_ask: "Fixture: a reply changes the next step."
+    entry_step: PR-TEST-0001
+    out_of_scope_notes: "Fixture: nothing is out of scope."
+  relations:
+    - {type: HAS_PROCEDURE, to: PR-TEST-0001}
+    - {type: HAS_RIGHT, to: RT-TEST-0001, order: 1}
+    - {type: HAS_DUTY, to: DU-TEST-0001, order: 1}
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S1, locator: "s. 1"}
+
+- id: PR-TEST-0001
+  type: Procedure
+  version: 1
+  status: draft
+  title: "Fixture step: keep records"
+  plain_summary: "Fixture summary for the first step."
+  life_events: [LE-TEST-0001]
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload:
+    action: "Keep the fixture records together"
+    step_kind: prepare
+    optional: false
+    why_it_matters: "Fixture reason."
+  relations:
+    - {type: NEXT_STEP, to: PR-TEST-0002, order: 1}
+    - {type: REQUIRES, to: DOC-TEST-0001, mandatory: true}
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S1}
+
+- id: PR-TEST-0002
+  type: Procedure
+  version: 1
+  status: draft
+  title: "Fixture step: contact the seller"
+  plain_summary: "Fixture summary for the second step."
+  life_events: [LE-TEST-0001]
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload:
+    action: "Write to the fixture seller"
+    step_kind: contact
+    optional: false
+    channel: either
+  relations:
+    - {type: NEXT_STEP, to: PR-TEST-0003, order: 1, label: "If you bought online", applies_if: CD-TEST-0001}
+    - {type: NEXT_STEP, to: PR-TEST-0004, order: 2, label: "Otherwise"}
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S1}
+
+- id: PR-TEST-0003
+  type: Procedure
+  version: 1
+  status: draft
+  title: "Fixture step: contact the platform"
+  plain_summary: "Fixture summary for the platform step."
+  life_events: [LE-TEST-0001]
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload:
+    action: "Contact the fixture platform"
+    step_kind: contact
+    optional: false
+    channel: online
+  relations:
+    - {type: NEXT_STEP, to: PR-TEST-0004, order: 1}
+    - {type: APPLIES_IF, to: CD-TEST-0001}
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S2}
+
+- id: PR-TEST-0004
+  type: Procedure
+  version: 1
+  status: draft
+  title: "Fixture step: file a complaint"
+  plain_summary: "Fixture summary for the filing step."
+  life_events: [LE-TEST-0001]
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload:
+    action: "File the fixture complaint"
+    step_kind: file
+    optional: false
+  relations:
+    - {type: NEXT_STEP, to: PR-TEST-0005, order: 1, label: "If the seller replied", applies_if: CD-TEST-0002}
+    - {type: NEXT_STEP, to: PR-TEST-0006, order: 2, label: "If not, or you are not sure", applies_if: CD-TEST-0003}
+    - {type: HANDLED_BY, to: AU-TEST-0001, role: receives}
+    - {type: HAS_TIMELINE, to: TL-TEST-0001}
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S2}
+
+- id: PR-TEST-0005
+  type: Procedure
+  version: 1
+  status: draft
+  title: "Fixture step: outcome"
+  plain_summary: "Fixture summary for the outcome."
+  life_events: [LE-TEST-0001]
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload: {action: "Read the fixture outcome", step_kind: outcome, optional: false}
+  relations:
+    - {type: CITES, to: SRC-TEST-ACT, locator: "s. 2"}
+
+- id: PR-TEST-0006
+  type: Procedure
+  version: 1
+  status: draft
+  title: "Fixture step: escalate"
+  plain_summary: "Fixture summary for escalation."
+  life_events: [LE-TEST-0001]
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload: {action: "Escalate the fixture complaint", step_kind: escalate, optional: true}
+  relations:
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S2}
+
+- id: RT-TEST-0001
+  type: Right
+  version: 1
+  status: draft
+  title: "Fixture right"
+  plain_summary: "Fixture summary for a right."
+  life_events: [LE-TEST-0001]
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload: {statement: "Fixture statement of a right.", holder: "fixture holder"}
+  relations:
+    - {type: HAS_TIMELINE, to: TL-TEST-0001}
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S1}
+
+- id: DU-TEST-0001
+  type: Duty
+  version: 1
+  status: draft
+  title: "Fixture duty"
+  plain_summary: "Fixture summary for a duty."
+  life_events: [LE-TEST-0001]
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload: {statement: "Fixture statement of a duty."}
+  relations:
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S1}
+
+- id: DOC-TEST-0001
+  type: Document
+  version: 1
+  status: draft
+  title: "Fixture document"
+  plain_summary: "Fixture summary for a document."
+  life_events: [LE-TEST-0001]
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload: {name: "Fixture receipt", purpose: "Fixture purpose."}
+  relations:
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S1}
+
+- id: AU-TEST-0001
+  type: Authority
+  version: 1
+  status: draft
+  title: "Fixture authority"
+  plain_summary: "Fixture summary for an authority."
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload:
+    name: "Fixture Commission"
+    authority_kind: commission
+    contact_channels:
+      - {kind: phone, value: "0000 000 000 (fixture)", verified_on: 2026-09-24}
+  relations:
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S2}
+
+- id: TL-TEST-0001
+  type: Timeline
+  version: 1
+  status: draft
+  title: "Fixture time limit"
+  plain_summary: "Fixture summary for a time limit."
+  life_events: [LE-TEST-0001]
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload:
+    statement: "within two fixture years"
+    duration: {value: 2, unit: years}
+    anchor: "the fixture date"
+  relations:
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S2}
+
+- id: CD-TEST-0001
+  type: Condition
+  version: 1
+  status: draft
+  title: "Fixture: bought online"
+  life_events: [LE-TEST-0001]
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload:
+    expression: {fact: purchase_channel, op: eq, value: online}
+    description: "Fixture: the purchase was online."
+  relations:
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S2}
+
+- id: CD-TEST-0002
+  type: Condition
+  version: 1
+  status: draft
+  title: "Fixture: seller replied"
+  life_events: [LE-TEST-0001]
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload:
+    expression: {fact: seller_replied, op: eq, value: yes}
+    description: "Fixture: the seller replied."
+  relations:
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S2}
+
+- id: CD-TEST-0003
+  type: Condition
+  version: 1
+  status: draft
+  title: "Fixture: no reply, or not sure"
+  life_events: [LE-TEST-0001]
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload:
+    expression:
+      any:
+        - {fact: seller_replied, op: eq, value: no}
+        - {fact: seller_replied, op: is_unknown}
+    description: "Fixture: no reply, or the citizen does not know."
+  relations:
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S2}
+
+- id: SRC-TEST-ACT
+  type: Source
+  version: 1
+  status: draft
+  title: "Fixture Act (does not exist)"
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload:
+    source_kind: act
+    issuing_body: "Fixture issuing body"
+    url: "https://egazette.gov.in/fixture-does-not-exist"
+    retrieved_on: 2026-09-24
+    file_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    authority_rank: 1

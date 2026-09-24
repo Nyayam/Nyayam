@@ -1,0 +1,9 @@
+# expect: SCHEMA | passages.0 | text_sha256 does not match the text
+source_id: SRC-TEST-ACT
+source_version: 1
+passages:
+  - id: TESTACT-S1
+    locator: "s. 1"
+    text: "Fixture passage text that is long enough."
+    text_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+    ordinal: 0

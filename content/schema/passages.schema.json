@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KanoonSetu passages of one source version",
+  "$defs": {
+    "Passage": {
+      "additionalProperties": false,
+      "description": "A citable unit of one source version. ``text`` is verbatim; ``text_sha256`` is its UTF-8 SHA-256.",
+      "properties": {
+        "id": {
+          "pattern": "^[A-Z][A-Z0-9]*-S[0-9]+[A-Z]?(-[0-9A-Za-z]+)*(-P[0-9]+)?$",
+          "title": "Id",
+          "type": "string"
+        },
+        "locator": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Locator",
+          "type": "string"
+        },
+        "heading": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Heading"
+        },
+        "text": {
+          "maxLength": 8000,
+          "minLength": 20,
+          "title": "Text",
+          "type": "string"
+        },
+        "text_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Text Sha256",
+          "type": "string"
+        },
+        "ordinal": {
+          "minimum": 0,
+          "title": "Ordinal",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "locator",
+        "text",
+        "text_sha256",
+        "ordinal"
+      ],
+      "title": "Passage",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "All passages cut from one source version (a ``passages`` YAML file).",
+  "properties": {
+    "source_id": {
+      "pattern": "^SRC-[A-Z0-9-]{3,40}$",
+      "title": "Source Id",
+      "type": "string"
+    },
+    "source_version": {
+      "minimum": 1,
+      "title": "Source Version",
+      "type": "integer"
+    },
+    "passages": {
+      "items": {
+        "$ref": "#/$defs/Passage"
+      },
+      "minItems": 1,
+      "title": "Passages",
+      "type": "array"
+    }
+  },
+  "required": [
+    "source_id",
+    "source_version",
+    "passages"
+  ],
+  "type": "object"
+}

@@ -1,0 +1,15 @@
+# expect: SCHEMA | relations.1 | HANDLED_BY needs a role
+- id: PR-TEST-0009
+  type: Procedure
+  title: "Fixture step"
+  plain_summary: "Fixture summary."
+  life_events: [LE-TEST-0001]
+  version: 1
+  status: draft
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload: {action: "Fixture", step_kind: file, optional: false}
+  relations:
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S1}
+    - {type: HANDLED_BY, to: AU-TEST-0001}

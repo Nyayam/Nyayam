@@ -2,17 +2,18 @@
 
 Owner: WS2 (with WS3 for `classify`, `retrieval` and `explain`; WS5 for `auth`, `audit` and migrations). Decisions: DEC-010…DEC-017.
 
-## Status (W01-05 skeleton)
+## Status (Week 2)
 
-Only the foundation exists:
-- application factory;
-- settings from `KS_*` environment variables;
-- `GET /healthz` (liveness);
-- `GET /readyz` (readiness checks registry; later tasks register the database, release and index checks);
-- empty module packages that document each module's boundary;
-- quality gates.
+- **W01-05 skeleton:** application factory, `KS_*` settings, `GET /healthz`, `GET /readyz`, module packages with documented boundaries, quality gates.
+- **W02-01:** `/readyz` checks the database (`SELECT 1`, 3 s timeout). `KS_DATABASE_URL` is required in staging and production. The container image is `backend/Dockerfile`.
+- **W02-03/05/06, `app/knowledge/`:**
+  - `model.py`: typed models for the 9 object types, relations, Condition expressions and passages;
+  - `conditions.py`: 3-valued evaluator;
+  - `integrity.py`: G1–G9;
+  - `yaml_io.py` and `cli.py`: the `ks` command (see [content/FORMAT.md](../content/FORMAT.md)).
+- **W02-04:** Alembic migration `0001` (`migrations/`).
 
-There is **no business logic** yet.
+There is still no journey or ML logic.
 
 ## Commands
 
@@ -23,6 +24,8 @@ uv run pytest                             # tests (health, architecture contract
 uv run ruff check . && uv run ruff format --check .
 uv run mypy                               # strict
 uv run lint-imports                       # architecture contracts
+uv run ks validate ../content             # knowledge drafts: schema + G1-G9
+uv run ks schema --out ../content/schema --check
 ```
 
 ## Architecture contracts (`pyproject.toml` → `[tool.importlinter]`)

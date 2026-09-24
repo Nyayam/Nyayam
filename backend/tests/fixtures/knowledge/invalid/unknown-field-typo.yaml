@@ -1,0 +1,15 @@
+# expect: SCHEMA | plain_sumary | Extra inputs are not permitted
+- id: RT-TEST-0009
+  type: Right
+  title: "Fixture right"
+  plain_summary: "Fixture summary."
+  life_events: [LE-TEST-0001]
+  version: 1
+  status: draft
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  plain_sumary: "typo"
+  payload: {statement: "Fixture statement."}
+  relations:
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S1}

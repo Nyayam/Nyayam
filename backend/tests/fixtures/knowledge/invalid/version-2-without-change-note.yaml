@@ -1,0 +1,14 @@
+# expect: SCHEMA |  | change_note is required when version > 1
+- id: RT-TEST-0009
+  type: Right
+  title: "Fixture right"
+  plain_summary: "Fixture summary."
+  life_events: [LE-TEST-0001]
+  version: 2
+  status: draft
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload: {statement: "Fixture statement."}
+  relations:
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S1}

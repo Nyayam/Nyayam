@@ -1,0 +1,3 @@
+# expect: YAML |  | anchors and aliases are not allowed
+- &a {id: RT-TEST-0009}
+- *a

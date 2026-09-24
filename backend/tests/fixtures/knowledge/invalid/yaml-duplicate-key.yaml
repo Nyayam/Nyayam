@@ -1,0 +1,5 @@
+# expect: YAML |  | duplicate key 'title'
+- id: RT-TEST-0009
+  type: Right
+  title: "One"
+  title: "Two"

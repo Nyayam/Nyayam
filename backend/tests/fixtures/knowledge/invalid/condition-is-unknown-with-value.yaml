@@ -1,0 +1,15 @@
+# expect: SCHEMA | payload.expression | 'is_unknown' takes no value
+- id: CD-TEST-0009
+  type: Condition
+  title: "Fixture condition"
+  life_events: [LE-TEST-0001]
+  version: 1
+  status: draft
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload:
+    expression: {fact: seller_replied, op: is_unknown, value: yes}
+    description: "Fixture."
+  relations:
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S1}

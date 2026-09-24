@@ -14,10 +14,14 @@ dependencies = [
     "uvicorn>=0.37",
 ]
 
+[project.scripts]
+ks = "app.knowledge.cli:main"
+
 [dependency-groups]
 dev = [
     "httpx>=0.28",
     "import-linter>=2.5",
+    "jsonschema>=4.25",
     "mypy>=1.18",
     "pytest>=8.4",
     "ruff>=0.13",

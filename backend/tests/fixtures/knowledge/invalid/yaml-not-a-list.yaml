@@ -1,0 +1,3 @@
+# expect: YAML |  | an objects file must be a list of objects
+id: RT-TEST-0009
+type: Right
