@@ -1,0 +1,22 @@
+# Normalise line endings: LF in the repository and in working trees on every OS.
+# (The team works on Windows; without this, editors and scripts mix CRLF/LF and
+# small edits become whole-file diffs.)
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary artifacts: never touch
+*.pdf binary
+*.docx binary
+*.xlsx binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.svg text eol=lf
+*.joblib binary
+*.gguf binary
+*.safetensors binary
+*.onnx binary
