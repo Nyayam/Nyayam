@@ -131,6 +131,9 @@ Provenance abbreviations:
 | O-3 | University calendar (exams, holidays) mapped to W1–W20 | WS6 | W02 | W01-07 calendar |
 | O-4 | Whether the comprehension and usability studies need university ethics approval | WS6 → mentor | W06 (before the W8 pilot) | W08-02, W09-02 |
 | O-5 | Confirmation of DEC-049 (headless UI) by WS1 and the team | WS1 | W03 (before W03-10) | Choice of dialog and disclosure primitives |
+| O-6 | Official-domain allow-list lacks consumeraffairs.gov.in and edaakhil.nic.in (Gate review F-1) | WS5 + WS4 | W03 (before W03-06 drafts) | Plain summaries naming them |
+| O-7 | Storage for `verify:` flags and for Source-owned `SUPERSEDES` edges in DATABASE_SCHEMA (Gate review F-2) | WS5 + WS2 | W03 (before W03-02) | `ks import`; migration 0002 |
+| O-8 | How content handles the E-Commerce (Amendment) Rules 2026, in force 1 Jan 2027 (W02-09 V-02, Gate review F-3) | WS4 + mentor | W04 (before review round 1) | Step 3 and step 5a approval |
 
 ---
 
@@ -178,3 +181,4 @@ Provenance abbreviations:
 | Date | Change |
 |---|---|
 | 24 Sep 2026 | Register created (W01-01). Approvals recorded per the team lead's confirmation. DEC-049 (headless UI) decided from W1 CSP evidence and awaiting confirmation. |
+| 25 Sep 2026 | **Gate reviews (W02-12), [W02_GATE_REVIEW.md](status/W02_GATE_REVIEW.md):** Gate 1 **BLOCKED**: `/healthz`, `/readyz` and the offline profile pass from a clean checkout, but only 1/6 laptops is verified, and CI has not yet run on GitHub (branch not pushed). Gate 2 **PASS** on every criterion, WS2 + WS4 sign-off pending. O-2 update: GitHub hosting exists (KanoonSetu/kanoonsetu); branch protection is still not configured. Open items O-6…O-8 added. No decision or constraint changed. |
