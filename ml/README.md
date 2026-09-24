@@ -5,8 +5,8 @@ Prototype code from the technical feasibility sprint (24 Sep 2026). **Not produc
 ```
 ml/
 ├── common.py                    labels, paths, data loading
-├── dataset/                     team-authored classifier data (see "Dataset card")
-│   ├── train.csv                305 rows
+├── dataset/                     team-authored classifier data; v1 FROZEN (DATASET_CARD.md, v1.sha256, V2_WRITING_GUIDE.md)
+│   ├── train.csv                321 rows (corrected 24 Sep 2026; see dataset/DATASET_CARD.md)
 │   ├── test.csv                 139 rows, written in a different style; never used for tuning
 │   └── ambiguous.csv            30 rows with sets of acceptable labels
 ├── training/

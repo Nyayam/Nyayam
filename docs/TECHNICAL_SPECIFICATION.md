@@ -180,7 +180,7 @@ Single PostgreSQL database with schemas `knowledge`, `retrieval`, `app`, `audit`
 | Retrieval | Local dense embeddings, graph-restricted; keyword only for exact references | Dense retrieval beats keyword by a wide margin on citizen phrasing (Hit@5 0.79–0.92 vs 0.54); equal-weight fusion hurt | [RETRIEVAL_EVALUATION.md](RETRIEVAL_EVALUATION.md) |
 | Explanation | Reviewed plain-language summaries + validated extracts (P0); small local LLM paraphrase behind validation (P1) | Only way to guarantee faithfulness in P0; LLM adds readability but has measurable failure modes | [FEASIBILITY_REPORT.md](FEASIBILITY_REPORT.md) §3.3 |
 
-**Data strategy.** The prototype dataset (305 train / 139 test / 30 ambiguous) was written by a single author (the engineering agent) and is therefore optimistic. P0 requires expansion by at least four team members with a test set written by people who did not write training data, followed by a real-user evaluation set from usability sessions (backlog E3-2, E3-8).
+**Data strategy.** The prototype dataset (321 train / 139 test / 30 ambiguous — frozen as v1, [ml/dataset/DATASET_CARD.md](../ml/dataset/DATASET_CARD.md); earlier drafts said 305 in error) was written by a single author (the engineering agent) and is therefore optimistic. P0 requires expansion by at least four team members with a test set written by people who did not write training data, followed by a real-user evaluation set from usability sessions (backlog E3-2, E3-8).
 
 **What we will not do:** fine-tune a generative model; train any model from scratch other than the classifier head; use any hosted model.
 

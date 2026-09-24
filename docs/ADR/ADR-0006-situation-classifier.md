@@ -10,7 +10,7 @@ FR2–FR4: map a free-text description to one of five life events or "out of sco
 
 ## Options considered (all measured)
 
-Dataset: 305 training, 139 held-out test (written in a deliberately different style), 30 ambiguous items; 6 classes; ≈ 20% Hinglish, ≈ 10% Hindi. Thresholds tuned on 5-fold CV of the training set only.
+Dataset: 305 training *(erratum 24 Sep 2026: 321 — see ml/dataset/DATASET_CARD.md; metrics unchanged)*, 139 held-out test (written in a deliberately different style), 30 ambiguous items; 6 classes; ≈ 20% Hinglish, ≈ 10% Hindi. Thresholds tuned on 5-fold CV of the training set only.
 
 | Candidate | Test accuracy (95% CI) | Macro-F1 | Hinglish / Hindi acc. | Unsafe accepts* | Clarify rate | CPU latency |
 |---|---|---|---|---|---|---|

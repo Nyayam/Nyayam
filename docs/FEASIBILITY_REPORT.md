@@ -61,7 +61,7 @@ All experiment code is reproducible from `ml/README.md`.
 
 ### 3.1 Situation classifier (FR2–FR4)
 
-Dataset: 305 training / 139 held-out test / 30 ambiguous descriptions across 5 life events + out-of-scope, in English, Hinglish and Hindi. Thresholds tuned on training cross-validation only.
+Dataset: 305 training *(erratum 24 Sep 2026: the file and the evaluation used **321** training rows — 248 supported + 73 out-of-scope, confirmed from `ml/results/classifier_cv.json`; no reported metric changes; see `ml/dataset/DATASET_CARD.md`)* / 139 held-out test / 30 ambiguous descriptions across 5 life events + out-of-scope, in English, Hinglish and Hindi. Thresholds tuned on training cross-validation only.
 
 | Model | Test accuracy (95% CI) | Macro-F1 | Unsafe accepts | Clarify rate | CPU latency |
 |---|---|---|---|---|---|
