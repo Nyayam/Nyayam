@@ -1,7 +1,7 @@
 # KanoonSetu — Docker Compose (W02-01; ADR-0012 and its 24 Sep 2026 revision; baseline §12A).
 #
 #   cd deploy && cp .env.example .env   # then set real passwords
-#   docker compose up -d --build                        # profile "default": db, api, proxy
+#   docker compose up -d --build --wait                 # profile "default": db, migrate, api, proxy
 #   docker compose --profile explainer up -d --build    # + optional llama.cpp explainer (P1, off)
 #   ./scripts/offline-smoke.sh                           # profile "offline": every network internal
 #
@@ -36,6 +36,24 @@ services:
       retries: 20
     restart: unless-stopped
 
+  # One-shot schema migration (W02-04) as the owner role; the API itself runs as kanoon_app.
+  migrate:
+    build:
+      context: ../backend
+    image: kanoonsetu/api:dev
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      KS_MIGRATION_DATABASE_URL: postgresql+psycopg://kanoon_owner:${KS_DB_OWNER_PASSWORD}@db:5432/kanoonsetu
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [data]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: "no"
+
   api:
     build:
       context: ../backend
@@ -45,8 +63,8 @@ services:
       KS_ENVIRONMENT: production
       KS_DATABASE_URL: postgresql+psycopg://kanoon_app:${KS_DB_APP_PASSWORD}@db:5432/kanoonsetu
     depends_on:
-      db:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     networks: [data, app, explainer]
     read_only: true
     tmpfs: [/tmp]

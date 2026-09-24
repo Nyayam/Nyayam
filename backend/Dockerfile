@@ -17,6 +17,9 @@ FROM python:3.12-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e6
 RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin kanoon
 COPY --from=build /opt/venv /opt/venv
 WORKDIR /srv/api
+# Migrations run from this image as a one-shot job (compose service "migrate"), never at API start-up.
+COPY alembic.ini ./
+COPY migrations ./migrations
 # Local-only runtime (C3, DEC-031): libraries must never contact a model hub.
 ENV PATH=/opt/venv/bin:$PATH     PYTHONDONTWRITEBYTECODE=1     PYTHONUNBUFFERED=1     HF_HUB_OFFLINE=1     TRANSFORMERS_OFFLINE=1     HF_HUB_DISABLE_TELEMETRY=1     KS_ENVIRONMENT=production
 USER kanoon
