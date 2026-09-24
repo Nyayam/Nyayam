@@ -20,7 +20,7 @@ LINE = re.compile(r"^(?P<path>.+?\.yaml):\d+: \[(SCHEMA|YAML|Y\d|REF|DUP|G\d)\] 
 
 def test_validate_accepts_the_valid_fixture(capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["validate", str(FIXTURES / "valid")]) == 0
-    assert capsys.readouterr().out.strip().endswith("2 file(s), 0 problem(s): OK")
+    assert capsys.readouterr().out.strip().endswith("4 file(s), 0 problem(s): OK")
 
 
 def test_validate_rejects_every_negative_fixture_and_names_file_line_and_rule(

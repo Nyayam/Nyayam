@@ -2,8 +2,8 @@
 
     ks validate [PATH ...] [--schema-only] [--release]
         Validate YAML drafts: per-object schema (T-KG-01), then graph rules G1-G9 (T-KG-03) over all
-        the files together. Every error names the file, line, object, field and rule. Exit code 1 on any
-        error.
+        the files together, then golden journeys against that set (rule GJ). Every error names the
+        file, line, object, field and rule. Exit code 1 on any error.
     ks schema [--out DIR] [--check]
         Write (or, with --check, compare) the JSON Schemas used for editor autocompletion.
 
@@ -17,6 +17,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
+from app.knowledge.golden import check_golden
 from app.knowledge.integrity import Snapshot, check
 from app.knowledge.json_schema import FILES, render
 from app.knowledge.yaml_io import Problem, load_file, yaml_files
@@ -43,6 +44,10 @@ def validate(paths: Sequence[Path], *, schema_only: bool = False, release: bool 
     for v in [*duplicates, *check(snapshot, release=release)]:
         path, line = where.get(v.object_id, ("(set)", 0))
         problems.append(Problem(path, line, v.object_id, "", v.rule, v.message))
+    for lf in loaded:
+        for golden in lf.golden:
+            for v in check_golden(golden, snapshot):
+                problems.append(Problem(lf.path, 1, v.object_id, "", v.rule, v.message))
     return sorted(problems)
 
 

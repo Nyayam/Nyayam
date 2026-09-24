@@ -27,6 +27,7 @@ content/consumer_refund/steps.yaml:88: [G7] PR-CONS-0004 dead end for LE-CONS-00
 |---|---|---|
 | Objects | `content/<life_event>/*.yaml` | A YAML **list** of knowledge objects (KNOWLEDGE_MODEL §9 is an example) |
 | Passages | `content/sources/passages/<SOURCE-ID>-v<version>.yaml` | A mapping: `source_id`, `source_version`, `passages` (id, locator, heading, verbatim `text`, `text_sha256`, `ordinal`) |
+| Golden journeys | `content/<life_event>/golden/S<n>-<name>.yaml` | A mapping with `scenario`: see [docs/qa/GOLDEN_JOURNEYS.md](../docs/qa/GOLDEN_JOURNEYS.md) (W02-11) |
 
 The validator checks all files together, so a Condition in one file can use a question from a life event in another.
 
@@ -53,6 +54,7 @@ The validator checks all files together, so a Condition in one file can use a qu
 | `REF` | A referenced id (relation target, `life_events`, `entry_step`, `applies_if`, `amended_by`) is missing or has the wrong type |
 | `REL` | (`--release` only) an object is not `published`, or has open `verify:` items |
 | `G1`–`G9` | Graph integrity rules, KNOWLEDGE_MODEL §3.2 |
+| `GJ` | A golden journey refers to something that is not in the set, or to an impossible answer or relation |
 
 How the rules are interpreted where §3.2 is not explicit (full text in `backend/app/knowledge/integrity.py`):
 

@@ -13,6 +13,7 @@ from typing import Any
 
 from pydantic import TypeAdapter
 
+from app.knowledge.golden import GoldenJourney
 from app.knowledge.model import OBJECT_CLASSES, KnowledgeObject, PassageSet
 from app.knowledge.yaml_io import SYSTEM_FIELDS
 
@@ -20,6 +21,7 @@ SCHEMA_DIALECT = "https://json-schema.org/draft/2020-12/schema"
 FILES = {
     "knowledge-objects.schema.json": "objects",
     "passages.schema.json": "passages",
+    "golden-journey.schema.json": "golden",
 }
 
 
@@ -54,6 +56,20 @@ def passages_file_schema() -> dict[str, Any]:
     }
 
 
+def golden_file_schema() -> dict[str, Any]:
+    schema = GoldenJourney.model_json_schema(ref_template="#/$defs/{model}")
+    return {
+        "$schema": SCHEMA_DIALECT,
+        "title": "KanoonSetu golden journey (one scenario)",
+        **{k: v for k, v in schema.items() if k != "title"},
+    }
+
+
 def render(kind: str) -> str:
-    schema = objects_file_schema() if kind == "objects" else passages_file_schema()
+    builders = {
+        "objects": objects_file_schema,
+        "passages": passages_file_schema,
+        "golden": golden_file_schema,
+    }
+    schema = builders[kind]()
     return json.dumps(schema, indent=2, ensure_ascii=False) + "\n"

@@ -8,6 +8,8 @@ File kinds, recognised by their top-level shape:
   rejected. ``based_on_version`` (optional) is the import guard used by ``ks import`` (W03-02).
 * **passages file** (``content/sources/passages/*.yaml``): a mapping with ``source_id``,
   ``source_version`` and ``passages`` (KNOWLEDGE_MODEL §5).
+* **golden journey** (``content/<life_event>/golden/*.yaml``): a mapping with ``scenario`` (W02-11,
+  ``app.knowledge.golden``).
 
 The loader is deliberately stricter than plain ``yaml.safe_load``:
 
@@ -28,6 +30,7 @@ from typing import Any
 import yaml
 from pydantic import TypeAdapter, ValidationError
 
+from app.knowledge.golden import GoldenJourney
 from app.knowledge.model import KnowledgeObject, KnowledgeObjectBase, PassageSet
 
 MAX_FILE_BYTES = 1_000_000
@@ -97,6 +100,7 @@ class LoadedFile:
     objects: list[KnowledgeObjectBase] = field(default_factory=list)
     lines: dict[str, int] = field(default_factory=dict)
     passage_sets: list[PassageSet] = field(default_factory=list)
+    golden: list[GoldenJourney] = field(default_factory=list)
     problems: list[Problem] = field(default_factory=list)
 
 
@@ -149,13 +153,22 @@ def load_file(path: Path, display: str | None = None) -> LoadedFile:
             for field_name, message in _errors(error):
                 problem(1, str(data.get("source_id", "")), field_name, "SCHEMA", message)
         return result
+    if isinstance(data, dict) and "scenario" in data:
+        try:
+            result.golden.append(GoldenJourney.model_validate(data))
+        except ValidationError as error:
+            who = f"{data.get('life_event', '')}/{data.get('scenario', '')}"
+            for field_name, message in _errors(error):
+                problem(1, who, field_name, "SCHEMA", message)
+        return result
     if not isinstance(data, list):
         problem(
             1,
             "",
             "",
             "YAML",
-            "an objects file must be a list of objects; a passages file must have 'passages'",
+            "an objects file must be a list of objects; a passages file must have 'passages'; "
+            "a golden journey must have 'scenario'",
         )
         return result
 

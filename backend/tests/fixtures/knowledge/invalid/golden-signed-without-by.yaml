@@ -1,0 +1,8 @@
+# expect: SCHEMA | sign_off | a signed scenario needs 'by' and 'on'
+scenario: S9
+title: "Fixture"
+life_event: LE-TEST-0001
+expected:
+  steps:
+    - {id: PR-TEST-0001, applicability: applies}
+sign_off: {status: signed}

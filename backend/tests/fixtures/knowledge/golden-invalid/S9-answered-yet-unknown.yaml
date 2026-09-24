@@ -1,0 +1,9 @@
+# expect: GJ | PR-TEST-0005: 'seller_replied' is answered in this scenario, so it cannot be unknown
+scenario: S9
+title: "Fixture: an answered fact listed as unknown"
+life_event: LE-TEST-0001
+answers: {seller_replied: "no"}
+expected:
+  steps:
+    - {id: PR-TEST-0005, applicability: may_apply, unknown_facts: [seller_replied]}
+sign_off: {status: draft}
