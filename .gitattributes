@@ -20,3 +20,6 @@
 *.gguf binary
 *.safetensors binary
 *.onnx binary
+
+# Legal source files are stored byte-exact: their SHA-256 is recorded in the source register.
+content/sources/files/** binary
