@@ -60,6 +60,10 @@ jobs:
         run: uv run ks validate ../content
       - name: editor JSON Schemas are current
         run: uv run ks schema --out ../content/schema --check
+      - name: dataset v2 checks (authorship, personal data, leakage; W02-10)
+        run: |
+          uv run python -m unittest discover -s ../ml/dataset/tools -p "test_*.py"
+          uv run python ../ml/dataset/tools/check_v2.py
 
   frontend:
     name: frontend (eslint, vitest, build, bundle budget, playwright under the production CSP)
