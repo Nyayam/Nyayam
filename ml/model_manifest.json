@@ -1,0 +1,280 @@
+{
+  "schema": "kanoonsetu-model-manifest/1",
+  "generated": "2026-09-24",
+  "rules": [
+    "Runtime loads ONLY from local_path (repo-relative for development, container path for deployment).",
+    "Every listed file is verified against sha256 at start-up; a missing or mismatched file fails fast (no download).",
+    "Offline env: HF_HUB_OFFLINE=1, TRANSFORMERS_OFFLINE=1, HF_HUB_DISABLE_TELEMETRY=1.",
+    "source.repo/revision are provenance for the build-time download only - never a runtime identifier."
+  ],
+  "models": [
+    {
+      "id": "ks-embed-e5-small",
+      "name": "multilingual-e5-small (sentence encoder)",
+      "purpose": "Classifier features (with the LR head) and default retrieval embeddings (DEC-033, DEC-034)",
+      "use": "production",
+      "mandatory": true,
+      "status": "APPROVED",
+      "source": {
+        "repo": "intfloat/multilingual-e5-small",
+        "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+        "ref": "main"
+      },
+      "local_path": {
+        "dev": "models/e5-small/",
+        "container": "/models/e5-small/"
+      },
+      "files": [
+        {
+          "path": "1_Pooling/config.json",
+          "bytes": 200,
+          "sha256": "987f7a67a38fa564c849bb5d277c52ab9088a84368fc0be31a354125aebb12a0"
+        },
+        {
+          "path": "config.json",
+          "bytes": 655,
+          "sha256": "69137736cab8b8903a07fe8afaafdda25aac55415a12a55d1bffa9f581abf959"
+        },
+        {
+          "path": "model.safetensors",
+          "bytes": 470641600,
+          "sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477"
+        },
+        {
+          "path": "modules.json",
+          "bytes": 387,
+          "sha256": "c6e29747481e8b5dd2b58401966aeac910de39092f90cda9a704b1545f902b04"
+        },
+        {
+          "path": "sentence_bert_config.json",
+          "bytes": 57,
+          "sha256": "948201d8329907aae938fa62f9ceeed53f5694dacc2b87b9f3b78b37ee986529"
+        },
+        {
+          "path": "sentencepiece.bpe.model",
+          "bytes": 5069051,
+          "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "bytes": 167,
+          "sha256": "d05497f1da52c5e09554c0cd874037a083e1dc1b9cfd48034d1c717f1afc07a7"
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 17082730,
+          "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 443,
+          "sha256": "a1d6bc8734a6f635dc158508bef000f8e2e5a759c7d92f984b2c86e5ff53425b"
+        }
+      ],
+      "license": "MIT",
+      "license_verification": "declared in the model card metadata of this revision (cached README.md: 'license: mit'); full LICENSE text not in the revision",
+      "runtime": {
+        "library": "sentence-transformers",
+        "sprint_versions": {
+          "sentence-transformers": "6.1.0",
+          "transformers": "5.17.0",
+          "torch": "2.11.0"
+        },
+        "device": "cpu",
+        "format": "safetensors"
+      }
+    },
+    {
+      "id": "ks-classifier-head-e5-lr",
+      "name": "Logistic-regression head over e5-small embeddings (team-trained)",
+      "purpose": "Primary situation classifier head (DEC-033)",
+      "use": "production",
+      "mandatory": true,
+      "status": "APPROVED (prototype artifact; retrained on dataset v2 in W09-03)",
+      "source": {
+        "produced_by": "ml/training/train_classifier.py (feasibility sprint)",
+        "training_data": "ml/dataset/train.csv v1 (see ml/dataset/v1.sha256)"
+      },
+      "local_path": {
+        "dev": "ml/inference/artifacts/emb_e5small_lr.joblib",
+        "container": "/models/classifier/emb_e5small_lr.joblib"
+      },
+      "files": [
+        {
+          "path": "emb_e5small_lr.joblib",
+          "bytes": 11043,
+          "sha256": "7b40bad04557cbd9c05b611f2b35ff27b7d02f01edb743529351614ab22dccdc"
+        }
+      ],
+      "license": "project-owned (team-trained)",
+      "license_verification": "n/a",
+      "runtime": {
+        "library": "scikit-learn + joblib",
+        "sprint_versions": {
+          "scikit-learn": "1.9.1",
+          "joblib": "1.6.0",
+          "numpy": "2.5.3"
+        },
+        "format": "joblib (pickle; produced by the team, loaded only from the image)"
+      },
+      "caveat": "The pickled object stores the encoder's Hugging Face name; the product loader must inject ks-embed-e5-small's verified local path (the offline test did exactly this). Pickles are tied to the scikit-learn version above."
+    },
+    {
+      "id": "ks-classifier-tfidf-wordchar-lr",
+      "name": "TF-IDF word+char n-grams + logistic regression (team-trained)",
+      "purpose": "Dependency-light classifier fallback (no encoder needed) (DEC-033)",
+      "use": "production (fallback)",
+      "mandatory": true,
+      "status": "APPROVED (prototype artifact; retrained on dataset v2 in W09-03)",
+      "source": {
+        "produced_by": "ml/training/train_classifier.py (feasibility sprint)",
+        "training_data": "ml/dataset/train.csv v1"
+      },
+      "local_path": {
+        "dev": "ml/inference/artifacts/tfidf_wordchar_lr.joblib",
+        "container": "/models/classifier/tfidf_wordchar_lr.joblib"
+      },
+      "files": [
+        {
+          "path": "tfidf_wordchar_lr.joblib",
+          "bytes": 851692,
+          "sha256": "35f67338e7b74bfd10ddf380f73a6e316b2a3b521b5332375fa2b360b7668d19"
+        }
+      ],
+      "license": "project-owned (team-trained)",
+      "license_verification": "n/a",
+      "runtime": {
+        "library": "scikit-learn + joblib",
+        "sprint_versions": {
+          "scikit-learn": "1.9.1",
+          "joblib": "1.6.0"
+        },
+        "format": "joblib (pickle; team-produced)"
+      }
+    },
+    {
+      "id": "ks-embed-bge-m3",
+      "name": "BGE-M3 (sentence encoder)",
+      "purpose": "Candidate higher-quality retrieval embeddings; chosen or rejected on the deployment VM (E5-6, W07-07)",
+      "use": "evaluation-only until adopted",
+      "mandatory": false,
+      "status": "BLOCKED for production: official main revision ships weights only as pytorch_model.bin (pickle, forbidden by SECURITY_SPECIFICATION s12); safetensors exists only in refs/pr/130",
+      "source": {
+        "repo": "BAAI/bge-m3",
+        "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+        "ref": "main",
+        "safetensors_revision": "9a0624b896d81da7492a910ffa53731274b6cf3d",
+        "safetensors_ref": "refs/pr/130 (unmerged pull request)"
+      },
+      "local_path": {
+        "dev": "models/bge-m3/",
+        "container": "/models/bge-m3/"
+      },
+      "files": [
+        {
+          "path": "1_Pooling/config.json",
+          "bytes": 191,
+          "sha256": "e54c164a07274f2eb45bb724f54a79d1efcc90c41573887cd9a29aeee0597352"
+        },
+        {
+          "path": "config.json",
+          "bytes": 687,
+          "sha256": "26159e7ad065073448460117eb24b7a4572f6f4e78eadff65dc0a11c052449fa"
+        },
+        {
+          "path": "config_sentence_transformers.json",
+          "bytes": 123,
+          "sha256": "1eef72430e7194a1e59680e635aed81ffa083f05668dbc5bb1c56c04c0999c38"
+        },
+        {
+          "path": "modules.json",
+          "bytes": 349,
+          "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+        },
+        {
+          "path": "sentence_bert_config.json",
+          "bytes": 54,
+          "sha256": "eb9b44b13c0f52a3b3685c3b1cbdea1ba8b04bea123b98f61610048940776eb1"
+        },
+        {
+          "path": "sentencepiece.bpe.model",
+          "bytes": 5069051,
+          "sha256": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "bytes": 964,
+          "sha256": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+        },
+        {
+          "path": "tokenizer.json",
+          "bytes": 17098108,
+          "sha256": "21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "bytes": 444,
+          "sha256": "a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4"
+        },
+        {
+          "path": "model.safetensors",
+          "bytes": 2271064456,
+          "sha256": "993b2248881724788dcab8c644a91dfd63584b6e5604ff2037cb5541e1e38e7e"
+        }
+      ],
+      "excluded_files": [
+        {
+          "path": "pytorch_model.bin",
+          "bytes": 2271145830,
+          "sha256": "b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38"
+        }
+      ],
+      "license": "MIT",
+      "license_verification": "declared in the model card metadata of revision 5617a9f (cached README.md: 'license: mit')",
+      "runtime": {
+        "library": "sentence-transformers",
+        "sprint_versions": {
+          "sentence-transformers": "6.1.0"
+        },
+        "device": "cpu",
+        "format": "safetensors (from refs/pr/130)"
+      }
+    },
+    {
+      "id": "ks-llm-qwen3-1.7b-q4km",
+      "name": "Qwen3-1.7B Q4_K_M GGUF (community quantisation by unsloth)",
+      "purpose": "OPTIONAL local LLM paraphrase under the reviewed explanation; flag OFF by default; enabled only if the two-rater gate passes (DEC-036)",
+      "use": "optional (P1)",
+      "mandatory": false,
+      "status": "APPROVED as optional; not enabled",
+      "source": {
+        "repo": "unsloth/Qwen3-1.7B-GGUF",
+        "revision": "d7f544eead698dbd1f15126ef60b45a1e1933222",
+        "ref": "main",
+        "base_model": "Qwen/Qwen3-1.7B@70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+      },
+      "local_path": {
+        "dev": "models/qwen3-1.7b-q4km/Qwen3-1.7B-Q4_K_M.gguf",
+        "container": "/models/qwen3-1.7b-q4km/Qwen3-1.7B-Q4_K_M.gguf"
+      },
+      "files": [
+        {
+          "path": "Qwen3-1.7B-Q4_K_M.gguf",
+          "bytes": 1107409472,
+          "sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897"
+        }
+      ],
+      "license": "Apache-2.0 (base model, as recorded during the sprint)",
+      "license_verification": "UNVERIFIED locally: no model card or LICENSE file is cached for the GGUF or the base model; WS5 must record the official licence text before any enablement",
+      "runtime": {
+        "library": "llama.cpp llama-server (-m <local GGUF>)",
+        "sprint_versions": {
+          "llama-cpp-python": "0.3.35"
+        },
+        "device": "cpu",
+        "format": "GGUF",
+        "forbidden": "Llama.from_pretrained (cannot run offline; DEC-031)"
+      }
+    }
+  ]
+}
