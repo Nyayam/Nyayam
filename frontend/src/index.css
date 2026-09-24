@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+/* System fonts only: no web fonts, no third-party assets (constraint C3/C6). */
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Noto Sans", Roboto, Arial, sans-serif;
+  --color-navy: #14274e;
+  --color-saffron: #d97706;
+}
+
+html { font-family: var(--font-sans); }
+
+/* Visible focus on every interactive element (constraint C7). */
+:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
