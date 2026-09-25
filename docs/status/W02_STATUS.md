@@ -32,3 +32,24 @@
 4. **Legal:** V-02 decision (O-8), V-03 and V-09 currency checks, V-04/05/06 sources, V-07 cross-check.
 5. **Dataset v2:** author assignment and the first 300 rows.
 6. Bundle headroom (F-4); explainer API key (F-5, W07-06); DEC-049 (O-5); calendar (O-3); ethics (O-4).
+
+## Addendum — 25 Sep 2026 (remediation pass; verified at `1592f07`)
+
+The table above is kept as recorded. This is the current state after the rename to Nyayam and the remediation pass. Evidence comes from a fresh clone of `w02-foundation`.
+
+| ID | Current status | What changed / evidence |
+|---|---|---|
+| W02-01 | **DONE** | Fresh clone, no `.env`: the stack boots in 36 s; `/healthz` ok; `/readyz` ready (database). API and proxy run non-root, read-only, `cap_drop: ALL`, `no-new-privileges`. The database container is not hardened yet: that is W11 container hardening, by plan. |
+| W02-02 | **BLOCKED — TEAM ACTION** | The acceptance "CI green on `main`" is not met: the workflow has never run on GitHub (branch not pushed). Verified locally: actionlint clean. The backend job's commands pass on Linux (Python 3.12 container + PostgreSQL service: 183 passed). The frontend job's commands pass on Linux (fresh `npm ci`, 64 passed, build, bundle). The gitleaks image works on a checkout owned by another uid (as on GitHub runners). pip-audit and npm audit are clean. |
+| W02-03 | **DONE** | 137 knowledge tests pass (T-KG-01/03, G1–G9, golden journeys, `ks`) |
+| W02-04 | **DONE** | 19 PostgreSQL tests pass (migration upgrade/downgrade, T-KG-02/04/05); spec gap tracked as O-7 / P-2 |
+| W02-05 | **DONE** | `ks validate`, editor schemas current |
+| W02-06 | **DONE** | Every rule G1–G9 has a positive and a negative case |
+| W02-07 | **DONE** | Offline smoke PASS 9/9 at `1592f07` |
+| W02-08 | **DONE** | Cold-start test defect **fixed**: the motion lint rules moved to plugin-free `eslint.motion.js`; file-only tests run in the node environment. **5/5 cold runs after a fresh `npm ci` pass** (39–50 s, was 54–63 s with one failure). Warm: 64 passed. Browser: 17 passed, 1 skipped by design. Initial JS: 78.8 KB br of 90. |
+| W02-09 | **Research DONE; resolution BLOCKED — LEGAL REVIEW** | See the dated [addendum](../../content/research/W02-09_VERIFY_RESEARCH.md#addendum--25-sep-2026-remediation-pass). India Code is still unreachable from this network (V-03, V-09). |
+| W02-10 | **IN PROGRESS: BLOCKED — TEAM ACTION** | 0/300 rows (human-written only). The checker now also enforces the guide's ±15% class balance at freeze (12 tests). |
+| W02-11 | **DONE** | Format, template and GJ checks |
+| W02-12 | **DONE** (review recorded) | Gate 1 **BLOCKED**; Gate 2 **PASS — SIGN-OFF PENDING** ([gate review addendum](W02_GATE_REVIEW.md#addendum--25-sep-2026-re-verification-at-1592f07)) |
+
+Decisions needed from the team, mentor and legal owner are collected in [W02_DECISIONS_REQUIRED.md](../proposals/W02_DECISIONS_REQUIRED.md) (P-1…P-4, for O-6…O-9).

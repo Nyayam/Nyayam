@@ -63,3 +63,27 @@ Nothing else is outstanding for Gate 1. What it blocks (integration work, stagin
 | F-3 | E-Commerce (Amendment) Rules 2026 take effect **1 Jan 2027**, mid-project, changing rules 4(5) and 4(7) (W02-09 V-02). | Decide how content handles the change (`valid_from`/`valid_to` versions, or a release switch on 1 Jan 2027). | WS4 + mentor |
 | F-4 | Bundle headroom is 11.3 KB for all Week 3–5 citizen code. | Route-split from W03-10; keep React Flow/GSAP lazy; watch the CI bundle report. | WS1 |
 | F-5 | `llama-server` warns that no API key is set. It is reachable only from the API on an internal network. | Set an API key from `.env` when the explainer adapter is built (W07-06). | WS3 + WS5 |
+
+## Addendum — 25 Sep 2026: re-verification at `1592f07`
+
+Re-run from a fresh clone after the rename to Nyayam and the remediation pass. The criteria and results above stand; the evidence was refreshed.
+
+**Gate 1: BLOCKED.** Locally controllable criteria all pass again:
+- clean-checkout boot in 36 s;
+- `/healthz` and `/readyz`;
+- offline profile PASS 9/9;
+- architecture contracts (3 kept);
+- CSP: 0 violations across 17 browser tests;
+- no runtime outbound network.
+
+Remaining blockers (not in the implementation's control):
+1. Five laptops unverified (1/6).
+2. CI has not run on GitHub: the branch awaits the team's go-ahead to push and open a PR.
+
+**Gate 2: PASS — SIGN-OFF PENDING.** All four criteria re-verified:
+- KNOWLEDGE_MODEL examples validate;
+- 39 negative fixtures and 14 graph defects rejected with their rule;
+- 137 knowledge tests and 19 database tests pass;
+- editor schemas are current.
+
+WS2 and WS4 have not signed yet. No sign-off is recorded on their behalf.

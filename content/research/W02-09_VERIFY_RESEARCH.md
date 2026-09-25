@@ -184,3 +184,22 @@ Out of slice scope and not researched here: labour-law state variation (FIRST_VE
 2. `value_band` uses the ₹50 lakh / ₹2 crore boundaries on the amount **paid**, citing G.S.R. 912(E) r. 3–5, with `verify:` pointing at the V-03 currency check.
 3. Steps 1, 2 and 5a and the NCH Authority **carry `verify:`** (V-04, V-05, V-06) and cannot be approved until sources are found.
 4. The time limit (s. 69) and the rights passages can be drafted. Every object carries `verify:` for V-09 until the amendment check is recorded.
+
+---
+
+## Addendum — 25 Sep 2026 (remediation pass)
+
+Nothing was closed. Each item still needs the approved process: WS4 confirms, and a second member reviews (DEC-020/021). No new source was registered, and no production YAML was written.
+
+| # | Can it close from registered or allow-listed official sources today? | Status |
+|---|---|---|
+| V-01 | Evidence is in registered sources (r. 4(4)–(5), 2020 Rules) | **REVIEW REQUIRED** (WS4 confirm + second review); step-3 wording also depends on V-02 |
+| V-02 | Evidence is complete (G.S.R. 789(E), in force 1 Jan 2027) | **DECISION REQUIRED (legal)**: how content handles the date, proposal [P-3](../../docs/proposals/W02_DECISIONS_REQUIRED.md) |
+| V-03 | The 2021 Rules text is registered; whether they were later amended cannot be checked here | **BLOCKED**: India Code retried on 25 Sep 2026, both URLs timed out at 45 s. WS4 to check the eGazette or India Code from another network |
+| V-04 | No registered source states the evidence guidance | **REVIEW REQUIRED**: WS4 to find an official source or reword step 1 |
+| V-05 | Partial (r. 6(3), marketplace sellers only) | **REVIEW REQUIRED** |
+| V-06 | NCH home-page snapshot only | **REVIEW REQUIRED**: WS4 to capture and register the specific pages with `verified_on` |
+| V-07 | Transcription done | **REVIEW REQUIRED**: second member cross-checks against the image |
+| V-08 | Evidence is in the registered Gazette text | **REVIEW REQUIRED**; also depends on V-09 |
+| V-09 | India Code unreachable (retried 25 Sep 2026) | **BLOCKED**: as V-03 |
+| V-10 | Passages exist in the registered Gazette text | **REVIEW REQUIRED** (WS4 selects clauses in W03-06) |
