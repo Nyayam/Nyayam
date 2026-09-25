@@ -89,7 +89,7 @@ def _cmd_schema(args: argparse.Namespace) -> int:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="ks", description="KanoonSetu knowledge tools")
+    parser = argparse.ArgumentParser(prog="ks", description="Nyayam knowledge tools")
     sub = parser.add_subparsers(dest="command", required=True)
 
     v = sub.add_parser("validate", help="validate YAML drafts (schema + G1-G9)")

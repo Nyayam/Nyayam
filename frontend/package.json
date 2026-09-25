@@ -1,9 +1,9 @@
 {
-  "name": "kanoonsetu-frontend",
+  "name": "nyayam-frontend",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "KanoonSetu citizen app and admin console (React + JavaScript/JSX + Vite + Tailwind). No TypeScript (DEC-040).",
+  "description": "Nyayam citizen app and admin console (React + JavaScript/JSX + Vite + Tailwind). No TypeScript (DEC-040).",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

@@ -1,4 +1,4 @@
-# KanoonSetu — Security Specification
+# Nyayam — Security Specification
 
 | | |
 |---|---|
@@ -7,7 +7,7 @@
 | Scope | MVP (P0) plus the extended features that change the threat model (P1 accounts) |
 | Related | [API_SPECIFICATION.md](API_SPECIFICATION.md), [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md), [ADR-0009](ADR/ADR-0009-model-serving-and-isolation.md), [ADR-0010](ADR/ADR-0010-admin-auth-sessions.md) |
 
-> KanoonSetu is a student capstone prototype. This specification lists the controls the team will implement and test. **It does not claim compliance with any law or standard, nor any certification.** The OWASP Top 10 and ASVS are used as checklists; the Digital Personal Data Protection Act, 2023 is used as a source of *principles* (purpose limitation, data minimisation, consent, erasure), as the report states (§18.2).
+> Nyayam is a student capstone prototype. This specification lists the controls the team will implement and test. **It does not claim compliance with any law or standard, nor any certification.** The OWASP Top 10 and ASVS are used as checklists; the Digital Personal Data Protection Act, 2023 is used as a source of *principles* (purpose limitation, data minimisation, consent, erasure), as the report states (§18.2).
 
 ---
 
@@ -24,7 +24,7 @@
 
 ## 2. Threat model (STRIDE summary)
 
-| Threat | Example in KanoonSetu | Primary controls (sections) |
+| Threat | Example in Nyayam | Primary controls (sections) |
 |---|---|---|
 | Spoofing | Someone logs in as a reviewer | §4, §5 |
 | Tampering | Editing published content directly in the DB; altering a source file | §5, §10, §11 |
@@ -89,7 +89,7 @@ Rules enforced **server-side** (never only in the UI):
 
 | Data | Collected? | Stored? | Retention | Linked to identity? |
 |---|---|---|---|---|
-| Situation free text | Yes (needed for classification) | **Not stored by default.** Held in memory for the request; a redacted copy is stored only if the citizen ticks "help improve KanoonSetu" | Redacted copy: 90 days | No |
+| Situation free text | Yes (needed for classification) | **Not stored by default.** Held in memory for the request; a redacted copy is stored only if the citizen ticks "help improve Nyayam" | Redacted copy: 90 days | No |
 | Clarifying answers | Yes (closed choices only) | In the anonymous journey session | 24 h (session expiry) | No |
 | Classifier output (label, confidence) | Yes | Aggregated counters + per-request log without text | 180 days | No |
 | Feedback | Yes (rating + optional comment) | Yes | 1 year | No |

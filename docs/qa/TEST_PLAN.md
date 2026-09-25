@@ -1,6 +1,6 @@
 # Test plan — execution structure
 
-This plan turns [TESTING_STRATEGY.md](../TESTING_STRATEGY.md) (what to test and the pass criteria) and [KANOONSETU_MASTER_EXECUTION_PLAN.md](../KANOONSETU_MASTER_EXECUTION_PLAN.md) §14 (when) into **where tests live, how they run and where the evidence goes**. It does not repeat criteria; test IDs link back to the strategy.
+This plan turns [TESTING_STRATEGY.md](../TESTING_STRATEGY.md) (what to test and the pass criteria) and [NYAYAM_MASTER_EXECUTION_PLAN.md](../NYAYAM_MASTER_EXECUTION_PLAN.md) §14 (when) into **where tests live, how they run and where the evidence goes**. It does not repeat criteria; test IDs link back to the strategy.
 
 ## 1. Suites and locations
 

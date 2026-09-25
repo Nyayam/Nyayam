@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  KanoonSetu W01-04 development-environment verification (Windows + WSL2 + Docker Desktop + pgvector).
+  Nyayam W01-04 development-environment verification (Windows + WSL2 + Docker Desktop + pgvector).
 
 .DESCRIPTION
   Run on each team laptop and paste the RESULT block into docs/ENVIRONMENT_VERIFICATION.md (via a PR).
@@ -50,7 +50,7 @@ Check 'pgvector' {
   "PostgreSQL $pg, pgvector $($ext -split "`n" | Select-Object -Last 1), distance query OK" }
 
 $overall = if ($results.Values | Where-Object { $_ -like 'FAIL*' }) { 'BLOCKED' } else { 'VERIFIED' }
-"`n===== KANOONSETU W01-04 RESULT ====="
+"`n===== NYAYAM W01-04 RESULT ====="
 "Member:  $Member"
 "Date:    $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
 $results.GetEnumerator() | ForEach-Object { '{0,-14} {1}' -f $_.Key, $_.Value }

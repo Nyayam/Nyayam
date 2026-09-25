@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "KanoonSetu golden journey (one scenario)",
+  "title": "Nyayam golden journey (one scenario)",
   "$defs": {
     "ExpectedAuthority": {
       "additionalProperties": false,

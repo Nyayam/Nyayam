@@ -1,10 +1,10 @@
-# KanoonSetu — Decision Register
+# Nyayam — Decision Register
 
 | Document control | |
 |---|---|
 | Purpose | Permanent register of approved project decisions: what was decided, where it is specified, and what it means for implementation. It prevents silent architectural drift. It is **not** a specification; the linked ADRs and specs remain the detailed source. |
 | Owner | WS6 Integration / QA (maintains); decisions are made by the team, with the mentor where noted |
-| Created | 24 September 2026 (execution task W01-01, [KANOONSETU_MASTER_EXECUTION_PLAN.md](KANOONSETU_MASTER_EXECUTION_PLAN.md) §26) |
+| Created | 24 September 2026 (execution task W01-01, [NYAYAM_MASTER_EXECUTION_PLAN.md](NYAYAM_MASTER_EXECUTION_PLAN.md) §26) |
 | Approval state recorded | **24 September 2026.** The team lead confirmed that all team and mentor approvals for the implementation baseline are complete. This register records those approvals. It does not reproduce meeting minutes, because none are held in the repository; the provenance column names the project artifact each decision comes from. |
 | Change policy | §4 |
 
@@ -44,7 +44,7 @@ Provenance abbreviations:
 - **FR** = [FEASIBILITY_REPORT.md](FEASIBILITY_REPORT.md)
 - **BL** = [PRE_IMPLEMENTATION_BASELINE.md](PRE_IMPLEMENTATION_BASELINE.md)
 - **UX** = [INTERACTIVE_UX_FEASIBILITY_REPORT.md](INTERACTIVE_UX_FEASIBILITY_REPORT.md)
-- **MEP** = [KANOONSETU_MASTER_EXECUTION_PLAN.md](KANOONSETU_MASTER_EXECUTION_PLAN.md)
+- **MEP** = [NYAYAM_MASTER_EXECUTION_PLAN.md](NYAYAM_MASTER_EXECUTION_PLAN.md)
 
 ### 2.1 Product and scope
 
@@ -182,3 +182,4 @@ Provenance abbreviations:
 |---|---|
 | 24 Sep 2026 | Register created (W01-01). Approvals recorded per the team lead's confirmation. DEC-049 (headless UI) decided from W1 CSP evidence and awaiting confirmation. |
 | 25 Sep 2026 | **Gate reviews (W02-12), [W02_GATE_REVIEW.md](status/W02_GATE_REVIEW.md):** Gate 1 **BLOCKED**: `/healthz`, `/readyz` and the offline profile pass from a clean checkout, but only 1/6 laptops is verified, and CI has not yet run on GitHub (branch not pushed). Gate 2 **PASS** on every criterion, WS2 + WS4 sign-off pending. O-2 update: GitHub hosting exists (KanoonSetu/kanoonsetu); branch protection is still not configured. Open items O-6…O-8 added. No decision or constraint changed. |
+| 25 Sep 2026 | **Project renamed from KanoonSetu to Nyayam** (team decision, name only). Changed in living documents, code, configuration and identifiers: packages `nyayam-backend` / `nyayam-frontend`; database `nyayam`; roles `nyayam_owner` / `nyayam_app`; Compose project `nyayam` and images `nyayam/*`; the plan is now [NYAYAM_MASTER_EXECUTION_PLAN.md](NYAYAM_MASTER_EXECUTION_PLAN.md). **Unchanged by decision:** the approved report, its figures, timeline and source audit (`KanoonSetu_*`); historical documentation; feasibility evidence and prototype code; dated status records and change-log entries; the GitHub organisation/repository (`KanoonSetu/kanoonsetu`) and CODEOWNERS handles, which change only if the organisation is renamed. No decision, constraint or scope changed. |

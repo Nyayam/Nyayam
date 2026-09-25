@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Week | W2 (executed 24–25 Sep 2026) |
-| Roadmap | [KANOONSETU_MASTER_EXECUTION_PLAN.md](../KANOONSETU_MASTER_EXECUTION_PLAN.md) §7 Week 2, §26 W02-01…W02-12 |
+| Roadmap | [NYAYAM_MASTER_EXECUTION_PLAN.md](../NYAYAM_MASTER_EXECUTION_PLAN.md) §7 Week 2, §26 W02-01…W02-12 |
 | Branch | `w02-foundation` (10 commits on top of `main` = `d6e1ccd`; not pushed, see Git) |
 | Gate review | [W02_GATE_REVIEW.md](W02_GATE_REVIEW.md): **Gate 1 BLOCKED**, **Gate 2 PASS** (sign-off pending) |
 

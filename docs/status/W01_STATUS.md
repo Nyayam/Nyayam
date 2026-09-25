@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Week | W1 (execution started Thu 24 Sep 2026) |
-| Roadmap | [KANOONSETU_MASTER_EXECUTION_PLAN.md](../KANOONSETU_MASTER_EXECUTION_PLAN.md) §7 Week 1, §26 W01-01…W01-11 |
+| Roadmap | [NYAYAM_MASTER_EXECUTION_PLAN.md](../NYAYAM_MASTER_EXECUTION_PLAN.md) §7 Week 1, §26 W01-01…W01-11 |
 | Reported by | Implementation agent, for WS6 (Hardik Saini) |
 | Status words | DONE · IN PROGRESS · BLOCKED · READY ([DEFINITION_OF_DONE.md](../qa/DEFINITION_OF_DONE.md)) |
 

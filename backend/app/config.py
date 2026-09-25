@@ -21,10 +21,10 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_prefix="KS_", env_file=".env", extra="ignore", frozen=True)
 
-    app_name: str = "KanoonSetu API"
+    app_name: str = "Nyayam API"
     environment: Literal["development", "test", "staging", "production"] = "development"
     version: str = __version__
-    # SQLAlchemy URL, e.g. ``postgresql+psycopg://kanoon_app:<password>@db:5432/kanoonsetu``. Kept secret so
+    # SQLAlchemy URL, e.g. ``postgresql+psycopg://nyayam_app:<password>@db:5432/nyayam``. Kept secret so
     # it never appears in logs or reprs. Required outside development and test (DATABASE_SCHEMA §5).
     database_url: SecretStr | None = None
 

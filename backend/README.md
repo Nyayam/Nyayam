@@ -1,4 +1,4 @@
-# backend/ — KanoonSetu API (FastAPI modular monolith)
+# backend/ — Nyayam API (FastAPI modular monolith)
 
 Owner: WS2 (with WS3 for `classify`, `retrieval` and `explain`; WS5 for `auth`, `audit` and migrations). Decisions: DEC-010…DEC-017.
 

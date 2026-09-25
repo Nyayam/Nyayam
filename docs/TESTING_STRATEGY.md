@@ -1,4 +1,4 @@
-# KanoonSetu — Testing Strategy
+# Nyayam — Testing Strategy
 
 | | |
 |---|---|
@@ -179,7 +179,7 @@ The slice is **done** only when every item is true and evidenced in the reposito
 
 ## 16. Additional test families (approved baseline, 24 Sep 2026)
 
-These families are defined in [PRE_IMPLEMENTATION_BASELINE.md](PRE_IMPLEMENTATION_BASELINE.md) and scheduled in [KANOONSETU_MASTER_EXECUTION_PLAN.md](KANOONSETU_MASTER_EXECUTION_PLAN.md) §14. They are part of this strategy.
+These families are defined in [PRE_IMPLEMENTATION_BASELINE.md](PRE_IMPLEMENTATION_BASELINE.md) and scheduled in [NYAYAM_MASTER_EXECUTION_PLAN.md](NYAYAM_MASTER_EXECUTION_PLAN.md) §14. They are part of this strategy.
 
 | Family | IDs | Defined in | Gate |
 |---|---|---|---|

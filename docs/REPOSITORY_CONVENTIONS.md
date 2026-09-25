@@ -1,6 +1,6 @@
 # Repository conventions
 
-Operational rules for the KanoonSetu repository ([KANOONSETU_MASTER_EXECUTION_PLAN.md](KANOONSETU_MASTER_EXECUTION_PLAN.md) §21; DEC-054). Created in W01-03.
+Operational rules for the Nyayam repository ([NYAYAM_MASTER_EXECUTION_PLAN.md](NYAYAM_MASTER_EXECUTION_PLAN.md) §21; DEC-054). Created in W01-03.
 
 ## 1. Branches (trunk-based)
 

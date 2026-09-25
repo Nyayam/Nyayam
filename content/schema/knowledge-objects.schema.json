@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "KanoonSetu knowledge objects (YAML drafts)",
+  "title": "Nyayam knowledge objects (YAML drafts)",
   "description": "A list of knowledge objects; see docs/KNOWLEDGE_MODEL.md and content/FORMAT.md.",
   "$defs": {
     "AllOf": {

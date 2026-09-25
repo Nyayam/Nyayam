@@ -1,4 +1,4 @@
-# KanoonSetu — First Vertical Slice
+# Nyayam — First Vertical Slice
 
 | | |
 |---|---|

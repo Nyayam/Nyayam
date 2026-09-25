@@ -7,7 +7,7 @@ import { PRODUCTION_CSP } from '../vite.config.js';
 // Vitest runs from the frontend directory (npm test); fail loudly if not.
 const ROOT = process.cwd();
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
-if (pkg.name !== 'kanoonsetu-frontend') throw new Error(`run the policy test from frontend/, not ${ROOT}`);
+if (pkg.name !== 'nyayam-frontend') throw new Error(`run the policy test from frontend/, not ${ROOT}`);
 const declared = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
 
 function walk(dir) {

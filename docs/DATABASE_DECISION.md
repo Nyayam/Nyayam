@@ -1,4 +1,4 @@
-# KanoonSetu — Database Decision
+# Nyayam — Database Decision
 
 | | |
 |---|---|

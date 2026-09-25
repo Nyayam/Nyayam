@@ -1,4 +1,4 @@
-# KanoonSetu Pre-Implementation Baseline
+# Nyayam Pre-Implementation Baseline
 
 | | |
 |---|---|
@@ -22,7 +22,7 @@
 
 ## 1. Final agreed product interpretation
 
-KanoonSetu is a **situation-first legal navigation product** for Indian citizens. It is not a chatbot and not an e-learning platform.
+Nyayam is a **situation-first legal navigation product** for Indian citizens. It is not a chatbot and not an e-learning platform.
 
 1. **A citizen describes a real-life legal problem** in their own words ("the seller is refusing my refund").
 2. **The system understands the situation.** A locally run classifier proposes a supported life event with a confidence level. The citizen always confirms it or picks another option, and unsupported situations are told so honestly (FR1–FR4).
@@ -48,7 +48,7 @@ KanoonSetu is a **situation-first legal navigation product** for Indian citizens
 - the six things the report promises (§13): rights, duties, documents, authority, sequence, next action;
 - **understanding why each step exists and what follows it.**
 
-**What KanoonSetu is not, in this baseline:**
+**What Nyayam is not, in this baseline:**
 - a free-form Q&A chatbot;
 - a course, lesson or quiz platform;
 - a gamified app;
@@ -145,7 +145,7 @@ Each principle is binding for P0 and has a verification method (tests in §10).
 | U1 | **Situation first, law second** | Screens use the citizen's words and life-event names. Section numbers appear only in citations. | Content review; usability |
 | U2 | **Minimal text** (report §6) | Each step card shows title and `plain_summary` first. Nothing else is expanded by default except on the current step. | UI review; comprehension test |
 | U3 | **Progressive disclosure, never concealment** | Detail opens on demand, but **essential information is never hidden**. The step list, the current step, mandatory documents, time limits and the disclaimer are always visible without interaction. | T-UX-03 |
-| U4 | **Visual-first, text-complete** | Every visual (timeline, graph, highlight, motion) has an equivalent in the list view. The list view alone must be enough to use KanoonSetu. | T-A11Y-03 parity test |
+| U4 | **Visual-first, text-complete** | Every visual (timeline, graph, highlight, motion) has an equivalent in the list view. The list view alone must be enough to use Nyayam. | T-A11Y-03 parity test |
 | U5 | **One decision at a time; the whole route always in view** | One clarifying question per screen on mobile (backlog E6-3). One step card expanded at a time on mobile. The journey overview is never hidden — "one concept at a time" never means hiding the shape of the route. | E2E; usability |
 | U6 | **Clear "you are here"** | Exactly one current step, shown visually *and* in text ("Step 3 of 8 — you are here") *and* with `aria-current="step"`. | T-UX-05; T-A11Y-04 |
 | U7 | **Action-oriented** | Every step card begins with what to do (`action`). The journey ends with the checklist and the next action, not with a paragraph. | Content review |

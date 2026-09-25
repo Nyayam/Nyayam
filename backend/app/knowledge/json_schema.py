@@ -41,7 +41,7 @@ def objects_file_schema() -> dict[str, Any]:
         defs[name]["required"] = [r for r in defs[name].get("required", []) if r not in SYSTEM_FIELDS]
     return {
         "$schema": SCHEMA_DIALECT,
-        "title": "KanoonSetu knowledge objects (YAML drafts)",
+        "title": "Nyayam knowledge objects (YAML drafts)",
         "description": "A list of knowledge objects; see docs/KNOWLEDGE_MODEL.md and content/FORMAT.md.",
         **schema,
     }
@@ -51,7 +51,7 @@ def passages_file_schema() -> dict[str, Any]:
     schema = PassageSet.model_json_schema(ref_template="#/$defs/{model}")
     return {
         "$schema": SCHEMA_DIALECT,
-        "title": "KanoonSetu passages of one source version",
+        "title": "Nyayam passages of one source version",
         **{k: v for k, v in schema.items() if k != "title"},
     }
 
@@ -60,7 +60,7 @@ def golden_file_schema() -> dict[str, Any]:
     schema = GoldenJourney.model_json_schema(ref_template="#/$defs/{model}")
     return {
         "$schema": SCHEMA_DIALECT,
-        "title": "KanoonSetu golden journey (one scenario)",
+        "title": "Nyayam golden journey (one scenario)",
         **{k: v for k, v in schema.items() if k != "title"},
     }
 

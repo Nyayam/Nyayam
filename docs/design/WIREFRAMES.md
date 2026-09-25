@@ -7,7 +7,7 @@
 | Flow | **Situation → Understand → Confirm → Clarify → Navigate → Act → Explain** |
 | Fidelity | Low-fidelity structure, content hierarchy and interaction states. **No visual design, no final motion.** Motion classes are named only where they apply (M0 functional transitions, DEC-046). |
 | Legal text | **Any text in `‹…›` comes from the active, reviewed release** (titles, summaries, documents, authorities, time rules, citations). Wireframes contain **no legal statements**. Bracketed examples are illustrative placeholders, not law. The only fixed text is UI copy and the approved disclaimer (report §18.1). |
-| Implements | FR1–FR14; [PRE_IMPLEMENTATION_BASELINE.md](../PRE_IMPLEMENTATION_BASELINE.md) §4–§5; [KANOONSETU_MASTER_EXECUTION_PLAN.md](../KANOONSETU_MASTER_EXECUTION_PLAN.md) §11.3; UX constraints C1–C12 |
+| Implements | FR1–FR14; [PRE_IMPLEMENTATION_BASELINE.md](../PRE_IMPLEMENTATION_BASELINE.md) §4–§5; [NYAYAM_MASTER_EXECUTION_PLAN.md](../NYAYAM_MASTER_EXECUTION_PLAN.md) §11.3; UX constraints C1–C12 |
 
 Legend: `[ Button ]` · `( ) radio` · `[x] checkbox` · `▸` collapsed disclosure · `▾` expanded · `●` current step · `✓` done · `◌` may apply · `↗` opens a dialog.
 
@@ -17,11 +17,11 @@ Legend: `[ Button ]` · `( ) radio` · `[x] checkbox` · `▸` collapsed disclos
 
 ```
 ┌────────────────────────────────────┐
-│ KanoonSetu                         │
+│ Nyayam                             │
 ├────────────────────────────────────┤
 │  Before you start                  │
 │                                    │
-│  KanoonSetu provides general legal │
+│  Nyayam provides general legal     │
 │  information and process guidance. │
 │  It is not legal advice. For       │
 │  complex, urgent or disputed       │
@@ -44,7 +44,7 @@ Legend: `[ Button ]` · `( ) radio` · `[x] checkbox` · `▸` collapsed disclos
 
 ```
 ┌────────────────────────────────────┐
-│ KanoonSetu            Step 1 of 4  │
+│ Nyayam            Step 1 of 4      │
 ├────────────────────────────────────┤
 │  What happened?                    │
 │  Describe your problem in your own │
@@ -58,7 +58,7 @@ Legend: `[ Button ]` · `( ) radio` · `[x] checkbox` · `▸` collapsed disclos
 │                        112 / 1000  │
 │  ⚠ Don't include names, phone or   │
 │    account numbers.                │
-│  [ ] Help improve KanoonSetu       │
+│  [ ] Help improve Nyayam           │
 │      (store a redacted copy)       │
 │                                    │
 │  [        Continue        ]        │
@@ -80,7 +80,7 @@ Three variants from `decision.outcome`:
  accept                              clarify                            out_of_scope
 ┌──────────────────────────────┐   ┌──────────────────────────────┐   ┌──────────────────────────────┐
 │ It sounds like:              │   │ Which is closest?            │   │ This isn't covered yet       │
-│ ┌──────────────────────────┐ │   │ ( ) ‹life event A›           │   │ KanoonSetu currently covers  │
+│ ┌──────────────────────────┐ │   │ ( ) ‹life event A›           │   │ Nyayam currently covers      │
 │ │ ‹Defective product /     │ │   │ ( ) ‹life event B›           │   │ five situations. Closest:    │
 │ │  refund refused›         │ │   │ ( ) ‹life event C›           │   │ ( ) ‹life event A›           │
 │ └──────────────────────────┘ │   │ ( ) None of these            │   │ ( ) ‹life event B›           │
@@ -253,7 +253,7 @@ Three variants from `decision.outcome`:
 │  Sources: [‹s. X›↗]                │
 └────────────────────────────────────┘
 ```
-- It shows **the rule and its starting point, never a computed calendar date** (U12). KanoonSetu does not collect dates.
+- It shows **the rule and its starting point, never a computed calendar date** (U12). Nyayam does not collect dates.
 - The timeline view is the step list plus these badges. There is no separate chart in the MVP.
 
 ## 10. Act — action checklist (FR10, E6-6)

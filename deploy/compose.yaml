@@ -1,4 +1,4 @@
-# KanoonSetu — Docker Compose (W02-01; ADR-0012 and its 24 Sep 2026 revision; baseline §12A).
+# Nyayam — Docker Compose (W02-01; ADR-0012 and its 24 Sep 2026 revision; baseline §12A).
 #
 #   cd deploy && cp .env.example .env   # then set real passwords
 #   docker compose up -d --build --wait                 # profile "default": db, migrate, api, proxy
@@ -10,7 +10,7 @@
 # publish the port on 127.0.0.1; the offline profile makes `edge` internal as well (KS_EDGE_INTERNAL).
 # Images are pinned by digest. Secrets come from deploy/.env (gitignored), never from this file.
 
-name: kanoonsetu
+name: nyayam
 
 x-offline-env: &offline-env
   HF_HUB_OFFLINE: "1"
@@ -21,8 +21,8 @@ services:
   db:
     image: pgvector/pgvector:pg17@sha256:cf134a767f474095eeba57e0117be8e568e011a63f33fbf252f14c9b760f8e6f
     environment:
-      POSTGRES_DB: kanoonsetu
-      POSTGRES_USER: kanoon_owner
+      POSTGRES_DB: nyayam
+      POSTGRES_USER: nyayam_owner
       POSTGRES_PASSWORD: ${KS_DB_OWNER_PASSWORD:?set KS_DB_OWNER_PASSWORD in deploy/.env}
       KS_DB_APP_PASSWORD: ${KS_DB_APP_PASSWORD:?set KS_DB_APP_PASSWORD in deploy/.env}
     volumes:
@@ -30,20 +30,20 @@ services:
       - ./db/init:/docker-entrypoint-initdb.d:ro
     networks: [data]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U kanoon_owner -d kanoonsetu"]
+      test: ["CMD-SHELL", "pg_isready -U nyayam_owner -d nyayam"]
       interval: 5s
       timeout: 3s
       retries: 20
     restart: unless-stopped
 
-  # One-shot schema migration (W02-04) as the owner role; the API itself runs as kanoon_app.
+  # One-shot schema migration (W02-04) as the owner role; the API itself runs as nyayam_app.
   migrate:
     build:
       context: ../backend
-    image: kanoonsetu/api:dev
+    image: nyayam/api:dev
     command: ["alembic", "upgrade", "head"]
     environment:
-      KS_MIGRATION_DATABASE_URL: postgresql+psycopg://kanoon_owner:${KS_DB_OWNER_PASSWORD}@db:5432/kanoonsetu
+      KS_MIGRATION_DATABASE_URL: postgresql+psycopg://nyayam_owner:${KS_DB_OWNER_PASSWORD}@db:5432/nyayam
     depends_on:
       db:
         condition: service_healthy
@@ -57,11 +57,11 @@ services:
   api:
     build:
       context: ../backend
-    image: kanoonsetu/api:dev
+    image: nyayam/api:dev
     environment:
       <<: *offline-env
       KS_ENVIRONMENT: production
-      KS_DATABASE_URL: postgresql+psycopg://kanoon_app:${KS_DB_APP_PASSWORD}@db:5432/kanoonsetu
+      KS_DATABASE_URL: postgresql+psycopg://nyayam_app:${KS_DB_APP_PASSWORD}@db:5432/nyayam
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -81,7 +81,7 @@ services:
     build:
       context: ..
       dockerfile: deploy/proxy/Dockerfile
-    image: kanoonsetu/proxy:dev
+    image: nyayam/proxy:dev
     depends_on:
       api:
         condition: service_healthy

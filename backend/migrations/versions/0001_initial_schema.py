@@ -11,7 +11,7 @@ the DDL only names in comments:
 * the relation trigger: ``(type(from_id), rel_type, type(to_id))`` must be in ``relation_rule``, and CITES
   must carry ``passage_id`` or ``locator``;
 * ``audit.audit_log`` append-only (no UPDATE, DELETE or TRUNCATE, even for the owner);
-* least-privilege grants for the ``kanoon_app`` role.
+* least-privilege grants for the ``nyayam_app`` role.
 
 Two additions follow the knowledge model's text rather than the DDL: ``CHECK (from_id = owner_id)`` (edges
 are versioned with their source object, §3) and ``CHECK (type = knowledge.type_of_id(id))`` (id prefix
@@ -447,20 +447,20 @@ CREATE TRIGGER audit_log_no_truncate BEFORE TRUNCATE ON audit.audit_log
 """
 
 GRANTS_SQL = r"""
--- kanoon_app is the API's login (created with a password by deploy/db/init on first start). Create it
+-- nyayam_app is the API's login (created with a password by deploy/db/init on first start). Create it
 -- without login here if it does not exist yet (CI, fresh databases), so the grants always apply.
 DO $$
 BEGIN
-  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'kanoon_app') THEN
-    CREATE ROLE kanoon_app NOLOGIN;
+  IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'nyayam_app') THEN
+    CREATE ROLE nyayam_app NOLOGIN;
   END IF;
 END $$;
 
-GRANT USAGE ON SCHEMA knowledge, app, audit TO kanoon_app;
-GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA knowledge, app TO kanoon_app;
-REVOKE INSERT, UPDATE, DELETE ON knowledge.relation_rule FROM kanoon_app;   -- reference data
-GRANT SELECT, INSERT ON audit.audit_log TO kanoon_app;                      -- DATABASE_SCHEMA §3
-GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA knowledge, app, audit TO kanoon_app;
+GRANT USAGE ON SCHEMA knowledge, app, audit TO nyayam_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA knowledge, app TO nyayam_app;
+REVOKE INSERT, UPDATE, DELETE ON knowledge.relation_rule FROM nyayam_app;   -- reference data
+GRANT SELECT, INSERT ON audit.audit_log TO nyayam_app;                      -- DATABASE_SCHEMA §3
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA knowledge, app, audit TO nyayam_app;
 """
 
 
@@ -473,7 +473,7 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    # The kanoon_app role is cluster-wide and may hold a login created by deploy/db/init: it is kept.
+    # The nyayam_app role is cluster-wide and may hold a login created by deploy/db/init: it is kept.
     op.execute("DROP SCHEMA IF EXISTS audit CASCADE;")
     op.execute("DROP SCHEMA IF EXISTS knowledge CASCADE;")
     op.execute("DROP SCHEMA IF EXISTS app CASCADE;")

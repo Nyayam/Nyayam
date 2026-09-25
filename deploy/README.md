@@ -6,7 +6,7 @@ Owner: WS5. Decisions: [ADR-0012](../docs/adr/ADR-0012-deployment-docker-compose
 |---|---|
 | `compose.yaml` | Docker Compose: profiles `default` (db, api, proxy), `explainer` (+ optional llama.cpp), `offline` (every network internal + in-network test runner) |
 | `.env.example` | Variables to copy into `deploy/.env` (gitignored). Passwords are generated locally and never committed. |
-| `db/init/10-app-role.sh` | First-start database init: creates the least-privilege `kanoon_app` login |
+| `db/init/10-app-role.sh` | First-start database init: creates the least-privilege `nyayam_app` login |
 | `proxy/Dockerfile`, `proxy/Caddyfile` | Builds the citizen frontend and serves it with Caddy, which also reverse-proxies `/api/*` and `/healthz`. It sends the production CSP (kept equal to `frontend/vite.config.js` by a policy test). |
 | `offline/offline_smoke.py` | T-OFF-01 skeleton check, run by the `offline-runner` service (W02-07) |
 | `scripts/offline-smoke.sh` | Runs the offline profile end to end and records the result (W02-07) |

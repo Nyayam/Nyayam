@@ -34,7 +34,7 @@ If Docker Desktop or WSL2 cannot run on a laptop:
 ### 1. Swastik Singh — 24 Sep 2026
 
 ```
-===== KANOONSETU W01-04 RESULT =====
+===== NYAYAM W01-04 RESULT =====
 Member:  Swastik Singh
 Date:    2026-09-24 21:36
 Windows        PASS - Microsoft Windows 11 Home Single Language 10.0.26200

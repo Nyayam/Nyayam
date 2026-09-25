@@ -22,4 +22,4 @@ References that **prohibit** hosted AI services are part of the local-only runti
 ## Project rules
 
 - Start from [README.md](README.md) and [docs/DECISIONS.md](docs/DECISIONS.md), in particular constraints C1–C8: deterministic legal routing, reviewed knowledge only, local-only runtime, no TypeScript, strict CSP.
-- The roadmap is [docs/KANOONSETU_MASTER_EXECUTION_PLAN.md](docs/KANOONSETU_MASTER_EXECUTION_PLAN.md).
+- The roadmap is [docs/NYAYAM_MASTER_EXECUTION_PLAN.md](docs/NYAYAM_MASTER_EXECUTION_PLAN.md).

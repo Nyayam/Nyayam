@@ -15,7 +15,7 @@ export default function AppShell() {
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-3xl items-center gap-3 px-4 py-3">
           <Link to="/" className="text-lg font-bold text-navy">
-            KanoonSetu
+            Nyayam
           </Link>
           <span className="text-sm text-slate-600">Legal awareness &amp; action</span>
         </div>

@@ -352,7 +352,7 @@ def test_audit_log_is_append_only_even_for_the_owner(db: Connection) -> None:
 
 
 def test_application_role_privileges(db: Connection) -> None:
-    db.execute(text("SET LOCAL ROLE kanoon_app"))
+    db.execute(text("SET LOCAL ROLE nyayam_app"))
     db.execute(
         text("INSERT INTO audit.audit_log (action, prev_hash, row_hash) VALUES ('app', :h, :h)"),
         {"h": "0" * 64},

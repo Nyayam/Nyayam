@@ -1,4 +1,4 @@
-# frontend/ — KanoonSetu citizen app and admin console
+# frontend/ — Nyayam citizen app and admin console
 
 Owner: WS1. Stack (DEC-040…DEC-049): React 19 · **JavaScript/JSX (no TypeScript)** · Vite 8 · Tailwind CSS 4 · React Router 7 · ESLint (react-hooks, jsx-a11y) · Vitest + Testing Library · Playwright (installed Chrome).
 

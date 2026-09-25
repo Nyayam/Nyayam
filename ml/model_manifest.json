@@ -1,5 +1,5 @@
 {
-  "schema": "kanoonsetu-model-manifest/1",
+  "schema": "nyayam-model-manifest/1",
   "generated": "2026-09-24",
   "rules": [
     "Runtime loads ONLY from local_path (repo-relative for development, container path for deployment).",

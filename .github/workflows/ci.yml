@@ -1,4 +1,4 @@
-# KanoonSetu CI (W02-02). Runs on every pull request and on pushes to main.
+# Nyayam CI (W02-02). Runs on every pull request and on pushes to main.
 # Third-party actions are pinned to full commit SHAs, and images to digests. Secrets: none needed. The CI
 # database password below is a throwaway value for a service container that lives only for this job.
 name: CI

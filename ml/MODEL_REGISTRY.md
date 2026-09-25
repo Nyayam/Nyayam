@@ -1,6 +1,6 @@
 # Model registry
 
-Every model or trained artifact used by KanoonSetu must be listed here, with its exact revision, SHA-256, local path and licence, **before** it is used. Updated for W01-10 on 24 Sep 2026. The machine-readable twin is [`model_manifest.json`](model_manifest.json): per-file SHA-256 values, read by the future model loader (W03-07).
+Every model or trained artifact used by Nyayam must be listed here, with its exact revision, SHA-256, local path and licence, **before** it is used. Updated for W01-10 on 24 Sep 2026. The machine-readable twin is [`model_manifest.json`](model_manifest.json): per-file SHA-256 values, read by the future model loader (W03-07).
 
 ## Rules (DEC-031, constraint C3)
 

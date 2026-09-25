@@ -1,4 +1,4 @@
-# KanoonSetu reverse proxy (W02-01). Plain HTTP inside the deployment; TLS is added with the staging
+# Nyayam reverse proxy (W02-01). Plain HTTP inside the deployment; TLS is added with the staging
 # VM (W05-06, DEC-052). No admin API, no automatic HTTPS, no outbound connections.
 {
 	admin off

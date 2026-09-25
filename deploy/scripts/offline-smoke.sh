@@ -4,14 +4,14 @@
 #
 #   deploy/scripts/offline-smoke.sh            # from the repository root (Linux, macOS, Git Bash)
 #
-# Uses a separate Compose project (kanoonsetu-offline) and removes it, with its volume, afterwards.
+# Uses a separate Compose project (nyayam-offline) and removes it, with its volume, afterwards.
 # Passwords come from deploy/.env if it exists; otherwise throwaway ones are generated in memory only.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 export KS_EDGE_INTERNAL=true
 export KS_HTTP_PORT="${KS_OFFLINE_HTTP_PORT:-18080}"
-project="kanoonsetu-offline"
+project="nyayam-offline"
 if [[ ! -f .env ]]; then
   : "${KS_DB_OWNER_PASSWORD:=$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))' 2>/dev/null || python -c 'import secrets; print(secrets.token_urlsafe(24))')}"
   : "${KS_DB_APP_PASSWORD:=$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))' 2>/dev/null || python -c 'import secrets; print(secrets.token_urlsafe(24))')}"

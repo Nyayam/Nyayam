@@ -1,4 +1,4 @@
-# KanoonSetu — API Specification (v0.1, proposed)
+# Nyayam — API Specification (v0.1, proposed)
 
 | | |
 |---|---|
@@ -22,14 +22,14 @@
   "classifier_version": "sc-0.3.0+e5small",
   "index_version": 4,
   "explainer_version": "tmpl-1.0",
-  "disclaimer": "KanoonSetu provides general legal information and process guidance. It is not legal advice. For complex, urgent or disputed matters, consult a qualified advocate or a legal-aid service."
+  "disclaimer": "Nyayam provides general legal information and process guidance. It is not legal advice. For complex, urgent or disputed matters, consult a qualified advocate or a legal-aid service."
 }
 ```
 
 **Errors** use RFC 9457 problem details:
 
 ```json
-{ "type": "https://kanoonsetu.example/problems/validation",
+{ "type": "https://nyayam.example/problems/validation",
   "title": "Invalid request", "status": 422,
   "detail": "answers.purchase_channel must be one of: online, offline",
   "request_id": "01J9..." }

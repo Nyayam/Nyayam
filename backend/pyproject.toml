@@ -1,7 +1,7 @@
 [project]
-name = "kanoonsetu-backend"
+name = "nyayam-backend"
 version = "0.1.0"
-description = "KanoonSetu API: FastAPI modular monolith (situation-first legal navigation; deterministic journey engine; local-only ML)."
+description = "Nyayam API: FastAPI modular monolith (situation-first legal navigation; deterministic journey engine; local-only ML)."
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic>=1.16",

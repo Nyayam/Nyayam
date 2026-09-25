@@ -1,4 +1,4 @@
-# KanoonSetu — Retrieval-Augmented Explanation (RAG) Specification
+# Nyayam — Retrieval-Augmented Explanation (RAG) Specification
 
 | | |
 |---|---|
@@ -9,7 +9,7 @@
 
 ## 1. Position of RAG in the system
 
-RAG in KanoonSetu is **an explanation feature, not an answer engine**. It runs only after the deterministic journey engine has already decided the life event, the applicable steps, and every right, duty, document, authority and timeline. RAG explains *one selected step*; it cannot add, remove or reorder steps.
+RAG in Nyayam is **an explanation feature, not an answer engine**. It runs only after the deterministic journey engine has already decided the life event, the applicable steps, and every right, duty, document, authority and timeline. RAG explains *one selected step*; it cannot add, remove or reorder steps.
 
 ```
 journey (deterministic, already shown) ── citizen taps "Explain this step" ──►
@@ -75,7 +75,7 @@ Context is **sufficient** when all hold:
 
 Otherwise → fallback `retrieval_insufficient`.
 
-**Calibration rule.** `τ_dense` is set on a calibration query set so that ≤ 10% of unanswerable queries pass (T-RT-05), then the false-insufficient rate on answerable queries is reported. The retrieval experiment showed that global score thresholds separate answerable from unanswerable queries only moderately (see [RETRIEVAL_EVALUATION.md](RETRIEVAL_EVALUATION.md) §7). This is why S1 (the graph link) is the primary sufficiency signal and S2 is a secondary guard: in KanoonSetu the question "is this passage relevant to this step?" is mostly answered by reviewed `CITES` edges, not by a similarity score.
+**Calibration rule.** `τ_dense` is set on a calibration query set so that ≤ 10% of unanswerable queries pass (T-RT-05), then the false-insufficient rate on answerable queries is reported. The retrieval experiment showed that global score thresholds separate answerable from unanswerable queries only moderately (see [RETRIEVAL_EVALUATION.md](RETRIEVAL_EVALUATION.md) §7). This is why S1 (the graph link) is the primary sufficiency signal and S2 is a secondary guard: in Nyayam the question "is this passage relevant to this step?" is mostly answered by reviewed `CITES` edges, not by a similarity score.
 
 ## 7. Context building
 

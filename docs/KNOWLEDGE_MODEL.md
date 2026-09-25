@@ -1,4 +1,4 @@
-# KanoonSetu — Knowledge Model
+# Nyayam — Knowledge Model
 
 | | |
 |---|---|
@@ -6,7 +6,7 @@
 | Owners | Legal knowledge (primary), Backend (schema implementation) |
 | Related | [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md), [ADR-0004](ADR/ADR-0004-knowledge-graph-in-postgres.md), [ADR-0005](ADR/ADR-0005-knowledge-versioning-and-releases.md), [FIRST_VERTICAL_SLICE.md](FIRST_VERTICAL_SLICE.md) |
 
-This document defines *what* legal knowledge KanoonSetu stores, *how* the pieces relate, and the rules that keep it correct, reviewable and citable. It implements report §15 (Data/Knowledge Architecture) and §17 (Legal Knowledge Management).
+This document defines *what* legal knowledge Nyayam stores, *how* the pieces relate, and the rules that keep it correct, reviewable and citable. It implements report §15 (Data/Knowledge Architecture) and §17 (Legal Knowledge Management).
 
 ---
 

@@ -1,4 +1,4 @@
-"""KanoonSetu API: FastAPI modular monolith.
+"""Nyayam API: FastAPI modular monolith.
 
 Module boundaries (docs/TECHNICAL_SPECIFICATION.md §5; docs/DECISIONS.md):
 
