@@ -17,12 +17,12 @@ Labels: `consumer_refund`, `salary_unpaid`, `tenant_deposit`, `cyber_fraud`, `po
 python ml/dataset/tools/check_v2.py            # must end with "0 error(s)"; prints progress per class and author
 ```
 
-It rejects:
+It prints the language mix per class next to the guide's target (about 55% English, 30% Hinglish, 15% Hindi). It rejects:
 - rows by an author in the wrong split;
 - personal-data patterns (phone, e-mail, Aadhaar-like, PAN-like, long digit runs, URLs);
 - exact and near-duplicates (trigram similarity > 0.8) within a split, between train and test, and between the new test set and v1 `train.csv`.
 
-CI runs the same check on every push. `--freeze` also enforces the targets (≥ 4 training authors, ≤ 35% per author per class, 150/200 training and 40/60 test rows per class, ≥ 60 ambiguous) and is run once, before `v2.sha256` is written.
+CI runs the same check on every push. `--freeze` also enforces the targets (≥ 4 training authors, ≤ 35% per author per class, 150/200 training and 40/60 test rows per class, the five life-event classes within ±15% of each other, ≥ 60 ambiguous) and is run once, before `v2.sha256` is written.
 
 ## Status
 

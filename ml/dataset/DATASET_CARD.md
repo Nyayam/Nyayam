@@ -70,5 +70,5 @@ Per class (e5-small + LR): recall 0.90–1.00; `out_of_scope` precision and reca
 ## v2 — status (W02-10, 25 Sep 2026)
 
 - Working files `v2/train_v2.csv`, `v2/test_v2.csv`, `v2/ambiguous_v2.csv` and `v2/authors.csv` exist with headers only: **0 rows**. No row has been written yet, and none will be generated. Rows must be written by team members (guide §1).
-- `tools/check_v2.py` implements guide §1, §2 and §5. It checks authorship per split, personal data, duplicates and near-duplicates, train/test leakage, and leakage into v1 `train.csv`. It runs in CI on every push (11 unit tests). `--freeze` enforces the targets before `v2.sha256` is written.
+- `tools/check_v2.py` implements guide §1, §2 and §5. It checks authorship per split, personal data, duplicates and near-duplicates, train/test leakage, and leakage into v1 `train.csv`. It runs in CI on every push (11 unit tests). `--freeze` enforces the targets (including the ±15% class balance, added 25 Sep 2026) before `v2.sha256` is written.
 - **Waiting on:** WS3 assigning author codes and roles (≥ 4 train, 2 test), and members writing the first 300 rows.

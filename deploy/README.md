@@ -1,6 +1,6 @@
 # deploy/
 
-Owner: WS5. Decisions: [ADR-0012](../docs/adr/ADR-0012-deployment-docker-compose.md) (and its revision), DEC-050…DEC-053, baseline §12A.
+Owner: WS5. Decisions: [ADR-0012](../docs/ADR/ADR-0012-deployment-docker-compose.md) (and its revision), DEC-050…DEC-053, baseline §12A.
 
 | Path | Contents |
 |---|---|

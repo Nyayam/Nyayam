@@ -39,7 +39,7 @@ npm run e2e        # Playwright: builds, serves with the production CSP, desktop
 | Production CSP | `vite.config.js` → `preview.headers` | The exact policy from SECURITY_SPECIFICATION §8; `e2e/smoke.spec.js` fails on any `securitypolicyviolation` |
 | Local-only | `e2e/smoke.spec.js` | Fails if the page requests anything outside its own origin (precursor of T-OFF-04) |
 | Accessibility | ESLint `jsx-a11y`; e2e keyboard/skip-link test; 360 px no-horizontal-scroll test | Constraint C7 |
-| Motion module (W02-08) | `eslint.config.js`; `policy/motion-lint.test.js` | Motion only from `src/motion/`; GSAP only in `src/motion/sequences/`, loaded by dynamic `import()`; no `popLayout` or `AnimateView` (CSP); no entrance animation on `m.*` outside the module |
+| Motion module (W02-08) | `eslint.motion.js` (used by `eslint.config.js`); `policy/motion-lint.test.js` lints with exactly those rules and core ESLint only, so it stays fast on a cold `npm ci` | Motion only from `src/motion/`; GSAP only in `src/motion/sequences/`, loaded by dynamic `import()`; no `popLayout` or `AnimateView` (CSP); no entrance animation on `m.*` outside the module |
 | Design tokens (W02-08) | `src/index.css` `@theme`; `src/design/tokens.test.js` | Text colours ≥ 4.5:1, focus ring ≥ 3:1, 44 px target, body ≥ 16 px; CSS motion tokens equal `src/motion/tokens.js` |
 | Reduced motion (W02-08) | `src/motion/`; `e2e/motion.spec.js` | Device setting OR in-app toggle (footer); everything instant; same text either way (T-MO-01/03 skeletons) |
 

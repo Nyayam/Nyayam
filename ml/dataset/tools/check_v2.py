@@ -7,7 +7,8 @@ Errors (always fail, exit 1):
   schema; unknown label/lang/author; an author writing in a split they are not assigned to; a test author
   with any training row; personal data patterns; exact or near-duplicates (character-trigram Jaccard > 0.8)
   within a split, between v2 train and v2 test, and between v2 test and the v1 training set.
-Freeze mode adds: >= 4 training authors, no author > 35% of a class, per-class minimum sizes, ambiguous >= 60.
+Freeze mode adds: >= 4 training authors, no author > 35% of a class, per-class minimum sizes, the five
+life-event classes within ±15% of each other, ambiguous >= 60.
 
 Standard library only; reads local files only. It never writes rows: v2 rows are written by people (§1).
 """
@@ -38,6 +39,8 @@ MIN_TRAIN = {label: (200 if label == "out_of_scope" else 150) for label in LABEL
 MIN_TEST = {label: (60 if label == "out_of_scope" else 40) for label in LABELS}
 MIN_AMBIGUOUS = 60
 MAX_AUTHOR_SHARE = 0.35
+MAX_CLASS_SPREAD = 0.15  # guide §2: the five life-event classes within ±15% of each other
+LANG_TARGET = {"en": 0.55, "hinglish": 0.30, "hi": 0.15}  # guide §2 ("about"): reported, not enforced
 NEAR_DUPLICATE = 0.8
 FIRST_MILESTONE = 300  # W02-10 acceptance: first 300 rows
 
@@ -173,6 +176,15 @@ def progress(groups: dict[str, list[dict[str, str]]], authors: dict[str, str], f
                 report.error(f"freeze: {label} has too few test rows (minimum {MIN_TEST[label]})")
             if top > MAX_AUTHOR_SHARE:
                 report.error(f"freeze: one author wrote {top:.0%} of {label} (maximum 35%, §1)")
+    report.lines.append("  language mix target (guide §2, 'about'): " + ", ".join(f"{k} {v:.0%}" for k, v in LANG_TARGET.items()))
+    in_scope = {label: by_label[label] for label in LABELS if label != "out_of_scope"}
+    smallest, largest = min(in_scope.values()), max(in_scope.values())
+    if freeze and largest and (smallest == 0 or (largest - smallest) / smallest > MAX_CLASS_SPREAD):
+        spread = "an empty class" if smallest == 0 else f"{(largest - smallest) / smallest:.0%}"
+        report.error(
+            f"freeze: life-event classes differ by {spread} ({smallest}..{largest} rows); "
+            "keep them within ±15% of each other (§2)"
+        )
     if freeze:
         if len(train_authors) < 4:
             report.error(f"freeze: {len(train_authors)} training authors (minimum 4, §1)")

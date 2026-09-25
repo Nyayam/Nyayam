@@ -1,6 +1,6 @@
 # YAML draft format and `ks validate`
 
-Owner: WS2 (tooling), for WS4 (authors). Decisions: [ADR-0011](../docs/adr/ADR-0011-content-authoring-bootstrap.md) (YAML is an *import* format; the database is the system of record), [KNOWLEDGE_MODEL.md](../docs/KNOWLEDGE_MODEL.md) (what the fields mean). Implemented in W02-03, W02-05 and W02-06 (`backend/app/knowledge/`).
+Owner: WS2 (tooling), for WS4 (authors). Decisions: [ADR-0011](../docs/ADR/ADR-0011-content-authoring-bootstrap.md) (YAML is an *import* format; the database is the system of record), [KNOWLEDGE_MODEL.md](../docs/KNOWLEDGE_MODEL.md) (what the fields mean). Implemented in W02-03, W02-05 and W02-06 (`backend/app/knowledge/`).
 
 ## 1. Run the validator
 

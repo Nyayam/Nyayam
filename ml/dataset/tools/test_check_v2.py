@@ -100,6 +100,14 @@ class CheckV2(unittest.TestCase):
         self.assertError(report, "one author wrote 100% of consumer_refund")
         self.assertError(report, "consumer_refund has 1 training rows (minimum 150)")
 
+    def test_freeze_enforces_class_balance(self) -> None:
+        # consumer_refund 1 row vs salary_unpaid 3 rows: 200% apart, far outside ±15%.
+        self.train += [
+            ["test string theta unpaid overtime", "salary_unpaid", "en", "A1"],
+            ["test string iota employer delays pay", "salary_unpaid", "hi", "A2"],
+        ]
+        self.assertError(self.run_check(freeze=True), "keep them within ±15% of each other")
+
     def test_near_duplicate_similarity(self) -> None:
         a = check_v2.trigrams("landlord not returning deposit")
         self.assertGreater(check_v2.jaccard(a, check_v2.trigrams("landlord not returning the deposit")), 0.8)
