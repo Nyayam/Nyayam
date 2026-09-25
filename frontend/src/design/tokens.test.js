@@ -1,3 +1,7 @@
+// @vitest-environment node
+// Reads files only; no DOM needed. Keeping jsdom out of this worker matters on a cold `npm ci`: jsdom
+// loading dominated cold runs (about 78% of 54-63 s) and Vitest 5 fails a worker that has not started
+// within its fixed 60 s START_TIMEOUT.
 // Design tokens (W02-08): contrast of every colour token, and CSS motion tokens in sync with src/motion.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
