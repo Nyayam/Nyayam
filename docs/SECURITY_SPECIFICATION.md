@@ -151,7 +151,7 @@ Append-only `audit_log` table (see [DATABASE_SCHEMA.md](DATABASE_SCHEMA.md)):
 
 - Every source file's SHA-256 is recorded at registration; passages store `text_sha256`.
 - Re-ingesting a source whose hash changed creates a **new source version in draft**; it never silently replaces published text.
-- Sources are fetched manually by the content team from official domains (allow-list: `indiacode.nic.in`, `egazette.gov.in`, `legislative.gov.in`, `consumerhelpline.gov.in`, `cybercrime.gov.in`, `nalsa.gov.in`, `doj.gov.in`, `india.gov.in`, state government domains added by ADR). The platform makes **no runtime calls** to these portals (report §30).
+- Sources are fetched manually by the content team from official domains (allow-list: `indiacode.nic.in`, `egazette.gov.in`, `legislative.gov.in`, `consumerhelpline.gov.in`, `consumeraffairs.gov.in`, `edaakhil.nic.in`, `cybercrime.gov.in`, `nalsa.gov.in`, `doj.gov.in`, `india.gov.in`, state government domains added by ADR). The platform makes **no runtime calls** to these portals (report §30).
 - Ingestion scans passage text for instruction-like patterns ("ignore previous", "assistant", "system prompt", URLs outside the allow-list) and flags them for the reviewer (defence against injected content; see §12).
 
 ## 12. AI-specific controls and data isolation
