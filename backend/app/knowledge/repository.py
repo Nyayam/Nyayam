@@ -29,56 +29,53 @@ rather than stored without them.
 
 from __future__ import annotations
 
-from collections import defaultdict
-from collections.abc import Iterable, Iterator, Sequence
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass
-from datetime import date, datetime
-from typing import Annotated, Any, Literal
+from datetime import datetime
+from typing import Any, Literal
 from uuid import UUID
 
-from pydantic import Field, StringConstraints
-from sqlalchemy import (
-    ColumnElement,
-    Connection,
-    RowMapping,
-    and_,
-    delete,
-    func,
-    insert,
-    select,
-    tuple_,
-    update,
-)
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy import ColumnElement, Connection, Table, and_, delete, func, insert, select, update
+from sqlalchemy.exc import DataError, IntegrityError
 
 from app.knowledge import tables as t
-from app.knowledge.model import (
-    OBJECT_CLASSES,
-    Jurisdiction,
-    KnowledgeObjectBase,
-    ObjectType,
-    Passage,
-    PassageSet,
-    PubStatus,
-    Sha256,
-    SourceId,
-    Str120,
-    Str200,
-    Str600,
-    Strict,
+from app.knowledge.model import KnowledgeObjectBase, ObjectType, Passage, PassageSet, PubStatus
+from app.knowledge.records import (
+    CorruptRowError,
+    RepositoryError,
+    SourceFileRecord,
+    SourceRecord,
+    SourceVersionRecord,
+    objects_from_rows,
+    ref,
+    source_version_from_row,
 )
 
+__all__ = [
+    "ConstraintError",
+    "CorruptRowError",
+    "DuplicateError",
+    "NotDraftError",
+    "NotFoundError",
+    "NotPublishedError",
+    "NotStorableError",
+    "ObjectRepository",
+    "Release",
+    "ReleaseItem",
+    "ReleaseRepository",
+    "RepositoryError",
+    "SourceFileRecord",
+    "SourceRecord",
+    "SourceRepository",
+    "SourceVersionRecord",
+]
+
 SYSTEM_FIELDS = ("authored_by", "reviewed_by", "review_checklist", "created_at", "updated_at")
-MAX_SOURCE_FILE_BYTES = 20 * 1024 * 1024  # DATABASE_SCHEMA §3, knowledge.source_file
 UNIQUE_VIOLATION = "23505"
 
 
 # ------------------------------------------------------------------------ errors
-
-
-class RepositoryError(Exception):
-    """Base class for errors the repository layer raises on purpose."""
 
 
 class NotFoundError(RepositoryError):
@@ -102,12 +99,11 @@ class NotStorableError(RepositoryError):
 
 
 class ConstraintError(RepositoryError):
-    """The database rejected the write (CHECK, trigger or foreign key)."""
+    """The database rejected the write (CHECK, trigger, foreign key, or a value it cannot hold).
 
-
-def ref(item_id: str, version: int, language: str = "en") -> str:
-    """``id@version`` as cited in responses (KNOWLEDGE_MODEL §4); the language is shown when not English."""
-    return f"{item_id}@{version}" if language == "en" else f"{item_id}@{version}/{language}"
+    Only integrity and data errors are translated. Operational errors (lock timeouts, deadlocks, lost
+    connections) are raised unchanged, so the caller can retry the whole transaction.
+    """
 
 
 @contextmanager
@@ -121,10 +117,14 @@ def _atomic(connection: Connection, what: str) -> Iterator[None]:
         diag = getattr(error.orig, "diag", None)
         message = getattr(diag, "message_primary", None) or str(error.orig)
         raise ConstraintError(f"{what}: {message}") from error
+    except DataError as error:
+        diag = getattr(error.orig, "diag", None)
+        message = getattr(diag, "message_primary", None) or str(error.orig)
+        raise ConstraintError(f"{what}: {message}") from error
 
 
 def _locked_status(
-    connection: Connection, table: Any, where: ColumnElement[bool], what: str, *, shared: bool = False
+    connection: Connection, table: Table, where: ColumnElement[bool], what: str, *, shared: bool = False
 ) -> PubStatus:
     """Status of one row, locked until the end of the transaction; ``NotFoundError`` if there is none."""
     query = select(table.c.status).where(where).with_for_update(read=shared)
@@ -148,7 +148,7 @@ def _object_key(object_id: str, version: int, language: str) -> ColumnElement[bo
 
 
 def _content_values(obj: KnowledgeObjectBase) -> dict[str, Any]:
-    payload = obj.model_dump(mode="json", by_alias=True, exclude_none=True, include={"payload"})["payload"]
+    payload = obj.model_dump(mode="json", by_alias=True, include={"payload"})["payload"]
     return {
         "title": obj.title,
         "plain_summary": obj.plain_summary,
@@ -175,27 +175,6 @@ def _edge_rows(obj: KnowledgeObjectBase) -> list[dict[str, Any]]:
         }
         for relation in obj.relations
     ]
-
-
-def objects_from_rows(
-    rows: Iterable[RowMapping], relation_rows: Iterable[RowMapping]
-) -> list[KnowledgeObjectBase]:
-    """Rebuild typed objects from ``knowledge_object`` rows and the ``relation`` rows they own.
-
-    ``relation_rows`` must be ordered by ``relation.id`` (insertion order is the authored order).
-    """
-    edges: dict[tuple[str, int, str], list[dict[str, Any]]] = defaultdict(list)
-    for edge in relation_rows:
-        key = (edge["owner_id"], edge["owner_version"], edge["owner_language"])
-        edges[key].append({"type": edge["rel_type"], "to": edge["to_id"], **edge["properties"]})
-    objects: list[KnowledgeObjectBase] = []
-    for row in rows:
-        data = {c.name: row[c.name] for c in t.knowledge_object.columns}
-        data["authored_by"] = str(row["authored_by"])
-        data["reviewed_by"] = None if row["reviewed_by"] is None else str(row["reviewed_by"])
-        data["relations"] = edges[(row["id"], row["version"], row["language"])]
-        objects.append(OBJECT_CLASSES[ObjectType(row["type"])].model_validate(data))
-    return objects
 
 
 class ObjectRepository:
@@ -315,65 +294,18 @@ class ObjectRepository:
         )
         if not rows:
             return []
-        keys = [(r["id"], r["version"], r["language"]) for r in rows]
-        owner = tuple_(rel.c.owner_id, rel.c.owner_version, rel.c.owner_language)
-        edges = self._connection.execute(select(rel).where(owner.in_(keys)).order_by(rel.c.id)).mappings()
+        owner = and_(
+            rel.c.owner_id == ko.c.id,
+            rel.c.owner_version == ko.c.version,
+            rel.c.owner_language == ko.c.language,
+        )
+        edges = self._connection.execute(
+            select(rel).join(ko, owner).where(where).order_by(rel.c.id)
+        ).mappings()
         return objects_from_rows(rows, edges)
 
 
 # ------------------------------------------------------------------------ sources and passages
-
-
-SourceKind = Literal["act", "rules", "notification", "official_portal", "official_guidance"]
-MediaType = Literal["application/pdf", "text/html", "text/plain"]
-Url = Annotated[str, StringConstraints(pattern=r"^https?://[^\s]+$", max_length=500)]
-
-
-class SourceRecord(Strict):
-    """A row of ``knowledge.source``: the document itself, independent of its versions."""
-
-    id: SourceId
-    title: Str120
-    source_kind: SourceKind
-    issuing_body: Str200
-    authority_rank: Annotated[int, Field(ge=1, le=3)]
-    jurisdiction: Jurisdiction = "IN"
-    created_at: datetime | None = None
-
-
-class SourceVersionRecord(Strict):
-    """A row of ``knowledge.source_version``. ``status``, ``authored_by``, ``reviewed_by`` and
-    ``created_at`` are set by the system."""
-
-    source_id: SourceId
-    version: Annotated[int, Field(ge=1)]
-    url: Url
-    retrieved_on: date
-    next_review_due: date
-    effective_date: date | None = None
-    version_label: Str120 | None = None
-    last_reviewed_on: date | None = None
-    amended_by: list[SourceId] = Field(default_factory=list)
-    change_note: Str600 | None = None
-    status: PubStatus = PubStatus.DRAFT
-    authored_by: UUID | None = None
-    reviewed_by: UUID | None = None
-    created_at: datetime | None = None
-
-
-class SourceFileRecord(Strict):
-    """A row of ``knowledge.source_file``: where the uploaded file of a source version is, and its hash."""
-
-    source_id: SourceId
-    version: Annotated[int, Field(ge=1)]
-    storage_path: Annotated[str, StringConstraints(min_length=1, max_length=500)]
-    media_type: MediaType
-    size_bytes: Annotated[int, Field(ge=0, le=MAX_SOURCE_FILE_BYTES)]
-    sha256: Sha256
-
-
-def source_version_from_row(row: RowMapping) -> SourceVersionRecord:
-    return SourceVersionRecord.model_validate({c.name: row[c.name] for c in t.source_version.columns})
 
 
 def _source_version_key(source_id: str, version: int) -> ColumnElement[bool]:
@@ -440,7 +372,11 @@ class SourceRepository:
         return SourceFileRecord.model_validate(dict(row))
 
     def add_passages(self, passage_set: PassageSet) -> None:
-        """Store the passages cut from one draft source version (KNOWLEDGE_MODEL §5)."""
+        """Store the passages cut from one draft source version (KNOWLEDGE_MODEL §5).
+
+        Migration 0001 keys passages on ``(id, source_version)``, without ``source_id``: a passage id that
+        another source already uses at the same version number is a ``DuplicateError``.
+        """
         what = ref(passage_set.source_id, passage_set.source_version)
         with _atomic(self._connection, f"passages of {what}"):
             self._require_draft_version(passage_set.source_id, passage_set.source_version)
@@ -513,11 +449,16 @@ class ReleaseRepository:
         (FOR SHARE) until the transaction ends, so they cannot change status underneath it."""
         if not items:
             raise NotStorableError("a release needs at least one item")
+        for item in items:
+            if item.kind not in ("object", "source"):
+                raise NotStorableError(f"{item.id}: unknown release item kind {item.kind!r}")
+            if item.kind == "source" and item.language != "en":
+                raise NotStorableError(f"{item.id}: a source version has no language; use language 'en'")
         keys = [(i.kind, i.id, i.language) for i in items]
         if len(set(keys)) != len(keys):
             raise NotStorableError("a release lists the same item twice")
         with _atomic(self._connection, "release"):
-            for item in items:
+            for item in sorted(items):
                 self._require_published(item)
             release_id: int = self._connection.execute(
                 insert(t.release)

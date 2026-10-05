@@ -35,6 +35,7 @@ from app.knowledge.model import (
     RelType,
     ReviewChecklist,
 )
+from app.knowledge.records import CorruptRowError
 from app.knowledge.repository import (
     ConstraintError,
     DuplicateError,
@@ -180,6 +181,8 @@ def test_tables_match_the_migrated_schema(db: Connection) -> None:
             if name not in table.columns and not c["nullable"] and c["default"] is None
         ]
         assert not unmapped_required, f"{table.fullname}: required columns not mapped: {unmapped_required}"
+        live_key = inspector.get_pk_constraint(table.name, schema=table.schema)["constrained_columns"]
+        assert sorted(live_key) == sorted(c.name for c in table.primary_key), f"{table.fullname} primary key"
 
 
 # ------------------------------------------------------------------------------ objects and relations
@@ -628,3 +631,154 @@ def test_repositories_work_as_the_application_role(
     assert snapshot is not None
     assert snapshot.release_id == release.id
     assert db.execute(text("SELECT current_user")).scalar_one() == "nyayam_app"
+
+
+# ------------------------------------------------------------------------------ review follow-ups
+
+
+def test_a_stored_row_that_no_longer_validates_is_named(
+    db: Connection, people: tuple[uuid.UUID, uuid.UUID]
+) -> None:
+    """An incomplete checklist passes the database but not the model: fail closed and name the row."""
+    author, reviewer = people
+    ObjectRepository(db).add_draft(fixture_object("RT-TEST-0001"), authored_by=author)
+    db.execute(text("UPDATE knowledge.knowledge_object SET status='in_review' WHERE id='RT-TEST-0001'"))
+    db.execute(
+        text(
+            "UPDATE knowledge.knowledge_object SET status='published', reviewed_by=:r, "
+            "review_checklist=CAST(:c AS jsonb) WHERE id='RT-TEST-0001'"
+        ),
+        {"r": reviewer, "c": json.dumps({"passage_opened": True})},
+    )
+    with pytest.raises(CorruptRowError, match="RT-TEST-0001@1"):
+        ObjectRepository(db).get("RT-TEST-0001", 1)
+    release = ReleaseRepository(db).create(
+        note="Fixture",
+        created_by=reviewer,
+        integrity_report={},
+        items=[ReleaseItem(kind="object", id="RT-TEST-0001", version=1)],
+    )
+    activate(db, release.id)
+    with pytest.raises(CorruptRowError, match="RT-TEST-0001@1"):
+        ActiveReleaseReader(db).snapshot()
+
+
+@pytest.mark.parametrize(
+    ("item", "message"),
+    [
+        (ReleaseItem(kind="source", id="SRC-TEST-ACT", version=1, language="hi"), "language"),
+        (ReleaseItem(kind="obj", id="RT-TEST-0001", version=1), "kind"),  # type: ignore[arg-type]
+    ],
+)
+def test_release_items_are_checked(
+    db: Connection, people: tuple[uuid.UUID, uuid.UUID], item: ReleaseItem, message: str
+) -> None:
+    author, reviewer = people
+    publish_graph(db, author, reviewer)
+    with pytest.raises(NotStorableError, match=message):
+        ReleaseRepository(db).create(note="Fixture", created_by=reviewer, integrity_report={}, items=[item])
+
+
+def test_a_release_item_listed_twice_is_refused(db: Connection, people: tuple[uuid.UUID, uuid.UUID]) -> None:
+    author, reviewer = people
+    item = publish_graph(db, author, reviewer)[0]
+    with pytest.raises(NotStorableError, match="twice"):
+        ReleaseRepository(db).create(
+            note="Fixture", created_by=reviewer, integrity_report={}, items=[item, item]
+        )
+
+
+def test_values_the_database_cannot_hold_are_a_constraint_error(
+    db: Connection, people: tuple[uuid.UUID, uuid.UUID]
+) -> None:
+    author, _ = people
+    obj = fixture_object("RT-TEST-0001").model_copy(update={"title": "Fixture\x00 title"})
+    with pytest.raises(ConstraintError, match="RT-TEST-0001@1"):
+        ObjectRepository(db).add_draft(obj, authored_by=author)
+    assert row_count(db, "SELECT count(*) FROM knowledge.knowledge_object") == 0
+
+
+def test_languages_are_separate_versions(db: Connection, people: tuple[uuid.UUID, uuid.UUID]) -> None:
+    author, _ = people
+    objects = ObjectRepository(db)
+    english = fixture_object("RT-TEST-0001")
+    hindi = english.model_copy(update={"language": "hi", "title": "Fixture right (hi)"})
+    objects.add_draft(english, authored_by=author)
+    objects.add_draft(hindi, authored_by=author)
+    assert objects.get("RT-TEST-0001", 1, "hi").title == "Fixture right (hi)"
+    assert objects.get("RT-TEST-0001", 1).title == english.title
+    assert [o.language for o in objects.find(language="hi")] == ["hi"]
+    objects.delete_draft("RT-TEST-0001", 1, "hi")
+    with pytest.raises(NotFoundError, match="RT-TEST-0001@1/hi"):
+        objects.get("RT-TEST-0001", 1, "hi")
+    assert objects.get("RT-TEST-0001", 1).language == "en"
+
+
+def test_a_file_needs_its_source_version(db: Connection) -> None:
+    record = SourceFileRecord(
+        source_id="SRC-TEST-ACT",
+        version=1,
+        storage_path="sources/SRC-TEST-ACT/1.pdf",
+        media_type="application/pdf",
+        size_bytes=1,
+        sha256="0" * 64,
+    )
+    with pytest.raises(NotFoundError, match="SRC-TEST-ACT@1"):
+        SourceRepository(db).add_file(record)
+
+
+def test_passage_ids_are_unique_per_source_version_number(
+    db: Connection, people: tuple[uuid.UUID, uuid.UUID]
+) -> None:
+    """Migration 0001 keys passages on (id, source_version), without source_id (W03_STATUS finding 1)."""
+    author, _ = people
+    sources = add_fixture_source(db, author)
+    sources.add_passages(fixture_passages())
+    sources.add_source(source_record().model_copy(update={"id": "SRC-TEST-OTHER"}))
+    sources.add_version(
+        source_version().model_copy(update={"source_id": "SRC-TEST-OTHER"}), authored_by=author
+    )
+    other = fixture_passages().model_copy(update={"source_id": "SRC-TEST-OTHER"})
+    with pytest.raises(DuplicateError, match="SRC-TEST-OTHER@1"):
+        sources.add_passages(other)
+
+
+def test_rolling_back_serves_the_versions_the_old_release_pinned(
+    db: Connection, people: tuple[uuid.UUID, uuid.UUID]
+) -> None:
+    """Re-activating an older release (rollback) serves its pinned versions, even once superseded."""
+    author, reviewer = people
+    objects = ObjectRepository(db)
+    releases = ReleaseRepository(db)
+    objects.add_draft(fixture_object("RT-TEST-0001"), authored_by=author)
+    publish_object(db, "RT-TEST-0001", 1, reviewer)
+    old = releases.create(
+        note="Fixture 1",
+        created_by=reviewer,
+        integrity_report={},
+        items=[ReleaseItem("object", "RT-TEST-0001", 1)],
+    )
+    second = fixture_object("RT-TEST-0001").model_copy(
+        update={"version": 2, "change_note": "Fixture change.", "title": "Fixture right v2"}
+    )
+    objects.add_draft(second, authored_by=author)
+    db.execute(
+        text(
+            "UPDATE knowledge.knowledge_object SET status='superseded' WHERE id='RT-TEST-0001' AND version=1"
+        )
+    )
+    publish_object(db, "RT-TEST-0001", 2, reviewer)
+    new = releases.create(
+        note="Fixture 2",
+        created_by=reviewer,
+        integrity_report={},
+        items=[ReleaseItem("object", "RT-TEST-0001", 2)],
+    )
+    activate(db, new.id)
+    snapshot = ActiveReleaseReader(db).snapshot()
+    assert snapshot is not None
+    assert [(o.version, o.title) for o in snapshot.objects] == [(2, "Fixture right v2")]
+    activate(db, old.id)
+    snapshot = ActiveReleaseReader(db).snapshot()
+    assert snapshot is not None
+    assert [(o.version, o.status) for o in snapshot.objects] == [(1, PubStatus.SUPERSEDED)]

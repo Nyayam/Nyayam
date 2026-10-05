@@ -16,7 +16,7 @@ from sqlalchemy import Connection, and_, select
 
 from app.knowledge import tables as t
 from app.knowledge.model import KnowledgeObjectBase
-from app.knowledge.repository import SourceVersionRecord, objects_from_rows, source_version_from_row
+from app.knowledge.records import SourceVersionRecord, objects_from_rows, source_version_from_row
 
 
 @dataclass(frozen=True)

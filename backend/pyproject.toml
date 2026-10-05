@@ -96,6 +96,22 @@ type = "forbidden"
 source_modules = ["app.knowledge"]
 forbidden_modules = ["app.classify", "app.retrieval", "app.explain"]
 
+# TECHNICAL_SPECIFICATION §3.1 A2: citizen endpoints read only the active release. Citizen-side code reads
+# through app.knowledge.active_release; the staff repositories (which can read drafts) are out of reach.
+[[tool.importlinter.contracts]]
+name = "A2: citizen side reads the active release only, never the staff repositories"
+type = "forbidden"
+source_modules = [
+    "app.knowledge.active_release",
+    "app.journey",
+    "app.clarify",
+    "app.classify",
+    "app.retrieval",
+    "app.explain",
+    "app.privacy",
+]
+forbidden_modules = ["app.knowledge.repository"]
+
 [[tool.importlinter.contracts]]
 name = "C3: no hosted-AI SDKs and no Hugging Face Hub client anywhere in the API (local-only runtime)"
 type = "forbidden"
