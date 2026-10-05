@@ -4,7 +4,7 @@ Each ADR records one significant decision: its context, the options considered, 
 
 Status values: `Proposed` → `Accepted` / `Rejected` → (later) `Superseded by ADR-XXXX`.
 
-All ADRs below were **Accepted on 24 September 2026** (team and mentor approval, recorded in [DECISIONS.md](../DECISIONS.md)). ADR-0002, ADR-0009 and ADR-0012 carry a dated *Revision* section that records the approved implementation baseline; their original reasoning is kept.
+ADR-0001 to ADR-0012 were **Accepted on 24 September 2026** (team and mentor approval, recorded in [DECISIONS.md](../DECISIONS.md)). ADR-0002, ADR-0009 and ADR-0012 carry a dated *Revision* section that records the approved implementation baseline; their original reasoning is kept.
 
 | ADR | Decision | Evidence |
 |---|---|---|
@@ -20,3 +20,4 @@ All ADRs below were **Accepted on 24 September 2026** (team and mentor approval,
 | [0010](ADR-0010-admin-auth-sessions.md) | Server-side sessions + Argon2id for staff; no citizen accounts in P0 | Security spec |
 | [0011](ADR-0011-content-authoring-bootstrap.md) | YAML draft import to unblock content work before the console exists | Critical path |
 | [0012](ADR-0012-deployment-docker-compose.md) | Docker Compose on one VM; no Kubernetes | Team size, load |
+| [0013](ADR-0013-advanced-visualization-layer.md) | Advanced Visualization Layer beside a lightweight core rendering baseline *(accepted 5 Oct 2026; team confirmation at the next iteration review pending)* | [INTERACTIVE_UX_FEASIBILITY_REPORT.md](../INTERACTIVE_UX_FEASIBILITY_REPORT.md) §4.4, §13.4; [P-5](../proposals/W03_DECISIONS_REQUIRED.md) |

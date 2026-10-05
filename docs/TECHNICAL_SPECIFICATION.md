@@ -120,7 +120,7 @@ The layered architecture of report §14 is kept. It is implemented as a **modula
 | Layer | Choice | Main alternative(s) considered | Why this one | ADR |
 |---|---|---|---|---|
 | Backend | Python 3.12, FastAPI, Pydantic v2, SQLAlchemy 2.0, Alembic, uv | Node/Express + Python ML service; Django | ML is Python regardless; one runtime; OpenAPI from types | 0001 |
-| Frontend | React 19 with **JavaScript/JSX** (no TypeScript), Vite, Tailwind CSS, React Router; Framer Motion (GSAP only for approved complex sequences); React Flow as a secondary accessible map; native accessible HTML primitives (DEC-049) | Next.js; htmx | No SEO need; static SPA; team's likely React familiarity | 0002 |
+| Frontend | React 19 with **JavaScript/JSX** (no TypeScript), Vite, Tailwind CSS, React Router; Framer Motion (GSAP only for approved complex sequences); React Flow as a secondary accessible map; native accessible HTML primitives (DEC-049). Advanced Visualization Layer (any suitable rendering technology) only per approved feature, never in the initial bundle (DEC-056, ADR-0013) | Next.js; htmx | No SEO need; static SPA; team's likely React familiarity | 0002 |
 | Database | PostgreSQL 17 + pgvector (Docker) | MongoDB; polyglot (Neo4j/OpenSearch/Qdrant/MinIO); SQLite | Transactions and constraints for publish rules; vector + FTS filtered by release in one query | 0003 |
 | Knowledge graph | Node/edge tables + in-memory traversal per release | Neo4j; Apache AGE | < 500 nodes; determinism and testability | 0004 |
 | Keyword search | PostgreSQL FTS (`tsvector`), only for exact legal references and admin search | OpenSearch; Elasticsearch; equal-weight hybrid fusion | Equal-weight fusion with BM25 lowered Hit@5 in the experiment; no extra service needed | 0007 |

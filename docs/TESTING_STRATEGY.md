@@ -186,6 +186,7 @@ These families are defined in [PRE_IMPLEMENTATION_BASELINE.md](PRE_IMPLEMENTATIO
 | **Local-only runtime** | T-OFF-01 (offline Compose E2E), T-OFF-02 (ML smoke with network blocked), T-OFF-03 (missing or corrupt model fails fast, no download), T-OFF-04 (browser makes no non-origin requests), T-OFF-05 (static check: no Hub model IDs, `from_pretrained` or hosted-AI SDKs), T-OFF-06 (manual offline run on the VM) | Baseline §12A.6 | Every merge (01–05); before the demo (06). Any outbound attempt is an architecture defect. |
 | **Interactive UX** | T-UX-01…08 | Baseline §10.1–§10.2 | Merge-blocking from the first journey UI |
 | **Reduced motion** | T-MO-01…03 | Baseline §10.2 | Merge-blocking |
+| **Advanced visualization** | T-AVL-01 (parity and fallback per feature; ADR-0013) | Baseline §10.2 | Merge-blocking for any Advanced Visualization Layer feature, from the first one (DEC-056) |
 | **Accessibility (extended)** | T-A11Y-01…06 | Baseline §10.3 | No serious/critical axe issues |
 | **Contract (no TypeScript)** | T-API-05; T-API-06 (only if the preview endpoint is approved) | Baseline §9; API_SPECIFICATION §9 | Every push |
 | **CSP** | E2E fails on any `securitypolicyviolation` event | UX report §7; SECURITY_SPECIFICATION §8 | Every merge |

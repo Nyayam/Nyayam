@@ -178,7 +178,7 @@
 
 ## Future (P3 — not scheduled)
 
-Additional life events; regional languages beyond Hindi; constitution explorer; citizen learning mode; legal-aid handoff; complaint-letter drafting assistance; offline/low-bandwidth mobile; partner content governance; anonymised insights dashboard (report §29).
+Additional life events; regional languages beyond Hindi; constitution explorer; citizen learning mode; legal-aid handoff; complaint-letter drafting assistance; offline/low-bandwidth mobile; partner content governance; anonymised insights dashboard (report §29). Advanced-visualization research (Tier B; the ADR-0013 gate for production, ADR-0013 requirement 9 for review-only experiments) — no W03–W05 task.
 
 ## Deliberately excluded
 
