@@ -1,8 +1,8 @@
 # ADR-0013: Advanced Visualization Layer beside a lightweight core rendering baseline
 
-- **Status:** Accepted — 5 October 2026. Approved by Swastik Singh (WS2 lead), who directed this record after reviewing proposal [P-5](../proposals/W03_DECISIONS_REQUIRED.md#p-5--advanced-visualization-layer-o-10--decision-required). **Team confirmation at the next iteration review** (DECISIONS.md §4.2; MEP §21.5) is still to be recorded. The mentor has **not yet** been informed (see *Actions*).
-- **Date:** 2026-10-05 (proposed and accepted)
-- **Decision recorded as:** DEC-056 in [DECISIONS.md](../DECISIONS.md), which supersedes DEC-044.
+- **Status:** Proposed — Approved by Swastik Singh (WS2 lead); pending team confirmation at the next iteration review. Approved on 5 October 2026 after reviewing proposal [P-5](../proposals/W03_DECISIONS_REQUIRED.md#p-5--advanced-visualization-layer-o-10--decision-required). The ADR becomes **Accepted** only when the team confirms it at the next iteration review and the confirmation is recorded in DECISIONS.md (§4.2; MEP §21.5). The mentor has **not yet** been informed (see *Actions*).
+- **Date:** 2026-10-05 (proposed; approved by the WS2 lead)
+- **Decision recorded as:** DEC-056 in [DECISIONS.md](../DECISIONS.md) (`PENDING TEAM CONFIRMATION`), which supersedes DEC-044 once confirmed.
 - **Related:** DEC-042 (motion, GSAP), DEC-043 (React Flow), DEC-045 (interactive UX tiers), DEC-046 (M0), DEC-048 (UX budgets), DEC-049 (native primitives), DEC-057 (scroll-driven motion); constraints C2, C3, C5, C6, C7 (DECISIONS.md §1); UX constraints C1–C12 (MEP §11.9); [ADR-0002](ADR-0002-frontend-react-vite.md).
 
 ## Context
