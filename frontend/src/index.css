@@ -19,6 +19,9 @@
   --color-surface-muted: #f8fafc;
   --color-border: #cbd5e1;
   --color-focus: #1d4ed8;
+  --color-navy-strong: #0c1a36;    /* hover/pressed state of navy buttons */
+  --color-danger: #b91c1c;         /* errors only, always with text (never colour alone) */
+  --color-surface-selected: #f0f4fa; /* background of a selected choice (W03-10) */
 
   /* Step kinds (KNOWLEDGE_MODEL §2.2 step_kind). Colour is never the only cue: the kind is also text. */
   --color-step-prepare: #1d4ed8;
@@ -42,6 +45,7 @@
   /* Shape and elevation */
   --radius-card: 0.75rem;
   --radius-chip: 9999px;
+  --radius-control: 0.5rem;        /* inputs, buttons and choices; cards keep --radius-card */
   --shadow-card: 0 1px 2px rgb(15 23 42 / 0.08), 0 1px 3px rgb(15 23 42 / 0.06);
 
   /* Primary touch target: 44 px (UX constraint C8). Use min-h-target / min-w-target. */

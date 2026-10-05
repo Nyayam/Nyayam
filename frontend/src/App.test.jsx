@@ -11,10 +11,10 @@ const renderAt = (path) =>
     </MemoryRouter>,
   );
 
-describe('App skeleton', () => {
+describe('App shell', () => {
   it('renders the start page inside the landmarks', () => {
     renderAt('/');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Understand your legal situation');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Before you start');
     expect(screen.getByRole('main')).toBeInTheDocument();
     expect(screen.getByRole('banner')).toBeInTheDocument();
     expect(screen.getByRole('contentinfo')).toBeInTheDocument();

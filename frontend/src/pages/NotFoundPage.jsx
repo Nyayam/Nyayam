@@ -1,16 +1,16 @@
 import { Link } from 'react-router';
+import PageHeading from '../components/PageHeading.jsx';
+import { TEXT_LINK } from '../components/buttonStyles.js';
 
 export default function NotFoundPage() {
   return (
-    <section aria-labelledby="nf-title" className="space-y-3">
-      <h1 id="nf-title" className="text-2xl font-bold text-navy">
-        Page not found
-      </h1>
+    <div className="space-y-3">
+      <PageHeading>Page not found</PageHeading>
       <p>
-        <Link to="/" className="text-blue-700 underline">
+        <Link to="/" className={TEXT_LINK}>
           Go to the start page
         </Link>
       </p>
-    </section>
+    </div>
   );
 }

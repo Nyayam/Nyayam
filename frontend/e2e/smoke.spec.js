@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
 test('start page renders under the production CSP with no violations', async ({ page }) => {
   const response = await page.goto('/');
   expect(response.headers()['content-security-policy']).toContain("style-src 'self'");
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Understand your legal situation');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Before you start');
   await expect(page.getByTestId('disclaimer')).toContainText('It is not legal advice');
   expect(await page.evaluate(() => window.__cspViolations)).toEqual([]);
 });
