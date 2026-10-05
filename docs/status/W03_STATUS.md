@@ -21,6 +21,24 @@
 | W03-01 | Repository layer (SQLAlchemy 2.0) for objects, relations, sources, passages, releases | **DONE on branch (not merged)** | `backend/app/knowledge/tables.py`, `records.py`, `repository.py`, `active_release.py`; import contract "A2: citizen side" in `backend/pyproject.toml`. `backend/tests/test_knowledge_repository.py`: 41 integration tests against PostgreSQL 17 + pgvector, including a run as `nyayam_app`. 4 new architecture tests. 12 deliberate code mutations: 11 caught; 1 survived because it changes how much data is read, not the result. Full backend suite 228 passed; ruff, mypy strict and 4 import contracts pass. An independent code review found no critical issues; its two important findings (A2 enforced by import contract; stored rows that no longer validate raise a typed error that names the row) are fixed. | Merge: Gate 2 sign-off (or recorded exception), review per the PR template, PR #1 merged first. Storing `verify:` items: P-2. |
 | W03-02 … W03-12 | — | **Not started** | — | See below |
 
+## Remaining Week 3 tasks: what each one depends on
+
+Task dependencies are from MEP §26 and gate blocks from MEP §15. The open items are listed in [DECISIONS.md](../DECISIONS.md).
+
+| ID | Owner | Status | Depends on (beyond its task dependency) |
+|---|---|---|---|
+| W03-02 YAML → DB import | WS2 | **BLOCKED** | P-2. Drafts carry `verify:` items, which have no storage yet. Source objects also have fields and `SUPERSEDES` edges with no rows yet. (Week 2 carried item 3: spec PR before W03-02.) |
+| W03-03 Condition evaluator + property tests | WS2 | **READY** | None. W02-03 is done. It adds Hypothesis as a development dependency, which is in TESTING_STRATEGY's approved stack. |
+| W03-04 Staff auth | WS5 | **READY** (technically) | Owner WS5 |
+| W03-05 Audit log with hash chain | WS5 | **READY** (technically) | Owner WS5 |
+| W03-06 Consumer YAML drafts | WS4 | **BLOCKED** | Gate 2 sign-off (MEP §15 blocks YAML drafting). Legal authorship by WS4. P-1 decides which official domains summaries may link. |
+| W03-07 Model path resolver | WS3 | **READY** (technically) | Owner WS3. W01-10 is done. |
+| W03-08 Classifier package | WS3 | **BLOCKED** | P-4 / O-9 (mentor), which is due before W03-08 |
+| W03-09 ML service interfaces | WS3 + WS2 | **READY** | Interface change: spec PR first, agreed with WS3 |
+| W03-10 UI on fixtures | WS1 | **BLOCKED** | O-5, the DEC-049 confirmation by WS1, which is due before W03-10 |
+| W03-11 Slice API contract draft | WS2 + WS1 | **READY** | Interface change: spec PR first, agreed with WS1 |
+| W03-12 PII scrubber | WS3 + WS5 | **READY** (technically) | Owners WS3 + WS5 |
+
 ## What W03-01 covers, and what it leaves to later tasks
 
 Covered:
