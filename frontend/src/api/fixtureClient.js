@@ -53,5 +53,21 @@ export function createFixtureClient({ sample = 'accept' } = {}) {
   };
 }
 
+/** A realistic description for review links that open a screen directly (sample text, not a real case). */
+export const SAMPLE_DESCRIPTION =
+  'I bought a mixer grinder online. It stopped working after two days. The seller says the warranty does not ' +
+  'cover it and refuses to replace it or refund my money.';
+
+/** The `POST /situations` body for a sample, synchronously (review links only). */
+export const sampleSituation = (sample) => copy({ ...(SITUATIONS[sample] ?? accept), meta });
+
+/** The confirm body for the consumer life event, synchronously (review links only). */
+export const sampleConfirmation = () =>
+  copy({
+    life_event: { id: 'LE-CONS-0001', display_name: 'Defective product / refund refused' },
+    questions: consumerQuestions,
+    meta,
+  });
+
 /** The legal-aid pointer (sample until the API carries the reviewed text; see src/fixtures/README.md). */
 export const LEGAL_AID = legalAid;

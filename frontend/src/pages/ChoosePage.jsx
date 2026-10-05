@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
+import BackLink from '../components/BackLink.jsx';
 import ChoiceForm from '../components/ChoiceForm.jsx';
+import Notice from '../components/Notice.jsx';
 import PageHeading from '../components/PageHeading.jsx';
-import RequestFailed from '../components/RequestFailed.jsx';
-import { BUTTON } from '../components/buttonStyles.js';
+import { BUTTON, LEAD } from '../components/styles.js';
+import { displayName } from '../content/situation.js';
 import { useApiClient } from '../flow/state.js';
 import useConfirmChoice from './useConfirmChoice.js';
 
@@ -30,14 +32,15 @@ export default function ChoosePage() {
   }, [client, attempt]);
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
+    <div className="space-y-8">
+      <div className="space-y-3">
+        <BackLink to="/describe" />
         <PageHeading id="choose-heading">Choose your situation</PageHeading>
-        <p className="text-ink-muted">Pick the one closest to what happened.</p>
+        <p className={LEAD}>Pick the one closest to what happened.</p>
       </div>
       {loadFailed && (
-        <RequestFailed>
-          <p>We could not load the list of situations.</p>
+        <Notice tone="error" alert>
+          <p>The list of situations could not be loaded right now.</p>
           <button
             type="button"
             className={`${BUTTON.secondary} mt-3`}
@@ -48,14 +51,18 @@ export default function ChoosePage() {
           >
             Try again
           </button>
-        </RequestFailed>
+        </Notice>
       )}
-      {choice.failed && <RequestFailed>We could not save your choice right now. Try again.</RequestFailed>}
+      {choice.failed && (
+        <Notice tone="error" alert>
+          Your choice could not be saved right now. Try again.
+        </Notice>
+      )}
       {events === null && !loadFailed && <p className="text-ink-muted">Loading situations…</p>}
       {events && (
         <ChoiceForm
           labelledBy="choose-heading"
-          options={events.map((e) => ({ value: e.id, label: e.display_name, description: e.description }))}
+          options={events.map((e) => ({ value: e.id, label: displayName(e.display_name), description: e.description }))}
           pending={choice.pending}
           onSubmit={choice.confirm}
         >

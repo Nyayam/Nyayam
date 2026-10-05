@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router';
+import { TITLE } from './styles.js';
 
 /**
  * The page's <h1>. It sets the document title and, after an in-app navigation, takes focus, so screen-reader
@@ -19,7 +20,7 @@ export default function PageHeading({ id, children }) {
   }, [key]);
 
   return (
-    <h1 ref={ref} id={id} tabIndex={-1} className="text-title font-semibold tracking-tight text-navy outline-none">
+    <h1 ref={ref} id={id} tabIndex={-1} className={TITLE}>
       {children}
     </h1>
   );

@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react';
-import { BUTTON } from './buttonStyles.js';
+import { BUTTON, CHOICE } from './styles.js';
 import { AlertIcon } from './icons.jsx';
 
 export const NONE_OF_THESE = 'none';
@@ -63,7 +63,7 @@ export default function ChoiceForm({
             return (
               <div
                 key={option.value}
-                className="relative flex items-start gap-3 rounded-control border border-ink-muted bg-surface px-4 py-3 has-checked:border-navy has-checked:bg-surface-selected has-checked:ring-1 has-checked:ring-navy"
+                className={CHOICE}
               >
                 <input
                   ref={index === 0 ? firstRef : undefined}
@@ -88,7 +88,7 @@ export default function ChoiceForm({
                     {option.label}
                   </label>
                   {option.description && (
-                    <p id={`${optionId}-description`} className="mt-0.5 text-sm text-ink-muted">
+                    <p id={`${optionId}-description`} className="mt-0.5 text-sm text-ink-muted" data-copy="draft">
                       {option.description}
                     </p>
                   )}

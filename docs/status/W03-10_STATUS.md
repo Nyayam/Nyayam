@@ -5,7 +5,7 @@
 | Task | W03-10 (MEP §26; BACKLOG E6-1, E6-2, E6-8). Owner WS1. Dependencies W02-08 and W01-11 are both DONE. |
 | Branch | `ws1/W03-10-ui-fixtures`, from `w02-foundation` at `9d256c4`. It needs the W02-08 tokens and motion module, which are on that branch until PR #1 merges. Not pushed, not merged. |
 | Built by | Swastik Singh (WS2 lead), in parallel with WS1's availability. **WS1 review is still required**; nothing here records a WS1 approval. |
-| Status | **DONE on branch (not merged)**. Merge needs: WS1 review, PR #1 merged first, a rebase onto `main`. Week 3's Gate 2 dependency (MEP §7) is not signed. |
+| Status | **IN PROGRESS: visual direction awaiting team approval** (addendum below). First recorded as DONE on branch `ws1/W03-10-ui-fixtures`; the visual-approval pass reopened it. Merge needs: team approval of the visual direction, WS1 review, PR #1 merged first, a rebase onto `main`. Week 3's Gate 2 dependency (MEP §7) is not signed. |
 
 ## What was built
 
@@ -68,3 +68,22 @@ One more gap for W03-11: the manual path confirms a life event without a `situat
 1. **Bundle headroom is 5.8 KB.** W04-10 and W05-08 should split by route (lazy screens) before adding the journey.
 2. **Open WS1 review question** (wireframes): a separate start page or one combined with the input. It is built as a separate page, the wireframe default.
 3. The progress path marks "Describe" as done on the manual path too. That is acceptable for W03-10; revisit when W05-08 turns the path into the journey rail.
+
+## Addendum — 5 Oct 2026: visual-approval prototype
+
+Branch `ws1/W03-10-visual-approval`, from `ws1/W03-10-ui-fixtures`. The approval package, with routes, rationale, screenshots, inventory and results, is [docs/design/approval/W03-10/](../design/approval/W03-10/README.md).
+
+- **Visual system:**
+  - a progress rail beside the content from 1024 px, and the path above it below 1024 px;
+  - shared primitives for titles, leads, panels, buttons, fields, choices and notices;
+  - a Back link and the citizen's own words on every decision screen;
+  - a transition screen after a choice.
+- **Motion:** only the rail moves on a stage change (240 ms, CSS, instant under reduced motion). Content never animates (baseline §6.3).
+- **Review aids (fixtures only):** a preview bar to switch the sample response and mark draft copy; a screen index at `/review`; seeded deep links.
+- **Results:**
+  - unit tests 113 passed;
+  - browser tests 41 passed, 5 skipped by design;
+  - axe 0 violations, contrast included, on every screen on desktop and at 360 px;
+  - no overflow at 1440, 1024, 768, 375 or 360 px;
+  - initial JS 86.6 of 90 KB brotli.
+- **Not done:** draft copy review (WS1 and WS4), the WS1 review itself, and DEC-049 (O-5), which W04-10 needs. W03-10 stays IN PROGRESS until the team approves the direction.

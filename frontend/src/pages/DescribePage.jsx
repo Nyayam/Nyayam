@@ -1,9 +1,9 @@
 import { useId, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
+import Notice from '../components/Notice.jsx';
 import PageHeading from '../components/PageHeading.jsx';
-import RequestFailed from '../components/RequestFailed.jsx';
-import { BUTTON, TEXT_LINK } from '../components/buttonStyles.js';
-import { AlertIcon, ShieldIcon } from '../components/icons.jsx';
+import { AlertIcon } from '../components/icons.jsx';
+import { BUTTON, FIELD, LEAD, TEXT_LINK } from '../components/styles.js';
 import { PII_WARNING, SITUATION_MAX, SITUATION_MIN, normaliseSituation, situationLength } from '../content/situation.js';
 import { useApiClient, useSituationFlow } from '../flow/state.js';
 
@@ -16,9 +16,9 @@ const plural = (n, word) => `${number.format(n)} ${word}${n === 1 ? '' : 's'}`;
  */
 export default function DescribePage() {
   const { draft, setDraft, consent, setConsent, setResult } = useSituationFlow();
-  const { client } = useApiClient();
+  const { client, seed } = useApiClient();
   const navigate = useNavigate();
-  const [attempted, setAttempted] = useState(false);
+  const [attempted, setAttempted] = useState(() => seed === 'too-short' || seed === 'too-long');
   const [failed, setFailed] = useState(false);
   const [pending, setPending] = useState(false);
   const fieldRef = useRef(null);
@@ -62,11 +62,12 @@ export default function DescribePage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
+    <div className="space-y-8">
+      <div className="space-y-3">
         <PageHeading id={ids.heading}>What happened?</PageHeading>
-        <p id={ids.hint} className="text-ink-muted">
-          Describe your problem in your own words. You can write in English, Hindi or Hinglish.
+        <p id={ids.hint} className={LEAD}>
+          Describe your problem in your own words. You can write in English, Hindi or Hinglish.{' '}
+          <span data-copy="draft">It helps to say what happened, when, and what you have tried so far.</span>
         </p>
       </div>
 
@@ -74,13 +75,13 @@ export default function DescribePage() {
         <div className="space-y-2">
           <textarea
             ref={fieldRef}
-            rows={7}
+            rows={8}
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             aria-labelledby={ids.heading}
             aria-describedby={[problem && ids.error, ids.hint, ids.counter, ids.privacy].filter(Boolean).join(' ')}
             aria-invalid={problem ? 'true' : undefined}
-            className="block w-full resize-y rounded-control border border-ink-muted bg-surface px-4 py-3 text-body text-ink aria-invalid:border-2 aria-invalid:border-danger"
+            className={FIELD}
           />
           <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
             {problem && (
@@ -91,17 +92,17 @@ export default function DescribePage() {
             )}
             <p
               id={ids.counter}
-              className={`ml-auto text-sm tabular-nums ${over > 0 ? 'font-semibold text-danger' : 'text-ink-muted'}`}
+              className={`ms-auto text-sm tabular-nums ${over > 0 ? 'font-semibold text-danger' : 'text-ink-muted'}`}
             >
               {number.format(length)} of {number.format(SITUATION_MAX)} characters
               {over > 0 && `, ${number.format(over)} too many`}
             </p>
           </div>
-          <p id={ids.privacy} className="flex items-start gap-2 text-ink">
-            <ShieldIcon />
-            {PII_WARNING}
-          </p>
         </div>
+
+        <Notice tone="privacy" id={ids.privacy}>
+          {PII_WARNING}
+        </Notice>
 
         {/* One target for the whole row: the label stretches over it (WCAG 2.5.8; no dead zone). */}
         <div className="relative flex items-start gap-3">
@@ -120,7 +121,7 @@ export default function DescribePage() {
             >
               Help improve Nyayam
             </label>
-            <p id={ids.consentHint} className="text-sm text-ink-muted">
+            <p id={ids.consentHint} className="text-sm text-ink-muted" data-copy="draft">
               Keep a copy of this description, with personal details removed, for up to 90 days. If you leave
               this unticked, your words are not stored.
             </p>
@@ -128,16 +129,16 @@ export default function DescribePage() {
         </div>
 
         {failed && (
-          <RequestFailed>
-            We could not check your description right now. Your text is kept, so you can try again.{' '}
+          <Notice tone="error" alert>
+            Your description could not be checked right now. Your text is kept, so you can try again.{' '}
             <Link to="/choose" className={TEXT_LINK}>
               Choose your situation from the list
             </Link>{' '}
             instead.
-          </RequestFailed>
+          </Notice>
         )}
 
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+        <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:gap-6">
           <button type="submit" className={BUTTON.primary} disabled={pending}>
             {pending ? 'Checking…' : 'Continue'}
           </button>

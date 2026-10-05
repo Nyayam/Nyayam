@@ -27,7 +27,7 @@ export function contrast(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-const SURFACES = ['color-surface', 'color-surface-muted', 'color-surface-selected'];
+const SURFACES = ['color-surface', 'color-surface-muted', 'color-surface-selected', 'color-surface-note'];
 const TEXT = [
   'color-ink',
   'color-ink-muted',

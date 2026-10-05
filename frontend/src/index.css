@@ -22,6 +22,7 @@
   --color-navy-strong: #0c1a36;    /* hover/pressed state of navy buttons */
   --color-danger: #b91c1c;         /* errors only, always with text (never colour alone) */
   --color-surface-selected: #f0f4fa; /* background of a selected choice (W03-10) */
+  --color-surface-note: #f0f4fa;   /* background of a notice, so it never reads as an input */
 
   /* Step kinds (KNOWLEDGE_MODEL §2.2 step_kind). Colour is never the only cue: the kind is also text. */
   --color-step-prepare: #1d4ed8;
@@ -33,6 +34,8 @@
   --color-step-outcome: #15803d;
 
   /* Type scale: life-event title → step title → section heading → body (16 px minimum body). */
+  --text-display: 2.25rem;         /* page titles from the lg breakpoint (W03-10 visual approval) */
+  --text-display--line-height: 2.75rem;
   --text-title: 1.75rem;
   --text-title--line-height: 2.25rem;
   --text-step: 1.25rem;
@@ -87,4 +90,14 @@ html[data-reduced-motion="true"] *::after {
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
   scroll-behavior: auto !important;
+}
+
+/*
+ * Review aid (fixtures only): "Mark draft copy" in the preview bar outlines wording that is not yet approved
+ * (data-copy="draft"). Approved wording (the report §18.1 disclaimer, the SECURITY_SPECIFICATION §6 warning,
+ * the DEC-002 situation names) is never marked.
+ */
+html[data-copy-review="true"] [data-copy="draft"] {
+  outline: 2px dashed var(--color-saffron);
+  outline-offset: 3px;
 }

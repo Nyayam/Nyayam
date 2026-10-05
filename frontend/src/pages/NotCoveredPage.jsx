@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import LegalAidPointer from '../components/LegalAidPointer.jsx';
 import PageHeading from '../components/PageHeading.jsx';
-import { BUTTON } from '../components/buttonStyles.js';
+import { BUTTON, LEAD } from '../components/styles.js';
 
 /**
  * "None of these" (E6-2; SECURITY_SPECIFICATION §10): say so plainly, point to legal aid, and offer both ways
@@ -9,10 +9,10 @@ import { BUTTON } from '../components/buttonStyles.js';
  */
 export default function NotCoveredPage() {
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
+    <div className="space-y-8">
+      <div className="space-y-3">
         <PageHeading>Nyayam does not cover this yet</PageHeading>
-        <p className="text-ink">
+        <p className={LEAD} data-copy="draft">
           Nyayam covers five situations at the moment. You can describe yours in a different way, or choose from
           the list.
         </p>

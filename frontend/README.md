@@ -49,5 +49,6 @@ npm run e2e        # Playwright: builds, serves with the production CSP, desktop
 |---|---|---|---|
 | 24 Sep 2026, skeleton (W01-06) | 69.3 KB | — | React + React Router |
 | 25 Sep 2026, motion module (W02-08) | **78.7 KB** of 90 KB | Motion `domMax` features 25.8 KB | Async `LazyMotion`; the UX report predicted about +14 KB, measured +9.4 KB |
+| 5 Oct 2026, W03-10 citizen screens (visual approval) | **86.6 KB** of 90 KB | Motion `domMax` features 25.8 KB | +7.9 KB for six screens and the shell. Route splitting saved only 1.0 KB and was not kept. Make the W05-08 journey a lazy route. |
 
 Headroom is **11.3 KB** for all Week 3–5 citizen code. Split routes, and keep React Flow and GSAP lazy (T-PERF-UI-01).

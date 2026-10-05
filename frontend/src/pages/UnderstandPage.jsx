@@ -1,15 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router';
+import BackLink from '../components/BackLink.jsx';
 import ChoiceForm from '../components/ChoiceForm.jsx';
+import DescriptionRecap from '../components/DescriptionRecap.jsx';
 import LegalAidPointer from '../components/LegalAidPointer.jsx';
+import Notice from '../components/Notice.jsx';
 import PageHeading from '../components/PageHeading.jsx';
-import RequestFailed from '../components/RequestFailed.jsx';
-import { BUTTON } from '../components/buttonStyles.js';
+import { BUTTON, LEAD, PANEL } from '../components/styles.js';
+import { displayName } from '../content/situation.js';
 import { useSituationFlow } from '../flow/state.js';
 import useConfirmChoice from './useConfirmChoice.js';
 
-const toChoices = (options) => options.map((o) => ({ value: o.life_event_id, label: o.display_name }));
-const SAVE_FAILED = 'We could not save your choice right now. Try again.';
+const toChoices = (options) => options.map((o) => ({ value: o.life_event_id, label: displayName(o.display_name) }));
+const SAVE_FAILED = 'Your choice could not be saved right now. Try again.';
 
 function DescribeAgain() {
   return (
@@ -19,9 +22,28 @@ function DescribeAgain() {
   );
 }
 
+/** Back link, title, optional intro and the citizen's own words: the same top on every decision screen. */
+function DecisionTop({ headingId, title, intro }) {
+  return (
+    <div className="space-y-5">
+      <div className="space-y-3">
+        <BackLink to="/describe" />
+        <PageHeading id={headingId}>{title}</PageHeading>
+        {intro && (
+          <p className={LEAD} data-copy="draft">
+            {intro}
+          </p>
+        )}
+      </div>
+      <DescriptionRecap />
+    </div>
+  );
+}
+
 /**
  * Decision screens (E6-2; wireframes §2), one per `decision`. The citizen always confirms: nothing proceeds on
- * its own, nothing is pre-selected and the confidence is never shown. No motion (MEP §8 stage 3, baseline §6.3).
+ * its own, nothing is pre-selected and the confidence is never shown. No motion on the content (MEP §8
+ * stage 3, baseline §6.3); only the selection feedback of the choices.
  */
 export default function UnderstandPage() {
   const { result } = useSituationFlow();
@@ -41,13 +63,17 @@ function Accept({ result, choice }) {
   }, [showOptions]);
 
   return (
-    <div className="space-y-6">
-      <PageHeading>Is this your situation?</PageHeading>
-      <div className="rounded-card border border-border bg-surface p-5 shadow-card">
+    <div className="space-y-8">
+      <DecisionTop title="Is this your situation?" />
+      <div className={`${PANEL} border-s-4 border-s-navy`}>
         <p className="text-sm text-ink-muted">It sounds like</p>
-        <p className="mt-1 text-step font-semibold text-ink">{proposed.display_name}</p>
+        <p className="mt-1 text-step font-semibold text-ink text-balance">{displayName(proposed.display_name)}</p>
       </div>
-      {choice.failed && <RequestFailed>{SAVE_FAILED}</RequestFailed>}
+      {choice.failed && (
+        <Notice tone="error" alert>
+          {SAVE_FAILED}
+        </Notice>
+      )}
       {showOptions ? (
         <ChoiceForm
           legend="Which is closest to your situation?"
@@ -79,12 +105,17 @@ function Accept({ result, choice }) {
 
 function Clarify({ result, choice }) {
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
-        <PageHeading id="clarify-heading">Which is closest to your situation?</PageHeading>
-        <p className="text-ink-muted">Your description could fit more than one situation. Choose the closest.</p>
-      </div>
-      {choice.failed && <RequestFailed>{SAVE_FAILED}</RequestFailed>}
+    <div className="space-y-8">
+      <DecisionTop
+        headingId="clarify-heading"
+        title="Which is closest to your situation?"
+        intro="Your description could fit more than one situation. Choose the closest."
+      />
+      {choice.failed && (
+        <Notice tone="error" alert>
+          {SAVE_FAILED}
+        </Notice>
+      )}
       <ChoiceForm
         labelledBy="clarify-heading"
         options={toChoices(result.options)}
@@ -99,15 +130,16 @@ function Clarify({ result, choice }) {
 
 function OutOfScope({ result, choice }) {
   return (
-    <div className="space-y-6">
-      <div className="space-y-2">
-        <PageHeading>This might not be covered yet</PageHeading>
-        <p className="text-ink">
-          What you described does not seem to match the situations Nyayam covers. If one of these is close,
-          choose it.
-        </p>
-      </div>
-      {choice.failed && <RequestFailed>{SAVE_FAILED}</RequestFailed>}
+    <div className="space-y-8">
+      <DecisionTop
+        title="This might not be covered yet"
+        intro="What you described does not seem to match the situations Nyayam covers. If one of these is close, choose it."
+      />
+      {choice.failed && (
+        <Notice tone="error" alert>
+          {SAVE_FAILED}
+        </Notice>
+      )}
       <ChoiceForm
         legend="Closest situations"
         options={toChoices(result.options)}

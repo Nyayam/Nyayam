@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { LEGAL_AID } from '../api/fixtureClient.js';
+import { HEADING, PANEL } from './styles.js';
 
 /**
  * Legal-aid pointer (U16: out-of-scope, fallback and completion screens). Its text is reviewed content from
@@ -8,12 +9,16 @@ import { LEGAL_AID } from '../api/fixtureClient.js';
 export default function LegalAidPointer() {
   const id = useId();
   return (
-    <section aria-labelledby={id} className="rounded-card border border-border bg-surface p-5">
-      <h2 id={id} className="text-section font-semibold text-ink">
+    <section aria-labelledby={id} className={PANEL}>
+      <h2 id={id} className={HEADING}>
         Free legal help
       </h2>
-      <p className="mt-1 font-medium text-ink">{LEGAL_AID.name}</p>
-      <p className="mt-1 text-ink-muted">{LEGAL_AID.description}</p>
+      <p className="mt-1 font-medium text-ink" data-copy="draft">
+        {LEGAL_AID.name}
+      </p>
+      <p className="mt-1 text-ink-muted" data-copy="draft">
+        {LEGAL_AID.description}
+      </p>
     </section>
   );
 }

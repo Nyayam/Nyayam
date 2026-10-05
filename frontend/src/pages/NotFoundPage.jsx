@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import PageHeading from '../components/PageHeading.jsx';
-import { TEXT_LINK } from '../components/buttonStyles.js';
+import { TEXT_LINK } from '../components/styles.js';
 
 export default function NotFoundPage() {
   return (
