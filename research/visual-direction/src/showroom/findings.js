@@ -3,7 +3,7 @@
 export const FINDINGS = [
   {
     title: 'The GPU earns its place only at scale',
-    body: 'With the Constitution alone (503 points), Canvas 2D and WebGPU are indistinguishable. With 50,000 synthetic points, WebGPU kept a 21 ms worst frame while Canvas 2D froze for 1.9 s; on the 6× CPU profile Canvas 2D’s median frame rose to 42 ms against WebGPU’s 8 ms. A whole body of Indian law needs the GPU path; one document does not.',
+    body: 'With the Constitution alone (about 500 points), Canvas 2D and WebGPU are indistinguishable. With 50,000 synthetic points, WebGPU kept a 21 ms worst frame while Canvas 2D froze for 1.9 s; on the 6× CPU profile Canvas 2D’s median frame rose to 42 ms against WebGPU’s 8 ms. A whole body of Indian law needs the GPU path; one document does not.',
   },
   {
     title: 'WebGPU is real, and the fallback ladder works',

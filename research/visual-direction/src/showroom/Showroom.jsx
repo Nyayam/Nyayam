@@ -288,7 +288,7 @@ export default function Showroom() {
           <li>
             <span className="font-semibold text-paper">Law.</span> Consumer passages are verbatim from registered
             sources whose verification is pending. The Constitution text is a research fixture from the official
-            edition “As on May, 2022”. Plain-language lines are drafts no legal reviewer has checked.
+            edition “As on 1st May, 2024”. Plain-language lines are drafts no legal reviewer has checked.
           </li>
           <li>
             <span className="font-semibold text-paper">Scope.</span> The Constitution explorer is future scope in the

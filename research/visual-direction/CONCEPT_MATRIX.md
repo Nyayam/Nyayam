@@ -4,7 +4,7 @@
 |---|---|
 | Status | **Concept — not approved.** Internal visual design research on the local branch `research/nyayam-visual-direction`. Not part of the production application, not merged, not pushed. |
 | Governance | DEC-056 and ADR-0013 are `PENDING TEAM CONFIRMATION`; DEC-044 is still `APPROVED`. This research does not change that. It follows ADR-0013 requirement 9 (the review-lab conditions) voluntarily, on the direction of Swastik Singh (WS2 lead), before the team has confirmed the ADR. Nothing here is evidence of approval. |
-| Data | Fixture and research data only: verbatim text from the registered consumer sources (`content/sources/`, verification **PENDING**), the draft slice journey (FIRST_VERTICAL_SLICE §4, everything **[VERIFY]**), the five W03-10 validation fixtures, and an official copy of the Constitution of India (Legislative Department, *As on May, 2022*) used as a **research fixture** — not a registered Nyayam source. |
+| Data | Fixture and research data only: verbatim text from the registered consumer sources (`content/sources/`, verification **PENDING**), the draft slice journey (FIRST_VERTICAL_SLICE §4, everything **[VERIFY]**), the five W03-10 validation fixtures, and an official copy of the Constitution of India (Legislative Department, *As on 1st May, 2024*, amendments up to the 106th Amendment Act, 2023) used as a **research fixture** — not a registered Nyayam source. |
 | Written | 5 October 2026, before any code |
 
 ## The question
@@ -32,3 +32,46 @@ The brief's north star is **make Indian law easy to understand**. Each concept b
 - No new legal claims: every legal statement is a verbatim passage with its source, or a draft plain-language paraphrase marked as unreviewed.
 - No 3D, particles or shaders as decoration. No autoplay, no scroll-jacking, no entrance animation that hides content.
 - No change to backend, API, database, production routes, the W03-10 branch or `frontend/`.
+
+---
+
+# Atlas II — *The Constitution in Relief* (second-generation, immersive)
+
+Written 5 October 2026, before implementation. **Concept — not approved.** Future scope (approved report §29); research only. Data: the Constitution of India *As on 1st May, 2024* (research fixture; see README).
+
+## The question
+
+Not “can the Constitution be 3D?” but **“what can spatial depth make clear that the 2D Atlas cannot?”** The 2D Atlas shows *where* things are, but it can only show *what connects* by colouring tiny, scattered dots: relationships and location compete for the same two dimensions. Depth gives the third dimension one job at a time, while the ground keeps location fixed.
+
+## What each spatial property means
+
+| Property | Meaning | Supported by the data |
+|---|---|---|
+| **Position on the ground** (footprint) | *Where an Article lives*: Parts are territories laid out in reading order like a page (Part I top-left … Part XXII bottom-right); inside a Part, Articles run in reading order, and each group (the Constitution’s own sub-headings and Chapters) starts a new row. Location never changes in any mode. | Part, group and order of every Article |
+| **Territory size and tint** | How many Articles a Part holds; which family of the Constitution it belongs to (rights and duties; the Union; States and local government; relations and finance; services and elections; special provisions; amendment and other). | Article counts; Part titles |
+| **Block height** (the Article itself) | *How much the Article says*: height grows with the length of its text. Omitted Articles are empty footprints. | Extracted text; omitted markers |
+| **Elevation, Connections lens** | *Relevance to what you are looking at*: the focused Article highest; Articles it mentions or that mention it next; its structural neighbours a little; everything else stays on the ground. A plumb line and a shadow tie every raised Article to its home. | 300 textual references; reading order; groups |
+| **Elevation, History lens** | *Time*: each amendment footnote becomes a ring above its Article at the height of its year (1950 at the ground, 2024 at the top). A year plane can be moved. | 72 Amendment Acts named in footnotes, with years (mapping footnote → Article is approximate) |
+| **Perspective** | Focus + context: what you focus on is near and large; the rest of the Constitution stays visible towards the horizon, so you never lose the whole. | — |
+| **Arc height** (overview only) | How far a reference reaches across the document: a mention between neighbours is a low arc; Article 359 reaching back to Articles 20 and 21 is a high one. | Reading-order distance |
+
+Depth is *not* used for decoration: no spinning, no floating objects, no particles, no glow, no parallax.
+
+## Interaction model
+
+1. **Whole Constitution** — angled overview of all 26 territories, labelled. One sentence explains the reading: “Each block is an Article; its height shows how long it is.” Three ways in: a Part, an Article, or search.
+2. **Enter a Part** — select a territory (or a Part in the list): it rises a step; the rest of the Constitution recedes but stays in view; Article numbers appear; the panel lists the Part’s groups and Articles.
+3. **Focus an Article** — select a block: it rises above its Part; every Article it mentions, or that mentions it, rises wherever it lives (another Part, the far end of the Constitution), each with a plumb line home; its neighbours in reading order lift slightly. The camera frames the whole raised neighbourhood. The transition plays as three short, captioned beats — *Part → Article → connections* — so the hierarchy is shown, not told.
+4. **Understand** — the panel continues the exploration in DOM text: *Where it is* → *What it says* (the verbatim text, split into clauses, provisos and explanations) → *In plain language* (honestly empty: only reviewed content may appear there) → *What it connects to* (each a “go” that re-focuses the space) → *History* (its amendment notes; “other Articles changed by the same Act”).
+5. **Travel** — move along relationships or to the previous/next Article; the space re-forms around each new focus. Breadcrumb and Escape step back out: Article → Part → Constitution.
+6. **Search as a spatial entry** — typing raises every matching Article in place (number, heading or text), with a count on each Part, so you *see* where a word lives across the Constitution before choosing one.
+7. **Look from above / at an angle** — one control: from above answers “where?”, angled answers “what rises?”. Drag moves across the ground; wheel or pinch zooms. No free-orbit developer controls.
+8. **History lens** — blocks flatten to tiles; amendment rings rise by year; choose an Amendment Act to see every Article it touched, or move the year plane to watch the Constitution’s history accumulate.
+
+**Without the space:** the Outline (Parts → groups → Articles) with the same search and the same Article panel is a complete, first-class mode; it is automatic when WebGL is unavailable. The space itself is keyboard-operable (arrow keys move through Articles in reading order, Enter focuses, Escape steps out) and announces each focus in a live region. Reduced motion: every state is reached instantly, and the three beats become a step-through.
+
+## Technology
+
+- **Initial belief: three.js core with `WebGLRenderer`, driven imperatively from a small scene controller, with GSAP for the beat timeline.** Reasons: the most mature path for instancing, shadows and ray-picking on instanced meshes; WebGL 2 is on effectively every phone, while WebGPU on Android is not yet universal; the visual needs (soft shadows that anchor raised blocks to the ground, fog for depth) are first-class in the WebGL renderer; the scene is a state machine, so React reconciliation adds little.
+- **Worth testing, on one identical micro-scene** (≈500 instanced blocks, 300 arcs, one scripted focus transition): three.js `WebGPURenderer` (the first Atlas used it — bigger bundle, node-material compile cost, but a future-proof path); React Three Fiber (declarative integration with React state — at what cost in bundle and frame time?); OGL (tiny, but no shadows or picking out of the box — is the saving worth the extra code?). Measured: chunk size, time to first frame, frame times during the transition at 1× and 6× CPU, JS heap, and lines of code.
+- The decision for Atlas II follows the measurements; the comparison lives at `#/atlas-lab`.

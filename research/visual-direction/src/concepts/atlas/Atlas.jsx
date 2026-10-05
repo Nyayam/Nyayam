@@ -340,7 +340,7 @@ export default function Atlas() {
         <p className="mb-5 max-w-4xl rounded-xl bg-[#fff4d6] px-4 py-3 text-[0.9375rem] text-[#5b3b00] text-pretty">
           <strong>Future scope, north-star concept.</strong> The Constitution explorer is future scope in the approved
           report (§29); nothing here schedules it. The text is a research fixture extracted automatically from the
-          Legislative Department’s edition “As on May, 2022” (it does not include the 106th Amendment Act, 2023). It is
+          Legislative Department’s edition “As on 1st May, 2024” (amendments up to the 106th Amendment Act, 2023). It is
           not a registered Nyayam source and has not been verified. Links are textual mentions of “article N” only.
         </p>
 
