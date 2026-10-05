@@ -1,0 +1,45 @@
+# Week 3 status — Repositories, import, auth; slice drafts
+
+| | |
+|---|---|
+| Week | W3 (started 5 Oct 2026) |
+| Roadmap | [NYAYAM_MASTER_EXECUTION_PLAN.md](../NYAYAM_MASTER_EXECUTION_PLAN.md) §7 Week 3, §26 W03-01…W03-12 |
+| Branch | `ws2/W03-01-repository-layer`, from `w02-foundation` at `9d256c4` (W03-01 needs migration 0001, which is only on that branch until PR #1 merges). Not pushed, not merged. |
+| Gates | Gate 1 **BLOCKED** and Gate 2 **PASS, sign-off pending** ([W02_GATE_REVIEW.md](W02_GATE_REVIEW.md)). Neither is changed by this work. |
+
+## Basis for starting W03-01
+
+- **Task dependency (MEP §26):** W02-04 (migration v1). DONE on `w02-foundation`; CI green on PR #1.
+- **Gates (MEP §15 "Blocks"):** Gate 2 blocks YAML drafting (W03-06), and Gate 1 blocks integration work and staging. W03-01 is neither.
+- **Week dependency (MEP §7):** Week 3 lists Gate 2 as its dependency, and Gate 2 is not signed yet. So W03-01 is kept on an unmerged branch. It is merged only after Gate 2 is signed, or after an exception recorded in DECISIONS.md, and after PR #1 is merged and the branch is rebased onto `main`.
+- **Open decisions that touch W03-01:** only P-2 (O-7, storage of `verify:` and Source-owned edges). The repository refuses objects with open `verify:` items instead of choosing a storage or dropping them. P-1, P-3 and P-4 do not touch the repository layer.
+
+## Task status
+
+| ID | Task | Status | Evidence | Blockers / carried |
+|---|---|---|---|---|
+| W03-01 | Repository layer (SQLAlchemy 2.0) for objects, relations, sources, passages, releases | **DONE on branch (not merged)** | `backend/app/knowledge/tables.py`, `records.py`, `repository.py`, `active_release.py`; import contract "A2: citizen side" in `backend/pyproject.toml`. `backend/tests/test_knowledge_repository.py`: 41 integration tests against PostgreSQL 17 + pgvector, including a run as `nyayam_app`. 4 new architecture tests. 12 deliberate code mutations: 11 caught; 1 survived because it changes how much data is read, not the result. Full backend suite 228 passed; ruff, mypy strict and 4 import contracts pass. An independent code review found no critical issues; its two important findings (A2 enforced by import contract; stored rows that no longer validate raise a typed error that names the row) are fixed. | Merge: Gate 2 sign-off (or recorded exception), review per the PR template, PR #1 merged first. Storing `verify:` items: P-2. |
+| W03-02 … W03-12 | — | **Not started** | — | See below |
+
+## What W03-01 covers, and what it leaves to later tasks
+
+Covered:
+- Table definitions that mirror migration 0001. A test checks them against the migrated database.
+- Knowledge objects and the edges they own: add a draft, replace a draft, delete a draft, get, latest version, filter.
+- Sources, source versions, source-file rows and passages.
+- Releases: create an inactive release from published versions, and read a release with its items.
+- The citizen read path `ActiveReleaseReader`: the active release only, with no status, version or id parameter (A2). It implements DATABASE_SCHEMA §4 "Journey snapshot load".
+
+Left to later tasks, as in the plan:
+- lifecycle transitions and the two-person rule service: W04-01;
+- storing uploaded files: W04-02;
+- YAML import: W03-02;
+- release preview, G1–G9 at activation, activation and rollback: W05-01;
+- the in-memory graph and its cache: W05-02;
+- the audit log: W03-05.
+
+## Findings for later tasks
+
+1. **Passage key.** `knowledge.passage` has the primary key `(id, source_version)`, without `source_id`. Two sources whose passages share an id and a version number would collide; the repository reports this as `DuplicateError`. Passage ids embed the source short name (KNOWLEDGE_MODEL §4), so this needs a decision only if two sources can produce the same id.
+2. **Superseded versions in an old release.** Rollback re-activates an older release (KNOWLEDGE_MODEL §6.1). That release may pin versions that are `superseded` by then. The snapshot follows the pinned versions, as in the approved key query. W05-01 should confirm that this is the intended rollback behaviour.
+3. **Passages and source files of a reviewed source version.** The database does not lock them. The repository adds them only while the source version is a draft.
