@@ -1,17 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import BackLink from '../components/BackLink.jsx';
-import ChoiceForm from '../components/ChoiceForm.jsx';
 import Notice from '../components/Notice.jsx';
 import PageHeading from '../components/PageHeading.jsx';
-import { BUTTON, LEAD } from '../components/styles.js';
+import SituationChoices from '../components/SituationChoices.jsx';
+import { BUTTON, CONTAINER, LEAD } from '../components/styles.js';
 import { displayName } from '../content/situation.js';
 import { useApiClient } from '../flow/state.js';
 import useConfirmChoice from './useConfirmChoice.js';
 
 /**
  * Choose the situation from the list (`GET /life-events`; wireframes §1 "Or choose your situation"). Always
- * available, including when the description could not be checked (risk R4).
+ * available, including when the description could not be checked (risk R4). Rich cards with a one-line
+ * description, two to a row from md.
  */
 export default function ChoosePage() {
   const { client } = useApiClient();
@@ -32,11 +33,11 @@ export default function ChoosePage() {
   }, [client, attempt]);
 
   return (
-    <div className="space-y-8">
-      <div className="space-y-3">
+    <div className={`${CONTAINER} max-w-5xl space-y-8 pt-4 sm:pt-8 lg:pt-12`}>
+      <div className="max-w-2xl space-y-3">
         <BackLink to="/describe" />
         <PageHeading id="choose-heading">Choose your situation</PageHeading>
-        <p className={LEAD}>Pick the one closest to what happened.</p>
+        <p className={LEAD}>Pick the one closest to what happened. You can always describe it in your own words instead.</p>
       </div>
       {loadFailed && (
         <Notice tone="error" alert>
@@ -60,7 +61,7 @@ export default function ChoosePage() {
       )}
       {events === null && !loadFailed && <p className="text-ink-muted">Loading situations…</p>}
       {events && (
-        <ChoiceForm
+        <SituationChoices
           labelledBy="choose-heading"
           options={events.map((e) => ({ value: e.id, label: displayName(e.display_name), description: e.description }))}
           pending={choice.pending}
@@ -69,7 +70,7 @@ export default function ChoosePage() {
           <Link to="/describe" className={BUTTON.secondary}>
             Describe it in your own words
           </Link>
-        </ChoiceForm>
+        </SituationChoices>
       )}
     </div>
   );

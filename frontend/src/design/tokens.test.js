@@ -27,7 +27,13 @@ export function contrast(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-const SURFACES = ['color-surface', 'color-surface-muted', 'color-surface-selected', 'color-surface-note'];
+const SURFACES = [
+  'color-surface',
+  'color-surface-muted',
+  'color-surface-selected',
+  'color-surface-note',
+  'color-canvas',
+];
 const TEXT = [
   'color-ink',
   'color-ink-muted',
@@ -53,6 +59,29 @@ describe('colour tokens (WCAG 2.1 AA)', () => {
 
   it('the boundary of a form control (ink-muted) has at least 3:1 on every surface (WCAG 1.4.11)', () => {
     for (const surface of SURFACES) expect(contrast(token('color-ink-muted'), token(surface))).toBeGreaterThanOrEqual(3);
+  });
+
+  it('the thread and control boundaries have at least 3:1 on every light surface (WCAG 1.4.11)', () => {
+    for (const mark of ['color-thread', 'color-control']) {
+      for (const surface of SURFACES) expect(contrast(token(mark), token(surface))).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('the sunken surface carries only ink, ink-muted and navy text, each >= 4.5:1', () => {
+    for (const text of ['color-ink', 'color-ink-muted', 'color-navy']) {
+      expect(contrast(token(text), token('color-sunken'))).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it('thread-coloured text on its tint has at least 4.5:1', () => {
+    expect(contrast(token('color-saffron-text'), token('color-thread-tint'))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('night moments: text >= 4.5:1, thread and focus >= 3:1', () => {
+    for (const text of ['color-on-night', 'color-on-night-muted', 'color-thread-on-night']) {
+      expect(contrast(token(text), token('color-night'))).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(contrast(token('color-focus-on-night'), token('color-night'))).toBeGreaterThanOrEqual(3);
   });
 
   it('saffron is not used for text (it is below 4.5:1)', () => {

@@ -1,71 +1,82 @@
-import { useId } from 'react';
 import { Link, Navigate } from 'react-router';
 import BackLink from '../components/BackLink.jsx';
-import DescriptionRecap from '../components/DescriptionRecap.jsx';
+import NextSteps from '../components/NextSteps.jsx';
 import PageHeading from '../components/PageHeading.jsx';
+import SituationIcon from '../components/SituationIcon.jsx';
+import StoryQuote from '../components/StoryQuote.jsx';
 import { CheckIcon } from '../components/icons.jsx';
-import { BUTTON, HEADING, PANEL } from '../components/styles.js';
+import { BUTTON, CONTAINER } from '../components/styles.js';
 import { displayName } from '../content/situation.js';
 import { useSituationFlow } from '../flow/state.js';
 
 /**
- * The transition after a choice: the situation is confirmed (in text and with an icon, not by colour), the
- * citizen's own words carry over, and the next stage is named. The progress rail in the shell advances from
- * "Confirm" to "Questions" (its M0 movement); this content appears at once, without motion (baseline §6.3:
- * the confirmation of the life event must be instantly readable). It never implies that a route exists yet.
- * The question screens are W04-10, so the prototype ends after this page.
+ * "We understood you" (the transition after a choice). The citizen sees their own words, the situation
+ * Nyayam understood, that they stay in control, and what happens next, drawn as the thread. No confidence
+ * score; nothing implies a route exists yet. The journey thread in the header advances to "A few questions"
+ * (its M0 movement); this content appears at once, without motion (baseline §6.3). The question screens are
+ * W04-10, so the prototype ends after this page.
  */
 export default function ConfirmedPage() {
   const { confirmed, result } = useSituationFlow();
-  const nextId = useId();
   if (!confirmed?.life_event) return <Navigate to="/describe" replace />;
-  const { questions } = confirmed;
+  const { questions, life_event: event } = confirmed;
+  const count = questions.length;
 
   return (
-    <div className="space-y-8">
-      <div className="space-y-3">
+    <div className={`${CONTAINER} grid gap-x-20 gap-y-8 pt-4 sm:pt-8 lg:grid-cols-[19rem_minmax(0,1fr)] lg:pt-12`}>
+      <div className="space-y-4 lg:col-start-2">
         <BackLink to={result ? '/understand' : '/choose'} />
-        <p className="flex items-center gap-2 font-semibold text-navy">
-          <span className="flex size-6 items-center justify-center rounded-chip bg-navy text-white">
+        <p className="flex items-center gap-2.5 font-semibold text-ink">
+          <span aria-hidden="true" className="flex size-6 items-center justify-center rounded-chip bg-thread text-white">
             <CheckIcon />
           </span>
-          Situation confirmed
+          We understand what you’re dealing with.
         </p>
-        <PageHeading>{displayName(confirmed.life_event.display_name)}</PageHeading>
+        <div className="flex items-start gap-4">
+          <span aria-hidden="true" className="mt-1 hidden size-14 shrink-0 items-center justify-center rounded-chip bg-navy text-white sm:flex">
+            <SituationIcon id={event.id} className="size-7" />
+          </span>
+          <PageHeading>{displayName(event.display_name)}</PageHeading>
+        </div>
+        <p className="text-lead text-ink-muted text-pretty" data-copy="draft">
+          You stay in control. If this is not right, you can go back and change it at any point.
+        </p>
       </div>
 
-      <DescriptionRecap />
+      <div className="lg:sticky lg:top-10 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-start lg:pt-14">
+        <StoryQuote threaded />
+      </div>
 
-      <section aria-labelledby={nextId} className={`${PANEL} space-y-3`}>
-        <h2 id={nextId} className={HEADING}>
-          Next: a few short questions
-        </h2>
-        {questions.length > 0 ? (
-          <>
-            <p className="text-ink">
-              {questions.length === 1 ? 'One question' : `${questions.length} questions`}, one at a time. You can
-              answer “Not sure” to any of them.
-            </p>
-            <ul className="space-y-1.5 text-ink-muted" data-copy="draft">
-              {questions.map((q) => (
-                <li key={q.key} className="flex gap-2.5">
-                  <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-chip bg-ink-muted" />
-                  {q.text}
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : (
-          <p className="text-ink">The sample data has no questions for this situation.</p>
-        )}
-        <p className="text-sm text-ink-muted" data-copy="draft">
-          Your route is built from your answers, after the questions. Nothing has been worked out yet.
-        </p>
-      </section>
-
-      <Link to="/preview/next" className={BUTTON.primary}>
-        Continue to the questions
-      </Link>
+      <div className="space-y-10 lg:col-start-2">
+        <div className="rounded-sheet bg-surface p-6 shadow-sheet sm:p-8">
+          <NextSteps
+            title="What happens next"
+            steps={[
+              {
+                title: 'A few short questions',
+                body:
+                  count > 0
+                    ? `${count === 1 ? 'One question' : `${count} questions`}, one at a time. You can answer “Not sure” to any of them.`
+                    : 'The sample data has no questions for this situation.',
+                draft: true,
+              },
+              {
+                title: 'Your route, step by step',
+                body: 'Your route is built from your answers, after the questions. Nothing has been worked out yet.',
+                draft: true,
+              },
+              {
+                title: 'What you can do',
+                body: 'The steps, documents and time limits that usually apply, each with its official source.',
+                draft: true,
+              },
+            ]}
+          />
+        </div>
+        <Link to="/preview/next" className={BUTTON.primary}>
+          Continue to the questions
+        </Link>
+      </div>
     </div>
   );
 }

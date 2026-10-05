@@ -43,8 +43,9 @@ async function describe(page, text = TEXT) {
 
 test('first use: the disclaimer page is accessible and leads to the input', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Before you start');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('You don’t need to know the law.');
   await expect(page.getByRole('main')).toContainText('It is not legal advice');
+  await expect(page.getByRole('list', { name: 'What Nyayam can help with' }).getByRole('listitem')).toHaveCount(5);
   await expectAccessible(page);
   await expectSound(page);
   await page.getByRole('button', { name: 'I understand, continue' }).click();
@@ -115,7 +116,7 @@ test('out of scope: options and legal aid; "none of these" is not a dead end', a
   await expect(page.getByRole('region', { name: 'Free legal help' })).toBeVisible();
   await expectAccessible(page);
   await expectSound(page);
-  await page.getByRole('radio', { name: 'None of these' }).check();
+  await page.getByText('None of these', { exact: true }).click(); // the card is the target
   await page.getByRole('button', { name: 'Continue' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Nyayam does not cover this yet');
   await expectAccessible(page);
@@ -209,7 +210,7 @@ test('reflows at 320 px with no horizontal scroll, on every screen (WCAG 1.4.10)
   await describe(page);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('This might not be covered yet');
   await fits();
-  await page.getByRole('radio', { name: 'None of these' }).check();
+  await page.getByText('None of these', { exact: true }).click(); // the card is the target
   await page.getByRole('button', { name: 'Continue' }).click();
   await fits();
   await page.getByRole('link', { name: 'Choose from the five situations' }).click();
@@ -232,7 +233,7 @@ const SEEDED = [
   '/review',
 ];
 
-test('every screen fits 1440, 1024, 768, 375 and 360 px; rail from 1024, path below', async ({ page, isMobile }) => {
+test('every screen fits 1440, 1024, 768, 375 and 360 px; the thread is labelled from 768', async ({ page, isMobile }) => {
   test.skip(isMobile, 'the widths are set here');
   for (const width of [1440, 1024, 768, 375, 360]) {
     await page.setViewportSize({ width, height: 900 });
@@ -242,9 +243,12 @@ test('every screen fits 1440, 1024, 768, 375 and 360 px; rail from 1024, path be
       await expectSound(page);
       if (path.startsWith('/describe') || path.startsWith('/understand') || path.startsWith('/confirmed')) {
         await expect(page.getByText(/^Step \d of 4$/)).toBeVisible();
-        const here = page.getByText('You are here');
-        if (width >= 1024) await expect(here).toBeVisible();
-        else await expect(here).toBeHidden();
+        await expect(page.getByText('You are here')).toBeAttached(); // announced, not shown
+        // From md every stage is labelled on the thread; on phones the current stage is named in the sentence.
+        const label = page.getByRole('region', { name: 'Progress' }).getByText('Your route', { exact: true });
+        const box = await label.boundingBox();
+        if (width >= 768) expect(box.width).toBeGreaterThan(20);
+        else expect(box.width).toBeLessThanOrEqual(1); // visually hidden, still read
       }
     }
   }
@@ -258,13 +262,13 @@ test('every seeded screen passes axe, desktop and phone', async ({ page }) => {
   }
 });
 
-test('the rail moves when the stage changes (240 ms), and not under reduced motion', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'the rail is the desktop layout');
+test('the journey thread moves when the stage changes (240 ms), and not under reduced motion', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'checked once, on desktop');
   const transitionsAfterConfirm = async (reducedMotion) => {
     await page.emulateMedia({ reducedMotion });
     await page.goto('/understand?sample=accept&seed=example');
     await page.getByRole('button', { name: 'Yes, continue' }).click();
-    await expect(page.getByText('Situation confirmed')).toBeVisible();
+    await expect(page.getByText('We understand what you’re dealing with.')).toBeVisible();
     return page.evaluate(() =>
       document
         .getAnimations()
@@ -279,9 +283,17 @@ test('the rail moves when the stage changes (240 ms), and not under reduced moti
   for (const t of reduced) expect(t.duration).toBeLessThanOrEqual(1);
 });
 
-test('"Mark draft copy" outlines draft wording and never the approved disclaimer', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('checkbox', { name: 'Mark draft copy' }).check();
+test('"Mark draft copy" outlines draft wording and never the approved disclaimer', async ({ page, isMobile }) => {
+  if (isMobile) {
+    // On phones the review controls live in the showroom; the brand link keeps the in-memory setting.
+    await page.goto('/review');
+    await page.getByRole('main').getByRole('checkbox', { name: 'Mark draft copy' }).check();
+    await page.getByRole('link', { name: 'Nyayam' }).click();
+  } else {
+    await page.goto('/');
+    await page.getByRole('checkbox', { name: 'Mark draft copy' }).check();
+  }
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('You don’t need to know the law.');
   const outlined = await page.evaluate(() =>
     [...document.querySelectorAll('main *')]
       .filter((el) => getComputedStyle(el).outlineStyle === 'dashed')

@@ -87,3 +87,26 @@ Branch `ws1/W03-10-visual-approval`, from `ws1/W03-10-ui-fixtures`. The approval
   - no overflow at 1440, 1024, 768, 375 or 360 px;
   - initial JS 86.6 of 90 KB brotli.
 - **Not done:** draft copy review (WS1 and WS4), the WS1 review itself, and DEC-049 (O-5), which W04-10 needs. W03-10 stays IN PROGRESS until the team approves the direction.
+
+## Addendum — 5 Oct 2026: direction 1 rejected; direction 2 for approval
+
+- **Direction 1** (commit `37fdf00`) was rejected by the product lead: technically solid, but visually a formal portal.
+- **Direction 2** ("the Nyayam thread") rethinks the experience from the product's purpose, which is to make law understandable. The engineering foundation is unchanged: routing, fixtures, client, flow state, CSP, motion rules and tests.
+- **What changed:**
+  - a welcome with a night moment;
+  - a writing sheet as the hero;
+  - situation cards over native radios;
+  - the citizen's words in a story column;
+  - a "we understand you" transition with the next stages as a thread;
+  - the journey thread in the header;
+  - a showroom with real previews;
+  - a display serif for meaning and story (system fonts only);
+  - new role tokens (canvas, sunken, control, thread, night), with every pair measured.
+- **Motion:** the approved M0 uses only (the thread fills, cards lift, options reveal; CSS, instant under reduced motion). Explanatory motion (M1) is designed but not built, pending DEC-045 approval.
+- **Results:**
+  - unit tests 117 passed;
+  - browser tests 41 passed, 5 skipped by design;
+  - axe 0 violations, contrast included, on every screen on desktop and at 360 px;
+  - no overflow at 1440, 1024, 768, 375 or 360 px, or at 320 px on the main path.
+- **Bundle:** initial JS 87.2 of 90 KB brotli. Later screens are lazy chunks, prefetched in idle time.
+- **Package:** [docs/design/approval/W03-10/](../design/approval/W03-10/README.md). W03-10 stays IN PROGRESS until the team approves.

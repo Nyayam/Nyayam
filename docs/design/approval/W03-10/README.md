@@ -1,12 +1,12 @@
-# W03-10 visual approval: the first Nyayam citizen screens
+# W03-10 visual approval: direction 2, "the Nyayam thread"
 
 | | |
 |---|---|
 | Status | **For team approval.** Open [approval.html](approval.html) in a browser for the visual summary. W03-10 is not DONE; this is the visual direction it will ship with once approved. |
-| Branch | `ws1/W03-10-visual-approval`, from `ws1/W03-10-ui-fixtures` (which is cut from `w02-foundation`). Local only: not pushed, not merged. |
-| Built with | The production frontend: React 19 (JSX), Vite, Tailwind 4, the W02-08 tokens and motion module, the existing CSP. Same components, no separate mock-up. |
-| Data | Contract-shaped JSON fixtures ([frontend/src/fixtures](../../../../frontend/src/fixtures/README.md)). Not connected to the API. **Nothing shown is legal content.** |
-| Open decision | DEC-049 (O-5) stays open: these screens use only native controls, and need no dialog or disclosure widget. |
+| History | Direction 1 (5 Oct 2026, commit `37fdf00`) was **rejected** by the product lead: technically solid but visually a formal portal. Direction 2 rethinks the experience from the product's purpose; the engineering foundation is unchanged. Direction 1's screenshots remain in git history. |
+| Branch | `ws1/W03-10-visual-approval`. Local only: not pushed, not merged. |
+| Built with | The production frontend: React 19 (JSX), Vite, Tailwind 4, the W02-08 tokens (extended) and motion rules, the unchanged CSP. Fixture data only; nothing shown is legal content. |
+| Open decision | DEC-049 (O-5) stays open: these screens use native controls only, with no dialog or disclosure widget. |
 
 ## How to open it
 
@@ -16,161 +16,171 @@ npm run build
 npm run preview -- --port 4173 --host 127.0.0.1
 ```
 
-Then open <http://127.0.0.1:4173/review>. That page links every screen and state. The dark preview bar on every page can:
-- switch the sample response;
-- **Mark draft copy**, which outlines wording that is not yet approved;
-- open the screen index.
+Open <http://127.0.0.1:4173/review> for the **showroom**: every screen and state, in journey order, with previews.
+- From 768 px, the dark bar on every page switches the sample response and can **mark draft copy**.
+- On phones, both controls are in the showroom.
+- The bar and the showroom exist only on fixtures.
 
-The bar exists only while the app runs on fixtures.
+## The idea: law becomes understandable when you can see how it connects
 
-| Screen | Route |
+Nyayam's purpose is to make law understandable. Direction 1 was organised like a form: form → form → form → form. Direction 2 is organised like understanding: **tell → see your situation → confirm → discover what happens next**.
+
+Its signature is **the Nyayam thread**: a single saffron line with nodes that connects things.
+
+| Where the thread appears today | What it means |
 |---|---|
-| First-use disclaimer | `/` |
-| Situation input: empty / with text / too short / too long | `/describe`, `/describe?seed=example`, `/describe?seed=too-short`, `/describe?seed=too-long` |
-| Situation input: service error | `/describe?sample=error&seed=example`, then press Continue |
-| Decision: confident match | `/understand?sample=accept&seed=example` ("No, show other options" opens the choices) |
-| Decision: unclear match | `/understand?sample=clarify&seed=example` |
-| Decision: not covered | `/understand?sample=out_of_scope&seed=example` |
-| Choose from the list / none of these | `/choose`, `/not-covered` |
-| Transition after a choice | `/confirmed?seed=confirmed` |
-| Where the prototype ends | `/preview/next` |
+| The brand mark | Two nodes joined: a situation linked to its meaning |
+| The welcome's "How it works" | The four stages, in order |
+| The journey thread in the header | Where you are, where you have been, what comes next |
+| From "In your words" toward the decision (desktop) | Your story leads to the meaning |
+| "What happens next" on the understood screen | The next stages, the first one marked |
 
-## Design rationale
+The same device scales to the long-term product:
+- a journey rail with step cards (W05-08), where the header thread turns vertical;
+- decisions that branch, as one thread splitting;
+- timelines, as a thread with dated nodes;
+- related Articles of the Constitution, as threads between concepts;
+- an Article read layer by layer: plain meaning → example → why it matters → conditions → exceptions → source → original text.
 
-**One civic, calm system, not a dashboard.**
-- The existing tokens carry the whole design: navy for identity and the primary action, ink for text, cool slate surfaces, one accessible focus blue.
-- Saffron is used for one thing only: where you are.
-- No gradients, glass, illustrations or legal imagery.
-- System fonts only (constraint C3/C6). Hierarchy comes from the type scale, plus one new display size for page titles on large screens.
+This prototype implements only what W03-10 needs, but every primitive is built to carry that later vocabulary.
 
-**The memorable element is the path.**
-- From 1024 px, a vertical rail sits beside the content: Describe, Confirm, Questions, Your route. Each stage has a one-line summary, and the current stage has a saffron node and "You are here".
-- Below 1024 px, the same list becomes a four-part path above the content.
-- It is one component and one DOM, restyled by breakpoint.
-- This is the visual language W05-08 extends into the journey rail with step cards (U6: "you are here" in text, `aria-current="step"`).
+## Design system
 
-**One column, one edge, one primary action.**
-- Content sits in a 40rem column (about 70 characters), left-aligned on the same edge on every screen.
-- Every decision screen has the same top: Back, the question, a short lead, and the citizen's own words.
-- Choices are full-width rows. Selection shows as a filled radio plus a navy border and tint, never colour alone.
-- Exactly one primary button per screen, with the alternative as a secondary button.
+**Two voices.**
+- **Display serif** (system stack: Iowan Old Style on Apple, Palatino Linotype on Windows, Noto Serif on Android) is for meaning and story: page titles, situation names, the citizen's own words, the disclaimer as an editorial statement.
+- **System sans** is for the interface.
+- No web fonts: the CSP and C3/C6 are unchanged, and there is no download.
 
-**Honest by construction.**
-- The approved disclaimer leads the first page and stays in every footer.
-- The citizen always confirms; nothing is pre-selected; no confidence number is shown.
-- The transition screen says the route is built after the questions and that nothing has been worked out yet.
-- "Not covered" is never a dead end.
-- Draft wording is marked, not passed off as approved.
+**Colour by role, one meaning per hue.** Every pair below is measured in `src/design/tokens.test.js`.
 
-**Motion follows the project rules, not a generic recommendation.**
-- The baseline (§6.3) requires the clarification and the confirmation of the situation to be instantly readable. So **content never animates**.
-- Continuity comes from the persistent rail: on a stage change, the progress fill and the stage marker move in 240 ms. That is the `enter-exit` motion token, the M0 use "highlighting the current step", done with interruptible CSS transitions.
-- Choices answer in 120 ms (the `feedback` token). Buttons scale to 0.96 on press.
-- With reduced motion (the device setting or the in-app toggle) all of it is instant, and the text is identical.
+| Role | Token | Notes |
+|---|---|---|
+| Ground | `canvas` #f5f7fb, `surface` #fff, `sunken` #eceff5 | Depth from tone, not borders |
+| Interactive, primary | `navy` #14274e (hover `navy-strong`) | One filled action per screen |
+| The thread: orientation and connection | `thread` #c86a04 | ≥ 3:1 on every light surface; never used for "click me" |
+| Full-width moments | `night` #0b1630 with `on-night`, `on-night-muted`, `thread-on-night`, `focus-on-night` | Text ≥ 10:1, focus 9.8:1 |
+| Control boundaries | `control` #7b869a | ≥ 3:1 (WCAG 1.4.11) |
+| Errors only | `danger` #b91c1c | Always with icon and text |
 
-## Screenshots
+**Depth instead of lines.**
+- Three elevations: `rest` for tiles, `lift` for hover and selected, `sheet` for the primary surface.
+- Radii are concentric: 24 px for sheets, 16 px for tiles, 12 px for controls, pills for buttons.
+- Separators are used only where space alone cannot carry the structure.
 
-These are actual renders of the production build in Chrome, with reduced motion so every frame is settled. They are in [desktop-1440/](desktop-1440/) and [mobile-375/](mobile-375/).
+**Type scale.**
+- `hero` 60/40 px;
+- `headline` 48/34 px (page titles);
+- `lead` 20 px;
+- section 17 px;
+- body 16 px.
 
-Every screen was also checked at 1024, 768 and 360 px. To regenerate all widths, run `frontend/scripts/approval-screenshots.mjs`.
+## Interaction and motion
 
-| # | Screen | Desktop 1440 | Mobile 375 |
-|---|---|---|---|
-| 1 | First-use disclaimer | [view](desktop-1440/01-disclaimer.png) | [view](mobile-375/01-disclaimer.png) |
-| 2 | Input, empty | [view](desktop-1440/02-input-empty.png) | [view](mobile-375/02-input-empty.png) |
-| 3 | Input, with text | [view](desktop-1440/03-input-filled.png) | [view](mobile-375/03-input-filled.png) |
-| 4 | Input, too short | [view](desktop-1440/04-input-error.png) | [view](mobile-375/04-input-error.png) |
-| 5 | Input, too long | [view](desktop-1440/05-input-too-long.png) | [view](mobile-375/05-input-too-long.png) |
-| 6 | Input, service error | [view](desktop-1440/06-input-service-error.png) | [view](mobile-375/06-input-service-error.png) |
-| 7 | Decision, confident match | [view](desktop-1440/07-decision-accept.png) | [view](mobile-375/07-decision-accept.png) |
-| 8 | Decision, other options, no choice yet | [view](desktop-1440/08-decision-accept-options.png) | [view](mobile-375/08-decision-accept-options.png) |
-| 9 | Decision, unclear match, one selected | [view](desktop-1440/09-decision-clarify-selected.png) | [view](mobile-375/09-decision-clarify-selected.png) |
-| 10 | Decision, not covered | [view](desktop-1440/10-decision-out-of-scope.png) | [view](mobile-375/10-decision-out-of-scope.png) |
-| 11 | Choose from the list | [view](desktop-1440/11-choose.png) | [view](mobile-375/11-choose.png) |
-| 12 | None of these | [view](desktop-1440/12-not-covered.png) | [view](mobile-375/12-not-covered.png) |
-| 13 | Transition: situation confirmed | [view](desktop-1440/13-transition-confirmed.png) | [view](mobile-375/13-transition-confirmed.png) |
-| 14 | Screen index (review aid) | [view](desktop-1440/14-review-index.png) | [view](mobile-375/14-review-index.png) |
+Project rules come first. The baseline (§6.3) requires the clarification questions and the confirmation of the situation to be instantly readable. DEC-045 puts **explanatory motion (M1) under specific approval**. So:
 
-## Fixture data
+**Implemented now (approved M0 uses, all CSS, all instant under reduced motion):**
+- The journey thread fills to the next node when the stage changes (240 ms, `enter-exit` token).
+- Choosing a situation card: the card lifts 2 px, outlines in navy and tints, and the check badge scales in from 0.25 (120 ms, `feedback` token). The state also shows without motion: the filled badge, the outline and the tint.
+- "No, show other options": the options rise 8 px into place (200 ms, `reveal` token). This uses CSS `@starting-style`, only after the tap, never on page load.
+- The writing sheet answers focus with a navy ring (120 ms). Buttons scale to 0.96 on press.
 
-| File | Used for |
-|---|---|
-| `situation-accept.json`, `situation-clarify.json`, `situation-out-of-scope.json` | The three decision screens (`POST /situations` shapes) |
-| `questions-LE-CONS-0001.json` | The transition screen's "Next: a few short questions" |
-| `life-events.json` | Choose from the list (the five DEC-002 situations; descriptions are sample text) |
-| `legal-aid.json` | Free legal help (sample entry, pending WS4 review) |
-| `meta.json` | The `meta` block, including the approved disclaimer |
+**Designed, not built (needs DEC-045 approval):**
+- your words visibly becoming the situation;
+- a decision branching into routes;
+- a timeline unfolding;
+- an Article revealing its meaning layer by layer.
 
-The sample description used by the review links is: "I bought a mixer grinder online. It stopped working after two days. The seller says the warranty does not cover it and refuses to replace it or refund my money." It is sample text, not a real case.
+The thread is the vehicle for all four. Each would follow U13: motion explains, never decorates, and never carries information the text does not.
+
+## Screens
+
+These are actual renders of the production build in Chrome, with reduced motion so frames are settled. They are in [desktop-1440/](desktop-1440/) and [mobile-375/](mobile-375/). Every screen was also checked at 1024, 768 and 360 px. To regenerate them, run `frontend/scripts/approval-screenshots.mjs`.
+
+| # | Screen | Desktop 1440 | Mobile 375 | What changed from direction 1 |
+|---|---|---|---|---|
+| 1 | Welcome (first use) | [view](desktop-1440/01-disclaimer.png) | [view](mobile-375/01-disclaimer.png) | A notice became a welcome: night moment, reassurance, five situations, how it works, then the safeguards and the action |
+| 2 | What happened? (empty) | [view](desktop-1440/02-input-empty.png) | [view](mobile-375/02-input-empty.png) | A raised writing sheet with a sample story; privacy and the counter inside the sheet; guidance beside it |
+| 3 | With a description | [view](desktop-1440/03-input-filled.png) | [view](mobile-375/03-input-filled.png) | Larger reading text, calmer controls |
+| 4 | Too short | [view](desktop-1440/04-input-error.png) | [view](mobile-375/04-input-error.png) | The sheet outlines in red; the fix is stated beside it |
+| 5 | Too long | [view](desktop-1440/05-input-too-long.png) | [view](mobile-375/05-input-too-long.png) | The counter turns amber near the limit, red over it |
+| 6 | The check failed | [view](desktop-1440/06-input-service-error.png) | [view](mobile-375/06-input-service-error.png) | The text is kept and the list offered; the alert takes focus |
+| 7 | Is this your situation? | [view](desktop-1440/07-decision-accept.png) | [view](mobile-375/07-decision-accept.png) | The citizen's words in a story column; the proposal as a raised sheet with its icon |
+| 8 | Other options, nothing chosen | [view](desktop-1440/08-decision-accept-options.png) | [view](mobile-375/08-decision-accept-options.png) | Rich situation cards; validation beside the group |
+| 9 | Which is closest? (one selected) | [view](desktop-1440/09-decision-clarify-selected.png) | [view](mobile-375/09-decision-clarify-selected.png) | Cards two to a row; the selected card lifts and fills its badge |
+| 10 | Might not be covered | [view](desktop-1440/10-decision-out-of-scope.png) | [view](mobile-375/10-decision-out-of-scope.png) | Closest options and an anchored legal-aid block |
+| 11 | Choose from the list | [view](desktop-1440/11-choose.png) | [view](mobile-375/11-choose.png) | Each situation with an icon and one line |
+| 12 | None of these | [view](desktop-1440/12-not-covered.png) | [view](mobile-375/12-not-covered.png) | Two ways forward as tiles, plus legal help |
+| 13 | We understand (transition) | [view](desktop-1440/13-transition-confirmed.png) | [view](mobile-375/13-transition-confirmed.png) | "We understand what you're dealing with": your words, the situation, still in control, what happens next as the thread |
+| 14 | Prototype showroom | [view](desktop-1440/14-review-index.png) | [view](mobile-375/14-review-index.png) | A list of links became a showroom with real previews |
+
+**Phones are designed, not collapsed.**
+- The thread shows "Step 2 of 4: Your situation" and four nodes.
+- The question comes before the person's words.
+- Cards and actions run full width, and guidance sits above the sheet.
+- The preview chrome shrinks to one line.
 
 ## Copy status
 
-| Approved wording (never reworded) | Draft wording (outlined by "Mark draft copy") |
-|---|---|
-| The disclaimer (report §18.1) | "What Nyayam does" and "What Nyayam does not do" |
-| The privacy warning (SECURITY_SPECIFICATION §6) | The storage sentence on the first page, and the consent explanation |
-| The five situation names (DEC-002) | The input hint ("It helps to say…"), the decision leads, the not-covered lead |
-| Decision behaviour (API_SPECIFICATION §2: always confirm; options + "none of these"; legal aid on out-of-scope) | Life-event descriptions, the legal-aid entry, the transition screen's question list and route sentence |
-
-The remaining UI microcopy follows the wireframes; per wireframes §"Open for the WS1 review", its exact wording is WS1's.
-
-## Component inventory
-
-| Primitive | File | Used by |
+| Approved wording (never reworded) | From the product brief (5 Oct 2026) | Draft wording (outlined by "Mark draft copy") |
 |---|---|---|
-| Page shell: skip link, preview bar, header, rail/path column, content column, footer | `components/AppShell.jsx` | Every screen |
-| Progress rail (desktop) / path (below 1024 px) | `components/FlowProgress.jsx` | Every flow screen |
-| Page title (focus on navigation, document title) | `components/PageHeading.jsx` | Every screen |
-| Type and surface styles: `TITLE`, `LEAD`, `HEADING`, `PANEL` | `components/styles.js` | Every screen |
-| Buttons (`BUTTON.primary`, `BUTTON.secondary`) and `TEXT_LINK` | `components/styles.js` | Every screen |
-| Text field style (`FIELD`) | `components/styles.js` | Situation input |
-| Choice rows: native radio group, validation, focus to the first option | `components/ChoiceForm.jsx` (+ `CHOICE` style) | Decisions, choose |
-| Notice: privacy, error (alert + focus), success | `components/Notice.jsx` | Disclaimer, input, decisions, choose |
-| Disclaimer statement: lead and footer | `components/DisclaimerStatement.jsx` | Disclaimer page, footer |
-| Back link | `components/BackLink.jsx` | Decisions, choose, transition |
-| The citizen's own words, with Edit | `components/DescriptionRecap.jsx` | Decisions, transition |
-| Legal-aid pointer | `components/LegalAidPointer.jsx` | Not covered (decision and page) |
-| Icons (inline SVG, currentColor) | `components/icons.jsx` | Notices, rail, back, transition |
-| Preview bar, screen index, prototype end | `components/PreviewBar.jsx`, `pages/ReviewPage.jsx`, `pages/PreviewEndPage.jsx` | Review aids (fixtures only) |
+| The disclaimer (report §18.1); the privacy warning (SECURITY_SPECIFICATION §6); the five situation names (DEC-002); decision behaviour (API_SPECIFICATION §2) | "You don't need to know the law. Just tell us what happened." | The hero lead and "How it works" lines; what Nyayam does and does not do; the storage sentence and consent explanation; "It helps to mention"; the sample story in the empty field; decision leads; situation descriptions; the not-covered text and paths; the legal-aid entry; the "What happens next" lines |
 
-New design tokens (`src/index.css`, each covered by contrast tests): `--color-surface-note`, `--text-display`. These sit beside the tokens added earlier in W03-10: `--color-danger`, `--color-navy-strong`, `--color-surface-selected` and `--radius-control`.
+## Component inventory (direction 2)
+
+| Primitive | File |
+|---|---|
+| Shell: header with the brand and the journey thread, night header on the welcome, footer | `components/AppShell.jsx` |
+| Journey thread (progress) | `components/ThreadProgress.jsx` |
+| Brand mark and situation icons | `components/SituationIcon.jsx` |
+| Type, surface and button styles: `HERO`, `TITLE`, `LEAD`, `SECTION_TITLE`, `SHEET`, `TILE`, `BUTTON`, `TEXT_LINK`, `CONTAINER` | `components/styles.js` |
+| Situation cards over a native radio group | `components/SituationChoices.jsx` |
+| "In your words" (story column, with the thread) | `components/StoryQuote.jsx` |
+| "What happens next" (the thread as a timeline; the W05 route uses the same structure) | `components/NextSteps.jsx` |
+| Notices (privacy, error alert with focus, success) | `components/Notice.jsx` |
+| Disclaimer as an editorial statement and in the footer | `components/DisclaimerStatement.jsx` |
+| Legal-aid block, back link, page heading | `components/LegalAidPointer.jsx`, `BackLink.jsx`, `PageHeading.jsx` |
+| Review chrome: preview bar, showroom (lazy), prototype end | `components/PreviewBar.jsx`, `pages/ReviewPage.jsx`, `pages/PreviewEndPage.jsx` |
 
 ## Results
 
 **Accessibility**
-- **axe-core, all rules including colour contrast:** 0 violations on every seeded screen, on desktop and on a 360 px phone. In jsdom, 0 violations on 9 more states.
-- **Keyboard path tested:**
+- **axe-core, all rules including colour contrast:** 0 violations on every screen and state, on desktop and on a 360 px phone, plus 9 states in jsdom.
+- **Keyboard:**
   - the skip link comes first;
-  - focus moves to the new title after each navigation;
-  - choices use arrow keys;
-  - a failed request moves focus to its alert.
-- **Targets:** 44 px for buttons, choice rows, the consent row and the back link. The consent row and choice rows are each one target.
-- **Colour is never the only cue:** "You are here" and "Step n of 4" are text; selection shows a filled radio; errors have an icon and text.
-- **Reflow:** no horizontal scroll at 1440, 1024, 768, 375 or 360 px on every screen, or at 320 px along the main path (disclaimer, input with errors, not covered, the list).
+  - focus moves to each new title;
+  - arrow keys move between cards;
+  - the focus ring is on the whole card;
+  - a failed request moves focus to its alert;
+  - the focus ring on the night header is its own colour.
+- **Targets:** 44 px or more for buttons, cards, the consent row, the back link and the edit link.
+- **Colour is never the only cue:** stages are text plus aria-current; selection shows a filled badge, an outline and a tint.
+- **Reflow:** no horizontal scroll at 1440, 1024, 768, 375 or 360 px on every screen, or at 320 px along the main path.
 
-**Unit tests:** 113 passed, 0 failed, lint clean. These include flow, axe, fixture-contract, token-contrast and repository-policy tests (no TypeScript, no external URLs, the CSP unchanged).
+**Tests**
+- **Unit:** 117 passed. They include contrast tests for every new token pair, plus flow, axe, fixture-contract and repository-policy tests (no TypeScript, no external URLs, the CSP unchanged).
+- **Browser:** 41 passed and 5 skipped by design, on the production build under the production CSP, on desktop and a 360 px phone. They also check:
+  - no request leaves the origin;
+  - the situation text is never sent or stored;
+  - the thread's 240 ms movement, and nothing under reduced motion.
+- **Repeats:** the focus and keyboard tests passed 36 of 36 over 6 repeats.
 
-**Browser tests**
-- 41 passed and 5 skipped by design, on desktop and a 360 px phone, against the production build with the production CSP.
-- The suite repeated 4 times: 164 of 164. The focus tests repeated 15 times: 105 of 105.
-- One earlier run showed 2 focus-assertion failures that did not reproduce in any later run.
-
-**Bundle:** initial JS **86.6 KB brotli of the 90 KB budget**.
-- That was 84.2 KB on the W03-10 branch and 78.8 KB before W03-10.
-- Route splitting was tried: it saved only 1.0 KB, because the screens are small, so it was not kept.
-- The weight that matters later is the W05-08 journey, which should be a lazy route.
+**Bundle:** initial JS is 87.2 KB brotli of the 90 KB budget.
+- Every screen after the input is its own same-origin chunk, prefetched in idle time.
+- The showroom is a separate 1.6 KB chunk.
+- Showroom previews are 13 JPEGs (340 KB) in `public/review/thumbs/`, loaded lazily on `/review` only.
 
 ## From prototype to production W03-10
 
 On approval:
-1. Finalize the outlined draft copy: WS1 for the microcopy, WS4 for the claims about what Nyayam does and stores.
-2. Keep every component and style as is. They are the production components.
-3. When the real API client replaces the fixtures (W04-11), the review aids switch off on their own: the preview bar, seeding, and "Mark draft copy" are all tied to the fixture client. Remove the `/review` and `/preview/next` routes then.
-4. Point "Continue to the questions" at the W04-10 question screen.
-5. Take the legal-aid pointer from the API once W03-11 defines it.
-6. Settle DEC-049 (O-5) before W04-10 needs a disclosure ("Why we ask").
+1. Finalize the outlined draft copy: WS1 for microcopy, WS4 for claims about what Nyayam does and stores.
+2. Keep the components and tokens as they are. They are the production components.
+3. When the real API client replaces the fixtures (W04-11), the review aids switch off with it. Remove `/review`, `/preview/next` and `public/review/` then.
+4. Point "Continue to the questions" at W04-10.
+5. Take the legal-aid entry from the API once W03-11 defines it.
+6. Settle DEC-049 before W04-10's "Why we ask".
+7. Bring the thread's explanatory motion (M1) to the DEC-045 approval route before using it.
 
-**Concerns to note**
-- Bundle headroom is 3.4 KB.
-- The preview bar is three rows tall on phones; it is review chrome only.
-- The start page's "What happens next" list is hidden from 1024 px, where the rail shows the same path.
+**Concerns**
+- **Bundle headroom is 2.8 KB.** W04-10 and W05-08 must stay route-split, and the journey must load as its own chunk.
+- **Fonts:** the system serif renders differently per platform (Iowan on Apple, Palatino on Windows, Noto Serif on Android). A self-hosted face would unify it; the baseline permits self-hosting (L5), but it is a new asset and licence decision.
+- **The sample story** in the empty field is a placeholder example. Testing should confirm nobody mistakes it for entered text.

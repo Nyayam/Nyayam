@@ -1,12 +1,12 @@
 import { Link } from 'react-router';
 import { BackIcon } from './icons.jsx';
 
-/** "Back" to the previous stage of the flow: a real link, above the page title, 44 px tall. */
+/** "Back" to the previous stage of the flow: a real link, 44 px tall, quiet. */
 export default function BackLink({ to }) {
   return (
     <Link
       to={to}
-      className="-ms-1 inline-flex min-h-target items-center gap-1.5 rounded-control px-1 font-medium text-navy underline-offset-4 hover:underline"
+      className="-ms-2 inline-flex min-h-target items-center gap-1.5 rounded-chip px-2 text-sm font-semibold text-ink-muted transition-colors duration-(--duration-feedback) hover:bg-sunken hover:text-navy"
     >
       <BackIcon />
       Back

@@ -3,6 +3,7 @@
 //
 //   npm run build && npm run preview -- --port 4173 --strictPort --host 127.0.0.1   (in another terminal)
 //   node scripts/approval-screenshots.mjs <output-dir> [1440,375]   (optional comma-separated widths)
+//   node scripts/approval-screenshots.mjs public/review/thumbs thumbs   (showroom previews: 1280x800, half scale, JPEG)
 //
 // Reduced motion is emulated so every picture is a settled state. Development tooling only; not shipped.
 import { chromium } from '@playwright/test';
@@ -41,6 +42,21 @@ const SCREENS = [
   ['14-review-index', '/review', null],
 ];
 
+if (ONLY === 'thumbs') {
+  for (const [name, path, act] of SCREENS.filter(([n]) => n !== '14-review-index')) {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 0.5 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    if (!name.startsWith('02')) await page.goto(`${BASE}${path}`);
+    if (act) await act(page);
+    await page.waitForLoadState('networkidle');
+    await page.screenshot({ path: `${OUT}/${name}.jpg`, type: 'jpeg', quality: 72 });
+    await page.close();
+  }
+  await browser.close();
+  console.log('thumbs done');
+  process.exit(0);
+}
+
 for (const [width, height] of Object.entries(WIDTHS)) {
   if (ONLY && !ONLY.split(',').includes(width)) continue;
   for (const [name, path, act] of SCREENS) {
@@ -48,6 +64,14 @@ for (const [width, height] of Object.entries(WIDTHS)) {
     await page.emulateMedia({ reducedMotion: 'reduce' }); // settled states, no mid-transition frames
     if (!name.startsWith('02')) await page.goto(`${BASE}${path}`);
     if (act) await act(page);
+    // Lazy images (the showroom's thumbnails) load only near the viewport: scroll once so a full-page capture has them.
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 600) {
+        window.scrollTo(0, y);
+        await new Promise((resolve) => setTimeout(resolve, 60));
+      }
+      window.scrollTo(0, 0);
+    });
     await page.waitForLoadState('networkidle');
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (overflow > 0) console.log(`OVERFLOW ${width} ${name}: ${overflow}px`);

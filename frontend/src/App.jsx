@@ -1,15 +1,34 @@
+import { Suspense, lazy, useEffect } from 'react';
 import { Route, Routes } from 'react-router';
 import AppShell from './components/AppShell.jsx';
 import FlowProviders, { RequireDisclaimer } from './flow/FlowProviders.jsx';
-import ChoosePage from './pages/ChoosePage.jsx';
-import ConfirmedPage from './pages/ConfirmedPage.jsx';
 import DescribePage from './pages/DescribePage.jsx';
-import NotCoveredPage from './pages/NotCoveredPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
-import PreviewEndPage from './pages/PreviewEndPage.jsx';
-import ReviewPage from './pages/ReviewPage.jsx';
 import StartPage from './pages/StartPage.jsx';
-import UnderstandPage from './pages/UnderstandPage.jsx';
+
+// Route-level splitting (DEC-048 budget). The welcome and the input load with the app; every later screen is
+// its own same-origin chunk, fetched in idle time after the first render so it is ready before it is needed.
+// The showroom is review chrome and is only fetched when opened.
+const LATER = {
+  understand: () => import('./pages/UnderstandPage.jsx'),
+  choose: () => import('./pages/ChoosePage.jsx'),
+  notCovered: () => import('./pages/NotCoveredPage.jsx'),
+  confirmed: () => import('./pages/ConfirmedPage.jsx'),
+  previewEnd: () => import('./pages/PreviewEndPage.jsx'),
+};
+const UnderstandPage = lazy(LATER.understand);
+const ChoosePage = lazy(LATER.choose);
+const NotCoveredPage = lazy(LATER.notCovered);
+const ConfirmedPage = lazy(LATER.confirmed);
+const PreviewEndPage = lazy(LATER.previewEnd);
+const ReviewPage = lazy(() => import('./pages/ReviewPage.jsx'));
+
+function usePrefetchLaterScreens() {
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((callback) => window.setTimeout(callback, 200));
+    idle(() => Object.values(LATER).forEach((load) => load()));
+  }, []);
+}
 
 /**
  * Route table. Citizen flow (W03-10): start (first-use disclaimer) → describe → understand / choose →
@@ -17,6 +36,7 @@ import UnderstandPage from './pages/UnderstandPage.jsx';
  * `client` replaces the fixture API client (tests; W04-11 brings the real one).
  */
 export default function App({ client }) {
+  usePrefetchLaterScreens();
   return (
     <FlowProviders client={client}>
       <Routes>
@@ -30,7 +50,10 @@ export default function App({ client }) {
             <Route path="confirmed" element={<ConfirmedPage />} />
           </Route>
           {/* Review aids for the visual-approval prototype (fixtures only; removed or gated in W04-11). */}
-          <Route path="review" element={<ReviewPage />} />
+          <Route
+            path="review"
+            element={<ReviewPage />}
+          />
           <Route path="preview/next" element={<PreviewEndPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router';
 import BackLink from '../components/BackLink.jsx';
-import ChoiceForm from '../components/ChoiceForm.jsx';
-import DescriptionRecap from '../components/DescriptionRecap.jsx';
 import LegalAidPointer from '../components/LegalAidPointer.jsx';
 import Notice from '../components/Notice.jsx';
 import PageHeading from '../components/PageHeading.jsx';
-import { BUTTON, LEAD, PANEL } from '../components/styles.js';
+import SituationChoices from '../components/SituationChoices.jsx';
+import SituationIcon from '../components/SituationIcon.jsx';
+import StoryQuote from '../components/StoryQuote.jsx';
+import { BUTTON, CONTAINER, LEAD } from '../components/styles.js';
 import { displayName } from '../content/situation.js';
 import { useSituationFlow } from '../flow/state.js';
 import useConfirmChoice from './useConfirmChoice.js';
@@ -22,11 +23,15 @@ function DescribeAgain() {
   );
 }
 
-/** Back link, title, optional intro and the citizen's own words: the same top on every decision screen. */
-function DecisionTop({ headingId, title, intro }) {
+/**
+ * The decision layout: on desktop the citizen's own words sit in a story column on the left, with the thread
+ * running out of them toward the decision on the right; on phones the question comes first, then their words,
+ * then the decision. Same structure for every decision.
+ */
+function DecisionLayout({ headingId, title, intro, children }) {
   return (
-    <div className="space-y-5">
-      <div className="space-y-3">
+    <div className={`${CONTAINER} grid gap-x-20 gap-y-8 pt-4 sm:pt-8 lg:grid-cols-[19rem_minmax(0,1fr)] lg:pt-12`}>
+      <div className="space-y-3 lg:col-start-2">
         <BackLink to="/describe" />
         <PageHeading id={headingId}>{title}</PageHeading>
         {intro && (
@@ -35,15 +40,19 @@ function DecisionTop({ headingId, title, intro }) {
           </p>
         )}
       </div>
-      <DescriptionRecap />
+      <div className="lg:sticky lg:top-10 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-start lg:pt-14">
+        <StoryQuote threaded />
+      </div>
+      <div className="space-y-8 lg:col-start-2">{children}</div>
     </div>
   );
 }
 
 /**
  * Decision screens (E6-2; wireframes §2), one per `decision`. The citizen always confirms: nothing proceeds on
- * its own, nothing is pre-selected and the confidence is never shown. No motion on the content (MEP §8
- * stage 3, baseline §6.3); only the selection feedback of the choices.
+ * its own, nothing is pre-selected and the confidence is never shown. The questions and the confirmation are
+ * instantly readable (baseline §6.3): only the selection feedback moves, plus the reveal of options the
+ * citizen asked for.
  */
 export default function UnderstandPage() {
   const { result } = useSituationFlow();
@@ -52,6 +61,16 @@ export default function UnderstandPage() {
   if (result.decision === 'accept') return <Accept result={result} choice={choice} />;
   if (result.decision === 'clarify') return <Clarify result={result} choice={choice} />;
   return <OutOfScope result={result} choice={choice} />;
+}
+
+function Failed({ choice }) {
+  return (
+    choice.failed && (
+      <Notice tone="error" alert>
+        {SAVE_FAILED}
+      </Notice>
+    )
+  );
 }
 
 function Accept({ result, choice }) {
@@ -63,92 +82,88 @@ function Accept({ result, choice }) {
   }, [showOptions]);
 
   return (
-    <div className="space-y-8">
-      <DecisionTop title="Is this your situation?" />
-      <div className={`${PANEL} border-s-4 border-s-navy`}>
-        <p className="text-sm text-ink-muted">It sounds like</p>
-        <p className="mt-1 text-step font-semibold text-ink text-balance">{displayName(proposed.display_name)}</p>
+    <DecisionLayout title="Is this your situation?">
+      <div className="rounded-sheet bg-surface p-6 shadow-sheet sm:p-8">
+        <p className="text-sm font-semibold text-ink-muted">It sounds like</p>
+        <div className="mt-4 flex items-center gap-4 sm:gap-5">
+          <span aria-hidden="true" className="flex size-14 shrink-0 items-center justify-center rounded-chip bg-navy text-white">
+            <SituationIcon id={proposed.id} className="size-7" />
+          </span>
+          <p className="font-display text-[1.625rem] leading-tight font-semibold text-navy text-balance sm:text-[2rem]">
+            {displayName(proposed.display_name)}
+          </p>
+        </div>
+        {!showOptions && (
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <button
+              type="button"
+              className={BUTTON.primary}
+              disabled={choice.pending}
+              onClick={() => choice.confirm(proposed.id)}
+            >
+              Yes, continue
+            </button>
+            <button type="button" className={BUTTON.secondary} onClick={() => setShowOptions(true)}>
+              No, show other options
+            </button>
+          </div>
+        )}
       </div>
-      {choice.failed && (
-        <Notice tone="error" alert>
-          {SAVE_FAILED}
-        </Notice>
-      )}
-      {showOptions ? (
-        <ChoiceForm
-          legend="Which is closest to your situation?"
-          legendRef={optionsHeading}
-          options={toChoices(result.options.filter((o) => o.life_event_id !== proposed.id))}
-          pending={choice.pending}
-          onSubmit={choice.confirm}
-        >
-          <DescribeAgain />
-        </ChoiceForm>
-      ) : (
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <button
-            type="button"
-            className={BUTTON.primary}
-            disabled={choice.pending}
-            onClick={() => choice.confirm(proposed.id)}
+      <Failed choice={choice} />
+      {showOptions && (
+        <div className="reveal-in">
+          <SituationChoices
+            legend="Which is closest to your situation?"
+            legendRef={optionsHeading}
+            options={toChoices(result.options.filter((o) => o.life_event_id !== proposed.id))}
+            columns={1}
+            pending={choice.pending}
+            onSubmit={choice.confirm}
           >
-            Yes, continue
-          </button>
-          <button type="button" className={BUTTON.secondary} onClick={() => setShowOptions(true)}>
-            No, show other options
-          </button>
+            <DescribeAgain />
+          </SituationChoices>
         </div>
       )}
-    </div>
+    </DecisionLayout>
   );
 }
 
 function Clarify({ result, choice }) {
   return (
-    <div className="space-y-8">
-      <DecisionTop
-        headingId="clarify-heading"
-        title="Which is closest to your situation?"
-        intro="Your description could fit more than one situation. Choose the closest."
-      />
-      {choice.failed && (
-        <Notice tone="error" alert>
-          {SAVE_FAILED}
-        </Notice>
-      )}
-      <ChoiceForm
+    <DecisionLayout
+      headingId="clarify-heading"
+      title="Which is closest to your situation?"
+      intro="What you described could fit more than one situation. Choose the one that fits best."
+    >
+      <Failed choice={choice} />
+      <SituationChoices
         labelledBy="clarify-heading"
         options={toChoices(result.options)}
         pending={choice.pending}
         onSubmit={choice.confirm}
       >
         <DescribeAgain />
-      </ChoiceForm>
-    </div>
+      </SituationChoices>
+    </DecisionLayout>
   );
 }
 
 function OutOfScope({ result, choice }) {
   return (
-    <div className="space-y-8">
-      <DecisionTop
-        title="This might not be covered yet"
-        intro="What you described does not seem to match the situations Nyayam covers. If one of these is close, choose it."
-      />
-      {choice.failed && (
-        <Notice tone="error" alert>
-          {SAVE_FAILED}
-        </Notice>
-      )}
-      <ChoiceForm
+    <DecisionLayout
+      title="This might not be covered yet"
+      intro="What you described does not seem to match the situations Nyayam covers today. If one of these is close, choose it."
+    >
+      <Failed choice={choice} />
+      <SituationChoices
         legend="Closest situations"
         options={toChoices(result.options)}
         pending={choice.pending}
         onSubmit={choice.confirm}
       >
         <DescribeAgain />
-      </ChoiceForm>
+      </SituationChoices>
       <LegalAidPointer />
-    </div>
+    </DecisionLayout>
   );
 }

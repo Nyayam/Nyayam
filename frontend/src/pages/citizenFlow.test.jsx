@@ -23,21 +23,25 @@ beforeEach(() => window.sessionStorage.clear());
 
 // ------------------------------------------------------------------ first use (E6-8, FR14)
 
-describe('first-use disclaimer', () => {
-  it('is a page, not a dialog, with the approved text and what happens next', () => {
+describe('first use: the welcome', () => {
+  it('reassures first, then shows value, how it works, the approved disclaimer and privacy, then one action', async () => {
     renderApp('/', { disclaimerSeen: false });
-    expect(h1()).toHaveTextContent('Before you start');
+    expect(h1()).toHaveTextContent(/You don’t need to know the law\.\s*Just tell us what happened\./);
     const main = screen.getByRole('main');
+    const help = await within(main).findByRole('list', { name: 'What Nyayam can help with' });
+    expect(within(help).getAllByRole('listitem')).toHaveLength(5);
+    const how = within(main).getByRole('list', { name: 'How it works' });
+    expect(within(how).getAllByRole('listitem')).toHaveLength(4);
     expect(main).toHaveTextContent(DISCLAIMER);
     expect(main).toHaveTextContent(PII_WARNING);
-    const steps = within(main).getByRole('list', { name: 'What happens next' });
-    expect(within(steps).getAllByRole('listitem')).toHaveLength(3);
+    expect(within(main).getByRole('button', { name: 'I understand, continue' })).toBeInTheDocument();
     expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Progress' })).toBeNull(); // the flow has not started
   });
 
   it('must be acknowledged before the flow starts, and is remembered for the session', async () => {
     renderApp('/describe', { disclaimerSeen: false });
-    expect(h1()).toHaveTextContent('Before you start');
+    expect(h1()).toHaveTextContent(/You don’t need to know the law/);
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'I understand, continue' })));
     expect(h1()).toHaveTextContent('What happened?');
     expect(window.sessionStorage.getItem(DISCLAIMER_SEEN_KEY)).toBe('yes');
@@ -118,7 +122,7 @@ describe('situation input', () => {
   it('shows where the citizen is in the flow', () => {
     renderApp('/describe');
     const progress = screen.getByRole('region', { name: 'Progress' });
-    expect(within(progress).getByText('Describe').closest('li')).toHaveAttribute('aria-current', 'step');
+    expect(within(progress).getByText('What happened').closest('li')).toHaveAttribute('aria-current', 'step');
     expect(progress).toHaveTextContent('Step 1 of 4');
   });
 });
@@ -237,21 +241,24 @@ describe('routing guards', () => {
 
 // ------------------------------------------------------------------ visual-approval prototype (W03-10)
 
-describe('progress rail', () => {
+describe('the journey thread (progress)', () => {
   it('marks the current stage in text: "Step n of 4" and "You are here"', () => {
     renderApp('/describe');
     const progress = screen.getByRole('region', { name: 'Progress' });
-    const current = within(progress).getByText('Describe').closest('li');
+    const current = within(progress).getByText('What happened').closest('li');
     expect(current).toHaveAttribute('aria-current', 'step');
     expect(current).toHaveTextContent('You are here');
     expect(within(progress).getAllByText('You are here')).toHaveLength(1);
+    expect(within(progress).getAllByRole('listitem')).toHaveLength(4);
   });
 
-  it('shows the whole path, with no current stage, before the citizen starts', () => {
-    renderApp('/', { disclaimerSeen: false });
+  it('names where the citizen has been and what comes next', () => {
+    renderApp('/confirmed?seed=confirmed', { disclaimerSeen: false });
     const progress = screen.getByRole('region', { name: 'Progress' });
-    expect(progress).toHaveTextContent('Your path');
-    expect(progress.querySelector('[aria-current]')).toBeNull();
+    expect(progress).toHaveTextContent('Step 3 of 4');
+    expect(within(progress).getByText('A few questions').closest('li')).toHaveAttribute('aria-current', 'step');
+    expect(within(progress).getByText('What happened').closest('li')).toHaveTextContent('Done');
+    expect(within(progress).getByText('Your route').closest('li')).toHaveTextContent('Next');
   });
 });
 
@@ -259,7 +266,7 @@ describe('decision screens keep the citizen oriented', () => {
   it('show their own words, with a way back to edit them', async () => {
     renderApp('/describe', { client: spyClient('clarify') });
     await describeAndSubmit('The mixer stopped working and the seller refuses a refund');
-    const recap = screen.getByRole('region', { name: 'Your description' });
+    const recap = screen.getByRole('region', { name: 'In your words' });
     expect(recap).toHaveTextContent('The mixer stopped working and the seller refuses a refund');
     expect(within(recap).getByRole('link', { name: 'Edit your description' })).toHaveAttribute('href', '/describe');
     expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute('href', '/describe');
@@ -272,8 +279,10 @@ describe('after a choice: the transition state', () => {
     await describeAndSubmit('The mixer stopped working and the seller refuses a refund');
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Yes, continue' })));
     expect(h1()).toHaveTextContent('Defective product / refund refused');
-    expect(screen.getByText('Situation confirmed')).toBeInTheDocument();
-    expect(screen.getByRole('region', { name: 'Your description' })).toHaveTextContent('The mixer stopped working');
+    expect(screen.getByText('We understand what you’re dealing with.')).toBeInTheDocument();
+    const next = screen.getByRole('list', { name: 'What happens next' });
+    expect(within(next).getAllByRole('listitem')).toHaveLength(3);
+    expect(screen.getByRole('region', { name: 'In your words' })).toHaveTextContent('The mixer stopped working');
     expect(screen.getByText(/Your route is built from your answers/)).toBeInTheDocument();
     await act(async () => fireEvent.click(screen.getByRole('link', { name: 'Continue to the questions' })));
     expect(h1()).toHaveTextContent('The prototype ends here');
@@ -281,10 +290,11 @@ describe('after a choice: the transition state', () => {
 });
 
 describe('review tools (fixtures only)', () => {
-  it('a review index links every screen and state', () => {
+  it('a review index links every screen and state', async () => {
     renderApp('/review', { disclaimerSeen: false });
-    expect(h1()).toHaveTextContent('Screens for review');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Prototype showroom' })).toBeInTheDocument();
     const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
+    expect(screen.getAllByRole('img').length).toBeGreaterThanOrEqual(8); // a preview of each screen
     for (const path of ['/', '/describe', '/understand?sample=accept&seed=example', '/understand?sample=clarify&seed=example',
       '/understand?sample=out_of_scope&seed=example', '/choose', '/not-covered', '/confirmed?seed=confirmed']) {
       expect(hrefs).toContain(path);
@@ -294,7 +304,7 @@ describe('review tools (fixtures only)', () => {
   it('a seeded link opens a screen directly, with sample text', () => {
     renderApp('/understand?sample=clarify&seed=example', { disclaimerSeen: false });
     expect(h1()).toHaveTextContent('Which is closest to your situation?');
-    expect(screen.getByRole('region', { name: 'Your description' })).not.toBeEmptyDOMElement();
+    expect(screen.getByRole('region', { name: 'In your words' })).not.toBeEmptyDOMElement();
   });
 
   it('a seeded validation state opens with its error shown', () => {

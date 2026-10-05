@@ -15,7 +15,7 @@ export const useSituationFlow = () => useContext(SituationFlowContext);
 export const useApiClient = () => useContext(ApiClientContext);
 
 /** The four stages shown in the progress path; W04-10 and W05-08 fill in stages 3 and 4. */
-export const FLOW_STEPS = ['Describe', 'Confirm', 'Questions', 'Your route'];
+export const FLOW_STEPS = ['What happened', 'Your situation', 'A few questions', 'Your route'];
 
 /** Stage index for each flow route (others show no progress path). */
 export const STEP_BY_PATH = {
@@ -26,5 +26,4 @@ export const STEP_BY_PATH = {
   '/confirmed': 2,
 };
 
-/** Routes that show the path with no current stage (before the flow starts). */
-export const PATH_OVERVIEW = new Set(['/']);
+

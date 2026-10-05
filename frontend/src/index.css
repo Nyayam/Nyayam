@@ -2,12 +2,32 @@
 
 /*
  * Design tokens (W02-08; MEP §11.1). Components use these names (bg-surface, text-ink, text-step-file, …),
- * never raw hex values. System fonts only: no web fonts, no third-party assets (constraints C3/C6).
+ * never raw hex values. System fonts only: no web fonts, no third-party assets (constraints C3/C6). The display
+ * face is a system serif stack (Iowan Old Style on Apple, Palatino Linotype on Windows, Noto Serif on Android).
  * Contrast is checked by src/design/tokens.test.js: every text colour ≥ 4.5:1 on the surfaces, the
  * focus ring and non-text accents ≥ 3:1.
  */
 @theme {
   --font-sans: "Segoe UI", system-ui, -apple-system, "Noto Sans", Roboto, Arial, sans-serif;
+  /* Display (W03-10 direction 2): meaning and story are set in serif, interface in sans. */
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Noto Serif", serif;
+
+  /*
+   * Direction 2 roles (W03-10 visual approval). One meaning per hue: navy is interactive and primary; the
+   * thread (saffron) is orientation and connection: where you are, what links to what; night is the ground
+   * for full-width moments. Every pair is measured in src/design/tokens.test.js.
+   */
+  --color-canvas: #f5f7fb;         /* page ground */
+  --color-sunken: #eceff5;         /* recessed areas: the citizen's own words, guidance */
+  --color-line: #dde2ec;           /* decorative separators only (never a control boundary) */
+  --color-control: #7b869a;        /* boundary of an input or a choice: >= 3:1 on canvas and white */
+  --color-thread: #c86a04;         /* the Nyayam thread: >= 3:1 on every light surface */
+  --color-thread-tint: #fdf3e6;    /* ground for thread-coloured text (saffron-text 4.58:1) */
+  --color-night: #0b1630;          /* full-width moments */
+  --color-on-night: #ffffff;
+  --color-on-night-muted: #b9c4da;
+  --color-thread-on-night: #f2a33a;
+  --color-focus-on-night: #9ec0ff;
 
   /* Brand and neutrals */
   --color-navy: #14274e;
@@ -36,6 +56,17 @@
   /* Type scale: life-event title → step title → section heading → body (16 px minimum body). */
   --text-display: 2.25rem;         /* page titles from the lg breakpoint (W03-10 visual approval) */
   --text-display--line-height: 2.75rem;
+  /* Direction 2 editorial scale (display serif): hero > headline > lead. */
+  --text-hero: 3.75rem;
+  --text-hero--line-height: 1.04;
+  --text-hero-sm: 2.5rem;
+  --text-hero-sm--line-height: 1.08;
+  --text-headline: 3rem;
+  --text-headline--line-height: 1.08;
+  --text-headline-sm: 2.125rem;
+  --text-headline-sm--line-height: 1.12;
+  --text-lead: 1.25rem;
+  --text-lead--line-height: 1.75rem;
   --text-title: 1.75rem;
   --text-title--line-height: 2.25rem;
   --text-step: 1.25rem;
@@ -48,8 +79,14 @@
   /* Shape and elevation */
   --radius-card: 0.75rem;
   --radius-chip: 9999px;
-  --radius-control: 0.5rem;        /* inputs, buttons and choices; cards keep --radius-card */
+  --radius-control: 0.75rem;        /* inputs, buttons and choices; cards keep --radius-card */
   --shadow-card: 0 1px 2px rgb(15 23 42 / 0.08), 0 1px 3px rgb(15 23 42 / 0.06);
+  --radius-tile: 1rem;             /* situation cards */
+  --radius-sheet: 1.5rem;          /* the writing sheet and other primary surfaces */
+  /* Elevation (layered, low-opacity night): rest < lift < sheet. Shadows mean depth, never state alone. */
+  --shadow-rest: 0 1px 2px rgb(11 22 48 / 0.06), 0 2px 6px -2px rgb(11 22 48 / 0.08);
+  --shadow-lift: 0 1px 2px rgb(11 22 48 / 0.08), 0 10px 24px -10px rgb(11 22 48 / 0.28);
+  --shadow-sheet: 0 1px 2px rgb(11 22 48 / 0.05), 0 18px 48px -18px rgb(11 22 48 / 0.24);
 
   /* Primary touch target: 44 px (UX constraint C8). Use min-h-target / min-w-target. */
   --spacing-target: 2.75rem;
@@ -100,4 +137,22 @@ html[data-reduced-motion="true"] *::after {
 html[data-copy-review="true"] [data-copy="draft"] {
   outline: 2px dashed var(--color-saffron);
   outline-offset: 3px;
+}
+
+/*
+ * Reveal (W02-08 motion class "reveal", 200 ms, decelerate): content the citizen asked for (e.g. "No, show
+ * other options") fades and rises 8 px into place. CSS @starting-style, so it is interruptible and costs no
+ * JavaScript. Use only on elements added after an interaction, never on content present at first render
+ * (UX C4). Under reduced motion the duration rules above make it instant.
+ */
+.reveal-in {
+  transition:
+    opacity var(--duration-reveal) var(--ease-decelerate),
+    translate var(--duration-reveal) var(--ease-decelerate);
+}
+@starting-style {
+  .reveal-in {
+    opacity: 0;
+    translate: 0 8px;
+  }
 }
