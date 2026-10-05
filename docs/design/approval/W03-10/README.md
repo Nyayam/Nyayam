@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **For team approval.** W03-10 is not DONE; this is the visual direction it will ship with once approved. |
+| Status | **For team approval.** Open [approval.html](approval.html) in a browser for the visual summary. W03-10 is not DONE; this is the visual direction it will ship with once approved. |
 | Branch | `ws1/W03-10-visual-approval`, from `ws1/W03-10-ui-fixtures` (which is cut from `w02-foundation`). Local only: not pushed, not merged. |
 | Built with | The production frontend: React 19 (JSX), Vite, Tailwind 4, the W02-08 tokens and motion module, the existing CSP. Same components, no separate mock-up. |
 | Data | Contract-shaped JSON fixtures ([frontend/src/fixtures](../../../../frontend/src/fixtures/README.md)). Not connected to the API. **Nothing shown is legal content.** |
