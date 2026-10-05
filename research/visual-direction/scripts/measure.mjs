@@ -106,7 +106,7 @@ for (const throttle of [0, 6]) {
 // Load: time from navigation to useful content, per page (1× and 6× CPU; local server, no network throttling).
 for (const throttle of [0, 6]) {
   for (const [route, ready] of [
-    ['/', 'text=Six ways to make Indian law understandable'],
+    ['/', 'h1'],
     ['/plain-sight', 'text=(7) “consumer” means any person who—'],
     ['/situation-map', 'text=Defective product, refund refused'],
     ['/route', 'text=How much did you pay?'],

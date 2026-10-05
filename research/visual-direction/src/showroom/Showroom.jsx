@@ -83,7 +83,7 @@ function MapList() {
     items: CONCEPTS.filter((c) => Math.min(2, Math.round((c.map.y - 0.15) / 0.36)) === i).sort((a, b) => a.map.x - b.map.x),
   }));
   return (
-    <ul className="space-y-4 sm:hidden">
+    <ul className="space-y-4 @2xl:hidden">
       {rows.map((r) => (
         <li key={r.label}>
           <p className="text-sm font-semibold text-ink-2">{r.label}</p>
@@ -215,7 +215,7 @@ export default function Showroom() {
         <div>
           <Stamp />
           <h1 id={`${id}-title`} className="display-tight mt-5 text-mega text-balance">
-            Six ways to make Indian law understandable
+            Seven ways to make Indian law understandable
           </h1>
           <p className="mt-5 max-w-xl text-xl leading-snug text-pretty sm:text-2xl">
             Working concepts, each built around one thing people find hard: what a provision means, how pieces of law
@@ -226,13 +226,14 @@ export default function Showroom() {
             advice. The technology changes with the problem; each concept says why.
           </p>
         </div>
-        <div className="rounded-[1.75rem] bg-table/70 p-4 sm:p-6">
+        {/* The map needs width, not a wide viewport: a container query switches it to the list in narrow columns. */}
+        <div className="@container rounded-[1.75rem] bg-table/70 p-4 sm:p-6">
           <p className="mb-1 text-sm font-semibold">The research map</p>
           <p className="mb-2 text-sm text-ink-2">
-            <span className="hidden sm:inline">Across: how much law a concept handles. Down: what it makes clear.</span>
-            <span className="sm:hidden">Grouped by what each concept makes clear, with how much law it handles.</span>
+            <span className="hidden @2xl:inline">Across: how much law a concept handles. Down: what it makes clear.</span>
+            <span className="@2xl:hidden">Grouped by what each concept makes clear, with how much law it handles.</span>
           </p>
-          <div className="hidden sm:block">
+          <div className="hidden @2xl:block">
             <ResearchMap active={active} setActive={setActive} />
           </div>
           <MapList />

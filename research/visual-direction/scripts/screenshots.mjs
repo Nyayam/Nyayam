@@ -24,9 +24,21 @@ const SHOTS = [
   { id: 'atlas', preview: true, route: '/atlas', steps: [['wait', 2500]], focus: 'text=Find an Article' },
   { id: 'atlas-article-32', route: '/atlas', steps: [['wait', 2000], ['click', 'button:has-text("Article 32")', 1600]], focus: 'text=Find an Article' },
   { id: 'atlas-outline', route: '/atlas', steps: [['wait', 1500], ['click', 'text=Outline', 600]], focus: 'text=Find an Article' },
+  // Atlas II. Selecting from the reading panel scrolls the space into view by itself, so those shots keep that scroll.
+  { id: 'relief', preview: true, route: '/relief', steps: [['wait', 2500], ['click', '[aria-label="Reading panel"] button:has-text("Article 32 ")', 3800]], focus: null },
+  { id: 'relief-whole', route: '/relief', steps: [['wait', 2500]], focus: 'text=Find in the Constitution' },
+  { id: 'relief-article-21', route: '/relief', steps: [['wait', 2500], ['click', '[aria-label="Reading panel"] button:has-text("Article 21 ")', 3800]], focus: null },
+  { id: 'relief-part', route: '/relief', steps: [['wait', 2500], ['click', 'aside li button:has(span:text-is("Part XVIII"))', 2500]], focus: null },
+  { id: 'relief-search', route: '/relief', steps: [['wait', 2500], ['fill', 'input[type=search]', 'emergency', 2500]], focus: 'text=Find in the Constitution' },
+  { id: 'relief-history', route: '/relief', steps: [['wait', 2500], ['click', 'label:has-text("History")', 2500], ['click', '[aria-label="Reading panel"] button:has-text("Forty-second Amendment")', 2000]], focus: 'text=Find in the Constitution' },
+  { id: 'relief-outline', route: '/relief', steps: [['wait', 1500], ['click', 'label:has-text("Outline")', 600]], focus: 'text=Find in the Constitution' },
+  { id: 'atlas-lab', route: '/atlas-lab', steps: [['wait', 800], ['click', 'text=Load and run the transition', 3500]], focus: null },
+  { id: 'atlas-lab-findings', route: '/atlas-lab', steps: [['wait', 800]], focus: 'text=What the measurements showed' },
 ];
 
 async function capture(page, shot, width) {
+  // A fresh document for every shot: going to the same hash URL would not reload, and would keep the last state.
+  await page.goto('about:blank');
   await page.goto(`${BASE}${shot.route}`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(500);
   for (const [kind, sel, a, b] of shot.steps) {
@@ -40,7 +52,7 @@ async function capture(page, shot, width) {
   if (focus) {
     const box = await page.locator(focus).first().boundingBox();
     const top = await page.evaluate(() => window.scrollY);
-    if (box) await page.evaluate((y) => window.scrollTo(0, y), Math.max(0, box.y + top - (width < 600 ? 120 : 80)));
+    if (box) await page.evaluate((y) => window.scrollTo(0, y), Math.max(0, box.y + top - (width < 600 ? 120 : 124)));
     await page.waitForTimeout(500);
   }
 }

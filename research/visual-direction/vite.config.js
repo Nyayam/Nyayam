@@ -13,6 +13,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   build: {
     sourcemap: false,
+    manifest: true,
     chunkSizeWarningLimit: 2000,
   },
   preview: {

@@ -6,6 +6,8 @@ import { useHashRoute } from './lab/router.js';
 import { ConceptFrame, LabBar } from './lab/Shell.jsx';
 import Showroom from './showroom/Showroom.jsx';
 
+const TechLab = lazy(() => import('./concepts/techlab/TechLab.jsx'));
+
 // Each concept is its own chunk: three.js loads only with the Atlas, GSAP only with the concepts that use it.
 const LAZY = Object.fromEntries(CONCEPTS.map((c) => [c.id, lazy(c.load)]));
 
@@ -27,7 +29,11 @@ export default function App() {
         </a>
         <LabBar path={path} />
         <main id="main" tabIndex={-1} className="outline-none">
-          {concept ? (
+          {path === '/atlas-lab' ? (
+            <Suspense fallback={<Loading />}>
+              <TechLab />
+            </Suspense>
+          ) : concept ? (
             <ConceptFrame concept={concept}>
               <Suspense fallback={<Loading />}>
                 <Concept />

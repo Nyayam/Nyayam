@@ -4,7 +4,8 @@ import { expect, test } from '@playwright/test';
 
 const require = createRequire(import.meta.url);
 const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const ROUTES = ['/', '/plain-sight', '/situation-map', '/route', '/clock', '/layers', '/atlas'];
+const ROUTES = ['/', '/plain-sight', '/situation-map', '/route', '/clock', '/layers', '/atlas', '/relief', '/atlas-lab'];
+const SETTLE = { '/atlas': 2500, '/relief': 2500 };
 
 /** Collect CSP violations, console errors and any request that leaves the origin. */
 async function watch(page) {
@@ -33,7 +34,7 @@ for (const route of ROUTES) {
   test(`${route}: loads under the production CSP, no errors, no other origin, axe clean`, async ({ page }) => {
     const problems = await watch(page);
     await page.goto(`/#${route}`, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(route === '/atlas' ? 2500 : 800);
+    await page.waitForTimeout(SETTLE[route] ?? 800);
     await expect(page.getByText('Concept — not approved').first()).toBeVisible();
     expect(problems).toEqual([]);
     expect(await axe(page)).toEqual([]);
@@ -55,7 +56,7 @@ test('no horizontal overflow at 1440, 1024, 768, 375, 360 and 320 px', async ({ 
     await page.setViewportSize({ width, height: 900 });
     for (const route of ROUTES) {
       await page.goto(`/#${route}`);
-      await page.waitForTimeout(route === '/atlas' ? 1500 : 400);
+      await page.waitForTimeout(SETTLE[route] ? 1800 : 400);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
       if (overflow > 0) bad.push(`${route} @${width}: ${overflow}px`);
     }
@@ -137,7 +138,7 @@ test('touch targets: no interactive control is smaller than 24 px', async ({ pag
   const small = [];
   for (const route of ROUTES) {
     await page.goto(`/#${route}`);
-    await page.waitForTimeout(route === '/atlas' ? 1500 : 400);
+    await page.waitForTimeout(SETTLE[route] ? 1800 : 400);
     const found = await page.evaluate(() =>
       [...document.querySelectorAll('a[href], button, input, select, summary, label:has(input)')]
         .filter((el) => {
@@ -153,4 +154,111 @@ test('touch targets: no interactive control is smaller than 24 px', async ({ pag
     for (const f of found) small.push(`${route}: ${f}`);
   }
   expect(small).toEqual([]);
+});
+
+// ---------- Atlas II: the Constitution in Relief ----------
+
+const panel = (page) => page.getByRole('complementary', { name: 'Reading panel' });
+const space = (page) => page.locator('[aria-roledescription="Constitution space"]');
+/** The space's targets for each Article (research hook), as { n: lift }. */
+const lifts = (page) => page.evaluate(() => Object.fromEntries(window.__relief.inst.filter((i) => i.tlift > 0).map((i) => [i.a.n, i.tlift])));
+
+test('Relief: selecting an Article raises it and every Article it mentions or is mentioned by; the panel quotes it', async ({ page }) => {
+  await page.goto('/#/relief');
+  await page.waitForFunction(() => window.__relief);
+  await panel(page).getByRole('button', { name: /^Article 32 Remedies/ }).click();
+  await expect(space(page).getByRole('button', { name: 'Connections', exact: true })).toHaveAttribute('aria-pressed', 'true', { timeout: 5000 });
+  const l = await lifts(page);
+  expect(l['32']).toBe(9);
+  for (const n of ['32A', '35', '139', '226']) expect(l[n]).toBe(5.6);
+  await expect(panel(page).getByRole('heading', { name: 'Article 32', exact: true })).toBeVisible();
+  await expect(panel(page)).toContainText('The right to move the Supreme Court by appropriate proceedings');
+  await expect(panel(page).locator('#relief-connects li')).toHaveCount(4);
+  await expect(panel(page)).toContainText('Not written.');
+});
+
+test('Relief: the space is operable from the keyboard', async ({ page }) => {
+  await page.goto('/#/relief');
+  await page.waitForFunction(() => window.__relief);
+  const where = page.getByRole('navigation', { name: 'Where you are' });
+  await space(page).focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(where.getByRole('button', { name: 'Part I', exact: true })).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await expect(where).toContainText('Article 1');
+  await expect(panel(page).getByRole('heading', { name: 'Article 1', exact: true })).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await expect(where).toContainText('Article 2');
+  await page.keyboard.press('Escape');
+  await expect(where).not.toContainText('Article 2');
+  await expect(panel(page).getByRole('heading', { name: 'Part I', exact: true })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(panel(page).getByRole('heading', { name: 'The whole Constitution' })).toBeVisible();
+});
+
+test('Relief: search raises every match in place and counts them by Part', async ({ page }) => {
+  await page.goto('/#/relief');
+  await page.waitForFunction(() => window.__relief);
+  await page.getByLabel('Find in the Constitution').fill('emergency');
+  const heading = panel(page).getByRole('heading', { level: 2 });
+  await expect(heading).toContainText('for “emergency”');
+  const count = Number((await heading.textContent()).match(/^(\d+)/)[1]);
+  expect(count).toBeGreaterThan(5);
+  expect(Object.keys(await lifts(page))).toHaveLength(count);
+});
+
+test('Relief: the History lens shows the Articles an Amendment Act changed', async ({ page }) => {
+  await page.goto('/#/relief');
+  await page.waitForFunction(() => window.__relief);
+  await page.locator('label', { hasText: 'History' }).click();
+  await panel(page).getByRole('button', { name: /^1951 First Amendment/ }).click();
+  await expect(panel(page)).toContainText(/Its footnotes appear on \d+ entries/);
+  expect(await page.evaluate(() => window.__relief.state.act?.year)).toBe(1951);
+  await page.getByLabel(/Show amendments up to/).fill('1960');
+  await expect(panel(page)).toContainText('1960');
+});
+
+test('Relief falls back to the Outline when WebGL is unavailable, and when the 3D module cannot load', async ({ page, context }) => {
+  await context.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
+      return /webgl/.test(type) ? null : get.call(this, type, ...rest);
+    };
+  });
+  await page.goto('/#/relief');
+  await expect(page.getByText(/could not start 3D graphics/)).toBeVisible();
+  await expect(page.getByRole('navigation', { name: 'Outline of the Constitution' }).locator('summary')).toHaveCount(26);
+  const other = await context.browser().newPage();
+  await other.route(/ReliefScene.*\.js$/, (r) => r.abort());
+  await other.goto('/#/relief');
+  await expect(other.getByText(/The 3D module could not be loaded/)).toBeVisible();
+  await other.close();
+});
+
+test('Relief under reduced motion: no timed beats; each beat can be stepped through', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/#/relief');
+  await page.waitForFunction(() => window.__relief);
+  await panel(page).getByRole('button', { name: /^Article 21 Protection/ }).click();
+  const steps = space(page);
+  await expect(steps.getByRole('button', { name: 'Connections', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(steps.getByRole('button', { name: 'Replay' })).toHaveCount(0);
+  expect(await page.evaluate(() => window.__relief.reduced)).toBe(true);
+  await steps.getByRole('button', { name: 'Part', exact: true }).click();
+  expect((await lifts(page))['21']).toBeUndefined();
+  await context.close();
+});
+
+test('Relief: switching to the Outline and back re-opens the space on the same focus', async ({ page }) => {
+  await page.goto('/#/relief');
+  await page.waitForFunction(() => window.__relief);
+  await panel(page).getByRole('button', { name: /^Article 32 Remedies/ }).click();
+  await expect(space(page).getByRole('button', { name: 'Connections', exact: true })).toHaveAttribute('aria-pressed', 'true', { timeout: 5000 });
+  const first = await page.evaluate(() => window.__reliefReadyAt);
+  await page.locator('label', { hasText: 'Outline' }).click();
+  await expect(page.getByRole('navigation', { name: 'Outline of the Constitution' })).toBeVisible();
+  await page.locator('label', { hasText: 'Space' }).click();
+  await page.waitForFunction((t) => window.__reliefReadyAt > t, first);
+  await expect.poll(async () => (await lifts(page))['32']).toBe(9);
 });

@@ -1,4 +1,4 @@
-// The six research concepts: metadata used by the showroom and by each concept's frame.
+// The research concepts: metadata used by the showroom and by each concept's frame.
 // `map` places each concept on the showroom's research map: x = how much law it handles (one sentence →
 // the whole Constitution), y = what becomes clear (meaning → relationships → time and change).
 
@@ -92,6 +92,23 @@ export const CONCEPTS = [
     data: 'The Constitution of India, As on 1st May 2024 (Legislative Department). Research fixture, not a registered source.',
     map: { x: 0.93, y: 0.52 },
     load: () => import('../concepts/atlas/Atlas.jsx'),
+  },
+  {
+    id: 'relief',
+    title: 'Constitution in Relief',
+    territory: 'Immersive spatial exploration (Atlas II)',
+    future: true,
+    question: 'Where does an Article live in the Constitution, what surrounds it, and what does it connect to?',
+    problem:
+      'The 2D Atlas shows where things are but can show connections only by colouring tiny scattered dots. Location and relationship compete for the same two dimensions.',
+    interaction:
+      'Enter a Part, focus an Article: it rises, everything it mentions or that mentions it rises wherever it lives, each tied home by a plumb line; then read it. Search raises matches in place. The History lens raises amendments by year.',
+    medium: ['three.js WebGLRenderer (chosen by measurement)', 'DOM reading surface and labels', 'Outline fallback'],
+    why: 'Depth gets one job at a time: relevance to your focus, or time. The ground keeps location fixed, so you never lose where an Article lives. Measured against WebGPU, React Three Fiber and OGL on the same scene (#/atlas-lab).',
+    equivalent: 'The Outline (Parts, groups, Articles) with the same search and reading panel; automatic without WebGL. The space is keyboard-operable.',
+    data: 'The Constitution of India, As on 1st May 2024 (Legislative Department). Research fixture, not a registered source.',
+    map: { x: 0.97, y: 0.35 },
+    load: () => import('../concepts/relief/Relief.jsx'),
   },
 ];
 
