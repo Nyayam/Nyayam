@@ -1,0 +1,31 @@
+{
+  "name": "nyayam-visual-research",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "Internal visual design research for Nyayam (Concept — not approved). Isolated from frontend/: its own dependencies, never part of the production application.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4380 --strictPort --host 127.0.0.1",
+    "e2e": "playwright test",
+    "shots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/anek-latin": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "gsap": "^3.15.0",
+    "motion": "^14.0.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63",
+    "@tailwindcss/vite": "^4.3.3",
+    "@vitejs/plugin-react": "^6.1.2",
+    "axe-core": "^4.13.0",
+    "tailwindcss": "^4.3.3",
+    "vite": "^8.3.1"
+  }
+}

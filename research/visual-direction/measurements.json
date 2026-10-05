@@ -1,0 +1,390 @@
+{
+  "measured": "2026-10-05T12:29:47.393Z",
+  "environment": {
+    "browser": "Google Chrome 153.0.8010.53 (Playwright, headless)"
+  },
+  "bundles": [
+    {
+      "file": "three.webgpu-B_K_yusm.js",
+      "kb": 1051.2,
+      "gzipKb": 285.3,
+      "brotliKb": 227.7
+    },
+    {
+      "file": "constitution-BEzQ_e60.js",
+      "kb": 688.8,
+      "gzipKb": 140,
+      "brotliKb": 95.8
+    },
+    {
+      "file": "index-DADzKuta.js",
+      "kb": 230.8,
+      "gzipKb": 72.2,
+      "brotliKb": 62.4
+    },
+    {
+      "file": "react-TCAu0bbg.js",
+      "kb": 119,
+      "gzipKb": 38.4,
+      "brotliKb": 34.5
+    },
+    {
+      "file": "gsap-CvDoa17S.js",
+      "kb": 68,
+      "gzipKb": 26.4,
+      "brotliKb": 23.9
+    },
+    {
+      "file": "index-Naoy-f-x.css",
+      "kb": 40.3,
+      "gzipKb": 8.1,
+      "brotliKb": 7
+    },
+    {
+      "file": "Draggable-0-c4Ib7c.js",
+      "kb": 33.6,
+      "gzipKb": 12.8,
+      "brotliKb": 11.5
+    },
+    {
+      "file": "Atlas--5cz7WhM.js",
+      "kb": 25.9,
+      "gzipKb": 9.4,
+      "brotliKb": 8.4
+    },
+    {
+      "file": "ComplaintClock-GsY5GSID.js",
+      "kb": 18.7,
+      "gzipKb": 6.5,
+      "brotliKb": 5.6
+    },
+    {
+      "file": "SituationMap-CNXA4S6g.js",
+      "kb": 13.7,
+      "gzipKb": 5,
+      "brotliKb": 4.3
+    },
+    {
+      "file": "Route-De6kwFsx.js",
+      "kb": 12.9,
+      "gzipKb": 4.3,
+      "brotliKb": 3.9
+    },
+    {
+      "file": "Layers-Dxc_kUBh.js",
+      "kb": 12.3,
+      "gzipKb": 4.5,
+      "brotliKb": 3.9
+    },
+    {
+      "file": "sources-DHfwirtV.js",
+      "kb": 11.2,
+      "gzipKb": 3.2,
+      "brotliKb": 2.7
+    },
+    {
+      "file": "motion-CDWcryn-.js",
+      "kb": 9.5,
+      "gzipKb": 3.6,
+      "brotliKb": 3.2
+    },
+    {
+      "file": "PlainSight-S2G8UImi.js",
+      "kb": 8.2,
+      "gzipKb": 2.9,
+      "brotliKb": 2.6
+    }
+  ],
+  "frames": [
+    {
+      "label": "Plain Sight: unfold (FLIP + Web Animations, ~200 words)",
+      "cpu": "1×",
+      "frames": 375,
+      "median": 4.2,
+      "p95": 4.3,
+      "worst": 29.1,
+      "over50": 0
+    },
+    {
+      "label": "Situation Map: re-centre (Motion layout)",
+      "cpu": "1×",
+      "frames": 264,
+      "median": 4.2,
+      "p95": 12.5,
+      "worst": 41.7,
+      "over50": 0
+    },
+    {
+      "label": "Route: draw the line (Motion pathLength)",
+      "cpu": "1×",
+      "frames": 276,
+      "median": 4.2,
+      "p95": 4.4,
+      "worst": 41.7,
+      "over50": 0
+    },
+    {
+      "label": "Complaint Clock: play (GSAP → React, SVG lanes)",
+      "cpu": "1×",
+      "frames": 697,
+      "median": 4.2,
+      "p95": 4.4,
+      "worst": 16.7,
+      "over50": 0
+    },
+    {
+      "label": "Layers: flatten the 3D stack (GSAP, CSS 3D)",
+      "cpu": "1×",
+      "frames": 329,
+      "median": 4.2,
+      "p95": 4.4,
+      "worst": 20.9,
+      "over50": 0
+    },
+    {
+      "label": "Plain Sight: unfold (FLIP + Web Animations, ~200 words)",
+      "cpu": "6×",
+      "frames": 131,
+      "median": 12.4,
+      "p95": 24.9,
+      "worst": 220.9,
+      "over50": 1
+    },
+    {
+      "label": "Situation Map: re-centre (Motion layout)",
+      "cpu": "6×",
+      "frames": 130,
+      "median": 4.2,
+      "p95": 50,
+      "worst": 91.6,
+      "over50": 6
+    },
+    {
+      "label": "Route: draw the line (Motion pathLength)",
+      "cpu": "6×",
+      "frames": 50,
+      "median": 8.3,
+      "p95": 137.5,
+      "worst": 379.1,
+      "over50": 4
+    },
+    {
+      "label": "Complaint Clock: play (GSAP → React, SVG lanes)",
+      "cpu": "6×",
+      "frames": 151,
+      "median": 8.4,
+      "p95": 71,
+      "worst": 129.1,
+      "over50": 19
+    },
+    {
+      "label": "Layers: flatten the 3D stack (GSAP, CSS 3D)",
+      "cpu": "6×",
+      "frames": 255,
+      "median": 4.2,
+      "p95": 12.4,
+      "worst": 104.2,
+      "over50": 1
+    }
+  ],
+  "atlas": [
+    {
+      "cpu": "1×",
+      "renderer": "WebGPU",
+      "points": "503",
+      "arcs": "294",
+      "median": "4.2 ms",
+      "p95": "4.3 ms",
+      "worst": "8.5 ms",
+      "readyMs": 1143
+    },
+    {
+      "cpu": "1×",
+      "renderer": "WebGPU",
+      "points": "10,503",
+      "arcs": "5,294",
+      "median": "4.2 ms",
+      "p95": "4.3 ms",
+      "worst": "12.5 ms"
+    },
+    {
+      "cpu": "1×",
+      "renderer": "WebGPU",
+      "points": "50,503",
+      "arcs": "25,294",
+      "median": "4.2 ms",
+      "p95": "4.3 ms",
+      "worst": "21.1 ms"
+    },
+    {
+      "cpu": "1×",
+      "renderer": "Canvas 2D",
+      "points": "503",
+      "arcs": "294",
+      "median": "4.2 ms",
+      "p95": "4.3 ms",
+      "worst": "20.8 ms",
+      "readyMs": 1064
+    },
+    {
+      "cpu": "1×",
+      "renderer": "Canvas 2D",
+      "points": "10,503",
+      "arcs": "5,294",
+      "median": "4.2 ms",
+      "p95": "8.6 ms",
+      "worst": "120.9 ms"
+    },
+    {
+      "cpu": "1×",
+      "renderer": "Canvas 2D",
+      "points": "50,503",
+      "arcs": "25,294",
+      "median": "8.2 ms",
+      "p95": "50.1 ms",
+      "worst": "1933.3 ms"
+    },
+    {
+      "cpu": "6×",
+      "renderer": "WebGPU",
+      "points": "503",
+      "arcs": "294",
+      "median": "8.4 ms",
+      "p95": "58.2 ms",
+      "worst": "104.2 ms",
+      "readyMs": 1606
+    },
+    {
+      "cpu": "6×",
+      "renderer": "WebGPU",
+      "points": "10,503",
+      "arcs": "5,294",
+      "median": "8.3 ms",
+      "p95": "66.6 ms",
+      "worst": "116.7 ms"
+    },
+    {
+      "cpu": "6×",
+      "renderer": "WebGPU",
+      "points": "50,503",
+      "arcs": "25,294",
+      "median": "8.4 ms",
+      "p95": "83.3 ms",
+      "worst": "120.8 ms"
+    },
+    {
+      "cpu": "6×",
+      "renderer": "Canvas 2D",
+      "points": "503",
+      "arcs": "294",
+      "median": "8.4 ms",
+      "p95": "83.3 ms",
+      "worst": "125.0 ms",
+      "readyMs": 1927
+    },
+    {
+      "cpu": "6×",
+      "renderer": "Canvas 2D",
+      "points": "10,503",
+      "arcs": "5,294",
+      "median": "8.6 ms",
+      "p95": "70.7 ms",
+      "worst": "120.8 ms"
+    },
+    {
+      "cpu": "6×",
+      "renderer": "Canvas 2D",
+      "points": "50,503",
+      "arcs": "25,294",
+      "median": "41.6 ms",
+      "p95": "345.9 ms",
+      "worst": "391.6 ms"
+    }
+  ],
+  "loads": [
+    {
+      "route": "/",
+      "cpu": "1×",
+      "readyMs": 151,
+      "fcpMs": null
+    },
+    {
+      "route": "/plain-sight",
+      "cpu": "1×",
+      "readyMs": 430,
+      "fcpMs": 116
+    },
+    {
+      "route": "/situation-map",
+      "cpu": "1×",
+      "readyMs": 419,
+      "fcpMs": 104
+    },
+    {
+      "route": "/route",
+      "cpu": "1×",
+      "readyMs": 407,
+      "fcpMs": 100
+    },
+    {
+      "route": "/clock",
+      "cpu": "1×",
+      "readyMs": 409,
+      "fcpMs": 96
+    },
+    {
+      "route": "/layers",
+      "cpu": "1×",
+      "readyMs": 419,
+      "fcpMs": 104
+    },
+    {
+      "route": "/atlas",
+      "cpu": "1×",
+      "readyMs": 927,
+      "fcpMs": 100
+    },
+    {
+      "route": "/",
+      "cpu": "6×",
+      "readyMs": 1094,
+      "fcpMs": 824
+    },
+    {
+      "route": "/plain-sight",
+      "cpu": "6×",
+      "readyMs": 932,
+      "fcpMs": 600
+    },
+    {
+      "route": "/situation-map",
+      "cpu": "6×",
+      "readyMs": 977,
+      "fcpMs": 536
+    },
+    {
+      "route": "/route",
+      "cpu": "6×",
+      "readyMs": 916,
+      "fcpMs": 552
+    },
+    {
+      "route": "/clock",
+      "cpu": "6×",
+      "readyMs": 974,
+      "fcpMs": 560
+    },
+    {
+      "route": "/layers",
+      "cpu": "6×",
+      "readyMs": 1102,
+      "fcpMs": 572
+    },
+    {
+      "route": "/atlas",
+      "cpu": "6×",
+      "readyMs": 1950,
+      "fcpMs": 580
+    }
+  ]
+}

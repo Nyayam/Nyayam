@@ -1,0 +1,28 @@
+// Research findings shown in the showroom, from measurements.json (5 October 2026; Chrome 153, headless, this
+// machine; "6×" = Chrome CPU throttling, the project's low-end proxy). Real low-end phones are not yet tested.
+export const FINDINGS = [
+  {
+    title: 'The GPU earns its place only at scale',
+    body: 'With the Constitution alone (503 points), Canvas 2D and WebGPU are indistinguishable. With 50,000 synthetic points, WebGPU kept a 21 ms worst frame while Canvas 2D froze for 1.9 s; on the 6× CPU profile Canvas 2D’s median frame rose to 42 ms against WebGPU’s 8 ms. A whole body of Indian law needs the GPU path; one document does not.',
+  },
+  {
+    title: 'WebGPU is real, and the fallback ladder works',
+    body: 'three.js’s WebGPURenderer ran on WebGPU in Chrome on this machine and falls back to WebGL 2 by itself. Blocking the GPU module drops the Atlas to Canvas 2D with a message; the outline works with no graphics at all. Cost: 228 KB (brotli) for three.js, loaded only with the Atlas.',
+  },
+  {
+    title: 'Text should stay text — even in 3D',
+    body: 'Layers needed depth, not a GPU: CSS 3D kept every word real, selectable and readable by a screen reader, and flattening the stack never dropped a frame over 50 ms at 1× CPU. A WebGL version would have baked law into textures.',
+  },
+  {
+    title: 'Animating words: measure first',
+    body: 'Moving ~200 words with GSAP Flip cost a 216 ms frame (2.3 s on the 6× profile). Reading positions twice and letting the browser animate transforms (FLIP with the Web Animations API) brought it to 29 ms (221 ms at 6×). The lesson: explanatory motion is affordable only when the browser does the moving.',
+  },
+  {
+    title: 'Production work these prototypes reveal',
+    body: 'At 6× CPU, the Complaint Clock re-renders React on every frame while playing (19 frames over 50 ms in 3 s) and Route’s first line-draw stalls once (379 ms). DEC-048 would require drawing the clock’s lanes directly and pre-loading the motion features. The research does not hide these.',
+  },
+  {
+    title: 'Everything here comes from data',
+    body: 'No concept has a hand-drawn scene. Plain Sight reads clause roles, the Situation Map reads objects and relations, Route reads a decision model, the Clock reads timelines, Layers reads validity dates, the Atlas reads a parsed document. 1,000 situations means more data, not more screens.',
+  },
+];

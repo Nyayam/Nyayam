@@ -1,0 +1,43 @@
+import { Suspense, lazy, useMemo } from 'react';
+import { MotionConfig } from 'motion/react';
+import { CONCEPTS, byPath } from './lab/concepts.js';
+import { MotionContext, useMotionState } from './lab/motion.js';
+import { useHashRoute } from './lab/router.js';
+import { ConceptFrame, LabBar } from './lab/Shell.jsx';
+import Showroom from './showroom/Showroom.jsx';
+
+// Each concept is its own chunk: three.js loads only with the Atlas, GSAP only with the concepts that use it.
+const LAZY = Object.fromEntries(CONCEPTS.map((c) => [c.id, lazy(c.load)]));
+
+function Loading() {
+  return <p className="mx-auto max-w-[96rem] px-4 py-24 text-ink-2 sm:px-6">Loading the concept…</p>;
+}
+
+export default function App() {
+  const motion = useMotionState();
+  const path = useHashRoute();
+  const concept = byPath(path);
+  const Concept = useMemo(() => (concept ? LAZY[concept.id] : null), [concept]);
+
+  return (
+    <MotionContext.Provider value={motion}>
+      <MotionConfig reducedMotion={motion.reduced ? 'always' : 'never'}>
+        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:bg-paper focus:px-4 focus:py-2">
+          Skip to content
+        </a>
+        <LabBar path={path} />
+        <main id="main" tabIndex={-1} className="outline-none">
+          {concept ? (
+            <ConceptFrame concept={concept}>
+              <Suspense fallback={<Loading />}>
+                <Concept />
+              </Suspense>
+            </ConceptFrame>
+          ) : (
+            <Showroom />
+          )}
+        </main>
+      </MotionConfig>
+    </MotionContext.Provider>
+  );
+}

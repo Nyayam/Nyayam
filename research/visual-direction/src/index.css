@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* Self-hosted fonts (OFL-1.1, bundled by Vite; no external requests). */
+@import "@fontsource-variable/anek-latin/wdth.css";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+
+/*
+ * Nyayam Research Lab tokens. Research only — not the production design system.
+ * Two voices: Anek Latin (Ek Type, made for India's scripts) is the plain-language voice; Newsreader is the
+ * law's own words. Every colour has one job; contrast pairs are measured in scripts/contrast.mjs.
+ */
+@theme {
+  --font-sans: "Anek Latin Variable", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
+
+  --color-paper: #ffffff;        /* reading surfaces */
+  --color-table: #eceef1;        /* the light table / backdrop */
+  --color-ink: #15171c;          /* text */
+  --color-ink-2: #4b5260;        /* secondary text (>= 4.5:1 on paper and table) */
+  --color-rule: #d3d7de;         /* separators only */
+  --color-line: #8b93a1;         /* non-text lines that carry meaning (>= 3:1 on paper) */
+  --color-stamp: #b42318;        /* the status stamp "Concept — not approved" */
+  --color-focus: #1d4ed8;
+  --color-night: #101319;        /* the one dark material: the law's source well */
+
+  /* Plain Sight: the roles of a clause */
+  --color-mark: #ffe15a;         /* highlighter: what decides your case (ink text on it) */
+  --color-rule-role: #15171c;
+  --color-include: #0b6e64;
+  --color-exclude: #b42318;
+  --color-except: #8a5100;
+  --color-clarify: #4a5568;
+
+  /* Route: one colour per Commission, and time */
+  --color-district: #0a7a4c;
+  --color-state: #1d5fc4;
+  --color-national: #7a3a9e;
+  --color-time: #a35b00;
+
+  /* Situation map: object kinds */
+  --color-k-right: #3b3fbf;
+  --color-k-step: #0b6e64;
+  --color-k-authority: #15171c;
+  --color-k-document: #8a5100;
+  --color-k-time: #b42318;
+  --color-k-source: #4b5260;
+
+  --text-mega: clamp(2.75rem, 7vw, 6.5rem);
+  --text-mega--line-height: 0.92;
+  --text-hero: clamp(2.25rem, 4.6vw, 4.25rem);
+  --text-hero--line-height: 0.98;
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+html { font-family: var(--font-sans); color: var(--color-ink); background: var(--color-paper); }
+body { min-height: 100dvh; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+/* Condensed display voice (Anek's width axis) */
+.display { font-stretch: 75%; font-weight: 700; letter-spacing: -0.01em; }
+.display-tight { font-stretch: 75%; font-weight: 750; letter-spacing: -0.02em; }
+.law { font-family: var(--font-serif); font-optical-sizing: auto; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Reduced motion: the device setting or the lab toggle. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+html[data-reduced-motion="true"] *, html[data-reduced-motion="true"] *::before, html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+}
+
+/* The highlighter mark: a hand-drawn-feeling band behind text, never colour alone (the text says why). */
+.mark { background: linear-gradient(transparent 12%, var(--color-mark) 12%, var(--color-mark) 88%, transparent 88%); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* 3D light table (Layers concept) */
+.stage-3d { perspective: 2600px; perspective-origin: 50% 20%; }
+.preserve-3d { transform-style: preserve-3d; }
+
+/* A note the reader asked for fades in (CSS @starting-style; instant under reduced motion). */
+.reveal-note { transition: opacity 240ms var(--ease-out), translate 240ms var(--ease-out); }
+@starting-style { .reveal-note { opacity: 0; translate: 6px 0; } }
