@@ -67,7 +67,7 @@ function Outline({ model, focus, onGo, query }) {
   );
 }
 
-export default function Relief() {
+export default function Relief({ article: openOn = null } = {}) {
   const reduced = useReducedMotion();
   const id = useId();
   // Phones get a narrower territory map (Parts wrap into more rows), decided once when the page opens.
@@ -195,6 +195,13 @@ export default function Relief() {
     },
     [article, reduced, bringIntoView],
   );
+
+  // A link from an Article page in the Nyayam prototype opens the atlas on that Article (#/constitution/19/atlas).
+  useEffect(() => {
+    const n = openOn ?? hashQuery().get('article');
+    const a = n ? model.articles.find((x) => x.n === String(n)) : null;
+    if (a) focusArticle(a, { replay: true });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const enterPart = useCallback((p) => {
     clearTimers();

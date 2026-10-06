@@ -50,7 +50,7 @@ export function LabBar({ path }) {
   return (
     <header className="sticky top-0 z-40 border-b border-rule bg-paper/95 backdrop-blur-[2px]">
       <div className="mx-auto flex max-w-[96rem] flex-wrap items-center gap-x-6 gap-y-1 px-4 py-1.5 sm:px-6">
-        <a href="#/" className="flex min-h-11 items-center gap-2 rounded-sm text-lg">
+        <a href="#/lab" className="flex min-h-11 items-center gap-2 rounded-sm text-lg">
           <LabMark />
           <span className="display text-xl">Nyayam</span>
           <span className="text-ink-2">Research Lab</span>
@@ -74,6 +74,9 @@ export function LabBar({ path }) {
           })}
         </nav>
         <div className="ms-auto flex items-center gap-4 lg:ms-0">
+          <a href="#/" className="flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
+            The Nyayam prototype
+          </a>
           <MotionToggle />
         </div>
       </div>

@@ -15,13 +15,15 @@ cd research/visual-direction
 npm install          # research-only dependencies
 npm run build
 npm run preview      # http://127.0.0.1:4380  (served with the production CSP)
-npm run e2e          # 44 checks × desktop and 360 px phone
+npm run e2e          # desktop and 360 px phone: the prototype, the lab and the data checks
 node scripts/measure.mjs          # frame and load measurements → measurements.json
 node scripts/measure-atlas.mjs    # Atlas II: technology lab + the Relief itself → measurements-atlas.json
 node scripts/measure-layers.mjs   # Layers: load, drag the date, key dates, inspect, topic → measurements-layers.json
 node scripts/measure-clock.mjs    # Complaint Clock: load, drag today, step, jump, search, view, facts → measurements-clock.json
                                   #   BASE=… OUT=… to measure another build; WIDTHS=1440,360 CPUS=1,6 RUNS=5
 node scripts/p3-study.mjs && python scripts/p3-sheets.py   # P-3 study: both treatments in the same states → screenshots/p3
+node scripts/measure-nyayam.mjs   # the prototype: load, ways of reading, grid, history, questions, next → measurements-nyayam.json
+node scripts/build-nyayam-index.mjs   # the prototype's small index of the Constitution (from src/data/constitution.json)
 node scripts/probe-hover.mjs [url] [width]   # the showroom's research-map hover, frame by frame
 python scripts/extract_strata.py ../../content/sources/files src/data/strata-texts.json   # Layers' verbatim texts
                                   #   ONLY=relief (just the Relief), ONLY=bundles (just bundle sizes)
@@ -30,7 +32,114 @@ node scripts/screenshots.mjs review   # screenshots/desktop-1440 and screenshots
 
 The concept matrix written before any code is in [CONCEPT_MATRIX.md](CONCEPT_MATRIX.md); its last part covers Atlas II, including the outcome after building.
 
+## The Nyayam prototype — one product (`#/`)
+
+**Concept — not approved.** The research concepts working as one legal-understanding product, organised around legal objects rather than features. Built on 7 October 2026 from the approved proposal ([EXPERIENCE_PROPOSAL.md](EXPERIENCE_PROPOSAL.md); decisions recorded at its end). The seven concepts are unchanged and live under `#/lab`.
+
+**Where things are.**
+
+| Address | What it is |
+|---|---|
+| `#/` | Home: one question field and three doors (*Understand*, *Explore*, *Start from what happened*) |
+| `#/ask?q=…` | Places that match a question, when there is no single best one; an honest “nothing” when there is none |
+| `#/constitution` | The Constitution as its own table of contents: 26 Parts and every Article, explained ones marked |
+| `#/constitution/19` | **The Article Explorer** (any Article: `#/constitution/21`, `/14`, `/32`, `/358`, …) |
+| `#/constitution/19/atlas` | *Where it lives*: the Constitution in Relief, opened on that Article |
+| `#/situations/defective-product` | A situation as one object: the Situation Map, Route and Complaint Clock as its ways of seeing it |
+| `#/rules/e-commerce` | The E-Commerce Rules over time (Layers) |
+| `#/lab` | The research lab: the showroom and the seven concepts, as before |
+
+**The flow it is built around:** Home → Article 19 → Read → Meaning → Structure → Connections → Over time → In practice → the next legal object (Article 21, by relation) → Where it lives. A single end-to-end test walks it (`e2e/nyayam.spec.js`).
+
+**The Article Explorer.** One template for every Article.
+- **The law's words stay primary.** The exact text of the 1 May 2024 edition is the centre column on every view. It is set in Newsreader on paper, with the edition's square-bracket amendment marks drawn quietly. A test checks that each record's clauses, joined, are the edition's text character for character.
+- **Three voices, never mixed:**
+  - the law, in serif on paper;
+  - Nyayam's explanation, in sans on its own tinted ground, every block labelled *Draft — not reviewed*;
+  - provenance, in small captions.
+- **Six ways of reading the same words:**
+  - **Read:** defined words point to their definitions (“the State” → Article 12; “existing law” → 366(10)); cross-references inside the Article are resolved.
+  - **Meaning:** a plain reading beside each clause.
+  - **Structure:** for Article 19, the grid of which grounds may limit which freedom, read from clauses (2)–(6), where each mark lights its exact words. For one-sentence Articles (21, 14), the sentence's parts.
+  - **Connections:** the Articles that protect, enforce, limit, carve out, suspend or switch it off, each quoted in its own words and grouped by what it does.
+  - **Over time:** the text at each amendment step, from the edition's own footnotes. Words the sources do not give are shown as gaps.
+  - **In practice:** illustrative situations placed against the clauses they engage: what the text settles, what it leaves open, who decides. Never an outcome.
+- **Questions this page answers:** a reading order, not a quiz. Each question opens the view that answers it, with its words marked. The Explorer stays on the understanding side of C5: no lessons, quizzes, scores or completion. Whether "understand and learn" needs a wording change is raised separately in [NOTE_LEARN_WORDING.md](NOTE_LEARN_WORDING.md).
+- **Honest gaps.** *Important cases* says Nyayam holds no reviewed case material, and nothing is invented. An Article without a teaching record (e.g. 358) shows its exact text, its place and its mentions, and says once what it lacks.
+- **Then:** where to go next (typed links), where it lives (a strip of the 26 Parts, and the atlas), sources and status.
+
+**What is verified, and how.**
+- **Article 19's history** was read by hand from the edition's printed pages 9–11 (page images, 7 October 2026). It has six sourced steps: the Constitution's commencement (Article 394), and then:
+
+  | Amendment Act | Change | In force |
+  |---|---|---|
+  | First Amendment, 1951 | Clause (2) substituted "with retrospective effect"; words in clause (6) substituted | 18 June 1951 (clause (6)) |
+  | Sixteenth Amendment, 1963 | "the sovereignty and integrity of India" inserted in clauses (2) to (4) | 5 October 1963 |
+  | Forty-fourth Amendment, 1978 | "and" inserted; sub-clause (f) omitted; "(d), (e) and (f)" became "(d) and (e)" | 20 June 1979 |
+  | Ninety-seventh Amendment, 2011 | "or co-operative societies" inserted | 8 February 2012 |
+
+  The words replaced in 1951, and those of (f), are not quoted in the edition and are shown as gaps.
+- **A finding:** the automatically parsed footnotes the Relief uses attach the One Hundred and Third Amendment (2019) to Article 19. On the page it belongs to Article 16(6), which ends there.
+- **Articles 14, 21 and 32:** the edition prints no amendment marks in them (pages 6, 11 and 19). Footnotes on those pages belong to neighbours: 13(4); 19(6) and 21A; 32A and 33.
+- **Quotations and phrases:** every quotation from another Article, every defined term and every phrase a figure marks is checked against the source text by `e2e/nyayam-content.spec.js`.
+
+**Technology.**
+- HTML, CSS and SVG. No WebGL in the Explorer: one Article does not need it, and the Relief remains the spatial view of the whole Constitution.
+- The reading desk is a CSS grid, one row per clause, so every note sits beside the words it explains with nothing measured. The relation connectors are SVG drawn after layout.
+- The home page, the index and explained Articles load a small index of the Constitution (`src/nyayam/data/constitution-index.json`, 12 KB compressed, built by `scripts/build-nyayam-index.mjs`). The full 145 KB edition loads only for an Article without a record, or for a text search.
+
+**Performance** (`measurements-nyayam.json`; see the note on the measuring conditions):
+
+**Measuring conditions.** This laptop was on battery, with its CPU at 2.1 GHz and a 60 Hz display (a frame is 16.7 ms), so the numbers cannot be compared with the earlier ones in this README. On mains power, two hours before, the Clock's first paint at 6× was 0.48 s; on battery it was 4.9 s. To keep a fair comparison, the Complaint Clock was re-measured in the same state, as a baseline (`measurements-clock-paired.json`). All figures are medians of 5 fresh pages; frame figures are median / 95th percentile / worst.
+
+| | First paint | Home ready | Article 19 ready | Next Article | Six ways of reading | Five grounds in the grid | Six amendment steps | Six questions |
+|---|---|---|---|---|---|---|---|---|
+| 1440 px, 1× | 216 ms | 546 ms | 518 ms | 91 ms | 16.7 / 17 / 50 ms | 16.7 / 17 / 18 ms | 16.7 / 17 / 18 ms | 16.7 / 17 / 18 ms |
+| 1440 px, 6× | 1.8 s | 5.9 s | 4.7 s | 0.84 s | 16.7 / 67 / 1,033 ms | 16.9 / 167 / 283 ms | 16.7 / 100 / 333 ms | 16.7 / 133 / 583 ms |
+| 360 px, 1× | 184 ms | 538 ms | 493 ms | 97 ms | 16.7 / 17 / 33 ms | 16.7 / 17 / 18 ms | 16.7 / 17 / 18 ms | 16.7 / 17 / 18 ms |
+| 360 px, 6× | 2.5 s | 6.2 s | 4.8 s | 0.87 s | 16.7 / 84 / 716 ms | 16.7 / 66 / 200 ms | 16.7 / 83 / 367 ms | 16.7 / 133 / 550 ms |
+
+Against the Clock in the same state (1440 px, 6×: first paint 4.9 s, answer 8.7 s, 3D world 11.7 s; worst frames 384 ms dragging today and 550 ms jumping to a key moment):
+- **Loading:** the prototype loads faster.
+- **At normal CPU:** every interaction is smooth.
+- **At 6×:** changing the way of reading has one long frame, about twice the Clock's worst interaction. A view change re-renders the page and re-lays out the text. Rows off screen now skip layout (`content-visibility`), and the connectors no longer force layouts. Still to try: render each view's notes only where the text is on screen, and keep each view's figure mounted once built. No real low-end phone was tested.
+
+**Fixes found by measuring:**
+- **The first paint waited for the whole Constitution.** The home page's search pulled in all 506 texts. It now loads the index, and texts only on demand.
+- **The connectors forced layouts.** They measured inside the click, forcing a layout and a second render (profiled at about 0.5 s at 6× CPU). They are now drawn after layout and written straight into the SVG.
+- **`text-wrap: pretty`** was removed from the long legal paragraphs. It is meant for short text, and every view change re-lays out the whole desk.
+
+**Accessibility.**
+- Ways of reading, amendment steps and situations are native radio groups. Questions, grid marks and sentence parts are buttons.
+- The grid is a real table, and a list on phones. The relations figure is links with quotes, and its connector lines are hidden from assistive technology.
+- Reduced motion turns every transition off.
+- axe is clean on every way of reading Article 19 and on every product page.
+- No page scrolls sideways: every page's first view at 320–1440 px, and every way of reading at 360 px and on desktop.
+- Every control is at least 24 px.
+
+**Does it still feel like seven demos with a navigation bar?**
+- **No list of demos.** The product has its own frame: the mark, one question field and *The Constitution*.
+- **Objects lead to objects.** Every page is a legal object, and every link between them names a relation ("switches off Article 358").
+- **The research worlds have become ways of seeing an object:**
+  - the Relief is *Where it lives* for an Article;
+  - Layers is *Over time* for the E-Commerce Rules;
+  - the Situation Map, Route and Clock are the three views of one situation.
+
+  Each keeps its own look inside the product's frame and trail.
+- **Where the seams still show:**
+  - the embedded worlds keep their own chrome (pills, their own headings and panels);
+  - only one situation exists;
+  - Acts have no section pages yet, so the consumer-law worlds cannot link back to a provision the way the Constitution pages do.
+
+**Limitations.**
+- Explanations, relation types and situations are drafts no legal reviewer has checked. The Constitution text is a research fixture, not a registered source.
+- No case law.
+- Four Articles explained; 467 at the exact-text level.
+- Not tested with citizens. No real low-end phone.
+
 ## The concepts
+
+The research lab (`#/lab`): seven concepts, each built around one comprehension problem. The prototype above re-homes them as ways of understanding legal objects.
 
 | Concept | Territory | The comprehension problem | Technology | Why that technology |
 |---|---|---|---|---|
@@ -300,7 +409,7 @@ The data is reproducible from the PDF: `python scripts/parse_coi.py <pdf> parsed
 
 ## Verification (5 October 2026)
 
-`npm run e2e` against the production build with the production CSP, desktop Chrome and a 360 px phone: **87 passed, 1 skipped** (44 checks × 2), re-run on 7 October 2026 after the Clock rebuild and the P-3 study. The skipped run is the homepage hover check at 360 px, where phones get a list instead of the map. They check: no CSP violation, no console error and no request to any other origin on every page (now including `#/relief` and `#/atlas-lab`); axe (WCAG 2.1 A/AA, serious and critical) clean on every page; one `h1` and the status stamp on every page; no horizontal overflow at 1440, 1024, 768, 375, 360 and 320 px; Plain Sight’s unfold keeps every word; Route’s written route carries its citations; Layers’ text changes with the date; the Atlas outline lists all 26 Parts and shows an Article’s text; the Atlas falls back to Canvas 2D when the GPU module is blocked; reduced motion disables timed motion; no interactive control is under 24 px. For the Relief: selecting Article 32 raises it and exactly the four Articles connected to it (32A, 35, 139, 226) and the panel quotes its text; the space works from the keyboard (Part I → Article 1 → Article 2 → Escape → Escape); search raises exactly as many Articles as it reports; the History lens shows an Act’s Articles and follows the year; it falls back to the Outline without WebGL and when the 3D module is blocked; under reduced motion the beats are steps, not timers; switching to the Outline and back re-opens the space on the same focus (this test was seen to fail on the earlier code). For Layers:
+`npm run e2e` against the production build with the production CSP, desktop Chrome and a 360 px phone: **155 passed, 19 skipped**, re-run on 7 October 2026 after the Nyayam prototype was added. The skips are by design: the content checks run once (desktop), the phone-only layout check skips on desktop, and the lab map's hover check skips at 360 px, where phones get a list. The prototype's checks are listed in its own section above; the shared checks below now cover its ten pages as well as the lab's. They check: no CSP violation, no console error and no request to any other origin on every page (now including `#/relief` and `#/atlas-lab`); axe (WCAG 2.1 A/AA, serious and critical) clean on every page; one `h1` and the status stamp on every page; no horizontal overflow at 1440, 1024, 768, 375, 360 and 320 px; Plain Sight’s unfold keeps every word; Route’s written route carries its citations; Layers’ text changes with the date; the Atlas outline lists all 26 Parts and shows an Article’s text; the Atlas falls back to Canvas 2D when the GPU module is blocked; reduced motion disables timed motion; no interactive control is under 24 px. For the Relief: selecting Article 32 raises it and exactly the four Articles connected to it (32A, 35, 139, 226) and the panel quotes its text; the space works from the keyboard (Part I → Article 1 → Article 2 → Escape → Escape); search raises exactly as many Articles as it reports; the History lens shows an Act’s Articles and follows the year; it falls back to the Outline without WebGL and when the 3D module is blocked; under reduced motion the beats are steps, not timers; switching to the Outline and back re-opens the space on the same focus (this test was seen to fail on the earlier code). For Layers:
 - the date plane decides what is in force, and a key date moves it (summary and scene state checked);
 - a provision opens as a core with every version verbatim and the automatic comparison (r. 4(7) loses “endeavour on a best effort basis to”);
 - search for “dark patterns” moves the date to 1 January 2027 and opens r. 4(15), and “Article 21” links to the Relief;
@@ -369,9 +478,16 @@ The showroom’s research-map hover felt abrupt. The hover code had not changed.
 
 Real captures of the production build (Chrome, production CSP), regenerated with `node scripts/screenshots.mjs review`:
 
-- `screenshots/desktop-1440/` and `screenshots/mobile-375/`: 33 states each — the showroom and its exhibits; Plain Sight printed and unfolded; the Situation Map at start and re-centred on *File a complaint*; Route (District, in time) and Route (State, not sure); the Clock today (`clock-today`, day 35), a month on (`clock`), in the appeal period (`clock-appeal`), after searching “reply” (`clock-inspect`), with a laboratory test (`clock-lab`), the whole procedure (`clock-whole`) and the Plan (`clock-plan`); Layers today (`layers`), on 1 January 2027 (`layers-2027`), with r. 4(7) inspected (`layers-core`), after searching “dark patterns” (`layers-search`), the value limits (`layers-value`) and the Elevation (`layers-elevation`); the Atlas, Article 32 and the outline; the Relief focused on Article 32 (`relief`), the whole Constitution (`relief-whole`), Article 21 (`relief-article-21`), Part XVIII (`relief-part`), search for “emergency” (`relief-search`), the History lens with the Forty-second Amendment selected (`relief-history`) and the Outline (`relief-outline`); the technology lab after a run (`atlas-lab`) and its measured comparison (`atlas-lab-findings`).
+- `screenshots/desktop-1440/` and `screenshots/mobile-375/`: 46 states each. The Nyayam prototype (`nyayam-*`):
+  - the home page;
+  - Article 19 read, with its meaning, structure (a ground chosen), connections, history in 1950, situations, and a question answered;
+  - Article 21's sentence parts;
+  - Article 358, which has no record;
+  - the index, the atlas opened on Article 19, and the situation page.
+
+  Then the lab: the showroom and its exhibits (now at `#/lab`); Plain Sight printed and unfolded; the Situation Map at start and re-centred on *File a complaint*; Route (District, in time) and Route (State, not sure); the Clock today (`clock-today`, day 35), a month on (`clock`), in the appeal period (`clock-appeal`), after searching “reply” (`clock-inspect`), with a laboratory test (`clock-lab`), the whole procedure (`clock-whole`) and the Plan (`clock-plan`); Layers today (`layers`), on 1 January 2027 (`layers-2027`), with r. 4(7) inspected (`layers-core`), after searching “dark patterns” (`layers-search`), the value limits (`layers-value`) and the Elevation (`layers-elevation`); the Atlas, Article 32 and the outline; the Relief focused on Article 32 (`relief`), the whole Constitution (`relief-whole`), Article 21 (`relief-article-21`), Part XVIII (`relief-part`), search for “emergency” (`relief-search`), the History lens with the Forty-second Amendment selected (`relief-history`) and the Outline (`relief-outline`); the technology lab after a run (`atlas-lab`) and its measured comparison (`atlas-lab-findings`).
 - `public/previews/`: one 1440 × 900 preview per concept, used by the showroom.
-- `screenshots/compare/`: the first Clock (`clock-before-*`, `clock-appeal-before-*`), captured from the previous commit, for comparison with the rebuilt one.
+- `screenshots/compare/`: the first Clock (`clock-before-*`, `clock-appeal-before-*`), captured from the previous commit, for comparison with the rebuilt one; and the Relief's Article panel beside the Article Explorer (`article-21-relief-panel-vs-explorer.jpg`, `article-relief-32-vs-explorer-19.jpg`).
 - `screenshots/p3/`: the P-3 study. Both treatments in six states at 1440 and 375 px, and side-by-side sheets in colour and greyscale (`sheet-*`), regenerated with `node scripts/p3-study.mjs && python scripts/p3-sheets.py`.
 
 ## Licences of research-only dependencies

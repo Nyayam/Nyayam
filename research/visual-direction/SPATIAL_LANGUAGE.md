@@ -219,3 +219,24 @@ Colour is the actor; form is what the Act says.
 | Plain Sight | What a provision means, by its own words | No: the material is a sentence | Stay DOM. Borrow the seam idea: an exception or proviso as a visible seam within the text. |
 | Legal document explainer (not built) | What a document obliges you to do, and by when | Mostly no | DOM source with spatial annotation (callouts, leader lines). A Clock-like floor only if the document sets many dated duties. |
 | Rights, duties and authorities (not built) | Who owes what to whom, and who enforces it | Possibly | Hierarchy as depth (as in Layers' Z) only if there are more than two levels; otherwise a 2D graph. |
+
+---
+
+## Part 6 — From worlds to one product (7 October 2026)
+
+The Nyayam prototype (`#/`) puts the worlds to work as ways of understanding legal objects:
+
+| World | Its place in the product |
+|---|---|
+| The Relief | *Where it lives* for an Article |
+| Layers | *Over time* for a set of Rules |
+| The Situation Map, Route and the Complaint Clock | The three views of one situation |
+
+The Article Explorer, the product's centre, uses **no** spatial rendering. For one Article, the structure that needs showing is a grid (which grounds limit which freedom) and a set of typed relations. HTML, CSS and SVG show both precisely; depth would add nothing. This is the language's own rule applied to itself: depth earns its place at the scale of the whole document, not inside a single provision.
+
+What carried over from the worlds into the flat Explorer:
+- the law's words never move and are never replaced;
+- unknowns are drawn as gaps;
+- one present: the amendment step chosen on the rail, like the date plane in Layers;
+- inspection brings the words to you: a mark in the grid lights its exact phrase;
+- one colour per relation family on the page.

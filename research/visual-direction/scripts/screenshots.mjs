@@ -11,8 +11,22 @@ const only = process.argv[3]; // optional: capture only the shots whose id start
 
 // Each shot: a route, the steps that put the concept in a meaningful state, and what to scroll to.
 const SHOTS = [
-  { id: 'showroom', route: '/', steps: [], focus: null },
-  { id: 'showroom-exhibits', route: '/', steps: [], focus: 'section[aria-labelledby="ex-plain-sight"]' },
+  // The Nyayam prototype: the flow Home → Article 19 → six ways of reading → the next Article → where it lives.
+  { id: 'nyayam-home', route: '/', steps: [], focus: null },
+  { id: 'nyayam-19', route: '/constitution/19', steps: [], focus: null },
+  { id: 'nyayam-19-meaning', route: '/constitution/19?lens=meaning', steps: [], focus: '.lens-intro' },
+  { id: 'nyayam-19-structure', route: '/constitution/19?lens=structure', steps: [['click', ':is(.grounds-mark, .ground-chip):visible >> nth=3', 500]], focus: '.lens-intro', mobileFocus: '.figure' },
+  { id: 'nyayam-19-connections', route: '/constitution/19?lens=connections', steps: [['wait', 500]], focus: '.lens-intro' },
+  { id: 'nyayam-19-time-1950', route: '/constitution/19?lens=time', steps: [['click', '.rail label:has-text("1950")', 500]], focus: '#clause-1c', mobileFocus: '#clause-2' },
+  { id: 'nyayam-19-practice', route: '/constitution/19?lens=practice', steps: [], focus: '.lens-intro' },
+  { id: 'nyayam-19-question', route: '/constitution/19?q=off', steps: [], focus: '.ways' },
+  { id: 'nyayam-21-structure', route: '/constitution/21?lens=structure', steps: [['click', '.anatomy-part >> nth=3', 500]], focus: '.lens-intro' },
+  { id: 'nyayam-358', route: '/constitution/358', steps: [['wait', 600]], focus: null },
+  { id: 'nyayam-index', route: '/constitution', steps: [], focus: null },
+  { id: 'nyayam-atlas-19', route: '/constitution/19/atlas', steps: [['wait', 3500]], focus: null },
+  { id: 'nyayam-situation', route: '/situations/defective-product', steps: [['wait', 1500]], focus: null },
+  { id: 'showroom', route: '/lab', steps: [], focus: null },
+  { id: 'showroom-exhibits', route: '/lab', steps: [], focus: 'section[aria-labelledby="ex-plain-sight"]' },
   { id: 'plain-sight', preview: true, route: '/plain-sight', steps: [['check', 'text=I bought a sewing machine'], ['click', 'text=Unfolded', 1200], ['check', 'text=Show plain words', 700]], focus: 'text=Read it' },
   { id: 'plain-sight-printed', route: '/plain-sight', steps: [['check', 'text=I bought a sewing machine']], focus: 'text=Read it' },
   { id: 'situation-map', preview: true, route: '/situation-map', steps: [['click', 'aside button:has-text("Consumer")', 900], ['click', 'aside button:has-text("Right to seek redressal")', 900], ['click', 'aside button:has-text("File a complaint")', 1300]], focus: 'fieldset' },

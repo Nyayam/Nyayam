@@ -35,7 +35,7 @@ export const FINDINGS = [
   },
   {
     title: 'Production work these prototypes reveal',
-    body: 'At 6× CPU, the Complaint Clock re-renders React on every frame while playing (19 and 8 frames over 50 ms in 3 s, in two runs) and Route’s first line-draw stalled once for 379 ms in one run (96 ms in the other). DEC-048 would require drawing the clock’s lanes directly and pre-loading the motion features. The research does not hide these.',
+    body: 'At 6× CPU, Route’s first line-draw stalled once for 379 ms in one run (96 ms in the other); DEC-048 would require pre-loading the motion features. The first Complaint Clock re-rendered React on every frame while playing; its rebuild draws the world directly. The Nyayam prototype’s first paint waited for the whole Constitution until it loaded a small index instead. The research does not hide these.',
   },
   {
     title: 'Everything here comes from data',

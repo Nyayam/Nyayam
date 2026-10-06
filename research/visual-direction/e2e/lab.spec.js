@@ -4,8 +4,9 @@ import { expect, test } from '@playwright/test';
 
 const require = createRequire(import.meta.url);
 const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const ROUTES = ['/', '/plain-sight', '/situation-map', '/route', '/clock', '/layers', '/atlas', '/relief', '/atlas-lab'];
-const SETTLE = { '/atlas': 2500, '/relief': 2500, '/layers': 2500 };
+// The Nyayam prototype (/, /constitution…) and the research lab (/lab and the concepts).
+const ROUTES = ['/', '/constitution', '/constitution/19', '/constitution/21', '/constitution/14', '/constitution/32', '/constitution/358', '/constitution/19/atlas', '/situations/defective-product', '/rules/e-commerce', '/ask?q=election', '/lab', '/plain-sight', '/situation-map', '/route', '/clock', '/layers', '/atlas', '/relief', '/atlas-lab'];
+const SETTLE = { '/atlas': 2500, '/relief': 2500, '/layers': 2500, '/constitution/19/atlas': 2500, '/rules/e-commerce': 2500 };
 
 /** Collect CSP violations, console errors and any request that leaves the origin. */
 async function watch(page) {
@@ -51,6 +52,7 @@ test('every page carries the status stamp and has one h1', async ({ page }) => {
 });
 
 test('no horizontal overflow at 1440, 1024, 768, 375, 360 and 320 px', async ({ page }) => {
+  test.setTimeout(240_000); // 20 routes × 6 widths
   const bad = [];
   for (const width of [1440, 1024, 768, 375, 360, 320]) {
     await page.setViewportSize({ width, height: 900 });
@@ -241,8 +243,8 @@ test('Complaint Clock under reduced motion: today jumps straight to a moment; no
   await context.close();
 });
 
-test('homepage: the research-map hover shows one concept at a time and moves nothing', async ({ page }) => {
-  await page.goto('/#/');
+test('lab index: the research-map hover shows one concept at a time and moves nothing', async ({ page }) => {
+  await page.goto('/#/lab');
   await page.evaluate(() => document.fonts.ready);
   const links = page.locator('ul.absolute.inset-0 a');
   test.skip(!(await links.first().isVisible()), 'The research map is not shown at this width');

@@ -4,9 +4,12 @@ import { CONCEPTS, byPath } from './lab/concepts.js';
 import { MotionContext, useMotionState } from './lab/motion.js';
 import { useHashRoute } from './lab/router.js';
 import { ConceptFrame, LabBar } from './lab/Shell.jsx';
+import { isProductPath } from './nyayam/paths.js';
 import Showroom from './showroom/Showroom.jsx';
 
 const TechLab = lazy(() => import('./concepts/techlab/TechLab.jsx'));
+// The Nyayam prototype: the concepts working as one product, organised around legal objects (#/, #/constitution/19).
+const Product = lazy(() => import('./nyayam/Product.jsx'));
 
 // Each concept is its own chunk: three.js loads only with the Atlas, GSAP only with the concepts that use it.
 const LAZY = Object.fromEntries(CONCEPTS.map((c) => [c.id, lazy(c.load)]));
@@ -20,6 +23,7 @@ export default function App() {
   const path = useHashRoute();
   const concept = byPath(path);
   const Concept = useMemo(() => (concept ? LAZY[concept.id] : null), [concept]);
+  const lab = path === '/lab' || path === '/atlas-lab' || Boolean(concept);
 
   return (
     <MotionContext.Provider value={motion}>
@@ -27,6 +31,12 @@ export default function App() {
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:bg-paper focus:px-4 focus:py-2">
           Skip to content
         </a>
+        {!lab || isProductPath(path) ? (
+          <Suspense fallback={<Loading />}>
+            <Product path={path} />
+          </Suspense>
+        ) : (
+          <>
         <LabBar path={path} />
         <main id="main" tabIndex={-1} className="outline-none">
           {path === '/atlas-lab' ? (
@@ -43,6 +53,8 @@ export default function App() {
             <Showroom />
           )}
         </main>
+          </>
+        )}
       </MotionConfig>
     </MotionContext.Provider>
   );
