@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { CONCEPTS } from '../lab/concepts.js';
 import { Stamp } from '../lab/Shell.jsx';
 import { FINDINGS } from './findings.js';
@@ -7,7 +7,19 @@ const X_AXIS = ['One sentence', 'One Act and its Rules', 'A whole document'];
 const Y_AXIS = ['What it means', 'How things connect', 'How it changes over time'];
 
 /** The research map: where each concept sits in the space of "how much law" × "what becomes clear". */
-function ResearchMap({ active, setActive }) {
+function ResearchMap() {
+  // Hover state lives here, so a hover re-renders only the map, not the whole showroom.
+  const [active, setActive] = useState(null);
+  const clear = useRef(0);
+  const enter = (id) => {
+    clearTimeout(clear.current);
+    setActive(id);
+  };
+  const leave = () => {
+    clearTimeout(clear.current);
+    clear.current = setTimeout(() => setActive(null), 140);
+  };
+  useEffect(() => () => clearTimeout(clear.current), []);
   const W = 1000;
   const H = 560;
   const pad = { l: 250, r: 40, t: 30, b: 80 };
@@ -43,8 +55,8 @@ function ResearchMap({ active, setActive }) {
           const cy = y(c.map.y);
           const on = active === c.id;
           return (
-            <g key={c.id} opacity={active && !on ? 0.35 : 1} style={{ transition: 'opacity 200ms' }}>
-              <circle cx={cx} cy={cy} r={on ? 15 : 11} fill={on ? 'var(--color-stamp)' : 'var(--color-ink)'} style={{ transition: 'r 200ms' }} />
+            <g key={c.id} className="map-dot" data-dim={active && !on ? '' : undefined}>
+              <circle cx={cx} cy={cy} r={11} className="map-dot-mark" data-on={on ? '' : undefined} />
             </g>
           );
         })}
@@ -59,14 +71,17 @@ function ResearchMap({ active, setActive }) {
             <li key={c.id} className="absolute" style={{ left: `${left}%`, top: `${top}%` }}>
               <a
                 href={`#/${c.id}`}
-                onMouseEnter={() => setActive(c.id)}
-                onMouseLeave={() => setActive(null)}
-                onFocus={() => setActive(c.id)}
-                onBlur={() => setActive(null)}
-                className={`absolute block rounded-md px-2 py-1 whitespace-nowrap ${flip ? 'right-2 bottom-2 text-end' : 'top-0 left-4 -translate-y-1/2'}`}
+                onPointerEnter={() => enter(c.id)}
+                onPointerLeave={leave}
+                onFocus={() => enter(c.id)}
+                onBlur={leave}
+                data-dim={active && active !== c.id ? '' : undefined}
+                data-on={active === c.id ? '' : undefined}
+                className={`map-label absolute block rounded-md px-2 py-1 whitespace-nowrap ${flip ? 'right-2 bottom-2 text-end' : 'top-0 left-4 -translate-y-1/2'}`}
               >
-                <span className="display block text-[clamp(1.1rem,2.2vw,1.9rem)] leading-none">{c.title}</span>
-                <span className="block text-[clamp(0.7rem,1vw,0.875rem)] text-ink-2">{c.territory}</span>
+                {/* Sized in container units: the labels scale with the map, so the layout holds at any map width. */}
+                <span className="display block text-[clamp(1.25rem,4.4cqi,1.9rem)] leading-none">{c.title}</span>
+                <span className="block text-[clamp(0.6875rem,2.05cqi,0.875rem)] text-ink-2">{c.territory}</span>
               </a>
             </li>
           );
@@ -83,14 +98,14 @@ function MapList() {
     items: CONCEPTS.filter((c) => Math.min(2, Math.round((c.map.y - 0.15) / 0.36)) === i).sort((a, b) => a.map.x - b.map.x),
   }));
   return (
-    <ul className="space-y-4 @2xl:hidden">
+    <ul className="space-y-4 @lg:hidden">
       {rows.map((r) => (
         <li key={r.label}>
           <p className="text-sm font-semibold text-ink-2">{r.label}</p>
           <ul className="mt-1.5 space-y-1">
             {r.items.map((c) => (
               <li key={c.id}>
-                <a href={`#/${c.id}`} className="flex min-h-12 items-center justify-between gap-3 rounded-xl bg-paper px-4 py-2">
+                <a href={`#/${c.id}`} className="flex min-h-12 items-center justify-between gap-3 rounded-xl bg-paper px-4 py-2 shadow-[0_0_0_0_var(--color-ink)] transition-[box-shadow,translate] duration-200 ease-[var(--ease-standard)] hover:-translate-y-px hover:shadow-[0_0_0_2px_var(--color-ink)]">
                   <span className="display text-xl leading-none">{c.title}</span>
                   <span className="text-end text-xs text-ink-2">{X_AXIS[c.map.x < 0.15 ? 0 : c.map.x < 0.8 ? 1 : 2]}</span>
                 </a>
@@ -204,7 +219,6 @@ function Doors() {
 }
 
 export default function Showroom() {
-  const [active, setActive] = useState(null);
   const id = useId();
   useEffect(() => {
     document.title = 'Nyayam Research Lab';
@@ -226,15 +240,15 @@ export default function Showroom() {
             advice. The technology changes with the problem; each concept says why.
           </p>
         </div>
-        {/* The map needs width, not a wide viewport: a container query switches it to the list in narrow columns. */}
+        {/* The map needs width, not a wide viewport: it scales with its column, and becomes a list below 32rem. */}
         <div className="@container rounded-[1.75rem] bg-table/70 p-4 sm:p-6">
           <p className="mb-1 text-sm font-semibold">The research map</p>
           <p className="mb-2 text-sm text-ink-2">
-            <span className="hidden @2xl:inline">Across: how much law a concept handles. Down: what it makes clear.</span>
-            <span className="@2xl:hidden">Grouped by what each concept makes clear, with how much law it handles.</span>
+            <span className="hidden @lg:inline">Across: how much law a concept handles. Down: what it makes clear.</span>
+            <span className="@lg:hidden">Grouped by what each concept makes clear, with how much law it handles.</span>
           </p>
-          <div className="hidden @2xl:block">
-            <ResearchMap active={active} setActive={setActive} />
+          <div className="hidden @lg:block">
+            <ResearchMap />
           </div>
           <MapList />
         </div>

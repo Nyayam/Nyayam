@@ -95,3 +95,54 @@ Still **Concept — not approved**. Built at `#/relief`; the technology comparis
 - **So:** depth earns its place as a navigation and overview layer — relationships and distribution, with location kept fixed — and must stay paired with real text. Whether citizens find it clearer than the Outline is an open question for usability testing.
 
 **What production would need:** usability testing with citizens against the Outline alone; a real low-end Android phone (not available here — only Chrome's 6× CPU throttling was used); a phone-specific detail level (OGL or fewer draw calls); reviewed plain-language content before that section can be filled; a registered, verified Constitution source instead of this research fixture.
+
+---
+
+# Layers, rebuilt — *temporal legal strata*
+
+Written 6 October 2026. **Concept — not approved.** The first Layers (tilted CSS-3D sheets beside a reading panel) was deleted: it was a card layout with depth added. This is the plan it was rebuilt from, then what came out.
+
+## The question and why a spatial model
+
+*Which version of this rule applies on this date?* The relations involved are spatial by nature:
+- a version **begins and ends**, so it occupies an interval;
+- an amendment **acts on specific provisions at a specific moment**, so it is a line through some of them;
+- subordinate legislation **stands in front of** the provision it is made under, so it has depth.
+
+A card list states these relations; a section shows them all at once.
+
+## Spatial model
+
+| Property | Meaning | Data |
+|---|---|---|
+| X | The provision, grouped by rule; one continuous face per rule | 25 provisions of the E-Commerce Rules 2020 (rules 3–7); three Commissions for value limits |
+| Y (up) | Time: a version is a block from its first to its last day in force; a hairline every 1 January | Dates in each instrument’s own text |
+| Z | Hierarchy: the Act behind, the instrument that applies in front | Preambles (s. 101), provisos (“in pursuance of proviso to sub-section (1) of section 34”) |
+| The date plane | What it cuts is in force; below is history; above is not yet | The chosen date |
+| Seams | Exactly the provisions an instrument changes, at the date it takes effect | Substituted, inserted, corrected, prescribed |
+| Materials | Legal states (in force, replaced, waiting, not yet made, displaced, not recorded) | Status at the date |
+
+Alternatives considered:
+- **Z as chronology** (time running into the screen, a corridor). It reads as a road, not as layers, and hides the earlier record behind the later one.
+- **Time as a horizontal Gantt.** It loses the geological intuition that the present is the surface and history lies beneath.
+- **Non-linear time to spread the eventful periods.** Rejected: the long, unchanged stretch from 2020 to 2026 is itself information.
+
+## Outcome
+
+Built as planned, with these choices made by building and looking:
+- **Continuous faces per rule.** Separate pillars read as a 3D bar chart; one face per rule makes the 2020 text a single layer, the 2027 rewrite a band deposited on top, and new provisions voids that only fill in 2027.
+- **A calm colour for the Rules as made**, so the instruments that change them (2021 blue, 2026 amber) carry the attention.
+- **A long lens and framing by projection into measured safe areas**, so the question, controls and reading card never cover the strata.
+- **Callouts with leader lines for the value topic.** Labels at the cut faces collided; the callouts also show the displaced Act figure, struck through.
+- **Key dates as chapters** below the stage, as well as ticks on the axis (crowded events there keep their dots and buttons).
+- **The seam flash.** Recolouring every affected stratum at once did not show the amendment as an event; one flash along its seam does.
+
+Answer to the core question for this concept: **yes, the spatial model makes something clear that a page would not**, and in one view:
+- **Scope of change:** on 1 January 2027 the 2026 amendment rewrites 10 of the 25 provisions, adds 7 new ones and a clause to one more, and leaves 7 untouched; the face changes colour along exactly that seam.
+- **Duration:** the 2020 text of r. 4(7) stood for six and a half years before “endeavour on a best effort basis to” was removed.
+- **Displacement:** the Rules’ fifty lakh rupees stands in front of the Act’s one crore, which is still printed.
+- **A gap in the record:** the Act provisions the Rules stand on have no recorded commencement in the sources, and the hatching makes that visible.
+
+The reading itself stays in DOM text. Not tested with citizens.
+
+Measurements, limitations and the shared design language: README (*Layers*) and [SPATIAL_LANGUAGE.md](SPATIAL_LANGUAGE.md).

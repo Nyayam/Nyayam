@@ -78,10 +78,17 @@ html[data-reduced-motion="true"] *, html[data-reduced-motion="true"] *::before, 
 /* The highlighter mark: a hand-drawn-feeling band behind text, never colour alone (the text says why). */
 .mark { background: linear-gradient(transparent 12%, var(--color-mark) 12%, var(--color-mark) 88%, transparent 88%); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
-/* 3D light table (Layers concept) */
-.stage-3d { perspective: 2600px; perspective-origin: 50% 20%; }
-.preserve-3d { transform-style: preserve-3d; }
-
 /* A note the reader asked for fades in (CSS @starting-style; instant under reduced motion). */
 .reveal-note { transition: opacity 240ms var(--ease-out), translate 240ms var(--ease-out); }
 @starting-style { .reveal-note { opacity: 0; translate: 6px 0; } }
+
+/* Showroom research map. Hover is a state change, so it uses transitions (interruptible), on transform and opacity
+   only, with the lab's standard ease: fast to respond, settling without overshoot. */
+.map-dot { transition: opacity 220ms var(--ease-standard); }
+.map-dot[data-dim] { opacity: 0.32; }
+.map-dot-mark { fill: var(--color-ink); transform-box: fill-box; transform-origin: center; transition: scale 260ms var(--ease-standard), fill 160ms var(--ease-standard); }
+.map-dot-mark[data-on] { fill: var(--color-stamp); scale: 1.4; }
+.map-label { transition: opacity 220ms var(--ease-standard), background-color 160ms var(--ease-standard), box-shadow 160ms var(--ease-standard); }
+.map-label[data-dim] { opacity: 0.55; }
+/* A crisp ring, not a blurred shadow: animating a large blur re-rasterises it every frame (measured: a 50–67 ms frame). */
+.map-label[data-on] { background-color: var(--color-paper); box-shadow: 0 0 0 1px var(--color-rule); }

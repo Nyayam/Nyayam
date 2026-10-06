@@ -72,10 +72,12 @@ for (const throttle of [0, 6]) {
   await page.goto(`${BASE}/clock`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(500);
   await framesDuring(page, 'Complaint Clock: play (GSAP → React, SVG lanes)', throttle, () => page.getByRole('button', { name: 'Play the procedure' }).click(), 3000);
-  // Layers: flatten and explode (GSAP over CSS 3D).
+  // Layers (rebuilt as temporal strata) has its own, fuller measurement: scripts/measure-layers.mjs. Here, one
+  // comparable motion: a key-date jump that eases the date plane through the strata.
   await page.goto(`${BASE}/layers`, { waitUntil: 'networkidle' });
-  await page.waitForTimeout(1200);
-  await framesDuring(page, 'Layers: flatten the 3D stack (GSAP, CSS 3D)', throttle, () => page.getByText('Separate the layers').click(), 1400);
+  await page.waitForFunction(() => window.__strata?.pieces);
+  await page.waitForTimeout(2200);
+  await framesDuring(page, 'Layers: a key-date jump (three.js strata)', throttle, () => page.getByRole('navigation', { name: 'Key dates' }).getByRole('button', { name: /^1 January 2027/ }).click(), 2000);
   await page.close();
 }
 
@@ -111,7 +113,7 @@ for (const throttle of [0, 6]) {
     ['/situation-map', 'text=Defective product, refund refused'],
     ['/route', 'text=How much did you pay?'],
     ['/clock', 'text=Days since you filed'],
-    ['/layers', 'text=What you read on'],
+    ['/layers', '[data-summary]'],
     ['/atlas', 'text=/Drawn with/'],
   ]) {
     const page = await newPage(throttle);

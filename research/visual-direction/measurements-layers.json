@@ -1,0 +1,64 @@
+{
+  "measured": "2026-10-06T02:27:00.093Z",
+  "runs": 5,
+  "browser": "Google Chrome 153.0.8010.53 (Playwright, headless)",
+  "rows": [
+    {
+      "cpu": "1×",
+      "fcpMs": 104,
+      "summaryMs": 409,
+      "strataMs": 476,
+      "heapMb": 7.9,
+      "heapAfter": 14,
+      "scrub": {
+        "median": 8.2,
+        "p95": 12.3,
+        "worst": 16.7
+      },
+      "jump": {
+        "median": 4.2,
+        "p95": 8.3,
+        "worst": 16.7
+      },
+      "inspect": {
+        "median": 4.2,
+        "p95": 8.5,
+        "worst": 66.8
+      },
+      "topic": {
+        "median": 4.2,
+        "p95": 4.4,
+        "worst": 58.6
+      }
+    },
+    {
+      "cpu": "6×",
+      "fcpMs": 536,
+      "summaryMs": 1026,
+      "strataMs": 1312,
+      "heapMb": 7.2,
+      "heapAfter": 12.1,
+      "scrub": {
+        "median": 12.6,
+        "p95": 37.5,
+        "worst": 175.2
+      },
+      "jump": {
+        "median": 4.2,
+        "p95": 12.6,
+        "worst": 41.7
+      },
+      "inspect": {
+        "median": 8.4,
+        "p95": 62.4,
+        "worst": 258.2
+      },
+      "topic": {
+        "median": 4.2,
+        "p95": 20.9,
+        "worst": 366.4
+      }
+    }
+  ],
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

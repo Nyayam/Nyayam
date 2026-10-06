@@ -29,6 +29,18 @@ export const SOURCES = {
     detail: 'G.S.R. 462(E), 23 July 2020; in force on publication',
     status: 'Registered; verification pending.',
   },
+  'SRC-CP-ECOM-2020-CORR': {
+    short: 'Corrigendum G.S.R. 488(E)',
+    title: 'Corrigendum to the Consumer Protection (E-Commerce) Rules, 2020',
+    detail: 'G.S.R. 488(E), 4 August 2020',
+    status: 'Registered; verification pending.',
+  },
+  'SRC-CP-ECOM-AMD-2021': {
+    short: 'E-Commerce Amendment 2021',
+    title: 'Consumer Protection (E-Commerce) (Amendment) Rules, 2021',
+    detail: 'G.S.R. 328(E), 17 May 2021; in force on publication',
+    status: 'Registered; verification pending.',
+  },
   'SRC-CP-ECOM-AMD-2026': {
     short: 'E-Commerce Amendment 2026',
     title: 'The Consumer Protection (E-Commerce) (Amendment) Rules, 2026',

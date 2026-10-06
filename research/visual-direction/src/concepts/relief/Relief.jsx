@@ -2,6 +2,7 @@ import { useCallback, useDeferredValue, useEffect, useId, useLayoutEffect, useMe
 import data from '../../data/constitution.json';
 import { Stamp } from '../../lab/Shell.jsx';
 import { useReducedMotion } from '../../lab/motion.js';
+import { hashQuery } from '../../lab/router.js';
 import { buildModel, layoutModel, search } from './model.js';
 import { ArticlePanel, HistoryPanel, IntroPanel, PartPanel, SearchPanel } from './panels.jsx';
 
@@ -78,7 +79,8 @@ export default function Relief() {
   const [part, setPart] = useState(null);
   const [article, setArticle] = useState(null);
   const [beat, setBeat] = useState(3);
-  const [query, setQuery] = useState('');
+  // A link from another concept can open the Relief on a search: #/relief?q=Article%2021.
+  const [query, setQuery] = useState(() => hashQuery().get('q') ?? '');
   const [actKey, setActKey] = useState(null);
   const [year, setYear] = useState(2024);
   const [status, setStatus] = useState('Loading the space…');

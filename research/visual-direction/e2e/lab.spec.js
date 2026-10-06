@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 const require = createRequire(import.meta.url);
 const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const ROUTES = ['/', '/plain-sight', '/situation-map', '/route', '/clock', '/layers', '/atlas', '/relief', '/atlas-lab'];
-const SETTLE = { '/atlas': 2500, '/relief': 2500 };
+const SETTLE = { '/atlas': 2500, '/relief': 2500, '/layers': 2500 };
 
 /** Collect CSP violations, console errors and any request that leaves the origin. */
 async function watch(page) {
@@ -96,13 +96,105 @@ test('Complaint Clock: the list equivalent contains every event, and the day can
   expect(await page.locator('section ol li').count()).toBeGreaterThanOrEqual(8);
 });
 
-test('Layers: the text in force changes with the date', async ({ page }) => {
+// ---------- Layers: temporal legal strata ----------
+
+const strataStage = (page) => page.locator('[aria-roledescription="legal strata"]');
+const question = (page) => page.getByRole('heading', { name: /^Which version applies on/ });
+const summary = (page) => page.locator('[data-summary]:visible');
+const keyDate = (page, re) => page.getByRole('navigation', { name: 'Key dates' }).getByRole('button', { name: re });
+const card = (page) => page.locator('article[aria-labelledby="core-title"]').first();
+
+test('Layers: the date plane decides what is in force; a key date moves it through the strata', async ({ page }) => {
   await page.goto('/#/layers');
-  const reading = page.locator('section').filter({ hasText: 'The instruments in this stack' });
-  await page.getByRole('button', { name: /Act in force/ }).click();
-  await expect(reading).toContainText('does not exceed one crore rupees');
-  await page.getByRole('button', { name: /2021 Rules/ }).click();
-  await expect(reading).toContainText('does not exceed fifty lakh rupees');
+  await page.waitForFunction(() => window.__strata?.pieces);
+  await expect(question(page)).toContainText('5 October 2026');
+  await expect(summary(page)).toContainText('18 of these 25 provisions are in force');
+  await expect(summary(page)).toContainText('G.S.R. 789(E) is made: from 1 January 2027 it substitutes 10 of them, inserts 7 new provisions');
+  await keyDate(page, /^1 January 2027/).click();
+  await expect(question(page)).toContainText('1 January 2027');
+  await expect(summary(page)).toContainText('25 of these 25 provisions are in force; 11 of them as substituted');
+  await expect.poll(() => page.evaluate(() => Math.abs(window.__strata.t - Date.UTC(2027, 0, 1)) < 86400000)).toBe(true);
+});
+
+test('Layers: a provision opens as a core — every version verbatim, and what changed', async ({ page }) => {
+  await page.goto('/#/layers');
+  await page.waitForFunction(() => window.__strata?.pieces);
+  await page.getByRole('region', { name: /strata as a table/ }).getByRole('button', { name: 'r. 4(7)' }).click();
+  await expect(card(page).getByRole('heading', { name: 'r. 4(7)' })).toBeVisible();
+  await expect(card(page)).toContainText('On 5 October 2026: in force as made in 2020.');
+  await expect(card(page).locator('del').first()).toHaveText(/endeavour on a best effort basis to/);
+  await card(page).getByRole('button', { name: 'As printed' }).first().click();
+  await expect(card(page)).toContainText('(7) Every e-commerce entity shall become a partner in the convergence process of the National Consumer Helpline of the Central Government.');
+  expect(await page.evaluate(() => window.__strata.focus.inspected?.id)).toBe('r4.7');
+});
+
+test('Layers: search finds a duty in the strata, moves the date to when it applies and opens it', async ({ page }) => {
+  await page.goto('/#/layers');
+  await page.waitForFunction(() => window.__strata?.pieces);
+  const q = page.getByRole('combobox', { name: /Find a provision/ });
+  await q.fill('dark patterns');
+  await expect(page.getByRole('option').first()).toContainText('r. 4(15)');
+  await q.press('Enter');
+  await expect(card(page).getByRole('heading', { name: 'r. 4(15)' })).toBeVisible();
+  await expect(question(page)).toContainText('1 January 2027');
+  await expect(card(page).locator('mark').first()).toHaveText(/dark patterns/i);
+  await q.fill('Article 21');
+  await expect(page.getByRole('link', { name: /Constitution in Relief/ }).last()).toHaveAttribute('href', '#/relief?q=Article%2021');
+});
+
+test('Layers: the Rules stand in front of the Act and displace its figure', async ({ page }) => {
+  await page.goto('/#/layers');
+  await page.waitForFunction(() => window.__strata?.pieces);
+  await page.locator('label:visible', { hasText: 'Value limits' }).click();
+  await expect(summary(page)).toContainText('does not exceed fifty lakh rupees. The Act still prints one crore.');
+  await keyDate(page, /Sections 34, 47, 58 in force/).click();
+  await expect(summary(page)).toContainText('The Act’s own figures apply');
+});
+
+test('Layers: operable from the keyboard — provisions, reading, dates, and the date slider', async ({ page }) => {
+  await page.goto('/#/layers');
+  await page.waitForFunction(() => window.__strata?.pieces);
+  await strataStage(page).focus();
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Enter');
+  await expect(card(page).getByRole('heading', { name: 'r. 3(1)(j)' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await strataStage(page).focus();
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('ArrowUp');
+  await expect(question(page)).toContainText('1 January 2027');
+  const slider = strataStage(page).getByRole('slider');
+  await slider.focus();
+  await page.keyboard.press('PageDown');
+  await expect(slider).toHaveAttribute('aria-valuetext', '1 January 2026');
+});
+
+test('Layers falls back to the elevation without WebGL, and when the 3D module cannot load', async ({ page, context }) => {
+  await context.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
+      return /webgl/.test(type) ? null : get.call(this, type, ...rest);
+    };
+  });
+  await page.goto('/#/layers');
+  await expect(page.getByText(/could not start 3D graphics/)).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Front elevation of the strata' })).toBeVisible();
+  const other = await context.browser().newPage();
+  await other.route(/StrataScene.*\.js$/, (r) => r.abort());
+  await other.goto('/#/layers');
+  await expect(other.getByText(/The 3D module could not be loaded/)).toBeVisible();
+  await other.close();
+});
+
+test('Layers under reduced motion: no deposition, no easing; the date jumps straight there', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/#/layers');
+  await page.waitForFunction(() => window.__strata?.pieces);
+  expect(await page.evaluate(() => window.__strata.reduced && !window.__strata.deposit)).toBe(true);
+  await keyDate(page, /^1 January 2027/).click();
+  expect(await page.evaluate(() => Math.abs(window.__strata.t - Date.UTC(2027, 0, 1)) < 86400000)).toBe(true);
+  await context.close();
 });
 
 test('Atlas: the outline lists every Article, and selecting one shows its text', async ({ page }) => {

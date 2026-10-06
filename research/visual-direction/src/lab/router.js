@@ -15,3 +15,6 @@ export function useHashRoute() {
   }, []);
   return path;
 }
+
+/** The query part of the hash (#/relief?q=Article%2021), for links that open a concept in a given state. */
+export const hashQuery = () => new URLSearchParams(window.location.hash.split('?')[1] ?? '');

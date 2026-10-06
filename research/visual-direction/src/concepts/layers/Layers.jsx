@@ -1,345 +1,796 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { gsap } from 'gsap';
-import { Draggable } from 'gsap/Draggable';
-import { ACT_LIMITS, COMMENCEMENT, R4_5, RULE_LIMITS, SOURCES } from '../../data/sources.js';
+// Layers — temporal legal strata. "Which version of this rule applies on this date?"
+// The answer is a place: the face where the date plane cuts the strata. Everything below it is history, everything
+// above it has not happened yet, and an amendment is a seam through exactly the provisions it changes.
+// 3D (three.js) for discovery, chronology and hierarchy; DOM for every word, date and citation.
+import { memo, useCallback, useDeferredValue, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotion } from '../../lab/motion.js';
+import CoreCard from './CoreCard.jsx';
+import Elevation, { useElevationProjector } from './Elevation.jsx';
+import TimeBlade from './TimeBlade.jsx';
+import { DAY, INSTRUMENTS, TODAY, TOPICS, T_MAX, T_MIN, elsewhere, fmt, fmtShort, searchStrata, stateAt, summaryAt, valueAt, versionAt } from './strata.js';
 
-gsap.registerPlugin(Draggable);
-
-const D = (s) => new Date(`${s}T00:00:00Z`).getTime();
-const DAY = 86400000;
-const START = D('2019-08-01');
-const END = D('2027-06-30');
-const TODAY = D('2026-10-05');
-const fmt = (t) => new Intl.DateTimeFormat('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(t);
-
-const C = { act: '#15171c', so: '#4b5260', rules: '#1d5fc4', e2020: '#0a7a4c', e2026: '#a35b00' };
-
-// Each topic is a stack of instruments, bottom first. `made` and `from` are the dates in their own text.
-const TOPICS = {
-  limits: {
-    title: 'Which Commission, by value',
-    question: 'Up to what value can a District Commission hear a complaint?',
-    keys: [
-      ['2019-08-09', 'Act enacted'],
-      ['2020-07-20', 'Act in force'],
-      ['2021-12-30', '2021 Rules'],
-      ['2026-10-05', 'Today'],
-    ],
-    sheets: [
-      {
-        id: 'act',
-        color: C.act,
-        source: 'SRC-CPA-2019-GAZ',
-        title: 'The Consumer Protection Act, 2019',
-        made: '2019-08-09',
-        from: '2020-07-20',
-        lines: [
-          { cite: ACT_LIMITS.district.cite, text: ACT_LIMITS.district.text },
-          { cite: 'proviso', text: ACT_LIMITS.district.proviso },
-          { cite: ACT_LIMITS.state.cite, text: ACT_LIMITS.state.text },
-          { cite: ACT_LIMITS.national.cite, text: ACT_LIMITS.national.text },
-        ],
-      },
-      {
-        id: 'so',
-        color: C.so,
-        source: 'SRC-CPA-2019-COMM',
-        title: 'Commencement notification',
-        made: '2020-07-15',
-        from: '2020-07-20',
-        lines: [{ cite: COMMENCEMENT.cite, text: COMMENCEMENT.text }, { cite: 'note', text: COMMENCEMENT.note }],
-      },
-      {
-        id: 'rules',
-        color: C.rules,
-        source: 'SRC-CP-JURIS-2021',
-        title: 'Jurisdiction Rules, 2021',
-        made: '2021-12-30',
-        from: '2021-12-30',
-        lines: [RULE_LIMITS.district, RULE_LIMITS.state, RULE_LIMITS.national].map((r) => ({ cite: r.cite, text: r.text })),
-      },
-    ],
-    read(t) {
-      if (t < D('2020-07-20'))
-        return {
-          status: 'Not yet in force',
-          rows: [
-            {
-              text: `Sections 34, 47 and 58 were enacted on 9 August 2019 but were not in force on this date. S.O. 2351(E) brought them into force on 20 July 2020. What applied before is outside this research set.`,
-              from: 'so',
-            },
-          ],
-        };
-      if (t < D('2021-12-30'))
-        return {
-          status: 'The Act’s own figures',
-          rows: [
-            { label: 'District Commission', text: 'does not exceed one crore rupees', cite: ACT_LIMITS.district.cite, from: 'act' },
-            { label: 'State Commission', text: 'exceeds rupees one crore, but does not exceed rupees ten crore', cite: ACT_LIMITS.state.cite, from: 'act' },
-            { label: 'National Commission', text: 'exceeds rupees ten crore', cite: ACT_LIMITS.national.cite, from: 'act' },
-          ],
-        };
-      return {
-        status: 'Figures prescribed by the 2021 Rules, under the Act’s proviso',
-        rows: [
-          { label: 'District Commission', text: 'does not exceed fifty lakh rupees', cite: RULE_LIMITS.district.cite, from: 'rules' },
-          { label: 'State Commission', text: 'exceeds fifty lakh but does not exceed two crore rupees', cite: RULE_LIMITS.state.cite, from: 'rules' },
-          { label: 'National Commission', text: 'exceeds two crore rupees', cite: RULE_LIMITS.national.cite, from: 'rules' },
-        ],
-        note: 'The Act still prints one crore and ten crore. Its proviso lets the Central Government prescribe “such other value”; the 2021 Rules did. Whether those Rules were later amended is not yet checked (V-03).',
-      };
-    },
-  },
-  platform: {
-    title: 'An online platform’s duty',
-    question: 'What must a platform’s grievance officer do with my complaint?',
-    keys: [
-      ['2020-07-23', '2020 Rules'],
-      ['2026-09-09', '2026 amendment made'],
-      ['2026-10-05', 'Today'],
-      ['2027-01-01', 'Amendment in force'],
-    ],
-    sheets: [
-      { id: 'e2020', color: C.e2020, source: 'SRC-CP-ECOM-2020', title: 'E-Commerce Rules, 2020', made: '2020-07-23', from: '2020-07-23', lines: [{ cite: R4_5.v2020.cite, text: R4_5.v2020.text }] },
-      { id: 'e2026', color: C.e2026, source: 'SRC-CP-ECOM-AMD-2026', title: 'E-Commerce (Amendment) Rules, 2026', made: '2026-09-09', from: '2027-01-01', lines: [{ cite: 'r. 4(5), substituted', text: R4_5.v2027.text }] },
-    ],
-    read(t) {
-      if (t < D('2020-07-23')) return { status: 'Not yet made', rows: [{ text: 'The E-Commerce Rules were published, and came into force, on 23 July 2020.', from: 'e2020' }] };
-      if (t < D('2027-01-01'))
-        return {
-          status: t >= D('2026-09-09') ? 'The 2020 text applies; a new text is already made' : 'The 2020 text applies',
-          rows: [{ text: R4_5.v2020.text, cite: R4_5.v2020.cite, from: 'e2020' }],
-          note: t >= D('2026-09-09') ? 'The 2026 Amendment Rules were made on 9 September 2026 and substitute this sub-rule from 1 January 2027. How Nyayam should show future-dated law is an open decision (P-3).' : undefined,
-        };
-      const [before, after] = R4_5.v2027.text.split(R4_5.v2027.added);
-      return {
-        status: 'The substituted text applies',
-        rows: [{ text: before, added: R4_5.v2027.added, after, cite: R4_5.v2027.cite, from: 'e2026' }],
-        note: 'The new words are marked: the officer must now also give you a copy of the complaint as recorded.',
-      };
-    },
-  },
-};
-
-function sheetState(s, t) {
-  if (t < D(s.made)) return 'unmade';
-  if (t < D(s.from)) return 'made';
-  return 'force';
+function webglAvailable() {
+  try {
+    return Boolean(document.createElement('canvas').getContext('webgl2'));
+  } catch {
+    return false;
+  }
 }
 
-function Sheet({ s, t, replaced }) {
-  // `replaced`: a short note when later text displaces this sheet's words on the chosen date.
-  const st = sheetState(s, t);
+const Choice = memo(function Choice({ legend, value, options, onChange, name }) {
   return (
-    <div
-      className={`rounded-2xl bg-paper p-4 shadow-[0_1px_2px_rgb(0_0_0/0.1),0_24px_50px_-20px_rgb(21_23_28/0.35)] transition-opacity duration-300 sm:p-5 ${st === 'force' ? '' : 'opacity-45'}`}
-      style={{ borderTop: `6px solid ${s.color}`, outline: st === 'force' ? undefined : `2px dashed ${s.color}`, outlineOffset: '-2px' }}
-    >
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <p className="font-semibold" style={{ color: s.color }}>
-          {s.title}
-        </p>
-        <p className="text-xs text-ink-2">
-          {st === 'unmade' ? `Not yet made (${fmt(D(s.made))})` : st === 'made' ? `Made, in force from ${fmt(D(s.from))}` : `In force from ${fmt(D(s.from))}`}
-        </p>
-      </div>
-      <div className="law mt-2 space-y-1.5 text-[0.8125rem] leading-snug sm:text-[0.875rem]">
-        {s.lines.map((l) => (
-          <p key={l.cite + l.text.slice(0, 12)} className={replaced && l.cite !== 'proviso' ? 'text-ink-2 line-through decoration-2' : ''}>
-            {l.text}
-          </p>
+    <fieldset className="min-w-0">
+      <legend className="sr-only">{legend}</legend>
+      <div className="flex gap-0.5 rounded-full bg-[#1b202a] p-0.5 shadow-[inset_0_0_0_1px_#2c3342]">
+        {options.map(([v, label]) => (
+          <label key={v} className={`flex min-h-10 cursor-pointer items-center rounded-full px-3.5 text-[0.875rem] font-semibold whitespace-nowrap transition-colors duration-150 has-focus-visible:outline-3 has-focus-visible:outline-[#8fb2ff] ${value === v ? 'bg-[#f3f5f8] text-[#0d1016]' : 'text-[#c5ccd8] hover:bg-[#262c38]'}`}>
+            <input type="radio" className="sr-only" name={name} checked={value === v} onChange={() => onChange(v)} />
+            {label}
+          </label>
         ))}
       </div>
-      {replaced && <p className="mt-2 text-xs font-semibold text-ink">{replaced}</p>}
+    </fieldset>
+  );
+});
+
+/** Search as a way into the strata: results are places; choosing one moves the date and opens the core. */
+const Search = memo(function Search({ query, setQuery, results, active, setActive, onChoose, id }) {
+  const [closed, setClosed] = useState(false);
+  const open = query.trim().length >= 2 && !closed;
+  const away = open && !results.length ? elsewhere(query) : null;
+  return (
+    <div className="relative w-full sm:w-[22rem]">
+      <label htmlFor={`${id}-q`} className="sr-only">
+        Find a provision, a phrase or a duty
+      </label>
+      <input
+        id={`${id}-q`}
+        type="search"
+        role="combobox"
+        aria-expanded={open}
+        aria-controls={`${id}-results`}
+        aria-activedescendant={open && results.length ? `${id}-r${active}` : undefined}
+        aria-autocomplete="list"
+        value={query}
+        onChange={(e) => {
+          setQuery(e.target.value);
+          setActive(0);
+          setClosed(false);
+        }}
+        onFocus={() => setClosed(false)}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            setActive((a) => Math.min(results.length - 1, a + 1));
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            setActive((a) => Math.max(0, a - 1));
+          } else if (e.key === 'Enter' && results[active]) {
+            e.preventDefault();
+            setClosed(true);
+            onChoose(results[active]);
+          } else if (e.key === 'Escape') {
+            if (open) setClosed(true);
+            else setQuery('');
+          }
+        }}
+        placeholder="Find: grievance officer, dark patterns, District Commission…"
+        className="h-11 w-full rounded-full border-0 bg-[#f3f5f8] px-4 text-[1rem] text-[#0d1016] placeholder:text-[#5d6575] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-[#8fb2ff]"
+      />
+      {open && (
+        <div id={`${id}-results`} role="listbox" aria-label="Places in the strata" className="absolute inset-x-0 top-12 z-20 max-h-[22rem] overflow-y-auto rounded-2xl bg-[#f3f5f8] p-1.5 text-[#0d1016] shadow-[0_18px_50px_-12px_rgb(0_0_0/0.7)]">
+          {results.length ? (
+            results.slice(0, 12).map((r, i) => (
+              <button
+                key={r.topic.id + r.column.id}
+                id={`${id}-r${i}`}
+                role="option"
+                aria-selected={i === active}
+                type="button"
+                onPointerEnter={() => setActive(i)}
+                onClick={() => {
+                  setClosed(true);
+                  onChoose(r);
+                }}
+                className={`block w-full rounded-xl px-3 py-2 text-start transition-colors duration-100 ${i === active ? 'bg-[#dfe4eb]' : ''}`}
+              >
+                <span className="font-semibold">{r.column.act ? r.column.label : r.column.cite}</span>{' '}
+                <span className="text-[#4b5260]">{r.column.act ? r.topic.title : r.column.label}</span>
+                <span className="block text-[0.8125rem] text-[#4b5260]">
+                  {r.versions.length
+                    ? `In the ${r.versions.map((x) => (x.inst === 'act' ? 'Act' : new Date(x.from).getUTCFullYear())).join(' and ')} text`
+                    : 'Matches the label'}
+                </span>
+              </button>
+            ))
+          ) : away ? (
+            <p className="px-3 py-2.5 text-[0.9375rem]">
+              {away.text}{' '}
+              <a href={away.href} className="font-semibold underline underline-offset-4">
+                {away.link}
+              </a>
+            </p>
+          ) : (
+            <p className="px-3 py-2.5 text-[0.9375rem] text-pretty">
+              Nothing in these instruments mentions “{query.trim()}”. They are the Consumer Protection Act, 2019 (sections 34, 47, 58,
+              94, 101), the Jurisdiction Rules, 2021 and the E-Commerce Rules, 2020 with their 2020 corrigendum and the 2021 and 2026
+              amendments.
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+});
+
+/** DOM labels placed where the space draws things; positioned on each frame, rendered only when the state changes. */
+function SpaceLabels({ sc, topic, t: tExact, inspected, hover, cursor, group }) {
+  const els = useRef(new Map());
+  // Rebuild the label set only when its content changes (the value that applies), not on every frame of a drag.
+  const valueKey = topic.id === 'jurisdiction' ? topic.columns.map((c) => valueAt(c, tExact).applies).join() : '';
+  const t = topic.id === 'jurisdiction' ? tExact : 0;
+  const items = useMemo(() => {
+    const list = [];
+    // Citations along the front of the plinth, under each column, like a museum rail.
+    const zoomed = Boolean(group || inspected || topic.id !== 'ecommerce');
+    for (const c of topic.columns) {
+      if (!zoomed && c !== hover && c !== cursor && (!group || c.group !== group)) continue;
+      if (group && c.group !== group && c !== inspected) continue;
+      const short = c.act ? c.label.replace(' Commission', '') : c.cite.replace('r. ', '');
+      list.push({ key: `c-${c.id}`, at: () => sc.project(c.x, -0.42, 0.95 + (c === inspected ? 4.4 : 0)), w: 7 * short.length + 10, cls: 'rail', node: short, center: true, c });
+    }
+    for (const s of sc.groupSpans ?? []) {
+      if (topic.id !== 'ecommerce' || inspected) continue;
+      const full = `${s.group.label} · ${s.group.heading.replace(/\.$/, '')}`;
+      list.unshift({ key: `g-${s.group.id}`, at: () => sc.project(s.x0, -0.95, 0.95), span: () => { const a = sc.project(s.x0, -0.95, 0.95); const b = sc.project(s.x1, -0.95, 0.95); return a && b ? b.x - a.x : 0; }, w: 7.2 * full.length, wShort: 60, cls: 'group', node: full, short: s.group.label });
+    }
+    if (inspected) {
+      // nothing: the reading card names the parent
+    } else if (topic.parent) {
+      list.push({ key: 'parent', at: () => sc.project(sc.bounds.x1 + 0.4, 0.5, -1.0), w: 300, right: true, cls: 'parent', node: <>Behind: {topic.parent.label}<br />commencement not in this research set</> });
+    } else {
+      list.push({ key: 'act-lane', at: () => sc.project(sc.bounds.x1 + 0.4, 0.5, -1.55), w: 260, right: true, cls: 'parent', node: <>Behind: the Act’s own figures<br />(ss. 34, 47, 58)</> });
+    }
+    // One label per instrument seam, at the right end of the provisions it changes.
+    const seen = new Set();
+    for (const c of [...topic.columns].reverse()) {
+      for (const ver of c.versions) {
+        if (ver.how === 'made' || seen.has(ver.inst)) continue;
+        seen.add(ver.inst);
+        const inst = INSTRUMENTS[ver.inst];
+        list.push({ key: `s-${ver.inst}`, at: () => sc.project(c.x + 0.7, sc.yAt(ver.from), 0.5), w: 200, cls: 'seam', node: `${inst.gsr} · ${ver.how} · ${fmt(ver.from)}`, color: inst.color });
+      }
+    }
+    if (inspected) {
+      // The core's strata, annotated beside it.
+      for (const ver of inspected.versions) {
+        const top = Math.min(ver.to, T_MAX);
+        const mid = (ver.from + top) / 2;
+        const inst = INSTRUMENTS[ver.inst];
+        list.push({
+          key: `v-${ver.key}`,
+          at: () => sc.project(inspected.x + 0.62, sc.yAt(mid), 4.4),
+          w: 170,
+          cls: 'core',
+          node: (
+            <>
+              <span className="block font-semibold">{ver.how === 'made' ? 'As made' : ver.how === 'prescribed' ? 'Rules' : `${ver.how[0].toUpperCase()}${ver.how.slice(1)}`}, {new Date(ver.from).getUTCFullYear()}</span>
+              <span className="block opacity-80">{inst.short}</span>
+            </>
+          ),
+          color: inst.color,
+        });
+      }
+    }
+    if (topic.id === 'jurisdiction') {
+      // Callouts: one per Commission, stacked at the right, each joined by a leader line to the face the date cuts.
+      topic.columns.forEach((c, k) => {
+        const v = valueAt(c, t);
+        if (v.applies === 'none' || v.applies === 'dormant') return;
+        const front = v.applies === 'rules';
+        list.push({
+          key: `callout-${c.id}`,
+          callout: k,
+          target: () => sc.project(c.x, sc.yAt(sc.t), front ? 0.5 : -1.95 + 0.5),
+          w: 250,
+          cls: 'callout',
+          node: (
+            <>
+              <span className="block text-[0.75rem] font-semibold text-[#5d6575]">{c.label} · {front ? c.ruleCite : c.actCite}</span>
+              <span className="law block text-[1.0625rem] leading-snug">{front ? c.value.rules : c.value.act}</span>
+              {front && (
+                <span className="mt-1 block text-[0.75rem] text-[#5d6575]">
+                  Behind it, displaced: <s>{c.value.act}</s> ({c.actCite})
+                </span>
+              )}
+            </>
+          ),
+        });
+      });
+    }
+    const focusCol = hover ?? cursor;
+    if (focusCol && focusCol !== inspected) {
+      list.push({ key: 'hover', at: () => sc.project(focusCol.x, sc.yAt(sc.t) + 0.3, 0.5), w: 240, cls: 'hover', node: <><span className="font-semibold">{focusCol.act ? focusCol.label : focusCol.cite}</span> {focusCol.act ? '' : focusCol.label}</> });
+    }
+    return list;
+  }, [sc, topic, inspected, hover, cursor, valueKey, group]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const lines = useRef(new Map());
+  const place = useCallback(() => {
+    const placed = [];
+    let calloutY = (sc.safe?.t ?? 150) + 8;
+    const hits = (b) => placed.some((p) => !(b.x2 < p.x1 || b.x1 > p.x2 || b.y2 < p.y1 || b.y1 > p.y2));
+    for (const it of items) {
+      const el = els.current.get(it.key);
+      if (!el) continue;
+      if (it.callout != null) {
+        // Fixed slots at the right; the line runs from the callout to the cut face.
+        const x = sc.w - (sc.safe?.r ?? 40) + 24;
+        const y = calloutY;
+        calloutY += el.offsetHeight + 12; // stacked by their own heights: never on top of each other
+        el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+        el.style.visibility = 'visible';
+        const tgt = it.target();
+        const ln = lines.current.get(it.key);
+        if (ln && tgt) {
+          ln.setAttribute('x1', x);
+          ln.setAttribute('y1', y + 22);
+          ln.setAttribute('x2', tgt.x);
+          ln.setAttribute('y2', tgt.y);
+        }
+        continue;
+      }
+      const p = it.at();
+      if (!p) {
+        el.style.visibility = 'hidden';
+        continue;
+      }
+      let w = it.w;
+      if (it.cls === 'group') {
+        const span = it.span();
+        const full = span >= it.w * 0.9;
+        el.firstChild.textContent = full ? it.node : it.short;
+        w = full ? it.w : it.wShort;
+      }
+      // Right-aligned labels end at their anchor (the section's right edge), so they never run off the stage.
+      const x = it.center ? p.x - w / 2 : it.right ? Math.min(p.x, sc.w - 16) - w : p.x;
+      const b = { x1: x, y1: p.y - 10, x2: x + w, y2: p.y + 10 };
+      const force = it.cls !== 'rail' || it.c === inspected || it.c === hover || it.c === cursor;
+      if (!force && hits(b)) {
+        el.style.visibility = 'hidden';
+        continue;
+      }
+      placed.push(b);
+      el.style.transform = `translate(${Math.round(x)}px, ${Math.round(p.y)}px) translateY(-50%)`;
+      el.style.visibility = 'visible';
+    }
+  }, [items, inspected, hover, cursor]);
+  useLayoutEffect(place, [place]);
+  useEffect(() => sc.onRender(place), [sc, place]);
+
+  const cls = {
+    rail: 'text-[0.75rem] font-semibold text-[#9aa3b2] text-center tabular',
+    group: 'text-[0.8125rem] font-semibold text-[#c5ccd8] whitespace-nowrap',
+    parent: 'text-[0.75rem] leading-snug text-[#8a94a6] whitespace-nowrap text-end',
+    seam: 'text-[0.75rem] font-semibold whitespace-nowrap rounded-full bg-[#0d1016]/80 px-2 py-0.5',
+    core: 'text-[0.75rem] leading-tight rounded-md bg-[#0d1016]/85 px-2 py-1 text-[#e8eaee] border-s-4',
+    hover: 'text-[0.8125rem] whitespace-nowrap rounded-lg bg-[#f3f5f8] px-2.5 py-1 text-[#0d1016] shadow-lg',
+    callout: 'w-[15.5rem] rounded-xl bg-[#f3f5f8] px-3 py-2 text-[#0d1016] shadow-[0_12px_32px_-12px_rgb(0_0_0/0.7)]',
+  };
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      <svg className="absolute inset-0 size-full">
+        {items
+          .filter((it) => it.callout != null)
+          .map((it) => (
+            <g key={it.key}>
+              <line ref={(el) => (el ? lines.current.set(it.key, el) : lines.current.delete(it.key))} stroke="#f3f5f8" strokeWidth="1" strokeOpacity="0.7" />
+            </g>
+          ))}
+      </svg>
+      {items.map((it) => (
+        <div
+          key={it.key}
+          ref={(el) => (el ? els.current.set(it.key, el) : els.current.delete(it.key))}
+          className={`invisible absolute top-0 left-0 will-change-transform ${cls[it.cls]}`}
+          style={{ width: it.center || it.right ? it.w : undefined, color: it.cls === 'seam' ? it.color : undefined, borderColor: it.cls === 'core' ? it.color : undefined }}
+        >
+          {it.cls === 'group' ? <span>{it.node}</span> : it.node}
+        </div>
+      ))}
     </div>
   );
 }
 
-function Composite({ topic, reading, t }) {
+const Legend = memo(function Legend() {
+  const rows = [
+    ['solid', 'In force (below the date: its history)'],
+    ['muted', 'Replaced'],
+    ['outline', 'Not yet in force (above the date)'],
+    ['hatch', 'Enacted; in-force date not recorded here'],
+  ];
   return (
-    <div className="rounded-2xl bg-paper p-5 shadow-[0_0_0_3px_var(--color-ink),0_30px_60px_-24px_rgb(21_23_28/0.45)] sm:p-6">
-      <p className="text-sm font-semibold text-ink-2">What you read on {fmt(t)}</p>
-      <p className="display mt-1 text-2xl leading-tight">{reading.status}</p>
-      <ul className="mt-3 space-y-2">
-        {reading.rows.map((r, i) => {
-          const sheet = topic.sheets.find((s) => s.id === r.from);
-          return (
-            <li key={i} className="border-s-4 ps-3" style={{ borderColor: sheet.color }}>
-              {r.label && <p className="text-sm font-semibold">{r.label}</p>}
-              <p className="law text-[0.9375rem] leading-snug">
-                {r.text}
-                {r.added && <mark className="mark px-0.5 text-ink">{r.added}</mark>}
-                {r.after}
-              </p>
-              <p className="text-xs text-ink-2">{r.cite ?? sheet.title}</p>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
+    <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[0.75rem] text-[#9aa3b2]">
+      {rows.map(([k, l]) => (
+        <li key={k} className="flex items-center gap-1.5">
+          <span
+            aria-hidden="true"
+            className={`inline-block size-3 rounded-[2px] ${k === 'solid' ? 'bg-[#2fae86]' : k === 'muted' ? 'bg-[#4a515d]' : k === 'outline' ? 'border border-dashed border-[#2fae86]' : 'bg-[repeating-linear-gradient(45deg,#8a94a6_0_2px,#4d5566_2px_5px)]'}`}
+          />
+          {l}
+        </li>
+      ))}
+    </ul>
   );
-}
+});
+
+const TOPIC_OPTIONS = [
+  ['ecommerce', 'Platform duties'],
+  ['jurisdiction', 'Value limits'],
+];
+const VIEW_OPTIONS = [
+  ['section', 'Section'],
+  ['elevation', 'Elevation'],
+];
+const ZOOM_OPTIONS = [['all', 'All rules'], ...TOPICS.ecommerce.groups.map((g) => [g.id, g.label])];
 
 export default function Layers() {
   const reduced = useReducedMotion();
   const id = useId();
-  const [topicId, setTopicId] = useState('limits');
+  const [topicId, setTopicId] = useState('ecommerce');
   const topic = TOPICS[topicId];
   const [t, setT] = useState(TODAY);
-  const [exploded, setExploded] = useState(true);
+  const [view, setView] = useState('section');
+  const [inspectedId, setInspectedId] = useState(null);
+  const [group, setGroup] = useState(null);
+  const [query, setQuery] = useState('');
+  const [active, setActive] = useState(0);
+  const [hover, setHover] = useState(null);
+  const [cursor, setCursor] = useState(null);
+  const [scene, setScene] = useState(null);
+  const [note, setNote] = useState('');
+  const [announce, setAnnounce] = useState('');
   const stage = useRef(null);
-  const table = useRef(null);
-  const proxy = useRef(null);
-  const turn = useRef(-26);
-  const reading = useMemo(() => topic.read(t), [topic, t]);
-  const replacedAct = topicId === 'limits' && t >= D('2021-12-30');
-  const replacedNote = (sid) =>
-    sid === 'act' && replacedAct
-      ? 'Figures replaced by the value prescribed under the proviso'
-      : sid === 'e2020' && t >= D('2027-01-01')
-        ? 'Sub-rule (5) substituted from 1 January 2027'
-        : null;
-
-  // Explode or flatten the stack: the table tilts, sheets separate in depth, the reading sits on top.
-  useLayoutEffect(() => {
-    if (!table.current) return;
-    const sheets = table.current.querySelectorAll('[data-sheet]');
-    const dur = reduced ? 0 : 0.9;
-    const narrow = (stage.current?.clientWidth ?? 800) < 560;
-    const scale = exploded ? (narrow ? 0.56 : 0.74) : narrow ? 0.92 : 1;
-    const rotZ = narrow ? Math.max(-20, Math.min(0, turn.current + 10)) : turn.current;
-    gsap.to(table.current, { rotationX: exploded ? (narrow ? 50 : 52) : 0, rotationZ: exploded ? rotZ : 0, scale, y: exploded ? (narrow ? 110 : 130) : 0, duration: dur, ease: 'power3.inOut' });
-    const zStep = narrow ? 70 : 120;
-    const yStep = narrow ? -40 : -70;
-    sheets.forEach((el, i) => {
-      const top = el.dataset.sheet === 'composite';
-      const level = top ? sheets.length : i;
-      gsap.to(el, { z: exploded ? level * zStep : top ? 2 : 0, y: exploded ? level * yStep : 0, opacity: exploded || top ? 1 : 0, duration: dur, ease: 'power3.inOut' });
-    });
-  }, [exploded, reduced, topicId]);
-
-  // Drag across the light table to turn the exploded stack.
+  const host = useRef(null);
+  const questionRef = useRef(null);
+  const controlsRef = useRef(null);
+  const bottomRef = useRef(null);
+  const cardHeading = useRef(null);
+  const inspected = topic.columns.find((c) => c.id === inspectedId) ?? null;
+  const results = useMemo(() => searchStrata(query), [query]);
+  const matches = useMemo(() => {
+    if (query.trim().length < 2 || !results.length) return null;
+    const set = new Set(results.filter((r) => r.topic === topic).map((r) => r.column));
+    return set.size ? set : null;
+  }, [results, topic, query]);
+  const [safe, setSafe] = useState(null);
+  const elevationProjector = useElevationProjector(stage, safe);
+  const projector = view === 'section' ? scene : elevationProjector;
+  const [wide, setWide] = useState(() => window.matchMedia('(min-width: 1024px)').matches);
   useEffect(() => {
-    if (!proxy.current || !stage.current) return undefined;
-    const [d] = Draggable.create(proxy.current, {
-      trigger: stage.current,
-      type: 'x',
-      onDrag() {
-        if (!exploded) return;
-        turn.current = Math.max(-80, Math.min(20, -26 + this.x * 0.25));
-        gsap.set(table.current, { rotationZ: turn.current });
-      },
-    });
-    return () => d.kill();
-  }, [exploded]);
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const on = () => setWide(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
 
-  const toDay = (v) => START + Number(v) * DAY;
-  const fromDay = (time) => Math.round((time - START) / DAY);
+  // ---------- the 3D section: loaded only if WebGL works; otherwise the elevation is the view ----------
+  useEffect(() => {
+    if (view !== 'section') return undefined;
+    if (!webglAvailable()) {
+      setNote('This browser could not start 3D graphics, so the strata are shown as a flat elevation. It holds the same layers, dates and texts.');
+      setView('elevation');
+      return undefined;
+    }
+    let live = true;
+    let ro;
+    import('./StrataScene.js')
+      .then((mod) => {
+        if (!live || !host.current) return;
+        const s = new mod.StrataScene(host.current, { mobile: window.innerWidth < 760 });
+        s.setReduced(reduced);
+        s.resize();
+        s.setTopic(TOPICS[topicId], { instant: reduced });
+        s.setDate(t, { instant: true });
+        window.__strata = s; // research hooks: the tests read the scene's state; the measurement its start time
+        window.__strataReadyAt = performance.now();
+        ro = new ResizeObserver(() => s.resize());
+        ro.observe(host.current);
+        setScene(s);
+      })
+      .catch(() => {
+        setNote('The 3D module could not be loaded, so the strata are shown as a flat elevation.');
+        setView('elevation');
+      });
+    return () => {
+      live = false;
+      ro?.disconnect();
+      setScene((s) => {
+        s?.dispose();
+        return null;
+      });
+    };
+  }, [view]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => scene?.setReduced(reduced), [scene, reduced]);
+  useLayoutEffect(() => {
+    if (!stage.current) return undefined;
+    const measure = () => {
+      const S = stage.current.getBoundingClientRect();
+      const bottomOf = (r) => (r.current ? r.current.getBoundingClientRect().bottom - S.top : 0);
+      const narrow = S.width < 640;
+      const top = Math.max(bottomOf(questionRef), S.width >= 1024 ? bottomOf(controlsRef) : 0) + 18;
+      const bottom = bottomRef.current && S.width >= 640 ? S.bottom - bottomRef.current.getBoundingClientRect().top + 44 : 56;
+      const m = { l: narrow ? 52 : 206, r: narrow ? 14 : topicId === 'jurisdiction' && S.width >= 1024 ? 330 : 40, t: top, b: bottom };
+      setSafe(m);
+      scene?.setSafe(m);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    for (const r of [stage, questionRef, controlsRef, bottomRef]) if (r.current) ro.observe(r.current);
+    return () => ro.disconnect();
+  }, [scene, topicId, inspectedId, view]);
+  useEffect(() => {
+    if (scene && scene.topic !== topic) scene.setTopic(topic, { instant: reduced });
+  }, [scene, topic, reduced]);
+  useEffect(() => {
+    scene?.setFocus({ inspected, matches: inspected ? null : matches, group: inspected || matches ? null : group });
+  }, [scene, inspected, matches, group]);
+
+  // Dragging the blade sets the date exactly; a jump eases the plane through the strata, so each change is seen.
+  const changeDate = useCallback(
+    (v, { drag = false } = {}) => {
+      const next = Math.max(T_MIN, Math.min(T_MAX, v));
+      setT(next);
+      scene?.setDate(next, { instant: drag || reduced });
+    },
+    [scene, reduced],
+  );
+  const jump = useCallback((v) => changeDate(v), [changeDate]);
+
+  // A spoken summary after the date settles.
+  useEffect(() => {
+    const k = setTimeout(() => setAnnounce(`${fmt(t)}. ${summaryAt(topic, t)}`), 450);
+    return () => clearTimeout(k);
+  }, [t, topic]);
+
+  const inspect = useCallback((c) => {
+    setInspectedId(c ? c.id : null);
+    if (c) requestAnimationFrame(() => cardHeading.current?.focus({ preventScroll: true }));
+  }, []);
+
+  // Bring an element into view below the sticky lab bar — only ever in response to the reader's own choice.
+  const reveal = useCallback(
+    (el) => {
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const top = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
+      if (r.top < top - 1 || r.top > window.innerHeight * 0.6) window.scrollBy({ top: r.top - top - 8, behavior: reduced ? 'auto' : 'smooth' });
+    },
+    [reduced],
+  );
+  const revealCard = useCallback(() => requestAnimationFrame(() => reveal(document.getElementById('core-title')?.closest('article'))), [reveal]);
+  const latest = useRef({});
+  latest.current = { t, topicId, wide };
+  const choose = useCallback((r) => {
+    const { t, topicId } = latest.current;
+    if (r.topic.id !== topicId) {
+      setTopicId(r.topic.id);
+      setGroup(null);
+    }
+    // Move the date to a time when a matching text is in force, if it is not already.
+    const vs = r.versions.length ? r.versions : r.column.versions;
+    const now = vs.find((x) => x.from <= t && t < x.to);
+    if (!now) {
+      const next = vs.find((x) => x.from > t) ?? vs.at(-1);
+      jump(next.from);
+    }
+    setInspectedId(r.column.id);
+    requestAnimationFrame(() => cardHeading.current?.focus({ preventScroll: true }));
+    if (!latest.current.wide) revealCard();
+  }, [jump, revealCard]);
+  const closeCard = useCallback(() => inspect(null), [inspect]);
+  const readFromTable = useCallback(
+    (c) => {
+      inspect(c);
+      // Wide: the core and its card are in the stage. Phones: the card is below the stage.
+      if (latest.current.wide) reveal(stage.current);
+      else revealCard();
+    },
+    [inspect, reveal, revealCard],
+  );
+  const pickTopic = useCallback(
+    (v) => {
+      setTopicId(v);
+      setInspectedId(null);
+      setGroup(null);
+      setCursor(null);
+      if (!latest.current.wide) reveal(stage.current);
+    },
+    [reveal],
+  );
+  const pickView = useCallback((v) => {
+    setNote('');
+    setView(v);
+  }, []);
+  const pickZoom = useCallback((v) => setGroup(v === 'all' ? null : v), []);
+
+  // ---------- pointer: orbit by dragging, zoom by wheel or pinch, pick a column by clicking ----------
+  const pointer = useRef({ down: null, moved: false, pts: new Map(), dist: 0 });
+  const onPointerDown = (e) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    pointer.current.pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    pointer.current.moved = false;
+  };
+  const onPointerMove = (e) => {
+    const P = pointer.current;
+    const r = e.currentTarget.getBoundingClientRect();
+    const prev = P.pts.get(e.pointerId);
+    if (!prev) {
+      if (scene && view === 'section') setHover(scene.pick(e.clientX - r.left, e.clientY - r.top));
+      return;
+    }
+    const cur = { x: e.clientX, y: e.clientY };
+    P.pts.set(e.pointerId, cur);
+    if (P.pts.size === 2) {
+      const [a, b] = [...P.pts.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (P.dist) scene?.zoom(P.dist / d);
+      P.dist = d;
+      P.moved = true;
+      return;
+    }
+    if (Math.hypot(cur.x - prev.x, cur.y - prev.y) > 0.5) {
+      if (Math.abs(cur.x - prev.x) + Math.abs(cur.y - prev.y) > 2) P.moved = true;
+      if (P.moved) scene?.orbit(cur.x - prev.x, cur.y - prev.y);
+    }
+  };
+  const onPointerUp = (e) => {
+    const P = pointer.current;
+    P.pts.delete(e.pointerId);
+    if (P.pts.size < 2) P.dist = 0;
+    if (P.moved || !scene) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    const c = scene.pick(e.clientX - r.left, e.clientY - r.top);
+    inspect(c && c === inspected ? null : c);
+  };
+  useEffect(() => {
+    const el = host.current;
+    if (!el || view !== 'section') return undefined;
+    const onWheel = (e) => {
+      e.preventDefault();
+      scene?.zoom(Math.exp(e.deltaY * 0.0011));
+    };
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [scene, view]);
+
+  // ---------- keyboard on the section ----------
+  const onKeyDown = (e) => {
+    const cols = topic.columns;
+    const i = cursor ? cols.indexOf(cursor) : inspected ? cols.indexOf(inspected) : -1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const n = cols[(i + (e.key === 'ArrowRight' ? 1 : -1) + cols.length) % cols.length] ?? cols[0];
+      setCursor(n);
+      if (inspected) inspect(n);
+      setAnnounce(`${n.act ? n.label : n.cite}, ${n.label}. ${versionAt(n, t) ? 'In force' : 'Not in force'} on ${fmt(t)}. Enter to read it.`);
+    } else if (e.key === 'Enter' && (cursor || inspected)) {
+      e.preventDefault();
+      inspect(cursor ?? inspected);
+    } else if (e.key === 'Escape') {
+      if (inspected) inspect(null);
+      else setCursor(null);
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      const ev = topic.events;
+      const next = e.key === 'ArrowUp' ? ev.find((x) => x.t > t + DAY / 2) : [...ev].reverse().find((x) => x.t < t - DAY / 2);
+      if (next) jump(next.t);
+    }
+  };
+
+  const summary = summaryAt(topic, t);
+  const tLater = useDeferredValue(t);
+  const cardQuery = query.trim().length >= 2 ? query.trim() : '';
+  const groups = topic.id === 'ecommerce' ? topic.groups : [];
 
   return (
-    <div className="border-y border-rule bg-table/60">
-      <div className="mx-auto max-w-[96rem] px-4 py-8 sm:px-6 lg:py-12">
-        <div className="flex flex-wrap items-end gap-x-10 gap-y-4">
-          <fieldset>
-            <legend className="text-sm font-semibold">Topic</legend>
-            <div className="mt-2 flex flex-wrap gap-1 rounded-xl bg-paper p-1 shadow-[inset_0_0_0_1px_var(--color-rule)]">
-              {Object.entries(TOPICS).map(([key, tp]) => (
-                <label key={key} className={`relative flex min-h-11 cursor-pointer items-center rounded-lg px-4 font-semibold has-focus-visible:outline-3 has-focus-visible:outline-focus ${topicId === key ? 'bg-ink text-paper' : 'hover:bg-table'}`}>
-                  <input type="radio" className="sr-only" name={`${id}-topic`} checked={topicId === key} onChange={() => setTopicId(key)} />
-                  {tp.title}
-                </label>
-              ))}
-            </div>
-          </fieldset>
-          <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-full bg-paper px-4 shadow-[inset_0_0_0_1.5px_var(--color-line)]">
-            <input type="checkbox" className="size-4 accent-ink" checked={exploded} onChange={(e) => setExploded(e.target.checked)} />
-            <span className="font-semibold">Separate the layers</span>
-          </label>
-        </div>
-
-        <p className="mt-6 text-2xl leading-snug text-balance">{topic.question}</p>
-        <div className="mt-4">
-          <label htmlFor={`${id}-date`} className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="text-sm font-semibold">Move the date</span>
-            <span className="display text-4xl tabular">{fmt(t)}</span>
-          </label>
-          <input
-            id={`${id}-date`}
-            type="range"
-            min="0"
-            max={fromDay(END)}
-            value={fromDay(t)}
-            onChange={(e) => setT(toDay(e.target.value))}
-            aria-valuetext={fmt(t)}
-            className="mt-2 h-11 w-full accent-ink"
-          />
-          <div className="mt-1 flex flex-wrap gap-2">
-            {topic.keys.map(([d, label]) => (
-              <button key={d} type="button" onClick={() => setT(D(d))} className={`min-h-10 rounded-full px-3 text-sm font-semibold ${t === D(d) ? 'bg-ink text-paper' : 'bg-paper shadow-[inset_0_0_0_1.5px_var(--color-line)] hover:bg-table'}`}>
-                {label} <span className="font-normal opacity-80">({fmt(D(d))})</span>
-              </button>
-            ))}
+    <div>
+      <section aria-label="The strata" className="relative bg-[#0d1016] text-[#e8eaee]">
+        <div
+          ref={stage}
+          role="group"
+          aria-roledescription="legal strata"
+          aria-label={`${topic.title}. Left and right arrows choose a provision, Enter reads it, Escape closes it; up and down arrows move the date to the next or previous legal event.`}
+          tabIndex={0}
+          onKeyDown={onKeyDown}
+          className="relative h-[calc(100svh-9.5rem)] min-h-[38rem] overflow-hidden outline-none focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-[#8fb2ff] max-sm:h-[calc(100svh-10rem)] max-sm:min-h-[32rem]"
+        >
+          <div
+            ref={host}
+            className={`absolute inset-0 ${hover ? 'cursor-pointer' : 'cursor-grab active:cursor-grabbing'}`}
+            onPointerDown={view === 'section' ? onPointerDown : undefined}
+            onPointerMove={view === 'section' ? onPointerMove : undefined}
+            onPointerUp={view === 'section' ? onPointerUp : undefined}
+            onPointerCancel={view === 'section' ? onPointerUp : undefined}
+            onPointerLeave={() => setHover(null)}
+          >
+            {view === 'elevation' && <Elevation topic={topic} t={t} projector={elevationProjector} inspected={inspected} matches={matches} onPick={(c) => inspect(c === inspected ? null : c)} />}
           </div>
-        </div>
+          {view === 'section' && scene && <SpaceLabels sc={scene} topic={topic} t={t} inspected={inspected} hover={hover} cursor={cursor} group={group} />}
+          {projector && <TimeBlade projector={projector} t={t} onChange={changeDate} onJump={jump} events={topic.events} compact={(safe?.l ?? 206) < 100} label="Date: move the plane through the strata" />}
+          {view === 'section' && !scene && !note && <p className="absolute inset-0 flex items-center justify-center text-[#9aa3b2]">Laying down the strata…</p>}
 
-        <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-          {/* The light table */}
-          <div ref={stage} className="stage-3d relative h-[34rem] touch-pan-y overflow-hidden rounded-[1.75rem] bg-[#e2e5ea] sm:h-[40rem]" aria-hidden="true">
-            <div ref={proxy} className="hidden" />
-            <div className="absolute inset-0 bg-[linear-gradient(var(--color-rule)_1px,transparent_1px),linear-gradient(90deg,var(--color-rule)_1px,transparent_1px)] bg-[size:32px_32px] opacity-50" />
-            <div ref={table} className="preserve-3d absolute top-1/2 left-1/2 w-[min(26rem,78%)] -translate-x-1/2 -translate-y-1/2">
-              {topic.sheets.map((s) => (
-                <div key={`${topicId}-${s.id}`} data-sheet={s.id} className="absolute inset-x-0 top-1/2 -translate-y-1/2">
-                  <Sheet s={s} t={t} replaced={replacedNote(s.id)} />
-                </div>
-              ))}
-              <div key={`${topicId}-composite`} data-sheet="composite" className="absolute inset-x-0 top-1/2 -translate-y-1/2">
-                <Composite topic={topic} reading={reading} t={t} />
-              </div>
-            </div>
-            <p className="absolute start-3 end-3 bottom-3 rounded-lg bg-[#e2e5ea]/90 px-2 py-1 text-sm text-ink-2 sm:end-auto">{exploded ? 'Drag sideways to turn the stack. Top: what you read. Below: where it comes from.' : 'Flattened: only what you read.'}</p>
-          </div>
-
-          {/* Read as text: the accessible equivalent */}
-          <section aria-labelledby={`${id}-text`} className="min-w-0 space-y-4">
-            <h2 id={`${id}-text`} className="sr-only">
-              The text in force on {fmt(t)}, and where it comes from
+          {/* The question, answered for the chosen date */}
+          <div ref={questionRef} className="pointer-events-none absolute start-[max(1rem,3vw)] top-5 max-w-[min(44rem,58vw)] max-sm:max-w-[calc(100%-2rem)] sm:top-7">
+            <p className="text-[0.8125rem] font-semibold tracking-normal text-[#9aa3b2]">{topic.title}</p>
+            <h2 className="display mt-1 text-[clamp(1.75rem,3.6vw,3.25rem)] leading-[0.98] text-balance">
+              Which version applies on <span className="text-[#f3f5f8] underline decoration-[#f3f5f8]/40 decoration-2 underline-offset-[6px]">{fmt(t)}</span>?
             </h2>
-            <Composite topic={topic} reading={reading} t={t} />
-            {reading.note && <p className="rounded-xl bg-[#fff4d6] px-4 py-3 text-[0.9375rem] text-[#5b3b00] text-pretty">{reading.note}</p>}
-            <div className="rounded-2xl bg-paper p-5">
-              <h3 className="font-semibold">The instruments in this stack</h3>
-              <table className="mt-2 w-full text-sm">
-                <thead>
-                  <tr className="text-start text-ink-2">
-                    <th className="py-1 pe-3 text-start font-semibold">Instrument</th>
-                    <th className="py-1 pe-3 text-start font-semibold">In force from</th>
-                    <th className="py-1 text-start font-semibold">On this date</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {topic.sheets.map((s) => {
-                    const st = sheetState(s, t);
-                    return (
-                      <tr key={s.id} className="border-t border-rule align-top">
-                        <td className="py-2 pe-3">
-                          <span className="me-2 inline-block size-2.5 rounded-full" style={{ background: s.color }} />
-                          {s.title}
-                          <span className="block text-xs text-ink-2">{SOURCES[s.source].detail}</span>
-                        </td>
-                        <td className="py-2 pe-3 sm:whitespace-nowrap">{fmt(D(s.from))}</td>
-                        <td className="py-2">{st === 'force' ? (replacedNote(s.id) ? `In force; ${replacedNote(s.id).toLowerCase()}` : 'In force') : st === 'made' ? 'Made, not yet in force' : 'Not yet made'}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-              <p className="mt-3 text-xs text-ink-2 text-pretty">All registered sources, verification pending. Later amendments to the Act are not yet checked (V-09).</p>
+            <p data-summary className="mt-2 max-w-[38rem] text-[0.9375rem] leading-snug text-[#c5ccd8] text-pretty max-sm:hidden">{summary}</p>
+            <div className="mt-2.5 max-sm:hidden">
+              <Legend />
             </div>
-          </section>
+          </div>
+
+          {/* Controls: search first, then which law, then how to look */}
+          <div ref={controlsRef} className="absolute end-[max(1rem,2vw)] top-5 flex flex-col items-end gap-2 max-lg:hidden sm:top-7">
+            <Search id={id} query={query} setQuery={setQuery} results={results} active={active} setActive={setActive} onChoose={choose} />
+            <div className="flex flex-wrap justify-end gap-2">
+              <Choice legend="Law" name={`${id}-topic`} value={topicId} onChange={pickTopic} options={TOPIC_OPTIONS} />
+              <Choice legend="View" name={`${id}-view`} value={view} onChange={pickView} options={VIEW_OPTIONS} />
+            </div>
+            {groups.length > 0 && !inspected && (
+              <Choice legend="Zoom to a rule" name={`${id}-zoom`} value={group ?? 'all'} onChange={pickZoom} options={ZOOM_OPTIONS} />
+            )}
+          </div>
+
+          {/* Key dates: the instrument's story as chapters; each one moves the plane there */}
+          <nav ref={bottomRef} aria-label="Key dates" className="absolute start-[max(1rem,3vw)] end-[max(1rem,2vw)] bottom-3 flex items-end justify-between gap-4 max-sm:hidden">
+            <ol className="flex flex-wrap gap-1">
+              <li aria-hidden="true" className="flex min-h-9 items-center pe-1 text-[0.75rem] font-semibold text-[#7d8697]">Key dates</li>
+              {topic.events.map((ev) => {
+                const on = Math.abs(ev.t - t) < DAY;
+                const inst = ev.inst ? INSTRUMENTS[ev.inst] : null;
+                return (
+                  <li key={ev.at + ev.label}>
+                    <button type="button" aria-current={on ? 'date' : undefined} aria-label={`${fmt(ev.t)}: ${ev.label}`} title={fmtShort(ev.t)} onClick={() => jump(ev.t)} className={`flex min-h-9 items-center gap-1.5 rounded-full px-2.5 text-[0.75rem] leading-tight font-semibold whitespace-nowrap transition-colors duration-150 ${on ? 'bg-[#f3f5f8] text-[#0d1016]' : 'bg-[#161b24] text-[#c5ccd8] hover:bg-[#232936]'}`}>
+                      <span aria-hidden="true" className="size-2 rounded-full" style={{ background: inst ? inst.color : '#f3f5f8' }} />
+                      {ev.label}
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+
+          {/* Inspection: the core's reading card (desktop: beside the core; phones: below the stage) */}
+          {inspected && wide && (
+            <div className="absolute end-[max(1rem,2vw)] top-[9.5rem] bottom-4 w-[min(33rem,44vw)] rounded-2xl bg-paper p-5 text-ink shadow-[0_24px_80px_-20px_rgb(0_0_0/0.8)]">
+              <CoreCard topic={topic} column={inspected} t={tLater} query={cardQuery} onClose={closeCard} headingRef={cardHeading} />
+            </div>
+          )}
+          {note && <p className="absolute start-1/2 top-1/2 max-w-md -translate-x-1/2 rounded-xl bg-[#1b202a] px-4 py-3 text-sm text-pretty">{note}</p>}
+          <p className="sr-only" aria-live="polite">
+            {announce}
+          </p>
         </div>
+      </section>
+
+      {/* Controls and reading below the stage on smaller screens */}
+      <div className="bg-[#0d1016] px-4 pb-4 text-[#e8eaee] lg:hidden">
+        <p data-summary className="pt-3 text-[0.9375rem] leading-snug text-[#c5ccd8] text-pretty sm:hidden">{summary}</p>
+        <div className="mt-3 flex flex-col gap-2">
+          <Search id={`${id}-m`} query={query} setQuery={setQuery} results={results} active={active} setActive={setActive} onChoose={choose} />
+          <div className="flex flex-wrap gap-2">
+            <Choice legend="Law" name={`${id}-topic-m`} value={topicId} onChange={pickTopic} options={TOPIC_OPTIONS} />
+            <Choice legend="View" name={`${id}-view-m`} value={view} onChange={pickView} options={VIEW_OPTIONS} />
+          </div>
+          {groups.length > 0 && (
+            <nav aria-label="Zoom to a rule (small screens)" className="flex flex-wrap gap-1">
+              {[{ id: null, label: 'All' }, ...groups].map((g) => (
+                <button key={g.label} type="button" aria-pressed={group === g.id} onClick={() => setGroup(g.id)} className={`min-h-9 rounded-full px-3 text-[0.8125rem] font-semibold ${group === g.id ? 'bg-[#f3f5f8] text-[#0d1016]' : 'bg-[#1b202a] text-[#c5ccd8]'}`}>
+                  {g.label}
+                </button>
+              ))}
+            </nav>
+          )}
+          <nav aria-label="Key dates" className="sm:hidden">
+            <ol className="flex flex-wrap gap-1">
+              {topic.events.map((ev) => (
+                <li key={ev.at + ev.label}>
+                  <button type="button" aria-current={Math.abs(ev.t - t) < DAY ? 'date' : undefined} aria-label={`${fmt(ev.t)}: ${ev.label}`} onClick={() => jump(ev.t)} className={`flex min-h-10 items-center gap-1.5 rounded-full px-3 text-[0.8125rem] font-semibold ${Math.abs(ev.t - t) < DAY ? 'bg-[#f3f5f8] text-[#0d1016]' : 'bg-[#161b24] text-[#c5ccd8]'}`}>
+                    <span aria-hidden="true" className="size-2 rounded-full" style={{ background: ev.inst ? INSTRUMENTS[ev.inst].color : '#f3f5f8' }} />
+                    {ev.label}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <Legend />
+        </div>
+        {inspected && !wide && (
+          <div className="mt-4 rounded-2xl bg-paper p-4 text-ink">
+            <CoreCard topic={topic} column={inspected} t={tLater} query={cardQuery} onClose={closeCard} headingRef={cardHeading} />
+          </div>
+        )}
       </div>
+
+      <StrataAsText topic={topic} t={tLater} onRead={readFromTable} />
     </div>
   );
 }
+
+/** The accessible equivalent: every provision, its strata with dates and instruments, and its state on the date. */
+const StrataAsText = memo(function StrataAsText({ topic, t, onRead }) {
+  return (
+    <section aria-labelledby="strata-text" className="mx-auto max-w-[96rem] px-4 py-10 sm:px-6">
+      <h2 id="strata-text" className="display text-[2rem] leading-none">
+        The strata as text
+      </h2>
+      <p className="mt-2 max-w-3xl text-ink-2 text-pretty">
+        Every provision in this section, each version with the instrument that made it and the dates it was in force, and its
+        state on {fmt(t)}. The same information as the space above, without graphics.
+      </p>
+      <div className="mt-5 overflow-x-auto" role="region" aria-label="The strata as a table (scrolls sideways)" tabIndex={0}>
+        <table className="w-full min-w-[44rem] text-[0.9375rem]">
+          <thead>
+            <tr className="text-start text-ink-2">
+              <th scope="col" className="py-2 pe-4 text-start font-semibold">Provision</th>
+              <th scope="col" className="py-2 pe-4 text-start font-semibold">Versions, oldest first</th>
+              <th scope="col" className="py-2 text-start font-semibold">On {fmt(t)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {topic.columns.map((c) => {
+              const now = versionAt(c, t);
+              return (
+                <tr key={c.id} className="border-t border-rule align-top">
+                  <th scope="row" className="py-2.5 pe-4 text-start font-normal">
+                    <button type="button" onClick={() => onRead(c)} className="inline-flex min-h-7 items-center text-start font-semibold underline underline-offset-4">
+                      {c.act ? c.label : c.cite}
+                    </button>
+                    <span className="block text-sm text-ink-2">{c.act ? `${c.actCite}; ${c.ruleCite}` : c.label}</span>
+                  </th>
+                  <td className="py-2.5 pe-4">
+                    <ul className="space-y-0.5">
+                      {c.act && <li>Act, enacted 9 August 2019; in force from 20 July 2020</li>}
+                      {c.versions.map((x) => (
+                        <li key={x.key}>
+                          {fmt(x.from)}
+                          {x.to === Infinity ? ' onwards' : ` to ${fmt(x.to - DAY)}`}: {x.how === 'made' ? 'as made' : x.how} — {INSTRUMENTS[x.inst].short}
+                          {INSTRUMENTS[x.inst].gsr ? ` (${INSTRUMENTS[x.inst].gsr})` : ''}
+                        </li>
+                      ))}
+                      {c.insertion && <li>{fmt(c.insertion.from)} onwards: clause inserted — {INSTRUMENTS[c.insertion.inst].short}</li>}
+                      {c.corrigendum && <li>{fmt(c.corrigendum.at)}: corrigendum ({c.corrigendum.letters})</li>}
+                    </ul>
+                  </td>
+                  <td className="py-2.5">
+                    {c.act
+                      ? (() => {
+                          const r = c.versions[0];
+                          return t >= r.from ? `Rules apply; the Act’s figure is displaced` : t >= c.act.inForce ? 'The Act’s figure applies' : t >= c.act.from ? 'Enacted, not in force' : 'Not enacted';
+                        })()
+                      : now
+                        ? `In force (${now.how === 'made' ? 'as made' : now.how})`
+                        : c.versions[0].from > t
+                          ? stateAt(c.versions[0], t) === 'pending'
+                            ? 'Made, not yet in force'
+                            : 'Not yet made'
+                          : 'Replaced'}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-4 max-w-3xl text-sm text-ink-2 text-pretty">
+        All passages are verbatim from registered sources whose verification is pending. Short labels such as “Grievance officer’s
+        time limits” are navigation labels written for this research, not legal text. Later amendments to the Act and the Jurisdiction
+        Rules are not yet checked (V-03, V-09).
+      </p>
+    </section>
+  );
+});

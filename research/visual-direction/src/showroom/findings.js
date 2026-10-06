@@ -2,6 +2,14 @@
 // machine; "6×" = Chrome CPU throttling, the project's low-end proxy). Real low-end phones are not yet tested.
 export const FINDINGS = [
   {
+    title: 'Law that changes over time is a section, not a list',
+    body: 'Rebuilt Layers draws each version of a provision as a block from the day it took effect to the day it was replaced, with the chosen date as a plane through the strata. On 1 January 2027 the 2026 amendment’s seam runs through exactly the 18 places it substitutes, inserts or adds to, and the face changes along it. The Rules’ fifty lakh rupees stands visibly in front of the Act’s one crore.',
+  },
+  {
+    title: 'A regression can live in a layout rule',
+    body: 'The research map’s hover felt abrupt on laptops. The hover code had not changed: a container query had replaced the map with a static list at 1280 and 1366 px. Frame-by-frame measurement against the earlier build also found a hover flicker (35 → 0 with a 140 ms intent) and a blurred shadow costing a 50–67 ms frame.',
+  },
+  {
     title: 'Depth shows where and what connects, not what it says',
     body: 'In the Constitution in Relief, focusing Article 21 raises the only Article that mentions it by number — Article 359, at the far end in Emergency Provisions — without moving anything from where it lives. Search raises matches in place, so a word’s spread across Parts is visible at once. Reading still happens in real text beside the space. Not yet tested with citizens.',
   },
@@ -19,7 +27,7 @@ export const FINDINGS = [
   },
   {
     title: 'Text should stay text — even in 3D',
-    body: 'Layers needed depth, not a GPU: CSS 3D kept every word real, selectable and readable by a screen reader, and flattening the stack never dropped a frame over 50 ms at 1× CPU. A WebGL version would have baked law into textures.',
+    body: 'In every spatial concept the canvas carries shape, position and state, and the DOM carries every word: labels placed by projection, callouts where they would collide, an editorial reading card beside the object. Law is never baked into a texture.',
   },
   {
     title: 'Animating words: measure first',
