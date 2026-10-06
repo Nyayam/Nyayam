@@ -5,6 +5,9 @@
 // The chosen date is a horizontal plane through the strata. Below it is history; the face it cuts is the law in
 // force; above it is what has not happened yet (drawn as outlines only). Amendments are seams across exactly the
 // columns they change. Every number shown with this scene is DOM text, placed by `project()`.
+// P-3 study (setPendingStyle): "strata" draws a made-but-waiting text as an outlined stratum above the plane; "held"
+// gives it no volume at all, only a dashed footprint and a dashed seam at the date it begins (dashed: scheduled; solid:
+// happened), and draws nothing for a text not yet made.
 import * as THREE from 'three';
 import { DAY, INSTRUMENTS, T_MAX, T_MIN, YEAR, D, stateAt } from './strata.js';
 
@@ -103,6 +106,8 @@ export class StrataScene {
     this.seamMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
     this.hatchMat = hatched(new THREE.MeshLambertMaterial({ color: '#59616f', clippingPlanes: [this.below] }));
     this.hatchGhostMat = new THREE.MeshBasicMaterial({ color: INSTRUMENTS.act.color, transparent: true, opacity: 0.08, depthWrite: false, clippingPlanes: [this.above] });
+    this.footMat = new THREE.LineDashedMaterial({ vertexColors: true, dashSize: 0.16, gapSize: 0.1, clippingPlanes: [this.above] });
+    this.pendingStyle = 'held';
     this.unit = unit;
 
     // The measuring board behind the section: a dark panel with a line every 1 January.
@@ -138,7 +143,7 @@ export class StrataScene {
   // ---------- topic: lay out columns and build the instanced strata ----------
   setTopic(topic, { instant = false } = {}) {
     this.topic = topic;
-    for (const o of [this.solid, this.ghost, this.edges, this.caps, this.seams, this.hatch, this.hatchGhost]) {
+    for (const o of [this.solid, this.ghost, this.edges, this.caps, this.seams, this.hatch, this.hatchGhost, this.feet, this.dashes]) {
       if (!o) continue;
       this.scene.remove(o);
       o.geometry !== this.unit && o.geometry.dispose();
@@ -196,6 +201,10 @@ export class StrataScene {
     edgeGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pieces.length * 72), 3).setUsage(THREE.DynamicDrawUsage));
     edgeGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(pieces.length * 72), 3).setUsage(THREE.DynamicDrawUsage));
     this.edges = new THREE.LineSegments(edgeGeo, this.edgeMat);
+    // Footprints ("held"): a dashed rectangle where a made-but-waiting text will begin (8 vertices per piece).
+    const footGeo = new THREE.BufferGeometry();
+    for (const [name, n] of [['position', 3], ['color', 3], ['lineDistance', 1]]) footGeo.setAttribute(name, new THREE.BufferAttribute(new Float32Array(pieces.length * 8 * n), n).setUsage(THREE.DynamicDrawUsage));
+    this.feet = new THREE.LineSegments(footGeo, this.footMat);
     // Cut faces at the plane, and seams where an instrument starts a new version.
     this.caps = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.05, 1), this.capMat, pieces.length);
     const seams = [];
@@ -206,7 +215,9 @@ export class StrataScene {
     }
     this.seamList = seams;
     this.seams = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), this.seamMat, Math.max(1, seams.length));
-    for (const o of [this.solid, this.ghost, this.hatch, this.hatchGhost, this.edges, this.caps, this.seams]) {
+    // "Held": a waiting seam is drawn as four dashes, legible from any distance (a footprint alone is nearly edge-on).
+    this.dashes = new THREE.InstancedMesh(this.seams.geometry, this.seamMat, Math.max(1, seams.length * 4));
+    for (const o of [this.solid, this.ghost, this.hatch, this.hatchGhost, this.edges, this.caps, this.seams, this.feet, this.dashes]) {
       o.frustumCulled = false;
       this.scene.add(o);
     }
@@ -274,6 +285,14 @@ export class StrataScene {
   setDate(t, { instant = false } = {}) {
     this.tt = Math.max(T_MIN, Math.min(T_MAX, t));
     if (instant || this.reduced) this.t = this.tt;
+    this.dirty = true;
+    this.kick();
+  }
+
+  /** P-3 study: how a text that is made but not in force on the date is drawn ("strata" or "held"). */
+  setPendingStyle(style) {
+    if (style === this.pendingStyle) return;
+    this.pendingStyle = style;
     this.dirty = true;
     this.kick();
   }
@@ -409,10 +428,15 @@ export class StrataScene {
     const dt = this.last == null ? 1 / 60 : Math.min(0.05, Math.max(0, (now - this.last) / 1000));
     this.last = now;
     let moving = false;
+    // Ease towards the target and land on it exactly once close: the loop stops when nothing moves, and stopping short
+    // left the date plane up to 0.6 day below a key date (on 31 December 2026 under a question about 1 January 2027).
     const go = (cur, tgt, rate, eps) => {
       const v = this.reduced ? tgt : approach(cur, tgt, rate, dt);
-      if (Math.abs(v - tgt) > eps) moving = true;
-      return Math.abs(v - tgt) > eps / 4 ? v : tgt;
+      if (Math.abs(v - tgt) > eps) {
+        moving = true;
+        return v;
+      }
+      return tgt;
     };
     // The date eases only for jumps (a key-date button); dragging sets it exactly (see setDate from the blade).
     const prevT = this.t;
@@ -475,6 +499,7 @@ export class StrataScene {
     this.planeEdge.position.y = yp + 0.002;
     const m = this.tmpM;
     const c = this.tmpC;
+    const held = this.pendingStyle === 'held';
     const box = (p) => {
       const y0 = p.y0;
       const y1 = p.y0 + (p.y1 - p.y0) * p.grow;
@@ -491,7 +516,7 @@ export class StrataScene {
       // Outline brightness above the plane: made-but-waiting text is drawn clearly; a future that has no instrument
       // yet on this date is a faint trace.
       const s = p.kind === 'act' ? 'in-force' : stateAt(p.ver, t);
-      const a = s === 'in-force' ? 1 : s === 'pending' ? 0.4 : 0.12;
+      const a = s === 'in-force' ? 1 : held ? 0 : s === 'pending' ? 0.4 : 0.12;
       c.lerp(BG_C, 1 - a);
       this.ghost.setColorAt(i, c);
     });
@@ -518,7 +543,7 @@ export class StrataScene {
     let vi = 0;
     for (const p of this.pieces) {
       const s = p.kind === 'version' || p.kind === 'insertion' ? stateAt(p.ver, t) : 'in-force';
-      const a = s === 'pending' ? 1 : s === 'future' ? 0.28 : 0.4;
+      const a = held && (s === 'pending' || s === 'future') ? 0 : s === 'pending' ? 1 : s === 'future' ? 0.28 : 0.4;
       c.copy(p.col).lerp(BG_C, 1 - a).lerp(BG_C, p.dim * 0.85);
       if (!geom) {
         for (let k = 0; k < 24; k++) col.setXYZ(vi++, c.r, c.g, c.b);
@@ -546,6 +571,35 @@ export class StrataScene {
     col.needsUpdate = true;
     this.edges.geometry.setDrawRange(0, vi);
 
+    // Footprints: rebuilt on each update while "held" (a few hundred numbers); the dashes are measured along each edge.
+    let fi = 0;
+    if (held) {
+      const fp = this.feet.geometry.attributes.position;
+      const fc = this.feet.geometry.attributes.color;
+      const fd = this.feet.geometry.attributes.lineDistance;
+      for (const p of this.pieces) {
+        if ((p.kind !== 'version' && p.kind !== 'insertion') || stateAt(p.ver, t) !== 'pending' || p.grow < 0.02) continue;
+        c.copy(p.col).lerp(BG_C, p.dim * 0.85);
+        const x0 = p.x - p.w / 2 - 0.05;
+        const x1 = p.x + p.w / 2 + 0.05;
+        const z0 = p.z + p.dz - p.d / 2 - 0.05;
+        const z1 = p.z + p.dz + p.d / 2 + 0.05;
+        const corners = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
+        for (let k = 0; k < 4; k++) {
+          const [ax, az] = corners[k];
+          const [bx, bz] = corners[(k + 1) % 4];
+          fp.setXYZ(fi, ax, p.y0, az);
+          fc.setXYZ(fi, c.r, c.g, c.b);
+          fd.setX(fi++, 0);
+          fp.setXYZ(fi, bx, p.y0, bz);
+          fc.setXYZ(fi, c.r, c.g, c.b);
+          fd.setX(fi++, Math.hypot(bx - ax, bz - az));
+        }
+      }
+      fp.needsUpdate = fc.needsUpdate = fd.needsUpdate = true;
+    }
+    this.feet.geometry.setDrawRange(0, fi);
+
     // Cut faces: the law in force on this date. Paper for the text that applies; quieter for a displaced or dormant one.
     let ci = 0;
     this.current = [];
@@ -569,7 +623,8 @@ export class StrataScene {
       const y = yOf(s.at);
       const p = this.pieces.find((q) => q.c === s.c && (s.ver ? q.ver === s.ver : q.kind === 'version'));
       const dz = p?.dz ?? 0;
-      const grown = (p?.grow ?? 1) > 0.02;
+      // "Held": an instrument's seam appears only once it has taken effect; until then the footprint stands for it.
+      const grown = (p?.grow ?? 1) > 0.02 && !(held && t < s.at);
       const w = s.side ? 0.32 : this.cw + 0.16;
       const x = s.side ? s.c.x + this.cw / 2 + 0.13 : s.c.x;
       const f = s.flash ?? 0;
@@ -585,6 +640,30 @@ export class StrataScene {
     this.seams.count = this.seamList.length;
     this.seams.instanceMatrix.needsUpdate = true;
     if (this.seams.instanceColor) this.seams.instanceColor.needsUpdate = true;
+
+    // "Held": the seam of a made-but-waiting instrument, dashed (four dashes, three gaps) at the date it will take effect.
+    let di = 0;
+    if (held) {
+      for (const s of this.seamList) {
+        if (s.film || t >= s.at || t < D(INSTRUMENTS[s.inst].made)) continue;
+        const p = this.pieces.find((q) => q.c === s.c && (s.ver ? q.ver === s.ver : q.kind === 'version'));
+        if ((p?.grow ?? 1) < 0.02) continue;
+        const w = s.side ? 0.32 : this.cw + 0.16;
+        const x0 = (s.side ? s.c.x + this.cw / 2 + 0.13 : s.c.x) - w / 2;
+        const u = w / 7;
+        c.set(INSTRUMENTS[s.inst].color).lerp(BG_C, (p?.dim ?? 0) * 0.8);
+        for (let k = 0; k < 4; k++) {
+          m.makeScale(u, 0.09, s.side ? 0.72 : CW + 0.16).setPosition(x0 + (2 * k + 0.5) * u, yOf(s.at) - 0.045, (s.side ? 0.18 : 0) + (p?.dz ?? 0));
+          this.dashes.setMatrixAt(di, m);
+          this.dashes.setColorAt(di++, c);
+        }
+      }
+    }
+    this.dashes.count = di;
+    if (di) {
+      this.dashes.instanceMatrix.needsUpdate = true;
+      this.dashes.instanceColor.needsUpdate = true;
+    }
   }
 
   render() {

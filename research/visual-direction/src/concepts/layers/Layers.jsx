@@ -2,12 +2,15 @@
 // The answer is a place: the face where the date plane cuts the strata. Everything below it is history, everything
 // above it has not happened yet, and an amendment is a seam through exactly the provisions it changes.
 // 3D (three.js) for discovery, chronology and hierarchy; DOM for every word, date and citation.
+// P-3 study: two treatments of law that is made but not yet in force, switchable (#/layers?p3=strata); see PENDING_STYLES
+// and P3_STUDY.md. "Held apart" is the default because it never leads with a text that is not yet law; P-3 stays open.
 import { memo, useCallback, useDeferredValue, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useReducedMotion } from '../../lab/motion.js';
+import { hashQuery } from '../../lab/router.js';
 import CoreCard from './CoreCard.jsx';
 import Elevation, { useElevationProjector } from './Elevation.jsx';
 import TimeBlade from './TimeBlade.jsx';
-import { DAY, INSTRUMENTS, TODAY, TOPICS, T_MAX, T_MIN, elsewhere, fmt, fmtShort, searchStrata, stateAt, summaryAt, valueAt, versionAt } from './strata.js';
+import { AHEAD_NOTE, D, DAY, INSTRUMENTS, PENDING_STYLES, TODAY, TOPICS, T_MAX, T_MIN, elsewhere, fmt, fmtShort, isAhead, searchStrata, stateAt, summaryAt, valueAt, versionAt } from './strata.js';
 
 function webglAvailable() {
   try {
@@ -124,11 +127,15 @@ const Search = memo(function Search({ query, setQuery, results, active, setActiv
 });
 
 /** DOM labels placed where the space draws things; positioned on each frame, rendered only when the state changes. */
-function SpaceLabels({ sc, topic, t: tExact, inspected, hover, cursor, group }) {
+function SpaceLabels({ sc, topic, t: tExact, inspected, hover, cursor, group, pendingStyle }) {
   const els = useRef(new Map());
   // Rebuild the label set only when its content changes (the value that applies), not on every frame of a drag.
   const valueKey = topic.id === 'jurisdiction' ? topic.columns.map((c) => valueAt(c, tExact).applies).join() : '';
   const t = topic.id === 'jurisdiction' ? tExact : 0;
+  // "Held": an instrument's labels follow its state on the date — not yet made (none), made and waiting, in force.
+  const held = pendingStyle === 'held';
+  const seamState = (ver) => (tExact >= ver.from ? 2 : tExact >= D(INSTRUMENTS[ver.inst].made) ? 1 : 0);
+  const seamKey = held ? topic.columns.map((c) => c.versions.map(seamState).join('')).join() : '';
   const items = useMemo(() => {
     const list = [];
     // Citations along the front of the plinth, under each column, like a museum rail.
@@ -158,7 +165,10 @@ function SpaceLabels({ sc, topic, t: tExact, inspected, hover, cursor, group }) 
         if (ver.how === 'made' || seen.has(ver.inst)) continue;
         seen.add(ver.inst);
         const inst = INSTRUMENTS[ver.inst];
-        list.push({ key: `s-${ver.inst}`, at: () => sc.project(c.x + 0.7, sc.yAt(ver.from), 0.5), w: 200, cls: 'seam', node: `${inst.gsr} · ${ver.how} · ${fmt(ver.from)}`, color: inst.color });
+        const st = held ? seamState(ver) : 2;
+        if (st === 0) continue;
+        const text = st === 1 ? `${inst.gsr} · from ${fmt(ver.from)} · not in force yet` : `${inst.gsr} · ${ver.how} · ${fmt(ver.from)}`;
+        list.push({ key: `s-${ver.inst}`, at: () => sc.project(c.x + 0.7, sc.yAt(ver.from), 0.5), w: Math.round(text.length * 6.4 + 18), cls: 'seam', node: text, color: inst.color });
       }
     }
     if (inspected) {
@@ -167,6 +177,13 @@ function SpaceLabels({ sc, topic, t: tExact, inspected, hover, cursor, group }) 
         const top = Math.min(ver.to, T_MAX);
         const mid = (ver.from + top) / 2;
         const inst = INSTRUMENTS[ver.inst];
+        const st = held ? seamState(ver) : 2;
+        if (st === 0) continue;
+        if (st === 1) {
+          // Its footprint: the date it begins, and that it is not in force yet.
+          list.push({ key: `v-${ver.key}`, at: () => sc.project(inspected.x + 0.62, sc.yAt(ver.from), 4.4), w: 190, cls: 'core', color: inst.color, node: <><span className="block font-semibold">From {fmtShort(ver.from)}: not in force yet</span><span className="block opacity-80">{inst.short}</span></> });
+          continue;
+        }
         list.push({
           key: `v-${ver.key}`,
           at: () => sc.project(inspected.x + 0.62, sc.yAt(mid), 4.4),
@@ -213,9 +230,26 @@ function SpaceLabels({ sc, topic, t: tExact, inspected, hover, cursor, group }) 
       list.push({ key: 'hover', at: () => sc.project(focusCol.x, sc.yAt(sc.t) + 0.3, 0.5), w: 240, cls: 'hover', node: <><span className="font-semibold">{focusCol.act ? focusCol.label : focusCol.cite}</span> {focusCol.act ? '' : focusCol.label}</> });
     }
     return list;
-  }, [sc, topic, inspected, hover, cursor, valueKey, group]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [sc, topic, inspected, hover, cursor, valueKey, group, seamKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const lines = useRef(new Map());
+  // Callout heights are read once when the labels change, never while placing: reading a height after writing a
+  // position forces a layout, and placing runs on every rendered frame (that was the long frame on a topic switch).
+  const heights = useRef(new Map());
+  // What each label last received, so a frame writes only what changed. Cleared when the labels change (React may
+  // have rewritten them).
+  const last = useRef(new Map());
+  useLayoutEffect(() => {
+    last.current.clear();
+    for (const it of items) if (it.callout != null) heights.current.set(it.key, els.current.get(it.key)?.offsetHeight ?? 64);
+  }, [items]);
+  const put = (key, el, transform, visible, text) => {
+    const was = last.current.get(key) ?? {};
+    if (text != null && was.text !== text) el.firstChild.textContent = text;
+    if (visible && was.transform !== transform) el.style.transform = transform;
+    if (was.visible !== visible) el.style.visibility = visible ? 'visible' : 'hidden';
+    last.current.set(key, { transform: visible ? transform : was.transform, visible, text: text ?? was.text });
+  };
   const place = useCallback(() => {
     const placed = [];
     let calloutY = (sc.safe?.t ?? 150) + 8;
@@ -225,46 +259,50 @@ function SpaceLabels({ sc, topic, t: tExact, inspected, hover, cursor, group }) 
       if (!el) continue;
       if (it.callout != null) {
         // Fixed slots at the right; the line runs from the callout to the cut face.
-        const x = sc.w - (sc.safe?.r ?? 40) + 24;
-        const y = calloutY;
-        calloutY += el.offsetHeight + 12; // stacked by their own heights: never on top of each other
-        el.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
-        el.style.visibility = 'visible';
+        const x = Math.round(sc.w - (sc.safe?.r ?? 40) + 24);
+        const y = Math.round(calloutY);
+        calloutY += (heights.current.get(it.key) ?? 64) + 12; // stacked by their own heights: never on top of each other
+        put(it.key, el, `translate(${x}px, ${y}px)`, true);
         const tgt = it.target();
         const ln = lines.current.get(it.key);
         if (ln && tgt) {
-          ln.setAttribute('x1', x);
-          ln.setAttribute('y1', y + 22);
-          ln.setAttribute('x2', tgt.x);
-          ln.setAttribute('y2', tgt.y);
+          const v = `${x},${y + 22},${Math.round(tgt.x)},${Math.round(tgt.y)}`;
+          if (ln.dataset.v !== v) {
+            ln.dataset.v = v;
+            ln.setAttribute('x1', x);
+            ln.setAttribute('y1', y + 22);
+            ln.setAttribute('x2', Math.round(tgt.x));
+            ln.setAttribute('y2', Math.round(tgt.y));
+          }
         }
         continue;
       }
       const p = it.at();
       if (!p) {
-        el.style.visibility = 'hidden';
+        put(it.key, el, null, false);
         continue;
       }
       let w = it.w;
+      let text = null;
       if (it.cls === 'group') {
         const span = it.span();
         const full = span >= it.w * 0.9;
-        el.firstChild.textContent = full ? it.node : it.short;
+        text = full ? it.node : it.short;
         w = full ? it.w : it.wShort;
       }
-      // Right-aligned labels end at their anchor (the section's right edge), so they never run off the stage.
-      const x = it.center ? p.x - w / 2 : it.right ? Math.min(p.x, sc.w - 16) - w : p.x;
+      // Right-aligned labels end at their anchor (the section's right edge); no label runs off the stage or under the
+      // reading card's side.
+      const x = it.center ? p.x - w / 2 : it.right ? Math.min(p.x, sc.w - 16) - w : Math.min(p.x, sc.w - (sc.safe?.r ?? 16) - w);
       const b = { x1: x, y1: p.y - 10, x2: x + w, y2: p.y + 10 };
       const force = it.cls !== 'rail' || it.c === inspected || it.c === hover || it.c === cursor;
       if (!force && hits(b)) {
-        el.style.visibility = 'hidden';
+        put(it.key, el, null, false, text);
         continue;
       }
       placed.push(b);
-      el.style.transform = `translate(${Math.round(x)}px, ${Math.round(p.y)}px) translateY(-50%)`;
-      el.style.visibility = 'visible';
+      put(it.key, el, `translate(${Math.round(x)}px, ${Math.round(p.y)}px) translateY(-50%)`, true, text);
     }
-  }, [items, inspected, hover, cursor]);
+  }, [items, inspected, hover, cursor]); // eslint-disable-line react-hooks/exhaustive-deps
   useLayoutEffect(place, [place]);
   useEffect(() => sc.onRender(place), [sc, place]);
 
@@ -291,7 +329,11 @@ function SpaceLabels({ sc, topic, t: tExact, inspected, hover, cursor, group }) 
       {items.map((it) => (
         <div
           key={it.key}
-          ref={(el) => (el ? els.current.set(it.key, el) : els.current.delete(it.key))}
+          ref={(el) => {
+            last.current.delete(it.key);
+            if (el) els.current.set(it.key, el);
+            else els.current.delete(it.key);
+          }}
           className={`invisible absolute top-0 left-0 will-change-transform ${cls[it.cls]}`}
           style={{ width: it.center || it.right ? it.w : undefined, color: it.cls === 'seam' ? it.color : undefined, borderColor: it.cls === 'core' ? it.color : undefined }}
         >
@@ -302,11 +344,11 @@ function SpaceLabels({ sc, topic, t: tExact, inspected, hover, cursor, group }) 
   );
 }
 
-const Legend = memo(function Legend() {
+const Legend = memo(function Legend({ pendingStyle }) {
   const rows = [
     ['solid', 'In force (below the date: its history)'],
     ['muted', 'Replaced'],
-    ['outline', 'Not yet in force (above the date)'],
+    pendingStyle === 'held' ? ['foot', 'Made, not yet in force: begins at the dashed line'] : ['outline', 'Not yet in force (above the date)'],
     ['hatch', 'Enacted; in-force date not recorded here'],
   ];
   return (
@@ -315,12 +357,24 @@ const Legend = memo(function Legend() {
         <li key={k} className="flex items-center gap-1.5">
           <span
             aria-hidden="true"
-            className={`inline-block size-3 rounded-[2px] ${k === 'solid' ? 'bg-[#2fae86]' : k === 'muted' ? 'bg-[#4a515d]' : k === 'outline' ? 'border border-dashed border-[#2fae86]' : 'bg-[repeating-linear-gradient(45deg,#8a94a6_0_2px,#4d5566_2px_5px)]'}`}
+            className={`inline-block ${k === 'foot' ? 'h-0 w-3.5 border-t-2 border-dashed border-[#c5ccd8]' : 'size-3 rounded-[2px]'} ${k === 'solid' ? 'bg-[#2fae86]' : k === 'muted' ? 'bg-[#4a515d]' : k === 'outline' ? 'border border-[#c5ccd8]' : k === 'foot' ? '' : 'bg-[repeating-linear-gradient(45deg,#8a94a6_0_2px,#4d5566_2px_5px)]'}`}
           />
           {l}
         </li>
       ))}
     </ul>
+  );
+});
+
+/** P-3 study: the switch between the two treatments of law not yet in force. */
+const PendingChoice = memo(function PendingChoice({ value, onChange, name }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+      <span aria-hidden="true" className="text-[0.75rem] font-semibold text-[#7d8697]">
+        Law not yet in force (P-3 study)
+      </span>
+      <Choice legend="How law not yet in force is drawn (P-3 study)" name={name} value={value} onChange={onChange} options={PENDING_STYLES} />
+    </div>
   );
 });
 
@@ -341,6 +395,7 @@ export default function Layers() {
   const topic = TOPICS[topicId];
   const [t, setT] = useState(TODAY);
   const [view, setView] = useState('section');
+  const [pendingStyle, setPendingStyle] = useState(() => (hashQuery().get('p3') === 'strata' ? 'strata' : 'held'));
   const [inspectedId, setInspectedId] = useState(null);
   const [group, setGroup] = useState(null);
   const [query, setQuery] = useState('');
@@ -364,6 +419,7 @@ export default function Layers() {
     return set.size ? set : null;
   }, [results, topic, query]);
   const [safe, setSafe] = useState(null);
+  const lastSafe = useRef(null);
   const elevationProjector = useElevationProjector(stage, safe);
   const projector = view === 'section' ? scene : elevationProjector;
   const [wide, setWide] = useState(() => window.matchMedia('(min-width: 1024px)').matches);
@@ -389,6 +445,7 @@ export default function Layers() {
         if (!live || !host.current) return;
         const s = new mod.StrataScene(host.current, { mobile: window.innerWidth < 760 });
         s.setReduced(reduced);
+        s.setPendingStyle(pendingStyle);
         s.resize();
         s.setTopic(TOPICS[topicId], { instant: reduced });
         s.setDate(t, { instant: true });
@@ -413,6 +470,7 @@ export default function Layers() {
   }, [view]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => scene?.setReduced(reduced), [scene, reduced]);
+  useEffect(() => scene?.setPendingStyle(pendingStyle), [scene, pendingStyle]);
   useLayoutEffect(() => {
     if (!stage.current) return undefined;
     const measure = () => {
@@ -421,15 +479,22 @@ export default function Layers() {
       const narrow = S.width < 640;
       const top = Math.max(bottomOf(questionRef), S.width >= 1024 ? bottomOf(controlsRef) : 0) + 18;
       const bottom = bottomRef.current && S.width >= 640 ? S.bottom - bottomRef.current.getBoundingClientRect().top + 44 : 56;
-      const m = { l: narrow ? 52 : 206, r: narrow ? 14 : topicId === 'jurisdiction' && S.width >= 1024 ? 330 : 40, t: top, b: bottom };
-      setSafe(m);
-      scene?.setSafe(m);
+      const m = { l: narrow ? 52 : 206, r: narrow ? 14 : topicId === 'jurisdiction' && S.width >= 1024 ? 330 : 40, t: Math.round(top), b: Math.round(bottom) };
+      // Only a real change re-renders and reframes: opening a provision used to render everything a second time here.
+      const old = lastSafe.current;
+      if (!old || old.l !== m.l || old.r !== m.r || Math.abs(old.t - m.t) >= 2 || Math.abs(old.b - m.b) >= 2) {
+        lastSafe.current = m;
+        setSafe(m);
+      }
+      if (scene && scene.safe !== lastSafe.current) scene.setSafe(lastSafe.current);
     };
     measure();
     const ro = new ResizeObserver(measure);
     for (const r of [stage, questionRef, controlsRef, bottomRef]) if (r.current) ro.observe(r.current);
     return () => ro.disconnect();
-  }, [scene, topicId, inspectedId, view]);
+    // Opening a provision changes no overlay that bounds the scene (the ResizeObserver reports any that do), so it is
+    // not a reason to measure here: doing so forced the new card's layout inside the click.
+  }, [scene, topicId, view]);
   useEffect(() => {
     if (scene && scene.topic !== topic) scene.setTopic(topic, { instant: reduced });
   }, [scene, topic, reduced]);
@@ -615,9 +680,9 @@ export default function Layers() {
             onPointerCancel={view === 'section' ? onPointerUp : undefined}
             onPointerLeave={() => setHover(null)}
           >
-            {view === 'elevation' && <Elevation topic={topic} t={t} projector={elevationProjector} inspected={inspected} matches={matches} onPick={(c) => inspect(c === inspected ? null : c)} />}
+            {view === 'elevation' && <Elevation topic={topic} t={t} projector={elevationProjector} inspected={inspected} matches={matches} onPick={(c) => inspect(c === inspected ? null : c)} pendingStyle={pendingStyle} />}
           </div>
-          {view === 'section' && scene && <SpaceLabels sc={scene} topic={topic} t={t} inspected={inspected} hover={hover} cursor={cursor} group={group} />}
+          {view === 'section' && scene && <SpaceLabels sc={scene} topic={topic} t={t} inspected={inspected} hover={hover} cursor={cursor} group={group} pendingStyle={pendingStyle} />}
           {projector && <TimeBlade projector={projector} t={t} onChange={changeDate} onJump={jump} events={topic.events} compact={(safe?.l ?? 206) < 100} label="Date: move the plane through the strata" />}
           {view === 'section' && !scene && !note && <p className="absolute inset-0 flex items-center justify-center text-[#9aa3b2]">Laying down the strata…</p>}
 
@@ -629,7 +694,11 @@ export default function Layers() {
             </h2>
             <p data-summary className="mt-2 max-w-[38rem] text-[0.9375rem] leading-snug text-[#c5ccd8] text-pretty max-sm:hidden">{summary}</p>
             <div className="mt-2.5 max-sm:hidden">
-              <Legend />
+              <Legend pendingStyle={pendingStyle} />
+              {/* The study switch sits with the legend it changes, where the reading card never covers it. */}
+              <div className="pointer-events-auto mt-2 w-fit max-lg:hidden">
+                <PendingChoice value={pendingStyle} onChange={setPendingStyle} name={`${id}-p3`} />
+              </div>
             </div>
           </div>
 
@@ -667,7 +736,7 @@ export default function Layers() {
           {/* Inspection: the core's reading card (desktop: beside the core; phones: below the stage) */}
           {inspected && wide && (
             <div className="absolute end-[max(1rem,2vw)] top-[9.5rem] bottom-4 w-[min(33rem,44vw)] rounded-2xl bg-paper p-5 text-ink shadow-[0_24px_80px_-20px_rgb(0_0_0/0.8)]">
-              <CoreCard topic={topic} column={inspected} t={tLater} query={cardQuery} onClose={closeCard} headingRef={cardHeading} />
+              <CoreCard topic={topic} column={inspected} t={tLater} query={cardQuery} onClose={closeCard} headingRef={cardHeading} pendingStyle={pendingStyle} />
             </div>
           )}
           {note && <p className="absolute start-1/2 top-1/2 max-w-md -translate-x-1/2 rounded-xl bg-[#1b202a] px-4 py-3 text-sm text-pretty">{note}</p>}
@@ -707,11 +776,14 @@ export default function Layers() {
               ))}
             </ol>
           </nav>
-          <Legend />
+          <Legend pendingStyle={pendingStyle} />
+          <div className="lg:hidden">
+            <PendingChoice value={pendingStyle} onChange={setPendingStyle} name={`${id}-p3-m`} />
+          </div>
         </div>
         {inspected && !wide && (
           <div className="mt-4 rounded-2xl bg-paper p-4 text-ink">
-            <CoreCard topic={topic} column={inspected} t={tLater} query={cardQuery} onClose={closeCard} headingRef={cardHeading} />
+            <CoreCard topic={topic} column={inspected} t={tLater} query={cardQuery} onClose={closeCard} headingRef={cardHeading} pendingStyle={pendingStyle} />
           </div>
         )}
       </div>
@@ -730,7 +802,7 @@ const StrataAsText = memo(function StrataAsText({ topic, t, onRead }) {
       </h2>
       <p className="mt-2 max-w-3xl text-ink-2 text-pretty">
         Every provision in this section, each version with the instrument that made it and the dates it was in force, and its
-        state on {fmt(t)}. The same information as the space above, without graphics.
+        state on {fmt(t)}. The same information as the space above, without graphics.{isAhead(t) ? ` ${AHEAD_NOTE}` : ''}
       </p>
       <div className="mt-5 overflow-x-auto" role="region" aria-label="The strata as a table (scrolls sideways)" tabIndex={0}>
         <table className="w-full min-w-[44rem] text-[0.9375rem]">
@@ -773,7 +845,7 @@ const StrataAsText = memo(function StrataAsText({ topic, t, onRead }) {
                           return t >= r.from ? `Rules apply; the Act’s figure is displaced` : t >= c.act.inForce ? 'The Act’s figure applies' : t >= c.act.from ? 'Enacted, not in force' : 'Not enacted';
                         })()
                       : now
-                        ? `In force (${now.how === 'made' ? 'as made' : now.how})`
+                        ? `In force (${now.how === 'made' ? 'as made' : now.how})${isAhead(t) && now.from > TODAY ? ', as scheduled' : ''}`
                         : c.versions[0].from > t
                           ? stateAt(c.versions[0], t) === 'pending'
                             ? 'Made, not yet in force'

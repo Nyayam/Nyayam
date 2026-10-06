@@ -275,6 +275,20 @@ export function stateAt(ver, t) {
   return 'future';
 }
 
+/** Is `t` a later day than today? Then the strata show what the registered sources schedule, not law in force. */
+export const isAhead = (t) => Math.floor(t / DAY) > Math.floor(TODAY / DAY);
+export const AHEAD_NOTE = `This date is after today (${fmt(TODAY)}): it shows what the registered sources schedule for it, not law already in force.`;
+
+// P-3 study: two ways of drawing law that is made but not yet in force (P3_STUDY.md). A research comparison only; how
+// Nyayam presents future-dated law is an open legal decision (docs/proposals/W02_DECISIONS_REQUIRED.md, P-3).
+//   strata — "Waiting strata": the new text is already a stratum above the plane, drawn in outline.
+//   held   — "Held apart": only law in force has volume; a made text is a dashed footprint where it will begin, and its
+//            words stay folded away in the reading card; a text not yet made on the date is not drawn at all.
+export const PENDING_STYLES = [
+  ['held', 'Held apart'],
+  ['strata', 'Waiting strata'],
+];
+
 /** For the value topic: which text decides the value on `t`, and what it displaces. */
 export function valueAt(c, t) {
   const rule = versionAt(c, t);
@@ -286,6 +300,11 @@ export function valueAt(c, t) {
 
 /** One sentence that answers the page's question for the chosen date, from the data alone. */
 export function summaryAt(topic, t) {
+  const s = summaryOn(topic, t);
+  return isAhead(t) ? `${s} ${AHEAD_NOTE}` : s;
+}
+
+function summaryOn(topic, t) {
   if (topic.id === 'jurisdiction') {
     const d = valueAt(topic.columns[0], t);
     if (d.applies === 'none') return 'The Consumer Protection Act, 2019 has not been enacted yet on this date.';

@@ -1,6 +1,8 @@
 // The same strata, flat: the front elevation of the section (columns across, time upwards), drawn in SVG. It is the
 // precise view for reading dates off the strata, and the automatic fallback when WebGL is not available. Same states,
 // same seams, same plane; the Act's lane sits beside the Rules' (in the 3D section it stands behind them).
+// P-3 study: with pendingStyle "held", a made-but-waiting text is only a dashed line where it will begin (its footprint
+// seen edge-on), and a text not yet made on the date is not drawn.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { INSTRUMENTS, T_MAX, T_MIN, D, stateAt } from './strata.js';
 
@@ -29,7 +31,8 @@ export function useElevationProjector(host, safe) {
   }, [size, safe]);
 }
 
-export default function Elevation({ topic, t, projector, inspected, matches, onPick }) {
+export default function Elevation({ topic, t, projector, inspected, matches, onPick, pendingStyle = 'held' }) {
+  const held = pendingStyle === 'held';
   const { size, pad, y } = projector;
   const cols = topic.columns;
   const twoLane = cols.some((c) => c.act);
@@ -88,8 +91,10 @@ export default function Elevation({ topic, t, projector, inspected, matches, onP
               const fill = superseded ? '#4a515d' : l.dormant ? 'url(#elev-hatch)' : inst.color;
               return (
                 <g key={k}>
-                  {/* above the plane: an outline only */}
-                  {cutY > top && <rect x={l.x} y={top} width={ww} height={cutY - top} fill="none" stroke={inst.color} strokeOpacity={s === 'pending' ? 0.9 : 0.35} strokeDasharray={s === 'pending' ? '0' : '3 3'} />}
+                  {/* above the plane: an outline only ("held": in force alone has an outline; a made text is a dashed line where it begins) */}
+                  {cutY > top && !held && <rect x={l.x} y={top} width={ww} height={cutY - top} fill="none" stroke={inst.color} strokeOpacity={s === 'pending' ? 0.9 : 0.35} strokeDasharray={s === 'pending' ? '0' : '3 3'} />}
+                  {cutY > top && held && s === 'in-force' && <rect x={l.x} y={top} width={ww} height={cutY - top} fill="none" stroke={inst.color} strokeOpacity={0.35} />}
+                  {held && s === 'pending' && <line x1={l.x - 3} x2={l.x + ww + 3} y1={bot} y2={bot} stroke={inst.color} strokeWidth="2.5" strokeDasharray="5 3" />}
                   {/* below the plane: solid */}
                   {bot > cutY && <rect x={l.x} y={cutY} width={ww} height={bot - cutY} fill={fill} opacity={displaced ? 0.55 : 1} />}
                   {/* the cut face, where the plane meets a text in force */}
@@ -97,7 +102,7 @@ export default function Elevation({ topic, t, projector, inspected, matches, onP
                 </g>
               );
             })}
-            {c.versions.filter((x) => x.how !== 'made').map((x) => (
+            {c.versions.filter((x) => x.how !== 'made' && !(held && t < x.from)).map((x) => (
               <rect key={x.key} x={(twoLane ? x0 + w / 2 + 2 : x0) - 3} y={y(x.from) - 2} width={laneW + 6} height={3} fill={INSTRUMENTS[x.inst].color} opacity={t >= x.from ? 1 : t >= D(INSTRUMENTS[x.inst].made) ? 0.6 : 0.2} />
             ))}
             {c.corrigendum && <rect x={x0 - 3} y={y(c.corrigendum.at) - 1} width={laneW + 6} height={1.5} fill={INSTRUMENTS.corr.color} />}

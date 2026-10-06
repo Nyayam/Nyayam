@@ -146,3 +146,44 @@ Answer to the core question for this concept: **yes, the spatial model makes som
 The reading itself stays in DOM text. Not tested with citizens.
 
 Measurements, limitations and the shared design language: README (*Layers*) and [SPATIAL_LANGUAGE.md](SPATIAL_LANGUAGE.md).
+
+# Complaint Clock, rebuilt — *deadlines as a world*
+
+Written 6 October 2026. **Concept — not approved.** The first Clock (a GSAP-driven day counter over SVG lane bars, with consequences in a panel below) was deleted: it was a project-management timeline. This is the plan it was rebuilt from, then what came out. It was also the test of whether the spatial language of the Relief and Layers generalises to a third subject without becoming the same scene in a new colour.
+
+## The question and why a spatial model
+
+*Where am I in the procedure, and which deadline matters now?* A complaint runs on overlapping clocks that start from different events (21 days from filing, 21 from admission, 30 + 15 and three months from receipt of notice, 30 and 45 days from the order). The relations involved are spatial:
+- a period **starts at an event and runs out at a deadline**, so it has a length;
+- **the time left** is a distance from where you stand;
+- what the Act says happens at a deadline is **an edge with a character** (an outcome, an excuse for sufficient cause, a target, nothing);
+- **who must act** separates the clocks.
+
+## Spatial model
+
+| Property | Meaning | Data |
+|---|---|---|
+| X | Time, to scale, running towards you | Days and calendar months from the dates in the procedure |
+| Z | Who must act: you, the Commission, the opposite party, the laboratory | The actor named in each passage |
+| Y (height of a gate) | What the Act says happens at the deadline | The passage's own words: deemed, proceeds, reasons, condonable, extendable, none |
+| Today | A glass sheet standing across every lane; spent time behind it, running time ahead | The chosen date |
+| Tethers | Which event starts which period; dashed when the event's date is assumed | The trigger of each period |
+| Hatched floor | Time that exists only if something happens | Extensions, a late appeal, an order after the target |
+
+Set aside before building (the brief ruled them out, and none gives depth a legal meaning):
+- **a clock face**: it makes every period circular and hides that the clocks start from different events;
+- **a timeline or Gantt chart with depth added**: depth would decorate, not mean anything;
+- **reusing the Layers section**: the Clock's reader is inside the procedure, not outside a record, so the stance has to differ.
+
+## Outcome
+
+Built as planned, with these choices made by building and looking:
+- **Strips and gates, not wedges.** Wedges for the time left read as boxes from a distance; flat strips with a gate at the end read as a road with a barrier.
+- **Colour for the actor, form for the consequence.** "You" and today's blue were within 15° of hue in the first palette, and the Commission's ink was invisible on ink; the palette was recomputed with measured contrast.
+- **The camera keeps today still.** In Layers the world stays still and the date plane moves; in the Clock the reader stands at today and the world slides under them. The same grammar (a movable present) with the opposite stance, because the question is different.
+- **Labels by priority** (days left, then the gate now, then lanes, then other gates, events and months), placed in four candidate positions and never under the question, the controls or the card.
+- **Wrong dates stay visible.** A receipt date before the complaint was sent is kept in the field, marked invalid, with the range that would work, instead of being silently ignored.
+
+Answer to the core question for this concept: **yes, in *Follow today***. One view shows which deadline is next and how far away it is, who owes it, what happens if it is missed, and which assumed dates it depends on. *Whole procedure* is weaker: from above at an angle it reads close to a Gantt chart. The Plan view is an honest flat equivalent.
+
+Measurements, limitations and the shared design language: README (*Complaint Clock*) and [SPATIAL_LANGUAGE.md](SPATIAL_LANGUAGE.md).

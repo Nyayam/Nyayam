@@ -68,10 +68,7 @@ for (const throttle of [0, 6]) {
   await page.goto(`${BASE}/route`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(500);
   await framesDuring(page, 'Route: draw the line (Motion pathLength)', throttle, () => page.locator('input[inputmode=numeric]').fill('45000'), 1200);
-  // Complaint Clock: play (GSAP tween driving React).
-  await page.goto(`${BASE}/clock`, { waitUntil: 'networkidle' });
-  await page.waitForTimeout(500);
-  await framesDuring(page, 'Complaint Clock: play (GSAP → React, SVG lanes)', throttle, () => page.getByRole('button', { name: 'Play the procedure' }).click(), 3000);
+  // The Complaint Clock (rebuilt as a deadline world, three.js) has its own measurement: scripts/measure-clock.mjs.
   // Layers (rebuilt as temporal strata) has its own, fuller measurement: scripts/measure-layers.mjs. Here, one
   // comparable motion: a key-date jump that eases the date plane through the strata.
   await page.goto(`${BASE}/layers`, { waitUntil: 'networkidle' });
@@ -112,7 +109,7 @@ for (const throttle of [0, 6]) {
     ['/plain-sight', 'text=(7) “consumer” means any person who—'],
     ['/situation-map', 'text=Defective product, refund refused'],
     ['/route', 'text=How much did you pay?'],
-    ['/clock', 'text=Days since you filed'],
+    ['/clock', '[data-answer]'],
     ['/layers', '[data-summary]'],
     ['/atlas', 'text=/Drawn with/'],
   ]) {

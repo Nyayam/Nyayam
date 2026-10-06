@@ -86,14 +86,175 @@ test('Route: answers produce the written route with its citations', async ({ pag
   await expect(route).toContainText('CPA 2019, s. 69(2)');
 });
 
-test('Complaint Clock: the list equivalent contains every event, and the day can be set from the keyboard', async ({ page }) => {
+// ---------- Complaint Clock: deadlines as a world ----------
+
+const clockQuestion = (page) => page.getByRole('heading', { name: /^Where are you on/ });
+const answer = (page) => page.locator('[data-answer]');
+const today = (page) => page.getByRole('slider', { name: /^Today/ });
+const clockCard = (page) => page.locator('article[aria-labelledby="clock-card-title"]');
+const procedureRow = (page, name) => page.getByRole('region', { name: /The procedure as a table/ }).getByRole('row').filter({ has: page.getByRole('button', { name, exact: true }) });
+const clockReady = (page) => page.waitForFunction(() => window.__clock?.periodItems?.length);
+
+test('Complaint Clock: the question is answered for today, and moving today changes the legal state', async ({ page }) => {
   await page.goto('/#/clock');
-  const slider = page.getByLabel('Move through the days');
-  await slider.focus();
-  for (let i = 0; i < 25; i++) await page.keyboard.press('ArrowRight');
-  await expect(page.getByRole('heading', { name: 'On day 25' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'The whole procedure, in order' })).toBeVisible();
-  expect(await page.locator('section ol li').count()).toBeGreaterThanOrEqual(8);
+  await clockReady(page);
+  await expect(clockQuestion(page)).toContainText('6 October 2026');
+  await expect(answer(page)).toContainText('Day 35. The Commission has 7 more days to send your complaint to the opposite party');
+  await expect(procedureRow(page, 'Send your complaint to the opposite party')).toContainText('Running');
+  await today(page).focus();
+  await page.keyboard.press('PageUp');
+  await expect(today(page)).toHaveAttribute('aria-valuetext', '6 November 2026, day 66 since filing');
+  await expect(answer(page)).toContainText('The opposite party has 6 more days to give its version: until 12 November 2026');
+  await expect(procedureRow(page, 'Send your complaint to the opposite party')).toContainText('Passed');
+  await expect(procedureRow(page, 'The opposite party gives its version')).toContainText('Running');
+  // Past its deadline, a gate lies down; ahead of today, it stands.
+  await page.waitForFunction(() => {
+    const it = (id) => window.__clock.periodItems.find((p) => p.p.id === id);
+    return it('refer').fall === 1 && it('version').fall === 0;
+  });
+});
+
+test('Complaint Clock: operable from the keyboard — moments, the period that matters, and back', async ({ page }) => {
+  await page.goto('/#/clock');
+  await clockReady(page);
+  const world = page.locator('[aria-roledescription="deadline world"]');
+  await world.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(clockQuestion(page)).toContainText('13 October 2026');
+  await expect(answer(page)).toContainText('The Commission’s last day to send your complaint to the opposite party is today');
+  // The eased jump lands exactly on the moment: the world shows the same day as the words.
+  await expect.poll(() => page.evaluate(() => window.__clock.t)).toBe(Date.UTC(2026, 9, 13));
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { name: 'Send your complaint to the opposite party', level: 2 })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(clockCard(page)).toHaveCount(0);
+  await world.focus();
+  await page.keyboard.press('Shift+ArrowRight');
+  await expect(clockQuestion(page)).toContainText('20 October 2026');
+});
+
+test('Complaint Clock: search finds a deadline in everyday words, moves today to it and opens its source', async ({ page }) => {
+  await page.goto('/#/clock');
+  await clockReady(page);
+  const search = page.locator('input[role="combobox"]:visible');
+  await search.fill('reply');
+  await expect(page.getByRole('option').first()).toContainText('The opposite party gives its version');
+  await search.press('Enter');
+  await expect(page.getByRole('heading', { name: 'The opposite party gives its version', level: 2 })).toBeFocused();
+  await expect(clockQuestion(page)).toContainText('13 October 2026');
+  const c = clockCard(page);
+  await expect(c).toContainText('CPA 2019, s. 38(2)(a)');
+  await expect(c).toContainText('within a period of thirty days or such extended period not exceeding fifteen days');
+  await expect(c).toContainText('(assumed date)');
+  await expect(c).toContainText('SRC-CPA-2019-GAZ');
+  // A word the procedure does not hold is said so; a laboratory test can be added when the search asks for it.
+  await search.fill('lab');
+  await expect(page.getByRole('button', { name: /Add a laboratory test/ })).toBeVisible();
+  await search.fill('zebra');
+  await expect(page.getByText(/Nothing in this procedure mentions “zebra”/)).toBeVisible();
+});
+
+test('Complaint Clock: entering what happened moves every deadline that counts from it; assumptions say so', async ({ page }) => {
+  await page.goto('/#/clock');
+  await clockReady(page);
+  const facts = page.locator('details:visible');
+  await facts.locator('summary').click();
+  await expect(procedureRow(page, 'The opposite party gives its version')).toContainText('(assumed date)');
+  await facts.getByLabel('Admitted on').fill('2026-09-10');
+  await expect(procedureRow(page, 'Send your complaint to the opposite party')).toContainText('1 October 2026');
+  await facts.getByLabel('Sent to the opposite party on').fill('2026-09-15');
+  // Receipt cannot come before sending: the entry stays, is marked, and the assumption is kept.
+  await facts.getByLabel('Notice received on').fill('2026-09-12');
+  await expect(facts.getByLabel('Notice received on')).toHaveAttribute('aria-invalid', 'true');
+  await expect(facts.getByText(/Not used\. Choose a date from 15 September 2026/)).toBeVisible();
+  await facts.getByLabel('Notice received on').fill('2026-09-20');
+  const version = procedureRow(page, 'The opposite party gives its version');
+  await expect(version).toContainText('20 September 2026 — notice received');
+  await expect(version).not.toContainText('(assumed date)');
+  await expect(version).toContainText('20 October 2026, or 4 November 2026 if extended');
+  await expect(procedureRow(page, 'Decide the complaint')).toContainText('20 December 2026');
+  await facts.getByLabel('The goods need a laboratory test').check();
+  await expect(procedureRow(page, 'The laboratory reports its findings')).toBeVisible();
+  await expect(procedureRow(page, 'Decide the complaint')).toContainText('20 February 2027');
+});
+
+test('Complaint Clock: selecting a period in the space opens it for inspection', async ({ page }) => {
+  await page.goto('/#/clock');
+  await clockReady(page);
+  await page.waitForTimeout(800);
+  const at = await page.evaluate(() => {
+    const s = window.__clock;
+    const it = s.periodItems.find((p) => p.p.id === 'refer');
+    const p = s.project(s.xOf(s.t) + 0.35, 0.06, it.cz);
+    const r = s.host.getBoundingClientRect();
+    return { x: r.left + p.x, y: r.top + p.y };
+  });
+  await page.mouse.click(at.x, at.y);
+  await expect(page.getByRole('heading', { name: 'Send your complaint to the opposite party', level: 2 })).toBeFocused();
+  await expect(clockCard(page)).toContainText('On 6 October 2026: running — 7 days left, until 13 October 2026.');
+  await expect(clockCard(page)).toContainText('CPA 2019, s. 38(2)(a)');
+});
+
+test('Complaint Clock: rapid interaction leaves one consistent state and no errors', async ({ page }) => {
+  const problems = await watch(page);
+  await page.goto('/#/clock');
+  await clockReady(page);
+  await today(page).focus();
+  for (let i = 0; i < 60; i++) await page.keyboard.press('ArrowRight');
+  for (const v of ['Whole procedure', 'Plan', 'Follow today', 'Whole procedure', 'Follow today']) await page.locator('label:visible', { hasText: v }).click();
+  await clockReady(page);
+  const search = page.locator('input[role="combobox"]:visible');
+  for (const q of ['ap', 'appeal', 'dee', 'deemed']) await search.fill(q);
+  await search.press('Enter');
+  await expect(page.getByRole('heading', { name: /^Deemed admitted/, level: 2 })).toBeFocused();
+  await expect(clockQuestion(page)).toContainText('22 September 2026');
+  await page.waitForFunction(() => Math.abs(window.__clock.tt - Date.UTC(2026, 8, 22)) < 86400000);
+  expect(problems).toEqual([]);
+});
+
+test('Complaint Clock falls back to the Plan without WebGL, and when the 3D module cannot load', async ({ page, context }) => {
+  await context.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
+      return /webgl/.test(type) ? null : get.call(this, type, ...rest);
+    };
+  });
+  await page.goto('/#/clock');
+  await expect(page.getByText(/could not start 3D graphics/)).toBeVisible();
+  await expect(page.getByRole('img', { name: /^Plan of the procedure seen from above/ })).toBeVisible();
+  await expect(answer(page)).toContainText('7 more days');
+  const other = await context.browser().newPage();
+  await other.route(/ClockScene.*\.js$/, (r) => r.abort());
+  await other.goto('/#/clock');
+  await expect(other.getByText(/The 3D module could not be loaded/)).toBeVisible();
+  await other.close();
+});
+
+test('Complaint Clock under reduced motion: today jumps straight to a moment; nothing eases', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/#/clock');
+  await clockReady(page);
+  expect(await page.evaluate(() => window.__clock.reduced)).toBe(true);
+  await page.getByRole('navigation', { name: 'Key moments' }).getByRole('button', { name: /^12 November 2026: Version due/ }).click();
+  expect(await page.evaluate(() => Math.abs(window.__clock.t - Date.UTC(2026, 9, 13)) < 86400000 && window.__clock.cam.d === window.__clock.tcam.d)).toBe(true);
+  await context.close();
+});
+
+test('homepage: the research-map hover shows one concept at a time and moves nothing', async ({ page }) => {
+  await page.goto('/#/');
+  await page.evaluate(() => document.fonts.ready);
+  const links = page.locator('ul.absolute.inset-0 a');
+  test.skip(!(await links.first().isVisible()), 'The research map is not shown at this width');
+  await page.waitForTimeout(300);
+  const box = (els) => els.map((a) => a.getBoundingClientRect().toJSON());
+  const before = await links.evaluateAll(box);
+  await links.nth(0).hover();
+  await expect(page.locator('.map-dot-mark[data-on]')).toHaveCount(1);
+  await links.nth(4).hover();
+  await expect(page.locator('.map-dot-mark[data-on]')).toHaveCount(1);
+  expect(await page.locator('.map-dot[data-dim]').count()).toBeGreaterThan(0);
+  expect(await links.evaluateAll(box)).toEqual(before);
 });
 
 // ---------- Layers: temporal legal strata ----------
@@ -113,7 +274,8 @@ test('Layers: the date plane decides what is in force; a key date moves it throu
   await keyDate(page, /^1 January 2027/).click();
   await expect(question(page)).toContainText('1 January 2027');
   await expect(summary(page)).toContainText('25 of these 25 provisions are in force; 11 of them as substituted');
-  await expect.poll(() => page.evaluate(() => Math.abs(window.__strata.t - Date.UTC(2027, 0, 1)) < 86400000)).toBe(true);
+  // The plane settles exactly on the key date, not just short of the seam it was sent to.
+  await expect.poll(() => page.evaluate(() => window.__strata.t)).toBe(Date.UTC(2027, 0, 1));
 });
 
 test('Layers: a provision opens as a core — every version verbatim, and what changed', async ({ page }) => {
@@ -122,6 +284,8 @@ test('Layers: a provision opens as a core — every version verbatim, and what c
   await page.getByRole('region', { name: /strata as a table/ }).getByRole('button', { name: 'r. 4(7)' }).click();
   await expect(card(page).getByRole('heading', { name: 'r. 4(7)' })).toBeVisible();
   await expect(card(page)).toContainText('On 5 October 2026: in force as made in 2020.');
+  // The 2027 text is not the law on this date: it is folded away until the reader opens it.
+  await card(page).locator('details', { hasText: 'Not in force on 5 October 2026' }).locator('summary').click();
   await expect(card(page).locator('del').first()).toHaveText(/endeavour on a best effort basis to/);
   await card(page).getByRole('button', { name: 'As printed' }).first().click();
   await expect(card(page)).toContainText('(7) Every e-commerce entity shall become a partner in the convergence process of the National Consumer Helpline of the Central Government.');
@@ -197,6 +361,77 @@ test('Layers under reduced motion: no deposition, no easing; the date jumps stra
   await context.close();
 });
 
+// P-3 study: two treatments of law that is made but not yet in force (G.S.R. 789(E): made 9 September 2026, in force
+// 1 January 2027). The study compares them; it does not decide P-3.
+const feet = (page) => page.evaluate(() => window.__strata.feet.geometry.drawRange.count);
+
+test('Layers P-3 "Held apart": only law in force has volume; a made text is a footprint; an unmade one is not drawn', async ({ page }) => {
+  await page.goto('/#/layers?p3=held');
+  await page.waitForFunction(() => window.__strata?.pieces);
+  expect(await page.evaluate(() => window.__strata.pendingStyle)).toBe('held');
+  // Today: 10 substituted texts, 7 inserted provisions and 1 inserted clause wait for 1 January 2027 — 18 footprints.
+  await expect.poll(() => feet(page)).toBe(18 * 8);
+  await expect(page.getByText('Made, not yet in force: begins at the dashed line').filter({ visible: true })).toBeVisible();
+  // 5 August 2026: the amendment had not been made, so nothing of it is drawn.
+  const slider = strataStage(page).getByRole('slider');
+  await slider.focus();
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('ArrowLeft');
+  await expect(slider).toHaveAttribute('aria-valuetext', '5 August 2026');
+  await expect.poll(() => feet(page)).toBe(0);
+  // 1 January 2027: in force, so solid — no footprints left.
+  await keyDate(page, /^1 January 2027/).click();
+  await expect.poll(() => feet(page)).toBe(0);
+});
+
+test('Layers P-3 "Held apart": the card reads the text in force first and folds the waiting text under its date', async ({ page }) => {
+  await page.goto('/#/layers?p3=held');
+  await page.waitForFunction(() => window.__strata?.pieces);
+  await page.getByRole('region', { name: /strata as a table/ }).getByRole('button', { name: 'r. 4(5)' }).click();
+  const strata = card(page).locator('ol').first().locator(':scope > li');
+  await expect(strata.first()).toContainText('As made in the E-Commerce Rules, 2020');
+  await expect(strata.first()).toContainText('In force');
+  const waiting = card(page).locator('details', { hasText: 'Not in force on 5 October 2026: the text that takes effect on 1 January 2027' });
+  await expect(waiting).toHaveCount(1);
+  await expect(waiting).not.toHaveAttribute('open', '');
+  await expect(waiting.getByText('Made on 9 September 2026 by G.S.R. 789(E) (Amendment Rules, 2026). It is not the law on this date.')).toBeHidden();
+  await waiting.locator('summary').click();
+  await expect(waiting.getByText('Made, not yet in force')).toBeVisible();
+  // A provision that exists only from 1 January 2027 says so before anything else.
+  await page.getByRole('region', { name: /strata as a table/ }).getByRole('button', { name: 'r. 4(15)' }).click();
+  await expect(card(page)).toContainText('Nothing in this provision is in force on 5 October 2026.');
+});
+
+test('Layers P-3: "Held apart" is the default; the switch changes the treatment everywhere', async ({ page }) => {
+  await page.goto('/#/layers');
+  await page.waitForFunction(() => window.__strata?.pieces);
+  await expect.poll(() => page.evaluate(() => window.__strata.pendingStyle)).toBe('held');
+  await page.getByRole('region', { name: /strata as a table/ }).getByRole('button', { name: 'r. 4(5)' }).click();
+  const first = card(page).locator('ol').first().locator(':scope > li').first();
+  await expect(first).toContainText('In force');
+  // Waiting strata: the core's order, newest on top, so the 2027 text comes first and open; no footprints.
+  await page.getByRole('group', { name: /How law not yet in force is drawn/ }).getByText('Waiting strata').click();
+  expect(await page.evaluate(() => window.__strata.pendingStyle)).toBe('strata');
+  await expect(first).toContainText('Made, not yet in force');
+  await expect.poll(() => feet(page)).toBe(0);
+  await page.locator('label:visible', { hasText: 'Elevation' }).click();
+  const dashes = page.locator('svg[aria-label="Front elevation of the strata"] line[stroke-dasharray="5 3"]');
+  await expect(dashes).toHaveCount(0);
+  await page.getByRole('group', { name: /How law not yet in force is drawn/ }).getByText('Held apart').click();
+  await expect(dashes).toHaveCount(18);
+});
+
+test('Layers: a date after today is labelled as scheduled, not as law in force', async ({ page }) => {
+  await page.goto('/#/layers');
+  await page.waitForFunction(() => window.__strata?.pieces);
+  await expect(summary(page)).not.toContainText('after today');
+  await keyDate(page, /^1 January 2027/).click();
+  await expect(summary(page)).toContainText('This date is after today (5 October 2026): it shows what the registered sources schedule for it, not law already in force.');
+  await page.getByRole('region', { name: /strata as a table/ }).getByRole('button', { name: 'r. 4(5)' }).click();
+  await expect(card(page).getByText('In force (scheduled)')).toBeVisible();
+  await expect(card(page).getByText('Replaced (scheduled)')).toBeVisible();
+});
+
 test('Atlas: the outline lists every Article, and selecting one shows its text', async ({ page }) => {
   await page.goto('/#/atlas');
   await page.getByText('Outline', { exact: true }).click();
@@ -219,7 +454,7 @@ test('reduced motion: the device setting is honoured and timed motion is switche
   const page = await context.newPage();
   await page.goto('/#/clock');
   await expect(page.locator('html')).toHaveAttribute('data-reduced-motion', 'true');
-  await expect(page.getByRole('button', { name: /Play the procedure/ })).toBeDisabled();
+  await page.waitForFunction(() => window.__clock?.reduced === true);
   await page.goto('/#/atlas');
   await page.getByText('Renderer research').click();
   await expect(page.getByRole('button', { name: /Measure a 3-second camera sweep/ })).toBeDisabled();

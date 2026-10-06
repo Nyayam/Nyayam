@@ -1,9 +1,11 @@
 // Inspection: the core sample's reading card. The space shows where a provision sits in time and hierarchy; this card
 // is the editorial reading of the same core, oldest stratum at the bottom like the core itself. All text is verbatim;
 // the "changes" view is an automatic word comparison, labelled as such.
+// P-3 study: with pendingStyle "held", the text in force on the date is read first and a text that is not yet in force
+// is folded away under a label that says so; "strata" keeps the core's order, newest on top.
 import { memo, useState } from 'react';
 import { SOURCES } from '../../data/sources.js';
-import { INSTRUMENTS, compare, fmt, stateAt, valueAt, versionAt } from './strata.js';
+import { AHEAD_NOTE, D, INSTRUMENTS, TODAY, compare, fmt, isAhead, stateAt, valueAt, versionAt } from './strata.js';
 
 const STATE = {
   'in-force': 'In force',
@@ -12,6 +14,8 @@ const STATE = {
   future: 'Not yet made',
 };
 const HOW = { made: 'As made', substituted: 'Substituted by', inserted: 'Inserted by', prescribed: 'Prescribed by' };
+// After today, a change the sources schedule has not happened yet: the chip says so.
+const scheduled = (s, ver, t) => isAhead(t) && ((s === 'in-force' && ver.from > TODAY) || (s === 'superseded' && ver.to > TODAY));
 
 function Mark({ text, query }) {
   if (!query) return text;
@@ -48,17 +52,21 @@ function Changes({ before, after }) {
   );
 }
 
-function Stratum({ ver, prev, t, query, column }) {
+function Stratum({ ver, prev, t, query, column, dashed = false }) {
   const inst = INSTRUMENTS[ver.inst];
   const s = stateAt(ver, t);
+  const sched = scheduled(s, ver, t);
   const [view, setView] = useState(prev ? 'changes' : 'printed');
   return (
-    <li className="relative border-s-[6px] ps-4" style={{ borderColor: inst.color }}>
+    <li className={`relative border-s-[6px] ps-4 ${dashed ? 'border-dashed' : ''}`} style={{ borderColor: inst.color }}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <p className="text-sm font-semibold">
           {fmt(ver.from)} {ver.to === Infinity ? '→' : `– ${fmt(ver.to - 86400000)}`}
         </p>
-        <span className={`rounded-full px-2 py-0.5 text-[0.75rem] font-semibold ${s === 'in-force' ? 'bg-ink text-paper' : s === 'pending' ? 'bg-[#fff1d6] text-[#6b3d00]' : 'bg-table text-ink-2'}`}>{STATE[s]}</span>
+        <span className={`rounded-full px-2 py-0.5 text-[0.75rem] font-semibold ${sched ? 'text-ink shadow-[inset_0_0_0_1.5px_currentColor]' : s === 'in-force' ? 'bg-ink text-paper' : s === 'pending' ? 'bg-[#fff1d6] text-[#6b3d00]' : 'bg-table text-ink-2'}`}>
+          {STATE[s]}
+          {sched ? ' (scheduled)' : ''}
+        </span>
       </div>
       <p className="text-sm text-ink-2">
         {HOW[ver.how]}
@@ -101,7 +109,54 @@ function Stratum({ ver, prev, t, query, column }) {
   );
 }
 
-function CoreCard({ topic, column, t, query, onClose, headingRef }) {
+function Insertion({ column, t, query }) {
+  const ins = column.insertion;
+  return (
+    <li className="border-s-[6px] border-dashed ps-4" style={{ borderColor: INSTRUMENTS[ins.inst].color }}>
+      <p className="text-sm font-semibold">
+        {fmt(ins.from)} → · clause inserted · {STATE[stateAt(ins, t)]}
+      </p>
+      <p className="text-sm text-ink-2">
+        {INSTRUMENTS[ins.inst].gsr}: “{ins.instruction}”
+      </p>
+      <p className="law mt-2 text-[0.9375rem] leading-relaxed">
+        <Mark text={ins.text} query={query} />
+      </p>
+    </li>
+  );
+}
+
+/** "Held": texts not in force on the date, folded under a label that says so and when they begin. */
+function Waiting({ column, versions, insertion, t, query }) {
+  const items = [...versions, ...(insertion ? [column.insertion] : [])];
+  const from = Math.min(...items.map((x) => x.from));
+  const inst = INSTRUMENTS[items[0].inst];
+  const made = t >= D(inst.made);
+  const one = items.length === 1;
+  return (
+    <li className="border-s-[6px] border-dashed ps-4" style={{ borderColor: inst.color }}>
+      <details>
+        <summary className="min-h-10 cursor-pointer content-center text-sm font-semibold text-pretty">
+          Not in force on {fmt(t)}: {one ? 'the text that takes' : `${items.length} texts that take`} effect on {fmt(from)}
+        </summary>
+        <p className="text-sm text-ink-2 text-pretty">
+          {made
+            ? `Made on ${fmt(D(inst.made))} by ${inst.gsr} (${inst.short}).`
+            : `${inst.gsr} (${inst.short}) is dated ${fmt(D(inst.made))}: on ${fmt(t)} it had not been made.`}{' '}
+          {one ? 'It is' : 'They are'} not the law on this date.
+        </p>
+        <ol className="mt-3 space-y-5">
+          {insertion && <Insertion column={column} t={t} query={query} />}
+          {versions.map((ver) => (
+            <Stratum key={ver.key} ver={ver} prev={column.versions[ver.k - 1]} t={t} query={query} column={column} dashed />
+          ))}
+        </ol>
+      </details>
+    </li>
+  );
+}
+
+function CoreCard({ topic, column, t, query, onClose, headingRef, pendingStyle = 'held' }) {
   const group = topic.groups.find((g) => g.id === column.group);
   const now = versionAt(column, t);
   const versions = [...column.versions].reverse(); // newest on top, as in the core
@@ -129,6 +184,11 @@ function CoreCard({ topic, column, t, query, onClose, headingRef }) {
     const first = column.versions[0];
     status = `On ${fmt(t)}: not in force. ${first.how === 'inserted' ? `Inserted from ${fmt(first.from)} by ${INSTRUMENTS[first.inst].gsr}.` : `In force from ${fmt(first.from)}.`}`;
   }
+  if (isAhead(t)) status += ` ${AHEAD_NOTE}`;
+  const held = pendingStyle === 'held';
+  const waiting = held ? versions.filter((x) => x.from > t) : [];
+  const insertionWaiting = held && column.insertion && column.insertion.from > t;
+  const reached = held ? versions.filter((x) => x.from <= t) : versions;
 
   return (
     <article aria-labelledby="core-title" className="flex h-full flex-col">
@@ -171,20 +231,13 @@ function CoreCard({ topic, column, t, query, onClose, headingRef }) {
           </ol>
         ) : (
           <ol className="space-y-6">
-            {column.insertion && (
-              <li className="border-s-[6px] border-dashed ps-4" style={{ borderColor: INSTRUMENTS[column.insertion.inst].color }}>
-                <p className="text-sm font-semibold">
-                  {fmt(column.insertion.from)} → · clause inserted · {STATE[stateAt(column.insertion, t)]}
-                </p>
-                <p className="text-sm text-ink-2">
-                  {INSTRUMENTS[column.insertion.inst].gsr}: “{column.insertion.instruction}”
-                </p>
-                <p className="law mt-2 text-[0.9375rem] leading-relaxed">
-                  <Mark text={column.insertion.text} query={query} />
-                </p>
-              </li>
-            )}
-            {versions.map((ver) => (
+            {column.insertion && !insertionWaiting && <Insertion column={column} t={t} query={query} />}
+            {held && !now && <li className="text-sm font-semibold">Nothing in this provision is in force on {fmt(t)}.</li>}
+            {reached.slice(0, held && now ? 1 : 0).map((ver) => (
+              <Stratum key={ver.key} ver={ver} prev={column.versions[ver.k - 1]} t={t} query={query} column={column} />
+            ))}
+            {(waiting.length > 0 || insertionWaiting) && <Waiting column={column} versions={waiting} insertion={insertionWaiting} t={t} query={query} />}
+            {reached.slice(held && now ? 1 : 0).map((ver) => (
               <Stratum key={ver.key} ver={ver} prev={column.versions[ver.k - 1]} t={t} query={query} column={column} />
             ))}
           </ol>
