@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { hashQuery } from '../lab/router.js';
 import { ask, hrefFor, searchTexts } from './data/ask.js';
 import { getArticle, headingOf } from './data/law.js';
-import { AskField } from './Home.jsx';
+import AskField from './AskField.jsx';
 
 export default function Results() {
   const q = useMemo(() => hashQuery().get('q') ?? '', []);

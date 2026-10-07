@@ -40,7 +40,7 @@ The concept matrix written before any code is in [CONCEPT_MATRIX.md](CONCEPT_MAT
 
 | Address | What it is |
 |---|---|
-| `#/` | Home: one question field and three doors (*Understand*, *Explore*, *Start from what happened*) |
+| `#/` | Home: *The Hand and the Word*, a visual journey from the struggle and the Assembly, through B. R. Ambedkar's Drafting Committee and the many who changed and signed the Constitution, to its words today and Nyayam (below) |
 | `#/ask?q=…` | Places that match a question, when there is no single best one; an honest “nothing” when there is none |
 | `#/constitution` | The Constitution as its own table of contents: 26 Parts and every Article, explained ones marked |
 | `#/constitution/19` | **The Article Explorer** (any Article: `#/constitution/21`, `/14`, `/32`, `/358`, …) |
@@ -48,6 +48,76 @@ The concept matrix written before any code is in [CONCEPT_MATRIX.md](CONCEPT_MAT
 | `#/situations/defective-product` | A situation as one object: the Situation Map, Route and Complaint Clock as its ways of seeing it |
 | `#/rules/e-commerce` | The E-Commerce Rules over time (Layers) |
 | `#/lab` | The research lab: the showroom and the seven concepts, as before |
+
+### The homepage — *The Hand and the Word* (`#/`)
+
+**Concept — not approved.** The directions explored and rejected, and why this one was chosen: [HOMEPAGE_DIRECTIONS.md](HOMEPAGE_DIRECTIONS.md). Where every image comes from, and what about it is uncertain: [HOMEPAGE_IMAGE_PROVENANCE.md](HOMEPAGE_IMAGE_PROVENANCE.md).
+
+**The story.** Each screen holds one image, one date and one line; the record behind it is one tap away (*Sources*).
+1. *WE, THE PEOPLE OF INDIA,*
+2. Dandi, 1930: a demand in 1931 and the right it became in 1950.
+3. *Then, an Assembly* (1946–47): the first meeting; the 208-entry register signing in; the Objectives Resolution; Hansa Mehta and Jaipal Singh; the midnight pledge; seven members named to scrutinise the draft.
+4. **B. R. Ambedkar**, full screen: *Chairman of the Drafting Committee, 1947–1949*.
+5. The Draft, from the Gazette of 26 February 1948, signed by him for the Committee.
+6. 4 November 1948: he introduces it in the Assembly.
+7. 7,635 amendments tabled, 2,473 moved.
+8. Dakshayani Velayudhan on the clause against untouchability.
+9. The Draft's blank date, and the day it got.
+10. 25 November 1949: "The credit that is given to me does not really belong to me." The committee photograph draws back from its Chairman to the people he named.
+11. Prasad on the committees Nehru and Patel chaired; adoption; signing; the calligrapher and illuminators.
+12. The hand-lettered Preamble lifts into today's print, with the 1976 changes marked.
+13. The Constitution as a map of its 506 entries; everyday questions landing on Articles.
+14. *They fought. They debated. They drafted. They adopted it. We live under it. We should understand it.*
+15. Ambedkar on the working of a Constitution. Only then Nyayam: *Begin with the Constitution*, read one Article slowly, or ask.
+
+**What is verified, and how.**
+- Every quotation (78) is checked word for word against the passage it came from, kept in `src/nyayam/home/excerpts.json` by `scripts/home_sources.py`. The sources are:
+  - the Lok Sabha Secretariat's official scans of the Constituent Assembly Debates (ten sitting days);
+  - the Gazette of India of 26 February 1948 (egazette.gov.in);
+  - the calligraphed Constitution's colophon;
+  - the Karachi Resolution and the Indian Independence Act (CLPR transcriptions);
+  - the 2024 edition.
+- Each line in Nyayam's own voice keeps the source passage it restates beside it, checked the same way.
+- The register is parsed from the official 9 December 1946 scan. Every name the page lights is an entry, exactly as printed.
+- Every image is real, local, listed with its provenance, captioned with its source's own claim, and kept as found (resized, cropped, greyscale for photographs).
+- Ambedkar's role is worded from the record:
+  - Chairman of the Drafting Committee;
+  - signed the Draft for the Committee;
+  - introduced it in the Assembly.
+
+  A test fails the page if it ever says he, or anyone, "wrote" the Constitution.
+
+**Technology.**
+- React; two sticky stages driven by IntersectionObserver; CSS scroll-driven animation for the photographs.
+- A 2D canvas for the 7,635 amendments; a CSS zoom within one photograph for "one to many".
+- One lazy-loaded OGL WebGL shader (about 2.5 KB compressed) for hand → print.
+- No scroll hijacking, no remote assets, and the strict CSP holds.
+- Images are 2.0 MB of WebP in all, loaded only near the scene that shows them.
+
+**Performance** (production build; a steady 1,200 px/s scroll through the whole page; frame intervals median / 95th percentile / worst):
+
+| | First paint | Largest paint | Scroll frames | Long frames (> 50 ms) |
+|---|---|---|---|---|
+| 1440 px, 1× | 0.13 s | 0.54 s | 16.7 / 17.1 / 50 ms | 1 |
+| 1440 px, 6× | 0.40 s | 1.70 s | 16.7 / 17.1 / 117 ms | 2 |
+| 360 px, 1× | 0.20 s | 0.58 s | 16.7 / 17.1 / 84 ms | 1 |
+| 360 px, 6× | 0.46 s | 1.71 s | 16.7 / 17.1 / 233 ms | 4 |
+
+- The worst frame comes from starting the WebGL renderer, about a screen before the manuscript section. On a 3× phone that means uploading the 1,336 px manuscript as a texture. Inside the Ambedkar chapter (portrait to signatures), at 6× CPU, the worst frame is the same one, and no other frame exceeds 50 ms.
+
+**Accessibility.**
+- The stages are decoration (`aria-hidden`). Every scene's line, voices, captions and sources are real text in order, and focusing a scene makes it current.
+- Reduced motion (the system setting, or the lab's switch) shows every end state at once: no zoom, no fills, no WebGL.
+- axe is clean through the story, including the register, voices, amendments, credit and portrait screens.
+- At 360 px, every control is at least 44 px and nothing scrolls sideways.
+- The densest screen is the Preamble itself (112 words at 360 px). The median screen shows 50 words.
+
+**Limits.**
+- The Ambedkar portrait comes from an undated, uncredited 2014 magazine illustration, via Commons.
+- The committee photograph's date is not established, and its labels follow its source's identifications.
+- Hansa Mehta, Jaipal Singh and Dakshayani Velayudhan have no sourced photographs.
+- The page is long (17 scenes).
+- No real low-end phone was tested.
 
 **The flow it is built around:** Home → Article 19 → Read → Meaning → Structure → Connections → Over time → In practice → the next legal object (Article 21, by relation) → Where it lives. A single end-to-end test walks it (`e2e/nyayam.spec.js`).
 

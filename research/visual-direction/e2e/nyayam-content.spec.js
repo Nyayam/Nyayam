@@ -2,7 +2,7 @@
 // the law's words are verbatim; every quotation is in the Article it is attributed to; every highlighted phrase is in
 // the clause it is attributed to; every link goes to an Article that exists. Nyayam's own words are not checked
 // here — they are labelled "Draft — not reviewed" on the page (see nyayam.spec.js).
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { RECORDS } from '../src/nyayam/data/articles.js';
 import { squash, verbatim } from '../src/nyayam/data/text.js';
@@ -65,7 +65,90 @@ for (const [n, rec] of Object.entries(RECORDS)) {
 
 test('the prototype’s index of the Constitution is derived from the edition data, and current', () => {
   const index = JSON.parse(readFileSync(new URL('../src/nyayam/data/constitution-index.json', import.meta.url), 'utf8'));
-  expect(index.articles).toEqual(data.articles.map(({ n, part, group, heading, omitted, refs }) => ({ n, part, group, heading, omitted, refs })));
+  expect(index.articles).toEqual(data.articles.map(({ n, part, group, heading, omitted, refs, text }) => ({ n, part, group, heading, omitted, refs, marked: !omitted && (text ?? '').split(/\[?FIRST SCHEDULE/)[0].includes('[') })));
   expect(index.parts).toEqual(data.parts.map(({ id, title, omitted, groups }) => ({ id, title, omitted, groups })));
   expect(index.source).toEqual(data.source);
+});
+
+// ---------- The home page (src/nyayam/home/story.js): history and law in the sources' own words ----------
+const home = await import('../src/nyayam/home/story.js');
+const excerpts = JSON.parse(readFileSync(new URL('../src/nyayam/home/excerpts.json', import.meta.url), 'utf8')).excerpts;
+const register = JSON.parse(readFileSync(new URL('../src/nyayam/home/register.json', import.meta.url), 'utf8'));
+const index = JSON.parse(readFileSync(new URL('../src/nyayam/data/constitution-index.json', import.meta.url), 'utf8'));
+// As scripts/home_sources.py normalises the source texts: straight quotes, single spaces.
+const plain = (s) => norm(s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"'));
+const inSource = (source, q) => excerpts.some((e) => e.source === source && e.passage.includes(plain(q)));
+const names = register.provinces.flatMap((p) => p.names);
+
+test('home: every quotation from the Assembly’s record, the 1931 resolution, the 1947 Act, the manuscript and the Preamble is in its source', () => {
+  // excerpts.json holds the source passages each quotation was found in when scripts/home_sources.py read the
+  // retrieved files; a quotation edited since (or added without rebuilding) fails here.
+  const bad = home.sourceQuotes().filter(([source, q]) => !home.SOURCES[source] || !inSource(source, q)).map(([s, q]) => `${s}: ${q.slice(0, 70)}`);
+  expect(bad).toEqual([]);
+  expect(home.sourceQuotes().length).toBeGreaterThan(40);
+});
+
+test('home: every quotation from an Article is in that Article, as the edition prints it', () => {
+  const bad = home.articleQuotes().filter(([n, q]) => !byN[n] || !inText(n, q)).map(([n, q]) => `${n}: ${q.slice(0, 70)}`);
+  expect(bad).toEqual([]);
+});
+
+test('home: the first day’s register is the record’s, and what the page says about who is in it holds', () => {
+  expect(register.provinces).toHaveLength(14);
+  expect(names).toHaveLength(208);
+  expect(names.filter((m) => m.includes(' - '))).toEqual(['Mr. Prasanna Deb Raikut - Passed away before taking his seat in the Assembly.']);
+  const bad = [];
+  for (const s of home.SCENES) {
+    for (const p of s.named ?? []) {
+      if (p.inRegister && !names.includes(p.inRegister)) bad.push(`${s.id}: no entry "${p.inRegister}"`);
+      // "not in the register" is a claim too: no entry may carry the surname.
+      if (!p.inRegister && names.some((m) => m.includes(p.as.split(' ').at(-1)))) bad.push(`${s.id}: ${p.as} may be in the register`);
+    }
+  }
+  // "Ammu Swaminathan: in the register in 1946" (the signatures scene).
+  if (!names.some((m) => m.includes('Ammu Swaminathan'))) bad.push('Ammu Swaminathan is not in the register');
+  // The entries a scene lights on the stage are entries, exactly as printed.
+  for (const s of home.SCENES.filter((x) => x.field)) {
+    for (const n of [...(s.field.lit ?? []), s.field.first].filter(Boolean)) if (!names.includes(n)) bad.push(`${s.id}: no entry "${n}"`);
+  }
+  expect(bad).toEqual([]);
+});
+
+test('home: every image the story shows is in the registry, on disk, and listed with its provenance', () => {
+  const registry = readFileSync(new URL('../src/nyayam/home/images.js', import.meta.url), 'utf8');
+  const provenance = readFileSync(new URL('../HOMEPAGE_IMAGE_PROVENANCE.md', import.meta.url), 'utf8');
+  const used = new Set(['dandi-1930', 'manuscript-preamble', home.CHAIRMAN.image, ...home.ARC.filter((a) => a.image).map((a) => a.image)]);
+  for (const s of home.SCENES) for (const k of [s.image, s.inset, s.detail]) if (k) used.add(k);
+  const bad = [];
+  for (const k of used) {
+    if (!registry.includes(`'${k}': {`)) bad.push(`${k}: not in images.js`);
+    if (!existsSync(new URL(`../src/nyayam/home/img/${k}.webp`, import.meta.url))) bad.push(`${k}: no file`);
+    if (!provenance.includes(`\`${k}\``)) bad.push(`${k}: not in HOMEPAGE_IMAGE_PROVENANCE.md`);
+  }
+  // Every entry says where it is from and what its rights are.
+  const entries = [...registry.matchAll(/'[a-z0-9-]+': \{([\s\S]*?)\n {2}\},/g)];
+  expect(entries.length).toBeGreaterThanOrEqual(used.size);
+  for (const [, body] of entries) {
+    for (const field of ['alt:', 'caption:', 'credit:', 'page:']) if (!body.includes(field)) bad.push(`an image lacks ${field}`);
+  }
+  expect(bad).toEqual([]);
+});
+
+test('home: every question opens a place that exists, and lands on Articles that exist', () => {
+  const ns = new Set(index.articles.map((a) => a.n));
+  const bad = [];
+  for (const q of home.QUESTIONS) {
+    for (const n of q.lands) if (!ns.has(n)) bad.push(`${q.id}: no Article ${n}`);
+    const m = q.to.match(/^#\/constitution\/([^?]+)(?:\?(.*))?$/);
+    if (!m) {
+      if (q.to !== '#/situations/defective-product') bad.push(`${q.id}: ${q.to}`);
+      continue;
+    }
+    const params = new URLSearchParams(m[2] ?? '');
+    const rec = RECORDS[m[1]];
+    if (params.get('q') && !rec?.questions.some((x) => x.id === params.get('q'))) bad.push(`${q.id}: no question ${params.get('q')}`);
+    for (const c of params.get('at')?.split(',') ?? []) if (!rec?.clauses.some((x) => x.id === c)) bad.push(`${q.id}: no clause ${c}`);
+  }
+  for (const k of home.KINDS) if (!index.parts.some((p) => p.id === k.part)) bad.push(`no Part ${k.part}`);
+  expect(bad).toEqual([]);
 });

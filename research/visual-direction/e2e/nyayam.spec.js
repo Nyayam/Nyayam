@@ -24,7 +24,8 @@ const narrow = (page) => page.viewportSize().width < 768;
 
 test('the complete flow: Home → Article 19 → six ways of reading → the next Article → where it lives', async ({ page }) => {
   await page.goto('/#/');
-  await expect(h1(page)).toHaveText('You can understand the law here.');
+  await expect(h1(page)).toHaveText('WE, THE PEOPLE OF INDIA,');
+  // The home page's story ends at the Articles Nyayam explains (its own checks: e2e/home.spec.js).
   await page.getByRole('link', { name: /^Article 19 Protection of certain rights/ }).click();
   await expect(h1(page)).toHaveText('Article 19');
   await expect(page.getByRole('navigation', { name: 'Where this is in the law' })).toContainText('Part III Fundamental Rights');

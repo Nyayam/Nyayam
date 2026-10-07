@@ -4,7 +4,8 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { Stamp } from '../lab/Shell.jsx';
 import { useMotionPreference } from '../lab/motion.js';
-import Home, { AskField } from './Home.jsx';
+import AskField from './AskField.jsx';
+import Home from './home/Home.jsx';
 
 const ArticlePage = lazy(() => import('./Article.jsx'));
 const ConstitutionIndex = lazy(() => import('./Index.jsx'));
@@ -60,11 +61,13 @@ export default function Product({ path }) {
   useEffect(() => {
     if (path === '/') document.title = 'Nyayam — understand the law (concept)';
   }, [path]);
+  // The home page tells a story on its own dark ground first, so the frame around it goes dark too.
+  const home = path === '/';
   return (
-    <div className="product">
+    <div className={home ? 'product is-home' : 'product'}>
       <div className="product-status">
         <div className="page page-tight flex flex-wrap items-center gap-x-3 gap-y-1 py-1.5">
-          <Stamp />
+          <Stamp tone={home ? 'dark' : 'light'} />
           <p className="text-[0.8125rem] text-ink-2">
             <span className="max-sm:hidden">Research prototype on fixture data. </span>Nyayam’s explanations are drafts, not reviewed, and not legal advice.
           </p>
@@ -74,7 +77,7 @@ export default function Product({ path }) {
         <div className="page page-tight flex flex-wrap items-center gap-x-6 gap-y-2 py-2">
           <Mark />
           <div className="order-3 w-full sm:order-none sm:w-auto sm:min-w-[20rem] sm:flex-1 lg:max-w-[30rem]">
-            {path !== '/' && <AskField size="small" id="header-ask" />}
+            {!home && <AskField size="small" id="header-ask" />}
           </div>
           <nav aria-label="Explore" className="ms-auto flex items-center gap-1 text-[0.9375rem]">
             <a href="#/constitution" className="nav-link" aria-current={path.startsWith('/constitution') ? 'page' : undefined}>
