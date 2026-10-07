@@ -158,7 +158,7 @@ export function PartPanel({ part, onGo, onUp }) {
   );
 }
 
-export function ArticlePanel({ article: a, onGo, onPart, onAct }) {
+export function ArticlePanel({ article: a, onGo, onPart, onAct, history = true }) {
   const list = a.partRef.articles;
   const k = list.indexOf(a);
   const prev = list[k - 1];
@@ -182,7 +182,7 @@ export function ArticlePanel({ article: a, onGo, onPart, onAct }) {
           ['says', 'What it says'],
           ['plain', 'Plain language'],
           ['connects', 'Connections'],
-          ['history', 'History'],
+          ...(history ? [['history', 'History']] : []),
         ].map(([id, label]) => (
           <a key={id} href={`#relief-${id}`} onClick={(e) => { e.preventDefault(); document.getElementById(`relief-${id}`)?.scrollIntoView({ block: 'start', behavior: document.documentElement.dataset.reducedMotion === 'true' ? 'auto' : 'smooth' }); }} className="inline-flex min-h-9 items-center rounded-full bg-table px-3 font-semibold hover:bg-rule">
             {label}
@@ -258,6 +258,7 @@ export function ArticlePanel({ article: a, onGo, onPart, onAct }) {
         <p className="mt-2 text-[0.8125rem] text-ink-2 text-pretty">Only mentions of another Article by its number are counted. No relationship is inferred.</p>
       </section>
 
+      {history && (
       <section id="relief-history" aria-labelledby="relief-history-h">
         <h3 id="relief-history-h" className="font-semibold">History</h3>
         {a.events.length === 0 ? (
@@ -279,6 +280,7 @@ export function ArticlePanel({ article: a, onGo, onPart, onAct }) {
         )}
         <p className="mt-2 text-[0.8125rem] text-ink-2">Footnotes are matched to Articles automatically by their marks on each page; a note can land on a neighbour.</p>
       </section>
+      )}
     </div>
   );
 }

@@ -314,7 +314,7 @@ test('the living framework: one mark per entry; the steps and the questions ligh
   await expect(page.locator('.hp-cell[data-lit]')).toHaveCount(2);
 });
 
-test('keyboard: Begin leads into the story, focus drives the stage, and the invitation opens the Constitution', async ({ page }) => {
+test('keyboard: Begin leads into the story, focus drives the stage, and the invitation opens the Constitution’s front door', async ({ page }) => {
   await open(page);
   await page.getByRole('button', { name: 'Begin' }).focus();
   await page.keyboard.press('Enter');
@@ -331,10 +331,10 @@ test('keyboard: Begin leads into the story, focus drives the stage, and the invi
   // A question in the framework.
   await page.getByRole('link', { name: 'Can I be held without a reason?' }).focus();
   await expect(page.locator('.hp-map-cap')).toHaveText('Articles 21 and 22');
-  // The end of the story is the start of the product.
+  // The end of the story is the start of the product: the Constitution's front door.
   await page.getByRole('link', { name: 'Begin with the Constitution' }).focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('h1')).toHaveText('The Constitution of India');
+  await expect(page.locator('h1')).toHaveText('What would you like to understand?');
   await page.goto('/#/');
   await page.getByRole('link', { name: 'Can I say what I think?' }).click();
   await expect(page.locator('h1')).toHaveText('Article 19');

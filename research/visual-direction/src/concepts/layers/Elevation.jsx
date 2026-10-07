@@ -11,9 +11,12 @@ const PAD = { l: 132, r: 36, t: 150, b: 64 };
 export function useElevationProjector(host, safe) {
   const [size, setSize] = useState({ w: 1, h: 1 });
   useEffect(() => {
-    if (!host.current) return undefined;
-    const ro = new ResizeObserver(() => setSize({ w: host.current.clientWidth, h: host.current.clientHeight }));
-    ro.observe(host.current);
+    // The element, not the ref: on leaving the page React detaches the ref before this effect's clean-up runs, and a
+    // resize reported in between would read `null.clientWidth`.
+    const el = host.current;
+    if (!el) return undefined;
+    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }));
+    ro.observe(el);
     return () => ro.disconnect();
   }, [host]);
   return useMemo(() => {

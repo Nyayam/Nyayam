@@ -678,7 +678,7 @@ function Bridge() {
           The Constitution belongs to everyone. Understanding it should too.
         </h2>
         <p className="hp-tline hp-bridge-line">The law’s exact words — and beside them, always marked as Nyayam’s draft, what they mean.</p>
-        <a href="#/constitution" className="hp-invite">
+        <a href="#/understand" className="hp-invite">
           Begin with the Constitution <span aria-hidden="true">→</span>
         </a>
         <div className="hp-doors">

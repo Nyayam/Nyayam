@@ -152,3 +152,50 @@ test('home: every question opens a place that exists, and lands on Articles that
   for (const k of home.KINDS) if (!index.parts.some((p) => p.id === k.part)) bad.push(`no Part ${k.part}`);
   expect(bad).toEqual([]);
 });
+
+// ---------- The front door, the question index and the comprehension study's keys (Phase 0) ----------
+const door = await import('../src/nyayam/data/door.js');
+const qindex = await import('../src/nyayam/data/questions.js');
+const study = await import('../src/study/protocol.js');
+const clauseIds = (n) => new Set(RECORDS[n]?.clauses.map((c) => c.id) ?? []);
+
+test('front door: each entry question opens a question its Article’s record holds', () => {
+  const bad = door.ENTRY_QUESTIONS.filter((e) => !RECORDS[e.n]?.questions.some((q) => q.id === e.q)).map((e) => `${e.n}?q=${e.q}`);
+  expect(bad).toEqual([]);
+  // Each Find example matches a question in the index.
+  expect(door.FIND_EXAMPLES.filter((q) => !qindex.matchQuestion(q).length)).toEqual([]);
+});
+
+test('question index: every entry points to a place that exists, and carries a review state', () => {
+  const ns = new Set(index.articles.map((a) => a.n));
+  const bad = [];
+  for (const e of qindex.QUESTION_INDEX) {
+    if (!e.asks || !qindex.REVIEW[e.review]) bad.push(`${e.id}: asks or review`);
+    const to = e.to;
+    if (to.situation) {
+      if (to.situation !== 'defective-product') bad.push(`${e.id}: situation ${to.situation}`);
+      continue;
+    }
+    if (!ns.has(to.n)) bad.push(`${e.id}: no Article ${to.n}`);
+    if (to.q && !RECORDS[to.n]?.questions.some((q) => q.id === to.q)) bad.push(`${e.id}: no question ${to.q}`);
+    for (const c of to.clauses ?? []) if (!clauseIds(to.n).has(c)) bad.push(`${e.id}: no clause ${c} in ${to.n}`);
+  }
+  expect(bad).toEqual([]);
+});
+
+test('study: the orders are balanced, and every key points to clauses and examples the Articles hold', () => {
+  // Article 19 in every order, once in each condition across the set; each order mixes the two conditions.
+  for (const o of study.ORDERS) {
+    expect(o.map((b) => b.c).sort()).toEqual(['A', 'B']);
+    expect(o.some((b) => b.n === '19')).toBe(true);
+  }
+  expect(study.ORDERS.filter((o) => o.find((b) => b.n === '19').c === 'A')).toHaveLength(study.ORDERS.length / 2);
+  const bad = [];
+  for (const [n, key] of Object.entries(study.KEYS)) {
+    for (const [task, k] of Object.entries(key)) for (const c of k.clauses ?? []) if (!clauseIds(n).has(c)) bad.push(`${n} ${task}: no clause ${c}`);
+    if (!RECORDS[n]?.practice.some((p) => p.title === key.example.title)) bad.push(`${n}: no example "${key.example.title}"`);
+    // Every task has a key, except the two-voices task, which is scored by the role of what was tapped.
+    for (const t of study.TASKS) if (t.kind !== 'roles' && !key[t.id]) bad.push(`${n}: no key for ${t.id}`);
+  }
+  expect(bad).toEqual([]);
+});

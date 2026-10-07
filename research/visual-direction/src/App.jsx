@@ -10,6 +10,17 @@ import Showroom from './showroom/Showroom.jsx';
 const TechLab = lazy(() => import('./concepts/techlab/TechLab.jsx'));
 // The Nyayam prototype: the concepts working as one product, organised around legal objects (#/, #/constitution/19).
 const Product = lazy(() => import('./nyayam/Product.jsx'));
+// The comprehension study (#/study): its console and plain-text pages, and the task bar shown over every page while a
+// session is active. Loaded only when used.
+const Study = lazy(() => import('./study/Study.jsx'));
+const TaskBar = lazy(() => import('./study/TaskBar.jsx'));
+const studyActive = () => {
+  try {
+    return Boolean(window.localStorage.getItem('nyayam-study.active'));
+  } catch {
+    return false;
+  }
+};
 
 // Each concept is its own chunk: three.js loads only with the Atlas, GSAP only with the concepts that use it.
 const LAZY = Object.fromEntries(CONCEPTS.map((c) => [c.id, lazy(c.load)]));
@@ -31,7 +42,11 @@ export default function App() {
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:bg-paper focus:px-4 focus:py-2">
           Skip to content
         </a>
-        {!lab || isProductPath(path) ? (
+        {path.startsWith('/study') ? (
+          <Suspense fallback={<Loading />}>
+            <Study path={path} />
+          </Suspense>
+        ) : !lab || isProductPath(path) ? (
           <Suspense fallback={<Loading />}>
             <Product path={path} />
           </Suspense>
@@ -54,6 +69,11 @@ export default function App() {
           )}
         </main>
           </>
+        )}
+        {studyActive() && path !== '/study' && (
+          <Suspense fallback={null}>
+            <TaskBar path={path} />
+          </Suspense>
         )}
       </MotionConfig>
     </MotionContext.Provider>

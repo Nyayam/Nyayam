@@ -1,31 +1,36 @@
-// The Article Explorer: one Constitution Article, taught. The exact words stay in the centre on every view; six ways
-// of reading add one kind of understanding around them. Works for every Article: with a teaching record (19, 21, 14,
-// 32) it explains; without one it shows the exact text and what can be derived from it, and says what it lacks.
-import { memo, useCallback, useEffect, useId, useMemo, useState } from 'react';
+// The Article Explorer: one Constitution Article, understood in layers of depth. The page reads in the order a person
+// needs it (NYAYAM_EXPERIENCE_AUDIT §N): the Article → its exact words (first; on a phone within the first screen) →
+// the questions it answers → a plain reading → deeper views. A deeper view is offered only when this Article has
+// something for it, and is named by the question it answers. The law's words stay in the centre of every view.
+// Works for every Article: with a teaching record (19, 21, 14, 32) it explains; without one it shows the exact text and
+// what can be derived from it, and says once what it lacks.
+import { memo, startTransition, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { hashQuery } from '../lab/router.js';
 import { useReducedMotion } from '../lab/motion.js';
-import { EDITION, SOURCE, getArticle, headingOf, lineRolesOf, loadTexts, neighbours, partOf, recordOf, textIfLoaded } from './data/law.js';
+import { EDITION, SOURCE, getArticle, headingOf, lineRolesOf, loadTexts, mentionedBy, mentions, neighbours, partOf, recordOf, textIfLoaded } from './data/law.js';
 import Desk, { Note, Quote } from './Desk.jsx';
 import { Anatomy, AutoRelations, AutoStructure, CasesGap, GroundsGrid, Locator, Practice, Relations, TimeRail } from './Lenses.jsx';
 import { ArticleLink, Draft, RelationLink, Trail, familyOf } from './ui.jsx';
 
-export const LENSES = [
-  ['read', 'Read'],
-  ['meaning', 'Meaning'],
-  ['structure', 'Structure'],
-  ['connections', 'Connections'],
-  ['time', 'Over time'],
-  ['practice', 'In practice'],
-];
-const INTRO = {
-  read: 'The exact words of the 1 May 2024 edition. The margin points to defined words, cross-references and amendment marks.',
-  meaning: 'Nyayam’s plain reading beside each clause — a draft, not reviewed. Where they differ, the law’s words count.',
-  structure: 'How the Article is built: which words give a right, which limit it, and on what grounds.',
-  connections: 'Other Articles that define, protect, enforce, limit or switch off this one — each in its own words.',
-  time: 'How the text came to read this way, from the edition’s own footnotes. What the sources do not give is shown as a gap.',
-  practice: 'Illustrative situations against the words they engage: what the text settles, what it leaves open, who decides.',
-};
-const NEXT_LENS = Object.fromEntries(LENSES.map(([k], i) => [k, LENSES[i + 1] ?? null]));
+// The ways of reading. The keys stay stable (they are in addresses: ?lens=structure); each view's title is the
+// question it answers, worded for the Article in front of the reader.
+export const LENSES = ['read', 'meaning', 'structure', 'connections', 'time', 'practice'];
+
+/** The views this Article actually has something for, in reading order. */
+export function viewsOf(article, rec) {
+  const v = [{ k: 'read', title: 'The exact words', sub: 'The 1 May 2024 edition, with defined words, cross-references and amendment marks pointed out beside them.' }];
+  if (rec) {
+    if (rec.clauses.some((c) => c.gloss)) v.push({ k: 'meaning', title: 'In plain words, clause by clause', sub: 'Nyayam’s plain reading beside each clause — a draft, not reviewed. Where they differ, the law’s words count.' });
+    if (rec.structure) v.push({ k: 'structure', title: `${rec.structure.title}?`, sub: 'Which words give a right, which limit it, and on what grounds. Choose a mark to see its exact words in the text.' });
+    else if (rec.anatomy) v.push({ k: 'structure', title: rec.anatomy.title, sub: 'The parts of the sentence: who is bound, who is protected, what is guaranteed. Choose a part to see it in the text.' });
+    if (rec.relations?.length) v.push({ k: 'connections', title: `What else in the Constitution acts on Article ${article.n}?`, sub: 'Other Articles that define, protect, enforce, limit or switch it off — each in its own words.' });
+    if (rec.history.steps.some((x) => x.changes.length)) v.push({ k: 'time', title: 'How did its words change?', sub: 'The text at each amendment, from the edition’s own footnotes. What the sources do not give is shown as a gap.' });
+    if (rec.practice?.length) v.push({ k: 'practice', title: 'What could it look like in a life?', sub: 'Illustrative situations against the words they engage: what the text settles, what it leaves open, who decides. They are not decided cases.' });
+  } else if (mentions(article).length || mentionedBy(article).length) {
+    v.push({ k: 'connections', title: 'What it mentions, and what mentions it', sub: 'Only mentions of another Article by its number. What each one does to this Article is not yet set out.' });
+  }
+  return v;
+}
 
 /** The Article as clauses: from its teaching record, or from the edition's printed lines (once loaded). */
 function clausesOf(a, rec, text) {
@@ -46,13 +51,17 @@ export default function ArticlePage({ n }) {
   const uid = useId();
   const params = useMemo(() => hashQuery(), []);
   const q0 = rec?.questions?.find((x) => x.id === params.get('q')) ?? null;
-  const [lens, setLensState] = useState(() => (LENSES.some(([k]) => k === params.get('lens')) ? params.get('lens') : q0?.lens ?? 'read'));
+  // A question marks its words in the text as it is; the view that explains it further is offered, not imposed, so
+  // the law stays the first thing under the answer.
+  const [lens, setLensState] = useState(() => (LENSES.includes(params.get('lens')) ? params.get('lens') : 'read'));
   const [question, setQuestion] = useState(q0?.id ?? null);
-  const [focus, setFocus] = useState(() => ({ clauses: q0?.clauses ?? params.get('at')?.split(',').filter(Boolean) ?? [], words: [], key: null }));
+  const [arrived, setArrived] = useState(Boolean(q0)); // came with a question: its answer leads the page
+  // Clauses named in the address (?at=1a,2: Find's match names them) take precedence over the question's own.
+  const [focus, setFocus] = useState(() => ({ clauses: params.get('at')?.split(',').filter(Boolean) ?? q0?.clauses ?? [], words: [], key: null }));
   const steps = rec?.history.steps ?? [];
   const [step, setStep] = useState(Math.max(0, steps.length - 1));
   const [situation, setSituation] = useState(rec?.practice?.[0]?.id ?? null);
-  const [showQs, setShowQs] = useState(Boolean(q0));
+  const lawRef = useRef(null);
 
   // Without a teaching record, the text comes from the full edition, loaded on demand.
   const [text, setText] = useState(() => (article && !rec ? textIfLoaded(article.n) : null));
@@ -66,40 +75,84 @@ export default function ArticlePage({ n }) {
   }, [article, rec, text]);
   const clauses = useMemo(() => (article ? clausesOf(article, rec, text) : []), [article, rec, text]);
   const clauseById = useMemo(() => Object.fromEntries(clauses.map((c) => [c.id, c])), [clauses]);
+  const views = useMemo(() => (article ? viewsOf(article, rec) : []), [article, rec]);
+  // An address can name a view this Article does not have (?lens=time on Article 21): the exact words are shown.
+  const view = views.find((v) => v.k === lens) ?? views[0];
 
-  // The address keeps the way of reading and the question, so a link opens exactly this view.
+  // The address keeps the view shown and the question, so a link opens exactly this view.
   useEffect(() => {
-    if (!article) return;
+    if (!article || !view) return;
     const p = new URLSearchParams();
-    if (lens !== 'read') p.set('lens', lens);
+    if (view.k !== 'read') p.set('lens', view.k);
     if (question) p.set('q', question);
     const s = p.toString();
     window.history.replaceState(null, '', `#/constitution/${article.n}${s ? `?${s}` : ''}`);
-  }, [article, lens, question]);
+    // For the comprehension study's log (src/study): which view and question a participant read.
+    window.dispatchEvent(new CustomEvent('nyayam:view', { detail: { n: article.n, view: view.k, question } }));
+  }, [article, view, question]);
   useEffect(() => {
     if (article) document.title = `Article ${article.n}, ${headingOf(article)} — Nyayam (concept)`;
   }, [article]);
 
+  // A view's figure (the grid, the relations, the rail) arrives one frame after its words: two smaller layouts instead
+  // of one long one, which was the page's worst frame at 6x CPU (measured: the figure is most of that layout).
+  const [figureView, setFigureView] = useState(() => view?.k);
+  useEffect(() => {
+    if (!view || figureView === view.k) return undefined;
+    const id = requestAnimationFrame(() => startTransition(() => setFigureView(view.k)));
+    return () => cancelAnimationFrame(id);
+  }, [view, figureView]);
+
+  // A new view re-builds every clause row. As a transition, React builds it in short slices instead of one long task
+  // (the slowest interaction measured on this page, NYAYAM_EXPERIENCE_AUDIT §A).
   const setLens = useCallback((v) => {
-    setLensState(v);
-    setFocus({ clauses: [], words: [], key: null });
+    startTransition(() => {
+      setLensState(v);
+      setFocus({ clauses: [], words: [], key: null });
+    });
   }, []);
   const ask = useCallback(
     (q) => {
-      setShowQs(true);
-      setQuestion(q.id);
-      setLensState(q.lens);
-      setFocus({ clauses: q.clauses, words: [], key: null });
-      if (q.lens === 'practice' && rec?.practice?.length) setSituation((s) => s ?? rec.practice[0].id);
+      startTransition(() => {
+        setQuestion(q.id);
+        setFocus({ clauses: q.clauses, words: [], key: null });
+      });
     },
-    [rec],
+    [],
   );
+  /** Choose a deeper view: the page goes back up to the words, now read that way. */
+  const choose = useCallback(
+    (k) => {
+      setArrived(false);
+      setQuestion(null);
+      setLens(k);
+      requestAnimationFrame(() => {
+        lawRef.current?.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+        lawRef.current?.focus({ preventScroll: true });
+      });
+    },
+    [setLens, reduced],
+  );
+  const jump = (id) => {
+    const el = document.getElementById(id);
+    el?.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+    el?.focus({ preventScroll: true });
+  };
+  /** A mark chosen in a figure lights its words in the text; if those words are off screen, bring them into view. */
+  const focusFromFigure = (f) => {
+    setFocus(f);
+    requestAnimationFrame(() => {
+      const el = f.clauses?.[0] && document.getElementById(`clause-${f.clauses[0]}`);
+      const r = el?.getBoundingClientRect();
+      if (r && (r.top < 0 || r.top > window.innerHeight - 80)) el.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+    });
+  };
   // In practice, the chosen situation lights the clauses it engages.
   useEffect(() => {
-    if (lens !== 'practice' || !rec?.practice?.length || question) return;
+    if (view?.k !== 'practice' || !rec?.practice?.length || question) return;
     const cur = rec.practice.find((p) => p.id === situation) ?? rec.practice[0];
     setFocus({ clauses: cur.clauses, words: [], key: null });
-  }, [lens, situation, rec, question]);
+  }, [view, situation, rec, question]);
 
   if (!article) {
     return (
@@ -116,25 +169,27 @@ export default function ArticlePage({ n }) {
     );
   }
 
+  const shown = view.k;
+  const figure = figureView === shown ? shown : null;
   const termsSeen = new Set();
   const firstTermClause = {};
   for (const c of clauses) for (const t of rec?.terms ?? []) if (!termsSeen.has(t.words) && c.p.some((x) => JSON.stringify(x).includes(t.words))) termsSeen.add(t.words) && (firstTermClause[t.words] = c.id);
 
-  // ---------- what each clause row shows, per way of reading ----------
+  // ---------- what each clause row shows, per view ----------
   const marksFor = (c) => {
     const m = focus.words.filter((w) => w.clause === c.id).map((w) => ({ words: w.words, kind: 'focus' }));
-    if (lens === 'read' && rec) {
+    if (shown === 'read' && rec) {
       for (const t of rec.terms) m.push({ words: t.words, kind: 'term' });
       for (const r of rec.internal) if (r.from === c.id) m.push({ words: r.words, kind: 'ref' });
     }
-    if (lens === 'structure' && rec?.anatomy) for (const p of rec.anatomy.parts) if (p.clause === c.id) m.push({ words: p.words, kind: 'part' });
+    if (shown === 'structure' && rec?.anatomy) for (const p of rec.anatomy.parts) if (p.clause === c.id) m.push({ words: p.words, kind: 'part' });
     return m;
   };
 
   const gutterFor = (c) => {
     if (c.role === 'heading' || c.role === 'heading-auto') return null;
     const label = c.label ? <span className="g-label tabular">{c.label}</span> : null;
-    if (lens === 'structure') {
+    if (shown === 'structure') {
       const word = ROLE_WORD[c.role];
       const lim = c.limits ? ` ${c.limits.map((id) => clauseById[id]?.label).join(' ')}` : '';
       return (
@@ -149,7 +204,7 @@ export default function ArticlePage({ n }) {
         </>
       );
     }
-    if (lens === 'time' && rec) {
+    if (shown === 'time' && rec) {
       const years = steps.filter((s) => s.changes.some((ch) => ch.clause === c.id || ch.also?.includes(c.id))).map((s) => s.label);
       return (
         <>
@@ -158,7 +213,7 @@ export default function ArticlePage({ n }) {
         </>
       );
     }
-    if (lens === 'connections' && rec) {
+    if (shown === 'connections' && rec) {
       const here = rec.relations.filter((r) => r.clause === c.id);
       return (
         <>
@@ -175,12 +230,8 @@ export default function ArticlePage({ n }) {
   };
 
   const marginFor = (c) => {
-    if (c.role === 'heading' || c.role === 'heading-auto') return null;
-    if (!rec) {
-      if (lens === 'meaning' && c === clauses[1]) return <p className="note-missing">Not yet explained. This Article has no reviewed or draft explanation in this prototype, so none is shown.</p>;
-      return null;
-    }
-    if (lens === 'read') {
+    if (c.role === 'heading' || c.role === 'heading-auto' || !rec) return null;
+    if (shown === 'read') {
       const notes = [];
       for (const t of rec.terms) {
         if (firstTermClause[t.words] !== c.id) continue;
@@ -209,15 +260,15 @@ export default function ArticlePage({ n }) {
         notes.push(
           <p key="amended" className="aid aid-title">
             Square brackets: words changed by an amendment ({amended.map((s) => s.label).join(', ')}).{' '}
-            <button type="button" className="text-link" onClick={() => setLens('time')}>
-              See them over time
+            <button type="button" className="text-link" onClick={() => choose('time')}>
+              See them change
             </button>
           </p>,
         );
       return notes.length ? <div className="space-y-3">{notes}</div> : null;
     }
-    if (lens === 'meaning') return c.gloss ? <Note>{c.gloss}</Note> : null;
-    if (lens === 'structure') {
+    if (shown === 'meaning') return c.gloss ? <Note>{c.gloss}</Note> : null;
+    if (shown === 'structure') {
       if (rec.structure && c.role === 'freedom') {
         const by = rec.structure.cells.filter((x) => x.col === c.id);
         const lim = [...new Set(by.map((x) => clauseById[x.clause].label))];
@@ -238,22 +289,20 @@ export default function ArticlePage({ n }) {
       if (c.role === 'omitted') return <Note>No longer a freedom: omitted with effect from 20 June 1979.</Note>;
       return null;
     }
-    if (lens === 'connections') {
+    if (shown === 'connections') {
+      // Which Articles act on this clause. Their own words are quoted once, in the figure above, not again here.
       const here = rec.relations.filter((r) => r.clause === c.id);
       return here.length ? (
-        <div className="space-y-3">
+        <ul className="space-y-1">
           {here.map((r) => (
-            <div key={r.n}>
+            <li key={r.n}>
               <RelationLink to={getArticle(r.n)} type={r.type} />
-              <Quote locator={r.locator} family={r.type}>
-                {r.quote}
-              </Quote>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       ) : null;
     }
-    if (lens === 'time') {
+    if (shown === 'time') {
       const ch = steps[step]?.changes.filter((x) => x.clause === c.id || x.also?.includes(c.id)) ?? [];
       return ch.length ? (
         <div className="space-y-2">
@@ -277,120 +326,213 @@ export default function ArticlePage({ n }) {
 
   const activeQ = rec?.questions?.find((x) => x.id === question) ?? null;
   const qIndex = activeQ ? rec.questions.indexOf(activeQ) : -1;
-  const lensName = LENSES.find(([k]) => k === lens)[1];
+  const deeper = views.filter((v) => v.k !== 'read');
+  const noHistory = rec && !views.some((v) => v.k === 'time') ? rec.history.none : null;
+  // The deeper view that explains this answer further, when the Article has it and it is not already shown.
+  const seeAs = activeQ && activeQ.lens !== shown ? views.find((v) => v.k === activeQ.lens && v.k !== 'read') ?? null : null;
+  const pick = (x) => {
+    setArrived(false);
+    ask(x);
+  };
+
+  const close = () => {
+    setArrived(false);
+    setQuestion(null);
+    setFocus({ clauses: [], words: [], key: null });
+  };
+  const answer = activeQ && (
+    <>
+      {arrived ? (
+        // Arriving with a question: its close sits beside it, so the law below starts within a phone's first screen.
+        <div className="answer-top">
+          <p className="answer-q">{activeQ.q}</p>
+          <button type="button" className="answer-close" aria-label="Close the question" onClick={close}>
+            Close
+          </button>
+        </div>
+      ) : (
+        <p className="answer-q">{activeQ.q}</p>
+      )}
+      <p className="answer-a">{activeQ.answer}</p>
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <Draft />
+        <span className="text-[0.8125rem] text-ink-2">The words it rests on are marked in the text{arrived ? ' below' : ' above'}.</span>
+      </div>
+      <div className="mt-3 flex flex-wrap gap-2">
+        <button type="button" className="btn-next" onClick={() => document.getElementById(`clause-${activeQ.clauses[0]}`)?.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' })}>
+          Show me the words
+        </button>
+        {seeAs && (
+          <button type="button" className="btn-quiet" onClick={() => choose(seeAs.k)}>
+            Go deeper: {seeAs.title}
+          </button>
+        )}
+        {!arrived && qIndex > 0 && (
+          <button type="button" className="btn-quiet" onClick={() => pick(rec.questions[qIndex - 1])}>
+            Previous question
+          </button>
+        )}
+        {!arrived && qIndex < rec.questions.length - 1 && (
+          <button type="button" className="btn-quiet" onClick={() => pick(rec.questions[qIndex + 1])}>
+            Next question: {rec.questions[qIndex + 1].q}
+          </button>
+        )}
+        {!arrived && (
+          <button type="button" className="btn-quiet" onClick={close}>
+            Close the question
+          </button>
+        )}
+      </div>
+    </>
+  );
 
   return (
-    <article aria-labelledby="article-title" className="page">
+    <article aria-labelledby="article-title" className="page art">
       <Trail article={article} />
 
-      <header className="article-head">
-        <div>
-          <h1 id="article-title" className="display-tight article-number">
-            Article {article.n}
-          </h1>
-          <p className="law article-heading">{headingOf(article)}</p>
-        </div>
-        <div>
-          {rec ? (
-            <div className="article-meaning">
-              <p>{rec.meaning}</p>
-              <Draft />
-            </div>
-          ) : (
-            <p className="article-meaning-missing">Not yet explained in this prototype. The exact text, its place in the Constitution and the Articles it mentions are below.</p>
-          )}
-          <div className="max-sm:hidden">
-            <Holds rec={rec} />
-          </div>
-        </div>
+      <header className="art-head">
+        <h1 id="article-title" className="display-tight article-number">
+          Article {article.n}
+        </h1>
+        <p className="law article-heading">{headingOf(article)}</p>
+        {rec ? (
+          <nav aria-label="On this page" className="art-jump">
+            {rec.questions?.length > 0 && (
+              <button type="button" className="jump-link" onClick={() => jump(`${uid}-qs-h`)}>
+                {rec.questions.length} questions it answers
+              </button>
+            )}
+            <button type="button" className="jump-link" onClick={() => jump(`${uid}-plain-h`)}>
+              In plain words
+            </button>
+            {deeper.length > 0 && (
+              <button type="button" className="jump-link" onClick={() => jump(`${uid}-deeper-h`)}>
+                Go deeper
+              </button>
+            )}
+          </nav>
+        ) : (
+          <p className="article-meaning-missing">Not yet explained in this prototype. The exact text, its place in the Constitution and the Articles it mentions are below.</p>
+        )}
       </header>
 
-      <section aria-labelledby={`${uid}-ways`} className="ways">
-        <h2 id={`${uid}-ways`} className="sr-only">
-          Ways of reading Article {article.n}
+      {arrived && activeQ && (
+        <section aria-label="The question you came with" className="answer answer-lead" aria-live="polite">
+          {answer}
+        </section>
+      )}
+
+      <section ref={lawRef} tabIndex={-1} aria-labelledby={`${uid}-law-h`} className="art-law">
+        <h2 id={`${uid}-law-h`} className="sr-only">
+          The text of Article {article.n}
+          {shown !== 'read' ? `, read as: ${view.title}` : ''}
         </h2>
-        <div className="ways-bar">
-          <fieldset className="lenses">
-            <legend className="lenses-legend">Read it as</legend>
-            <div className="lenses-row">
-              {LENSES.map(([k, label]) => (
-                <label key={k} className="lens" data-on={lens === k ? '' : undefined}>
-                  <input type="radio" className="sr-only" name={`${uid}-lens`} checked={lens === k} onChange={() => { setQuestion(null); setLens(k); }} />
-                  {label}
-                </label>
-              ))}
+        {shown === 'read' ? (
+          <p className="law-kicker">The law’s own words, as printed in the 1 May 2024 edition</p>
+        ) : (
+          <>
+            <div className="viewbar">
+              <p className="viewbar-title">
+                <span className="viewbar-kicker">Reading it as</span> {view.title}
+              </p>
+              <button type="button" className="btn-quiet" onClick={() => choose('read')}>
+                Back to the exact words
+              </button>
             </div>
-          </fieldset>
-          {rec?.questions?.length > 0 && (
-            <button type="button" className="questions-toggle" aria-expanded={showQs} aria-controls={`${uid}-qs`} onClick={() => setShowQs((v) => !v)}>
-              Questions this page answers
-            </button>
-          )}
+            <p className="lens-intro">{view.sub}</p>
+          </>
+        )}
+
+        {figure === 'structure' && (rec?.structure ? <GroundsGrid rec={rec} clauseById={clauseById} onFocus={focusFromFigure} focusKey={focus.key} /> : rec?.anatomy ? <Anatomy rec={rec} onFocus={focusFromFigure} focusKey={focus.key} /> : <AutoStructure clauses={clauses} />)}
+        {figure === 'connections' && (rec ? <Relations article={article} rec={rec} /> : <AutoRelations article={article} />)}
+        {figure === 'time' && <TimeRail rec={rec} step={step} setStep={setStep} name={`${uid}-step`} />}
+        {figure === 'practice' && (
+          <Practice
+            rec={rec}
+            active={situation}
+            setActive={(v) => {
+              setQuestion(null);
+              setSituation(v);
+            }}
+            clauseById={clauseById}
+            name={`${uid}-sit`}
+          />
+        )}
+
+        <div className="desk-head" aria-hidden="true">
+          <span>{shown === 'structure' ? 'Role' : shown === 'time' ? 'Changed' : shown === 'connections' ? 'Acts on it' : 'Clause'}</span>
+          <span>The law’s own words</span>
+          <span>{shown === 'read' ? 'Reading aids' : shown === 'time' ? 'The edition’s footnotes' : shown === 'connections' ? 'From other Articles' : 'Nyayam’s explanation'}</span>
         </div>
-        {rec?.questions?.length > 0 && (
-        <section id={`${uid}-qs`} aria-label="Questions this page answers" className="questions" hidden={!showQs}>
+        {clauses.length ? <Desk clauses={clauses} rec={rec} lens={shown} focus={focus} marksFor={marksFor} gutterFor={gutterFor} marginFor={marginFor} step={step} /> : <p className="py-6 text-ink-2">Loading the text…</p>}
+        {noHistory && shown === 'read' && <p className="law-note">{noHistory}</p>}
+        {shown !== 'read' && (
+          <p className="mt-6">
+            <button type="button" className="btn-quiet" onClick={() => choose('read')}>
+              Back to the exact words
+            </button>
+          </p>
+        )}
+      </section>
+
+      {rec?.questions?.length > 0 && (
+        <section aria-labelledby={`${uid}-qs-h`} className="art-section questions">
+          <h2 id={`${uid}-qs-h`} tabIndex={-1} className="art-section-title">
+            Questions this page answers
+          </h2>
           <ol className="questions-list">
             {rec.questions.map((x) => (
               <li key={x.id}>
-                <button type="button" className="question" aria-pressed={x.id === question} onClick={() => ask(x)}>
+                <button type="button" className="question" aria-pressed={x.id === question} onClick={() => pick(x)}>
                   {x.q}
                 </button>
               </li>
             ))}
           </ol>
-          {activeQ && (
+          {activeQ && !arrived && (
             <div className="answer" aria-live="polite">
-              <p className="answer-q">{activeQ.q}</p>
-              <p className="answer-a">{activeQ.answer}</p>
-              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2">
-                <Draft />
-                <span className="text-[0.8125rem] text-ink-2">Shown: {lensName}, with the words it rests on marked.</span>
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <button type="button" className="btn-next" onClick={() => document.getElementById(`clause-${activeQ.clauses[0]}`)?.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' })}>
-                  Show me the words
-                </button>
-                {qIndex > 0 && (
-                  <button type="button" className="btn-quiet" onClick={() => ask(rec.questions[qIndex - 1])}>
-                    Previous question
-                  </button>
-                )}
-                {qIndex < rec.questions.length - 1 && (
-                  <button type="button" className="btn-quiet" onClick={() => ask(rec.questions[qIndex + 1])}>
-                    Next question: {rec.questions[qIndex + 1].q}
-                  </button>
-                )}
-                <button type="button" className="btn-quiet" onClick={() => { setQuestion(null); setFocus({ clauses: [], words: [], key: null }); }}>
-                  Close the question
-                </button>
-              </div>
+              {answer}
             </div>
           )}
         </section>
       )}
 
-        <p className="lens-intro">{INTRO[lens]}</p>
+      {rec && (
+        <section aria-labelledby={`${uid}-plain-h`} className="art-section">
+          <h2 id={`${uid}-plain-h`} tabIndex={-1} className="art-section-title">
+            In plain words
+          </h2>
+          <div className="article-meaning">
+            <p>{rec.meaning}</p>
+            <Draft />
+          </div>
+          {views.some((v) => v.k === 'meaning') && (
+            <p className="mt-3">
+              <button type="button" className="text-link min-h-11" onClick={() => choose('meaning')}>
+                Read every clause in plain words
+              </button>
+            </p>
+          )}
+        </section>
+      )}
 
-        {lens === 'structure' && (rec?.structure ? <GroundsGrid rec={rec} clauseById={clauseById} onFocus={setFocus} focusKey={focus.key} /> : rec?.anatomy ? <Anatomy rec={rec} onFocus={setFocus} focusKey={focus.key} /> : <AutoStructure clauses={clauses} />)}
-        {lens === 'connections' && (rec ? <Relations article={article} rec={rec} /> : <AutoRelations article={article} />)}
-        {lens === 'time' && (rec ? <TimeRail rec={rec} step={step} setStep={setStep} name={`${uid}-step`} /> : <p className="figure figure-caption">The edition marks amended words with square brackets, as you can see in the text. Their footnotes have not yet been checked by hand for this Article, so no history is shown: a footnote can belong to a neighbouring Article.</p>)}
-        {lens === 'practice' && (rec?.practice?.length ? <Practice rec={rec} active={situation} setActive={(v) => { setQuestion(null); setSituation(v); }} clauseById={clauseById} name={`${uid}-sit`} /> : <p className="figure figure-caption">No illustrative situations have been written for this Article yet.</p>)}
-
-        <div className="desk-head" aria-hidden="true">
-          <span>{lens === 'structure' ? 'Role' : lens === 'time' ? 'Changed' : lens === 'connections' ? 'Acts on it' : 'Clause'}</span>
-          <span>The law’s own words</span>
-          <span>{lens === 'read' ? 'Reading aids' : lens === 'time' ? 'The edition’s footnotes' : lens === 'connections' ? 'From other Articles' : 'Nyayam’s explanation'}</span>
-        </div>
-        {clauses.length ? <Desk clauses={clauses} rec={rec} lens={lens} focus={focus} marksFor={marksFor} gutterFor={gutterFor} marginFor={marginFor} step={step} /> : <p className="py-6 text-ink-2">Loading the text…</p>}
-
-        {lens === 'practice' && <CasesGap rec={rec} />}
-        {NEXT_LENS[lens] && (
-          <p className="mt-8">
-            <button type="button" className="btn-next" onClick={() => { setQuestion(null); setLens(NEXT_LENS[lens][0]); document.getElementById(`${uid}-ways`)?.closest('section')?.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' }); }}>
-              Next: {NEXT_LENS[lens][1]}
-            </button>
-          </p>
+      <section aria-labelledby={`${uid}-deeper-h`} className="art-section deeper">
+        <h2 id={`${uid}-deeper-h`} tabIndex={-1} className="art-section-title">
+          {deeper.length ? 'Go deeper' : 'What this page has'}
+        </h2>
+        {deeper.length > 0 && (
+          <ul className="deeper-list">
+            {deeper.map((v) => (
+              <li key={v.k}>
+                <button type="button" className="deeper-item" data-view={v.k} aria-pressed={shown === v.k} onClick={() => choose(v.k)}>
+                  <span className="deeper-title">{v.title}</span>
+                  <span className="deeper-sub">{v.sub}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
         )}
+        <NotYet article={article} rec={rec} />
       </section>
 
       <Onward article={article} rec={rec} uid={uid} />
@@ -399,7 +541,22 @@ export default function ArticlePage({ n }) {
   );
 }
 
-/** Where to go next and where it lives: the same for every way of reading, so not re-rendered on a switch. */
+/** What the page does not have yet, said once (never as an empty view). */
+function NotYet({ article, rec }) {
+  if (rec) return <CasesGap rec={rec} />;
+  return (
+    <div className="gap-box">
+      <h3 className="font-semibold">Not on this page yet</h3>
+      <ul className="mt-1 list-disc space-y-1 ps-5 text-pretty">
+        <li>A plain reading: Article {article.n} has no reviewed or draft explanation in this prototype.</li>
+        <li>Its history: the edition marks amended words with square brackets, as you can see in the text. Their footnotes have not yet been checked by hand for this Article, so no history is shown: a footnote can belong to a neighbouring Article.</li>
+        <li>Important cases: Nyayam holds no reviewed case material yet.</li>
+      </ul>
+    </div>
+  );
+}
+
+/** Where to go next and where it lives: the same for every view, so not re-rendered on a switch. */
 const Onward = memo(function Onward({ article, rec, uid }) {
   const part = partOf(article);
   const { prev, next } = neighbours(article);
@@ -508,7 +665,7 @@ const Sources = memo(function Sources({ article, rec }) {
         )}
         <div>
           <dt>Nyayam’s words</dt>
-          <dd>Every plain reading, relation type, structure note and situation on this page is a draft that no legal reviewer has checked. It is not legal advice. Where it differs from the text, the text counts.</dd>
+          <dd>Every plain reading, relation type, structure note, question, answer and situation on this page is a draft that no legal reviewer has checked. It is not legal advice. Where it differs from the text, the text counts.</dd>
         </div>
         <div>
           <dt>What this page has</dt>

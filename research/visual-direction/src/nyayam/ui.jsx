@@ -50,11 +50,12 @@ export function Trail({ article, tail }) {
         {part && (
           <li className="trail-step">
             <a href={`#/constitution?part=${part.id}`} className="trail-link">
-              Part {part.id} {part.title}
+              Part {part.id}
+              <span className="trail-long">{' '}{part.title}</span>
             </a>
           </li>
         )}
-        {article?.group && <li className="trail-step">{article.group}</li>}
+        {article?.group && <li className="trail-step trail-group">{article.group}</li>}
         {article && (
           <li className="trail-step">
             {tail ? (

@@ -1,7 +1,9 @@
-// The research worlds, re-homed as views of legal objects. Each embeds an existing concept unchanged:
-//   Where it lives  — the Constitution in Relief, opened on an Article (or the whole Constitution);
+// The research worlds, re-homed as views of legal objects. Each embeds an existing concept:
+//   Where it lives  — the Constitution in Relief, opened on an Article (or the whole Constitution), without its
+//                     History lens (footnotes parsed automatically; retired from the product, NYAYAM_EXPERIENCE_AUDIT §G);
 //   Over time       — Layers, for the E-Commerce Rules;
-//   A situation     — Situation Map, Route and the Complaint Clock as its ways of understanding.
+//   A situation     — what you can do first (Route), then by when (the Complaint Clock, without its retired
+//                     whole-procedure overview), then how it fits together (the Situation Map).
 // The worlds keep their own instruments; the product supplies the place, the trail and the way back.
 import { Suspense, lazy, useEffect, useId, useState } from 'react';
 import { CONCEPTS } from '../lab/concepts.js';
@@ -42,7 +44,7 @@ export function Atlas({ n }) {
         )}
       </div>
       <Suspense fallback={<Loading />}>
-        <Relief article={article?.n ?? null} />
+        <Relief article={article?.n ?? null} history={false} />
       </Suspense>
     </div>
   );
@@ -76,27 +78,28 @@ export function Rules() {
   );
 }
 
+// The citizen's questions in the order they come: what can I do, by when, and how does it all fit together.
 const SITUATION_VIEWS = [
-  ['connects', 'How it connects', SituationMap, 'Rights, steps, authorities, documents and time limits for this situation, and how they relate.'],
   ['route', 'Where to file, and whether you are in time', Route, 'Which Commission, where, and the two-year limit — from what you paid, where, and when.'],
-  ['clock', 'What happens after you file', Clock, 'The deadlines that start once a complaint is filed, who must act, and what happens if they don’t.'],
+  ['clock', 'What happens after you file', Clock, 'The deadlines that start once a complaint is filed, who must act, and what happens if they don’t.', { views: ['follow', 'plan'] }],
+  ['connects', 'How it all fits together', SituationMap, 'Rights, steps, authorities, documents and time limits for this situation, and how they relate.'],
 ];
 
 export function Situation() {
   const uid = useId();
-  const [view, setView] = useState('connects');
+  const [view, setView] = useState('route');
   const sit = NODES.find((x) => x.kind === 'situation');
   useEffect(() => {
     document.title = `${sit.label} — Nyayam (concept)`;
   }, [sit.label]);
-  const [, , View, about] = SITUATION_VIEWS.find(([k]) => k === view);
+  const [, , View, about, props] = SITUATION_VIEWS.find(([k]) => k === view);
   return (
     <div>
       <div className="page page-tight">
         <nav aria-label="Where this is" className="text-[0.875rem] text-ink-2">
           <ol className="flex flex-wrap gap-x-1.5">
             <li>
-              <a href="#/" className="trail-link">
+              <a href="#/understand" className="trail-link">
                 Start from what happened
               </a>
             </li>
@@ -130,7 +133,7 @@ export function Situation() {
         </p>
       </div>
       <Suspense fallback={<Loading />}>
-        <View key={view} />
+        <View key={view} {...props} />
       </Suspense>
     </div>
   );

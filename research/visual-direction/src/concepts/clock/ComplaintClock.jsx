@@ -420,7 +420,9 @@ const VIEWS = [
   ['plan', 'Plan'],
 ];
 
-export default function ComplaintClock() {
+/** `views`: the views a host allows (the product leaves out the retired whole-procedure overview). */
+export default function ComplaintClock({ views: allowed = null } = {}) {
+  const views = allowed ? VIEWS.filter(([k]) => allowed.includes(k)) : VIEWS;
   const reduced = useReducedMotion();
   const id = useId();
   const [filed, setFiled] = useState(EXAMPLE.filed);
@@ -692,7 +694,7 @@ export default function ComplaintClock() {
             <div ref={controlsRef} className="flex flex-col gap-2">
               <ClockSearch id={id} query={query} setQuery={setQuery} results={results} open={openResults} setOpen={setOpenResults} onChoose={choose} lab={lab} onLab={() => setTesting(true)} />
               <div className="flex justify-end">
-                <Choice legend="View" name={`${id}-view`} value={view} onChange={(v) => { setNote(''); setView(v); }} options={VIEWS} />
+                <Choice legend="View" name={`${id}-view`} value={view} onChange={(v) => { setNote(''); setView(v); }} options={views} />
               </div>
             </div>
             <Facts idp={id} clock={clock} set={set} testing={testing} setTesting={setTesting} filed={filed} setFiled={setFiled} onSet={onSet} onReset={() => { setSet({}); setFiled(EXAMPLE.filed); setTesting(false); }} />
@@ -729,7 +731,7 @@ export default function ComplaintClock() {
       <div className="bg-[#e9edf2] px-4 pb-4">
         <div className="mt-3 flex flex-col gap-2">
           <ClockSearch id={`${id}-m`} query={query} setQuery={setQuery} results={results} open={openResults} setOpen={setOpenResults} onChoose={choose} lab={lab} onLab={() => setTesting(true)} />
-          <Choice legend="View" name={`${id}-view-m`} value={view} onChange={(v) => { setNote(''); setView(v); }} options={VIEWS} />
+          <Choice legend="View" name={`${id}-view-m`} value={view} onChange={(v) => { setNote(''); setView(v); }} options={views} />
           <nav aria-label="Key moments" className="sm:hidden">
             <ol className="flex flex-wrap gap-1">
               {moments.map((m) => (

@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 const require = createRequire(import.meta.url);
 const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 // The Nyayam prototype (/, /constitution…) and the research lab (/lab and the concepts).
-const ROUTES = ['/', '/constitution', '/constitution/19', '/constitution/21', '/constitution/14', '/constitution/32', '/constitution/358', '/constitution/19/atlas', '/situations/defective-product', '/rules/e-commerce', '/ask?q=election', '/lab', '/plain-sight', '/situation-map', '/route', '/clock', '/layers', '/atlas', '/relief', '/atlas-lab'];
+const ROUTES = ['/', '/understand', '/constitution', '/constitution/19', '/constitution/21', '/constitution/14', '/constitution/32', '/constitution/358', '/constitution/19/atlas', '/situations/defective-product', '/rules/e-commerce', '/ask?q=election', '/lab', '/plain-sight', '/situation-map', '/route', '/clock', '/layers', '/atlas', '/relief', '/atlas-lab'];
 const SETTLE = { '/atlas': 2500, '/relief': 2500, '/layers': 2500, '/constitution/19/atlas': 2500, '/rules/e-commerce': 2500 };
 
 /** Collect CSP violations, console errors and any request that leaves the origin. */

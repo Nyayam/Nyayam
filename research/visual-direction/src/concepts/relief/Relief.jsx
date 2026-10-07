@@ -67,7 +67,9 @@ function Outline({ model, focus, onGo, query }) {
   );
 }
 
-export default function Relief({ article: openOn = null } = {}) {
+/** `history`: false in the product, which retires the History lens (amendment notes parsed automatically from the
+ *  edition's footnotes, known to land on neighbouring Articles). The lab keeps it, with its own warning. */
+export default function Relief({ article: openOn = null, history = true } = {}) {
   const reduced = useReducedMotion();
   const id = useId();
   // Phones get a narrower territory map (Parts wrap into more rows), decided once when the page opens.
@@ -366,7 +368,7 @@ export default function Relief({ article: openOn = null } = {}) {
               className="mt-1.5 h-11 w-full rounded-xl border-2 border-line bg-paper px-3.5 text-[1.0625rem] outline-none focus-visible:border-ink"
             />
           </div>
-          <Segmented legend="Height shows" name={`${id}-lens`} value={lens} onChange={(v) => { clearTimers(); setLens(v); if (v === 'history') { setArticle(null); setLevel('whole'); setQuery(''); } setBeat(3); }} options={[['connections', 'Connections'], ['history', 'History']]} />
+          <Segmented legend="Height shows" name={`${id}-lens`} value={lens} onChange={(v) => { clearTimers(); setLens(v); if (v === 'history') { setArticle(null); setLevel('whole'); setQuery(''); } setBeat(3); }} options={history ? [['connections', 'Connections'], ['history', 'History']] : [['connections', 'Connections']]} />
           <Segmented legend="Look" name={`${id}-angle`} value={angle} onChange={setAngle} options={[['angled', 'At an angle'], ['above', 'From above']]} />
           <Segmented legend="View" name={`${id}-view`} value={view} onChange={(v) => { setNote(''); setView(v); }} options={[['space', 'Space'], ['outline', 'Outline']]} />
         </div>
@@ -461,7 +463,7 @@ export default function Relief({ article: openOn = null } = {}) {
             {panel.lens === 'history' ? (
               <HistoryPanel model={model} act={panel.act} year={year} onAct={(k) => setActKey(k)} onYear={setYear} onGo={focusArticle} />
             ) : panel.article ? (
-              <ArticlePanel article={panel.article} onGo={focusArticle} onPart={enterPart} onAct={showAct} />
+              <ArticlePanel article={panel.article} onGo={focusArticle} onPart={enterPart} onAct={showAct} history={history} />
             ) : panel.results.length ? (
               <SearchPanel query={panel.query} results={panel.results} onGo={focusArticle} onClear={() => setQuery('')} />
             ) : panel.part ? (
