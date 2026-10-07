@@ -63,7 +63,7 @@ The brief: keep the concept; make Ambedkar a major visual anchor (portrait → p
 
 | # | Screen | What carries it |
 |---|---|---|
-| 6 | **29 August 1947.** Seven members are named to scrutinise the draft. | The first day's register on the stage. The five named members it holds are lit; "Dr. B. R. Ambedkar." is lit brightest, in a gold box. Begum Aizaz Rasul's portrait is beside them, with her amendment the same day. |
+| 6 | **29 August 1947.** Seven members are named to scrutinise the draft. | The first day's register on the stage. The five named members it holds are lit; "Dr. B. R. Ambedkar." is lit brightest, in a gold box. Begum Aizaz Rasul's portrait is beside them, with her amendment the same day. On phones, only his province's entries (Bengal, as the register prints him) are shown, the others as lines. |
 | — | **The portrait.** Full screen, the only solo portrait on the page. | His name in the largest type on the page, **B. R. / AMBEDKAR**, then *Chairman of the Drafting Committee* and *1947–1949*. Nothing else: no biography. |
 | 7 | **February 1948.** The Draft is published. He signs it for the Committee. | The Gazette of India's own page, with the close of his letter, "Yours truly, B. R. AMBEDKAR.", as an inset. |
 | 8 | **4 November 1948.** He introduces the Draft in the Assembly. | The Draft's printed Preamble; his words from the record: "I introduce the Draft Constitution as settled by the Drafting Committee and move that it be taken into consideration." |
@@ -140,5 +140,5 @@ No smooth-scroll engine, no GSAP, no remote assets: the strict CSP (`default-src
 - **The portrait's provenance is the weakest link on the page.** Its source is an undated, uncredited 2014 magazine illustration. An archive print (Photo Division) should replace it.
 - **The committee photograph's date is not established, and its labels rest on its source's identifications.**
 - **The page is longer:** about 26,800 px on a 1,440 × 900 desktop and 21,300 px at 360 px, against 19,800 and 16,200 before. There are 17 scenes instead of 11, plus the portrait and the six lines.
-- **The register field is small type on phones** (7.5 px). Only the lit names are meant to be read there.
+- **On phones the register is drawn, not written.** Its 208 entries are lines, because 7.5 px names cannot be read at 360 px. Only the people a scene is about are written out, large. A scene shows only their provinces' entries, so the committee scene shows Ambedkar's alone; the other six are in its sources.
 - **Hansa Mehta, Jaipal Singh and Dakshayani Velayudhan have no photographs** on the page. They are present by their words and their names.

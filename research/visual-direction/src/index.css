@@ -275,6 +275,26 @@ html[data-reduced-motion="true"] *, html[data-reduced-motion="true"] *::before, 
 /* The same register, with the people a scene is about lit among the rest, as printed. */
 .hp-field[data-focus] .hp-field-name[data-lit] { font-size: 2.1em; font-weight: 650; line-height: 1.2; color: var(--hp-gold); }
 .hp-field[data-focus] .hp-field-name[data-lit="first"] { color: var(--hp-night); background: var(--hp-gold); padding-inline: 0.2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+/* Phones: 7.5 px type is texture, not text. Each entry becomes a line as long as its name, each province a short gold
+   rule, so the register still reads as a register, calmly. The first day's signing-in lights every line in order. A
+   scene about particular people shows only their provinces' entries, with those people written out, large; where it
+   is most about one of them (the committee: its Chairman-to-be), only that person's province, the others it names
+   there staying gold lines (all seven are in the scene's sources). */
+@media (max-width: 1023px) {
+  .hp-field { line-height: 1.6; }
+  .hp-field[data-focus] .hp-field-group:not([data-lit-group]), .hp-field[data-first] .hp-field-group:not([data-lit-group="first"]) { display: none; }
+  .hp-field-name:not([data-lit]) > .hp-field-t, .hp-field[data-first] .hp-field-name[data-lit=""] > .hp-field-t, .hp-field-prov > .hp-field-t { display: none; }
+  .hp-field-name:not([data-lit])::before, .hp-field[data-first] .hp-field-name[data-lit=""]::before, .hp-field-prov::before { content: ""; display: inline-block; width: calc(var(--n) * 0.42em); height: 0.42em; border-radius: 1px; vertical-align: 0.12em; background: #2a2f38; }
+  .hp-field-prov::before { width: calc(var(--n) * 0.5em); height: 0.6em; vertical-align: 0.05em; background: var(--hp-gold); opacity: 0.75; }
+  .hp-field[data-signed] .hp-field-name { animation: none; }
+  .hp-field[data-signed] .hp-field-name::before { background: #6b7280; animation: hp-sign-line 800ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 5ms); }
+  .hp-field[data-first] .hp-field-name[data-lit=""]::before { height: 0.6em; vertical-align: 0.05em; background: var(--hp-gold); }
+  /* The names that are written out: whole, left-aligned, never spread by the register's justification. */
+  .hp-field[data-focus]:not([data-first]) .hp-field-name[data-lit], .hp-field[data-focus] .hp-field-name[data-lit="first"] { display: inline-block; max-width: 100%; margin-block: 0.35em; font-size: 2.4em; line-height: 1.2; text-align: start; }
+  /* Room for a portrait beside the register, so it never covers a name. */
+  .hp-frame:has(.hp-frame-inset-solo) .hp-field { right: calc(24% + 1.5rem); }
+}
+@keyframes hp-sign-line { from { background-color: #2a2f38; } }
 .hp-frame-note { position: absolute; left: 1rem; bottom: 0.5rem; z-index: 2; max-width: calc(100% - 2rem); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; color: var(--hp-text-2); }
 .hp-frame-inset-solo { position: absolute; z-index: 2; right: 1rem; bottom: 2.25rem; width: 24%; max-width: 8rem; height: auto; border: 3px solid var(--hp-night); box-shadow: 0 0 0 1px var(--hp-rule); }
 .hp-frame-inset[data-wide] { width: 64%; max-width: 24rem; right: 0; bottom: 0.5rem; border-width: 2px; }
@@ -449,6 +469,8 @@ html[data-reduced-motion="true"] *, html[data-reduced-motion="true"] *::before, 
 .hp-arc-line[data-now] { color: var(--color-ink); }
 .hp-arc-line[data-now]:last-child span { background: linear-gradient(var(--color-mark), var(--color-mark)) no-repeat 0 92% / 100% 0.14em; }
 .hp-arc-img { flex: none; width: 1.5em; height: 0.92em; object-fit: cover; border-radius: 2px; filter: grayscale(1); }
+/* The problem Nyayam answers, said once, just before its name. */
+.hp-bridge-turn { margin-bottom: 3rem; max-width: 22ch; font-stretch: 75%; font-weight: 700; font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -0.01em; color: var(--color-ink-2); text-wrap: balance; }
 .hp-ambedkar { max-width: 46rem; padding-bottom: 4.5rem; margin-bottom: 4rem; border-bottom: 3px solid var(--color-ink); }
 .hp-ambedkar blockquote { font-family: var(--font-serif); font-size: clamp(1.75rem, 4vw, 3.25rem); line-height: 1.15; text-wrap: balance; }
 .hp-ambedkar figcaption { margin-top: 1rem; font-size: 0.9375rem; color: var(--color-ink-2); }
@@ -476,7 +498,7 @@ html[data-reduced-motion="true"] *, html[data-reduced-motion="true"] *::before, 
   .hp-develop img { opacity: 1; scale: 1; }
   .hp-carry { background-size: 100% 0.1em; }
   .hp-amend, .hp-frame, .hp-carry { transition-delay: 0s !important; }
-  .hp-zoom-photo, .hp-zoom-label, .hp-doc-mark { animation: none !important; }
+  .hp-zoom-photo, .hp-zoom-label, .hp-doc-mark, .hp-field[data-signed] .hp-field-name::before { animation: none !important; }
   .hp-zoom-label { opacity: 1; }
   .hp-chair-text :is(.hp-chair-surname, .hp-chair-role, .hp-chair-years), .hp-arc .hp-arc-line { opacity: 1 !important; translate: 0 0 !important; transition: none !important; }
 }
@@ -485,6 +507,7 @@ html[data-reduced-motion="true"] .hp-develop img { opacity: 1; scale: 1; }
 html[data-reduced-motion="true"] .hp-carry { background-size: 100% 0.1em; }
 html[data-reduced-motion="true"] :is(.hp-amend, .hp-frame, .hp-carry) { transition-delay: 0s !important; }
 html[data-reduced-motion="true"] :is(.hp-zoom-photo, .hp-zoom-label, .hp-doc-mark) { animation: none !important; }
+html[data-reduced-motion="true"] .hp-field[data-signed] .hp-field-name::before { animation: none !important; }
 html[data-reduced-motion="true"] .hp-zoom-label { opacity: 1; }
 html[data-reduced-motion="true"] :is(.hp-chair-text :is(.hp-chair-surname, .hp-chair-role, .hp-chair-years), .hp-arc .hp-arc-line) { opacity: 1 !important; translate: 0 0 !important; transition: none !important; }
 

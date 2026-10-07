@@ -103,10 +103,25 @@ The concept matrix written before any code is in [CONCEPT_MATRIX.md](CONCEPT_MAT
 | 360 px, 1× | 0.20 s | 0.58 s | 16.7 / 17.1 / 84 ms | 1 |
 | 360 px, 6× | 0.46 s | 1.71 s | 16.7 / 17.1 / 233 ms | 4 |
 
-- The worst frame comes from starting the WebGL renderer, about a screen before the manuscript section. On a 3× phone that means uploading the 1,336 px manuscript as a texture. Inside the Ambedkar chapter (portrait to signatures), at 6× CPU, the worst frame is the same one, and no other frame exceeds 50 ms.
+- The worst frame in this table came from starting the WebGL renderer, about a screen before the manuscript section. On a 3× phone that meant uploading the 1,336 px manuscript as a texture.
+- Fixed later on 7 Oct:
+  - phones take the 720 px page (the canvas draws at most 2 px per pixel);
+  - the page is decoded in the background (an ImageBitmap made from the file);
+  - it is uploaded without the main-thread flip (the shader flips it instead), in its own task after the shader compiles.
+
+  The renderer start, measured alone (median worst frame over 7–9 fresh pages, same machine and session; the display had changed to a faster refresh rate, so these numbers are not comparable with the table):
+
+  | | Before | After |
+  |---|---|---|
+  | 360 px, 3× phone, 6× CPU | 262 ms | 38 ms |
+  | 360 px, 3× phone, 1× CPU | 71 ms | 38 ms |
+  | 1440 px, 6× CPU | 121 ms | 33 ms |
+
+  A whole-page scroll at 6× CPU now has no frame over 88 ms at 360 px (3 runs), or over 83 ms at 1440 px.
 
 **Accessibility.**
 - The stages are decoration (`aria-hidden`). Every scene's line, voices, captions and sources are real text in order, and focusing a scene makes it current.
+- On phones the register on the stage is drawn as lines, one per entry, because 7.5 px names are unreadable at 360 px. Only the people a scene is about are written out, at 18 px.
 - Reduced motion (the system setting, or the lab's switch) shows every end state at once: no zoom, no fills, no WebGL.
 - axe is clean through the story, including the register, voices, amendments, credit and portrait screens.
 - At 360 px, every control is at least 44 px and nothing scrolls sideways.

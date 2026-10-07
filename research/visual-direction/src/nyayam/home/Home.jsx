@@ -252,21 +252,25 @@ function Struggle({ titleRef }) {
 
 // ---------- 1946–1950: the Assembly and the Draft, on two stages ----------
 /** The first day's register as a field of type. `signed`: every name signs in. `lit`: the entries a scene is about,
- *  drawn larger and in gold among the rest (`first`: the one it is most about). */
+ *  drawn larger and in gold among the rest (`first`: the one it is most about). On phones the type is too small to
+ *  read, so each entry is drawn as a line its name's length (--n), only the people the scene is about are written
+ *  out, and a scene about particular people shows only their provinces' entries (index.css). */
 function RegisterField({ signed, lit, first }) {
   return (
-    <div className="hp-field" data-signed={signed ? '' : undefined} data-focus={lit ? '' : undefined}>
+    <div className="hp-field" data-signed={signed ? '' : undefined} data-focus={lit ? '' : undefined} data-first={first ? '' : undefined}>
       {PROVINCES.map((p) => (
-        <Fragment key={p.printed}>
-          <span className="hp-field-prov">{p.printed}</span>{' '}
+        <span key={p.printed} className="hp-field-group" data-lit-group={p.names.some((m) => m.raw === first) ? 'first' : p.names.some((m) => lit?.has(m.raw)) ? '' : undefined}>
+          <span className="hp-field-prov" style={{ '--n': p.printed.length }}>
+            <span className="hp-field-t">{p.printed}</span>
+          </span>{' '}
           {p.names.map((m) => (
             <Fragment key={m.i}>
-              <span className="hp-field-name" style={{ '--i': m.i }} data-note={m.note ? '' : undefined} data-lit={lit?.has(m.raw) ? (m.raw === first ? 'first' : '') : undefined}>
-                {m.raw}
+              <span className="hp-field-name" style={{ '--i': m.i, '--n': m.raw.length }} data-note={m.note ? '' : undefined} data-lit={lit?.has(m.raw) ? (m.raw === first ? 'first' : '') : undefined}>
+                <span className="hp-field-t">{m.raw}</span>
               </span>{' '}
             </Fragment>
           ))}
-        </Fragment>
+        </span>
       ))}
     </div>
   );
@@ -308,7 +312,7 @@ function StageFrame({ s, on, near, signed, reduced }) {
       {(s.big || s.register) && <p className="hp-frame-big">{s.register ? SIGNED : s.big}</p>}
       {s.register && <RegisterField signed={signed} />}
       {s.field && near && <RegisterField lit={litOf(s)} first={s.field.first} />}
-      {s.field && <p className="hp-frame-note">The first day’s register, 9 December 1946</p>}
+      {s.field && <p className="hp-frame-note">From the first day’s register, 9 December 1946</p>}
       {s.words && <p className="hp-frame-words">{s.words.q}</p>}
       {s.amendments && near && (
         <div className="hp-frame-media hp-amend-field">
@@ -668,6 +672,7 @@ function Bridge() {
             {AMBEDKAR.who}, {AMBEDKAR.date}
           </figcaption>
         </figure>
+        <p className="hp-bridge-turn">Its words are not always easy to understand.</p>
         <p className="hp-kicker">Nyayam</p>
         <h2 id="hp-bridge-title" className="hp-title hp-title-wide">
           The Constitution belongs to everyone. Understanding it should too.

@@ -146,12 +146,31 @@ test('the Assembly: its stage puts each scene’s image, or the register with th
   await expect(on).toHaveAttribute('data-kind', 'field');
   await expect(on.locator('.hp-field-name[data-lit]')).toHaveText(['Mrs. Hansa Mehta, M.L.C.', 'Mr. Jaipal Singh.']);
   await expect(page.locator('#hp-scene-voices figcaption')).toHaveText(['Hansa Mehta', 'Jaipal Singh']);
+  if (narrow(page)) {
+    // On a phone the register's other entries are lines, not 7.5 px text; the two speakers are written out, large
+    // enough to read, and both above the field's fade.
+    await expect(on.locator('.hp-field-name:not([data-lit]) .hp-field-t').first()).toBeHidden();
+    const field = await on.locator('.hp-field').boundingBox();
+    for (const name of await on.locator('.hp-field-name[data-lit]').all()) {
+      const b = await name.boundingBox();
+      expect(parseFloat(await name.evaluate((e) => getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(16);
+      expect(b.y + b.height).toBeLessThan(field.y + field.height * 0.72);
+    }
+  }
   // The committee: the five named members the register holds, the Chairman-to-be brightest.
   await reach(page, '#hp-scene-committee');
   await expect(on.locator('.hp-frame-count')).toHaveText('06 / 17');
   await expect(on.locator('.hp-field-name[data-lit]')).toHaveCount(5);
   await expect(on.locator('.hp-field-name[data-lit="first"]')).toHaveText('Dr. B. R. Ambedkar.');
   await expect(on.locator('img')).toHaveCount(1); // Begum Aizaz Rasul
+  if (narrow(page)) {
+    // On a phone: his name, readable, clear of the portrait beside the register.
+    const name = await on.locator('.hp-field-name[data-lit="first"]').boundingBox();
+    const inset = await on.locator('.hp-frame-inset-solo').boundingBox();
+    const field = await on.locator('.hp-field').boundingBox();
+    expect(name.x + name.width).toBeLessThanOrEqual(inset.x);
+    expect(name.y + name.height).toBeLessThan(field.y + field.height * 0.72);
+  }
   await page.locator('#hp-scene-committee summary').click();
   await expect(page.locator('#hp-scene-committee')).toContainText('Five of the seven are in the first day’s register, lit on the stage; Saiyid Mohd. Saadulla and Sir B. L. Mitter are not.');
   // On a phone the current scene's words are on screen, below the stage, while its image is on the stage.
@@ -226,6 +245,11 @@ test('before Nyayam, the story in six lines: four in the past, beside images alr
   await expect(arc.locator('img')).toHaveCount(4);
   await expect(arc).toHaveAttribute('data-seen', '');
   await expect.poll(() => arc.locator('li').last().evaluate((e) => getComputedStyle(e).opacity), { timeout: 5000 }).toBe('1');
+  // Then the problem, said once, and Nyayam as the answer.
+  const bridge = page.locator('.hp-bridge');
+  await expect(bridge.locator('.hp-bridge-turn')).toHaveText('Its words are not always easy to understand.');
+  const order = await bridge.evaluate((b) => [...b.querySelectorAll('.hp-ambedkar, .hp-bridge-turn, #hp-bridge-title')].map((e) => e.id || e.className));
+  expect(order).toEqual(['hp-ambedkar', 'hp-bridge-turn', 'hp-bridge-title']);
 });
 
 test('the hand-written Preamble lifts into print (WebGL), with the 1976 changes marked; the button switches it', async ({ page }) => {
@@ -241,6 +265,8 @@ test('the hand-written Preamble lifts into print (WebGL), with the 1976 changes 
   });
   expect(sizes[0]).toBe(sizes[1]);
   expect(sizes[2]).toBe(sizes[3]);
+  // A phone takes the 720 px page (it is also the texture): the 1,336 px one only cost upload time there.
+  if (narrow(page) && page.viewportSize().width < 600) expect(await page.locator('.hp-hand-img').evaluate((i) => i.currentSrc)).toContain('manuscript-preamble-720');
   await expect(hand).toHaveAttribute('data-shown', 'hand');
   await expect(page.locator('.hp-hand-state')).toHaveText('1949 · hand-lettered, illuminated');
   await through(page, 0.8);

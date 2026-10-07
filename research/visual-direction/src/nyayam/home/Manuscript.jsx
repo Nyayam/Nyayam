@@ -87,10 +87,26 @@ export default function Manuscript() {
         io.disconnect();
         const img = imgRef.current;
         if (!img.complete || !img.naturalWidth) await new Promise((res) => img.addEventListener('load', res, { once: true }));
+        // Decode the page off the main thread before the texture upload. Uploading the <img> itself decoded and
+        // converted it on the main thread, in the same task as the renderer's start: the page's longest frame at
+        // 6× CPU on a phone. A bitmap made from the file's bytes (the same URL, from the cache) is decoded in the
+        // background; one made from the <img> is not. Where that fails, decode the <img> first instead.
+        let source = img;
+        try {
+          source = await createImageBitmap(await (await fetch(img.currentSrc || img.src)).blob());
+        } catch {
+          await img.decode().catch(() => {});
+        }
         const { createInk } = await import('./ink.js');
-        if (cancelled || !canvasRef.current) return;
-        const ink = createInk(canvasRef.current, img, { onLost: () => setGl(false) });
-        if (!ink) return;
+        if (cancelled || !canvasRef.current) {
+          source.close?.();
+          return;
+        }
+        const ink = createInk(canvasRef.current, source, { onLost: () => setGl(false) });
+        if (!ink) {
+          source.close?.();
+          return;
+        }
         inkRef.current = ink;
         ro = new ResizeObserver(() => ink.resize());
         ro.observe(canvasRef.current.parentElement);
@@ -126,18 +142,23 @@ export default function Manuscript() {
         <figure className="hp-hand-figure">
           <div className="hp-hand-frame">
             <Printed marked={shown === 'print'} />
-            <img
-              ref={imgRef}
-              className="hp-hand-img"
-              src={img.small}
-              srcSet={img.srcSet}
-              sizes="(min-width: 1024px) 44vh, 92vw"
-              width={img.w}
-              height={img.h}
-              alt={img.alt}
-              loading="lazy"
-              decoding="async"
-            />
+            {/* Phones take the 720 px page: the frame is about 330 px wide and the canvas draws at most 2 px per
+                pixel, so the larger file only costs upload time (it is also the WebGL texture). */}
+            <picture>
+              <source media="(max-width: 599px)" srcSet={img.small} />
+              <img
+                ref={imgRef}
+                className="hp-hand-img"
+                src={img.small}
+                srcSet={img.srcSet}
+                sizes="(min-width: 1024px) 44vh, 92vw"
+                width={img.w}
+                height={img.h}
+                alt={img.alt}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
             <canvas ref={canvasRef} className="hp-hand-canvas" aria-hidden="true" />
           </div>
           <figcaption className="hp-hand-cap">

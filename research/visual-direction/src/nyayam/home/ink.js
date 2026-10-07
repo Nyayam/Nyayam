@@ -44,14 +44,17 @@ void main() {
   float keep = smoothstep(t, t + edge, field);
   float front = 1.0 - smoothstep(0.0, edge * 1.6, abs(field - t - edge * 0.5));
   vec2 run = (vec2(noise(vUv * 55.0), noise(vUv * 55.0 + 9.0)) - 0.5) * 0.006 * front;
-  vec4 c = texture2D(tMap, vUv + run);
+  // The texture is uploaded as decoded, top row first (no flip at upload), so it is sampled upside down here.
+  vec4 c = texture2D(tMap, vec2(vUv.x, 1.0 - vUv.y) + run);
   c.rgb = mix(c.rgb, vec3(0.965, 0.94, 0.88), front * 0.55);
   gl_FragColor = vec4(c.rgb, keep);
 }`;
 
 /**
- * Starts the renderer on `canvas` with the already-loaded `image`. Returns { draw(progress), resize(), destroy() },
- * or null when WebGL cannot be used (the caller keeps its fallback).
+ * Starts the renderer on `canvas` with the already-loaded `image` (an ImageBitmap, or a decoded <img>). Returns
+ * { draw(progress), resize(), destroy() }, or null when WebGL cannot be used (the caller keeps its fallback).
+ * The texture is not flipped at upload: flipping (and the pixel conversion it brings) would run on the main thread,
+ * and browsers ignore the flip for an ImageBitmap anyway; the shader flips instead.
  */
 export function createInk(canvas, image, { onLost } = {}) {
   let renderer;
@@ -63,11 +66,12 @@ export function createInk(canvas, image, { onLost } = {}) {
   const { gl } = renderer;
   if (!gl) return null;
   gl.clearColor(0, 0, 0, 0);
-  const texture = new Texture(gl, { image, generateMipmaps: false, minFilter: gl.LINEAR, magFilter: gl.LINEAR });
+  const texture = new Texture(gl, { image, generateMipmaps: false, flipY: false, minFilter: gl.LINEAR, magFilter: gl.LINEAR });
+  const aspect = (image.naturalWidth || image.width) / (image.naturalHeight || image.height);
   const program = new Program(gl, {
     vertex,
     fragment,
-    uniforms: { tMap: { value: texture }, uProgress: { value: 0 }, uAspect: { value: image.naturalWidth / image.naturalHeight } },
+    uniforms: { tMap: { value: texture }, uProgress: { value: 0 }, uAspect: { value: aspect } },
     transparent: true,
   });
   const mesh = new Mesh(gl, { geometry: new Triangle(gl), program });
@@ -79,12 +83,14 @@ export function createInk(canvas, image, { onLost } = {}) {
     program.uniforms.uProgress.value = p;
     renderer.render({ scene: mesh });
   };
-  // The canvas fills its frame; measure the frame (OGL writes an inline size on the canvas itself).
+  // The canvas fills its frame; measure the frame (OGL writes an inline size on the canvas itself). Nothing is drawn
+  // until the caller's first draw(): the texture upload then runs in its own task, not in the one that started the
+  // renderer and compiled the shader.
   const resize = () => {
     const r = canvas.parentElement.getBoundingClientRect();
     if (!r.width) return;
     renderer.setSize(r.width, r.height);
-    draw(last < 0 ? 0 : last, true);
+    if (last >= 0) draw(last, true);
   };
   const lost = (e) => {
     e.preventDefault();
@@ -98,6 +104,7 @@ export function createInk(canvas, image, { onLost } = {}) {
     destroy() {
       canvas.removeEventListener('webglcontextlost', lost);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
+      image.close?.(); // an ImageBitmap's pixels are released at once
     },
   };
 }
