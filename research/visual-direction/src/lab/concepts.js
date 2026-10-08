@@ -114,6 +114,24 @@ export const CONCEPTS = [
     map: { x: 0.97, y: 0.35 },
     load: () => import('../concepts/relief/Relief.jsx'),
   },
+  {
+    id: 'codex',
+    title: 'The Constitution, opened',
+    territory: 'Spatial document exploration (advanced rendering)',
+    immersive: true,
+    future: true,
+    question: 'How is the Constitution put together, and how does one part of it reach another?',
+    problem:
+      'A list of 506 Articles hides what a reader needs together: where an Article sits (its Part and group), how it is built (heading, clauses, sub-clauses, provisos), and which other Articles its words name — 337 times, often across the whole document.',
+    interaction:
+      'The Constitution is a drawer of cards, one per Article, each as thick as its words. Open a Part and its cards riffle apart, showing each Article’s build; pull an Article out to read it line by line; follow a thread from the words that name another Article, along the drawer, to that Article.',
+    medium: ['three.js WebGPURenderer: WebGPU, with its WebGL 2 backend as the fallback', 'TSL shaders: every card, line of text and thread placed on the GPU from one data texture', 'DOM labels, reading panel and keyboard navigation'],
+    why: 'Location, build and reference are three relations of the same objects. As space they can be seen together: the gap a pulled card leaves says where it lives, its face shows its structure, a thread shows how far a reference reaches. Placing everything on the GPU lets the whole document move as one, with the threads attached to their words.',
+    equivalent: 'The panel beside the drawer: every Part, Article, line and thread as text and buttons, keyboard-operable; it works alone without WebGPU or WebGL 2.',
+    data: 'The Constitution of India, as on 1 May 2024 (Legislative Department). Research fixture, not a registered source; lines and references derived by scripts/build-codex-index.mjs.',
+    map: { x: 0.9, y: 0.42 },
+    load: () => import('../concepts/codex/Codex.jsx'),
+  },
 ];
 
 export const byPath = (path) => CONCEPTS.find((c) => `/${c.id}` === path);
