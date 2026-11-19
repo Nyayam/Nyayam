@@ -28,6 +28,7 @@
   --color-surface-muted: #eceef1;
   --color-border: #d3d7de;
   --color-focus: #1d4ed8;
+  --color-brand: #b42318;          /* the mark's red dot (BrandMark; the research app's red) */
   --color-navy-strong: #2b2f38;    /* hover/pressed state of navy buttons */
   --color-danger: #b91c1c;         /* errors only, always with text (never colour alone) */
   --color-surface-selected: #f0f4fa; /* background of a selected choice (W03-10) */

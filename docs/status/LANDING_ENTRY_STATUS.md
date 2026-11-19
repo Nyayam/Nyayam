@@ -37,11 +37,18 @@
 
 **WebGL (DEC-066).** `ink.js` now probes for WebGL on a scratch canvas first. Without WebGL, the page falls back without OGL logging an error.
 
+**Brand mark (the lead's request, 20 Nov 2026).** The header uses the research app's logo:
+- an open bracket and a red dot, then "Nyayam" (`src/components/BrandMark.jsx`; same geometry as the research `Mark`);
+- white and red on the landing page's night, ink and red on the light pages;
+- the link's name is "Nyayam, home", and the drawing is hidden from screen readers;
+- the red is the `brand` token, `#b42318`;
+- the favicon is the same mark, white and red on dark, replacing the old navy-and-amber icon.
+
 ## Evidence
 
 | Check | Result |
 |---|---|
-| Unit tests (Vitest) | **115 passed**, including 9 new landing tests: first screen, both buttons to `/start`, no research or Constitution links, external links only as source citations, Articles not linked, disclaimer in footer, axe (serious and critical), document title, focus target |
+| Unit tests (Vitest) | **119 passed**, including 4 brand-mark tests (on `/`, `/start`, `/describe` and the not-found page) and 9 new landing tests: first screen, both buttons to `/start`, no research or Constitution links, external links only as source citations, Articles not linked, disclaimer in footer, axe (serious and critical), document title, focus target |
 | ESLint (with the motion rules) | clean |
 | Build and bundle | Initial JS **84.5 KB** brotli of 90 KB (was 84.2 KB). Landing chunk 27.9 KB, landing CSS 5.3 KB, OGL 12.4 KB: all lazy. |
 | E2E (Playwright, production build, exact production CSP, desktop and 360 px phone) | **47 passed, 3 skipped**; the 3 skips are by design (desktop-only checks). New: the landing page is axe-clean (every rule, contrast included) at the top, after scrolling, and under reduced motion. OGL is not requested on first load. The page works with WebGL and Canvas unavailable. No CSP violation; no request leaves the origin while scrolling the whole page; no sideways scroll; the landing page leads to `/start`. |

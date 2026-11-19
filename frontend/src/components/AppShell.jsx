@@ -2,6 +2,7 @@ import { Link, Outlet, useLocation } from 'react-router';
 import { DISCLAIMER } from '../content/disclaimer.js';
 import { STEP_BY_PATH } from '../flow/state.js';
 import { ReducedMotionToggle } from '../motion/index.js';
+import BrandMark from './BrandMark.jsx';
 import FlowProgress from './FlowProgress.jsx';
 import PreviewBar from './PreviewBar.jsx';
 
@@ -26,9 +27,13 @@ export default function AppShell() {
       <header
         className={`app-header border-b ${landing ? 'border-night-rule bg-night text-night-text' : 'border-border bg-surface'}`}
       >
-        <div className={`mx-auto flex flex-wrap items-baseline gap-x-3 px-4 py-4 ${landing ? 'max-w-[86rem]' : 'max-w-2xl'}`}>
-          <Link to="/" className={`display text-2xl ${landing ? 'text-night-text' : 'text-navy'}`}>
-            Nyayam
+        <div className={`mx-auto flex flex-wrap items-center gap-x-3 px-4 py-3 ${landing ? 'max-w-[86rem]' : 'max-w-2xl'}`}>
+          <Link
+            to="/"
+            aria-label="Nyayam, home"
+            className={`inline-flex min-h-target items-center gap-2 rounded-[4px] ${landing ? 'text-night-text' : 'text-ink'}`}
+          >
+            <BrandMark />
           </Link>
           <span className={`text-sm ${landing ? 'text-night-text-2' : 'text-ink-muted'}`}>Legal awareness &amp; action</span>
         </div>
