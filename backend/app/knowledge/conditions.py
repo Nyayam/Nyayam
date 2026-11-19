@@ -1,20 +1,31 @@
 """Three-valued evaluation of Condition expressions (KNOWLEDGE_MODEL §2.4).
 
-A fact that has no answer is *unknown*, never false. ``all``, ``any`` and ``not`` follow Kleene's
-three-valued logic. The evaluator is pure and has no scripting: it walks the typed expression tree.
+A fact that has no answer is *unknown*, never false. A fact is unanswered when its key is missing or its
+answer is ``"unknown"``, the "Not sure" answer the API always allows (API_SPECIFICATION §3). ``all``,
+``any`` and ``not`` follow Kleene's three-valued logic. The evaluator is pure and has no scripting: it
+walks the typed expression tree.
 
-Week 2 needs it for graph rule G7 (dead-end check). W03-03 adds property tests and wires it into the journey
-engine, which may import ``app.knowledge`` (import contract C1 forbids only the ML modules).
+Values are compared without coercion. A string equals only a string, a bool only a bool, and a number
+(int or float) equals a number of the same value. So Python's ``True == 1`` never leaks into a legal
+condition. An ordering needs two finite numbers. Anything else is UNKNOWN ("may apply"), never a silent
+FALSE.
+
+Graph rule G7 (dead-end check) and, from W04-05, the journey engine use this module. The journey engine may
+import ``app.knowledge`` (import contract C1 forbids only the ML modules). Property tests: T-JG-05,
+``tests/test_knowledge_conditions.py``.
 """
 
 from __future__ import annotations
 
+import math
 from collections.abc import Mapping
 from enum import Enum
+from typing import TypeGuard
 
 from app.knowledge.model import AllOf, AnyOf, ConditionExpression, NotOf, Predicate
 
 Answer = str | int | float | bool
+UNKNOWN_ANSWER = "unknown"
 
 
 class Truth(Enum):
@@ -44,34 +55,53 @@ def disjunction(values: list[Truth]) -> Truth:
     return Truth.UNKNOWN if Truth.UNKNOWN in values else Truth.FALSE
 
 
-def _is_number(value: object) -> bool:
+def _is_number(value: object) -> TypeGuard[int | float]:
     return isinstance(value, int | float) and not isinstance(value, bool)
 
 
+def _kind(value: object) -> str:
+    if isinstance(value, bool):
+        return "bool"
+    return "number" if _is_number(value) else type(value).__name__
+
+
+def same_value(answer: object, value: object) -> bool:
+    """Equality without coercion; G6 uses it too, so that it accepts exactly the values that can match."""
+    return _kind(answer) == _kind(value) and answer == value
+
+
+def _unanswered(fact: str, answers: Mapping[str, Answer]) -> bool:
+    answer = answers.get(fact, UNKNOWN_ANSWER)
+    return isinstance(answer, str) and answer == UNKNOWN_ANSWER
+
+
 def _predicate(p: Predicate, answers: Mapping[str, Answer]) -> Truth:
-    if p.fact not in answers:
+    if _unanswered(p.fact, answers):
         return Truth.TRUE if p.op == "is_unknown" else Truth.UNKNOWN
     answer = answers[p.fact]
     match p.op:
         case "is_unknown":
             return Truth.FALSE
         case "eq":
-            return Truth.of(answer == p.value)
+            return Truth.of(same_value(answer, p.value))
         case "neq":
-            return Truth.of(answer != p.value)
+            return Truth.of(not same_value(answer, p.value))
         case "in":
-            return Truth.of(isinstance(p.value, list) and answer in p.value)
+            return Truth.of(isinstance(p.value, list) and any(same_value(answer, v) for v in p.value))
         case _:
-            # Ordering needs two numbers. A type mismatch is prevented by rule G6; if it happens anyway the
-            # result is UNKNOWN ("may apply"), never a silent FALSE.
-            if not (_is_number(answer) and _is_number(p.value)):
-                return Truth.UNKNOWN
-            a, b = float(answer), float(p.value)  # type: ignore[arg-type]
-            return Truth.of({"lt": a < b, "lte": a <= b, "gt": a > b, "gte": a >= b}[p.op])
+            # Ordering needs two finite numbers. A type mismatch is prevented by rule G6; if it happens anyway
+            # the result is UNKNOWN ("may apply"), never a silent FALSE. NaN compares false with everything.
+            a, b = answer, p.value
+            if _is_number(a) and _is_number(b) and math.isfinite(a) and math.isfinite(b):
+                return Truth.of({"lt": a < b, "lte": a <= b, "gt": a > b, "gte": a >= b}[p.op])
+            return Truth.UNKNOWN
 
 
 def evaluate(expression: ConditionExpression, answers: Mapping[str, Answer]) -> Truth:
-    """Evaluate ``expression`` against closed-choice ``answers`` (missing key = unknown)."""
+    """Evaluate ``expression`` against closed-choice ``answers``.
+
+    A missing key or the answer ``"unknown"`` means the fact is unanswered.
+    """
     if isinstance(expression, Predicate):
         return _predicate(expression, answers)
     if isinstance(expression, AllOf):

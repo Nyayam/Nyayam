@@ -359,3 +359,37 @@ def test_knowledge_model_example_expression() -> None:  # KNOWLEDGE_MODEL §2.4
     assert evaluate(e, {"purchase_channel": "online", "days_since_purchase": 100}) is T
     assert evaluate(e, {"purchase_channel": "offline"}) is F
     assert evaluate(e, {"purchase_channel": "online"}) is U
+
+
+@pytest.mark.parametrize(
+    "predicate",
+    [
+        {"fact": "item_count", "op": "eq", "value": True},
+        {"fact": "item_count", "op": "neq", "value": False},
+        {"fact": "item_count", "op": "in", "value": [True]},
+    ],
+)
+def test_g6_a_bool_is_not_a_possible_answer_to_a_number_question(predicate: dict[str, Any]) -> None:
+    # Python's True == 1 must not let G6 accept a value that the evaluator (W03-03) never matches.
+    objects, passages = load_valid()
+    le = objects["LE-TEST-0001"]
+    assert isinstance(le, LifeEvent)
+    counted = ClarifyingQuestion.model_validate(
+        {
+            "key": "item_count",
+            "text": "Fixture: how many items?",
+            "kind": "single_choice",
+            "options": [{"value": 0, "label": "None"}, {"value": 1, "label": "One"}],
+            "required": False,
+            "why_we_ask": "Fixture.",
+        }
+    )
+    payload = le.payload.model_copy(
+        update={"clarifying_questions": [*le.payload.clarifying_questions, counted]}
+    )
+    objects["LE-TEST-0001"] = change(le, payload=payload)
+    objects["CD-TEST-0099"] = condition("CD-TEST-0099", predicate)
+    violations = g6_known_facts(snapshot(objects, passages))
+    assert [(v.object_id, "not" in v.message and "possible answer" in v.message) for v in violations] == [
+        ("CD-TEST-0099", True)
+    ]
