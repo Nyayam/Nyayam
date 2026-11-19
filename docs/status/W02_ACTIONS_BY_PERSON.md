@@ -86,3 +86,9 @@ MEP §15 makes gates hard stops. A recorded exception would need to say:
 - **When it ends:** when Gate 1 is signed.
 
 It must be recorded in DECISIONS.md before any W03-01 commit.
+
+## Addendum — 19 Nov 2026
+
+From 19 Nov 2026 the WS2 lead works on the project alone ([DECISIONS.md](../DECISIONS.md), change log).
+- **Decided by the lead:** P-1…P-4 (DEC-058…DEC-061). The rows above that ask others to approve them no longer apply.
+- **Gates:** unchanged. The sign-off rows above still stand, because the gates keep their named sign-offs.
