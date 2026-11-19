@@ -47,9 +47,29 @@
   - The 19 skips in both runs are `test_migration_0001.py`, which needs PostgreSQL; CI runs them.
 - **Other checks:** ruff, format, mypy strict, import-linter (3 contracts), `uv lock --check`, `ks validate` and `ks schema --check` pass.
 
+## Review of the complete diff (20 Nov 2026)
+
+The diff from `e5307ff` to `691c1ce` was read in full after the commits. No defects were found. Three points remain:
+1. **Low: time-of-check/time-of-use gap.** `verified_path` hashes the file, then `load_artifact` reopens it to unpickle, so a file swapped in between would skip the hash check.
+   - Contained by: the allow-list, which limits a swapped pickle to the 11 allowed classes; the read-only `/models` volume in deployment (MODEL_REGISTRY rule 1); and the small size of the two pickles (11 KB and 850 KB).
+   - Closing it fully means hashing and unpickling the same in-memory bytes. Do this before W04-09 loads the classifier in the API.
+2. **Nit.** The head artifact's type is not checked. A non-`EmbeddingLR` object would raise `AttributeError`, not `ModelFileError`. This can happen only if the manifest changes, because the SHA-256 pins the content.
+3. **By design.** `load_classifier` sets the offline variables for the whole process.
+
+## pip-audit, run locally (20 Nov 2026)
+
+| Export | Result |
+|---|---|
+| `--all-groups`, as CI runs today | **Fails, not caused by this branch.** `certifi 2026.7.22` has PYSEC-2026-4320 (fixed in 2026.10.18). It is already locked at `e5307ff`, through `httpx`/`httpcore`, so CI's security job would now fail on PR #1 too. Fix on `w02-foundation`: `uv lock --upgrade-package certifi`. |
+| `--all-groups --all-extras` | As above, plus `setuptools 81.0.0` (PYSEC-2026-3447, fixed in 83.0.0; GHSA-xmj3-9gf7-h52w, fixed in 84.1.0). It comes in through torch, and **torch 2.11.0 requires `setuptools<82`**, so no lock change can fix it at this torch version. `torch 2.11.0+cpu` is skipped: pip-audit cannot find a `+cpu` build on PyPI. |
+
 ## Open points
 
-1. **pip-audit does not cover the extra.** CI runs `uv export --all-groups`, which leaves out optional extras, so torch, transformers and sentence-transformers are not audited. Changing it to `--all-extras` was not tested locally (pip-audit with `+cpu` local versions). Decide before merging.
+1. **Auditing the extra is a decision for the lead (with WS5).**
+   - CI's `--all-groups` leaves out the `encoder` extra.
+   - Adding `--all-extras` would make the security job fail on setuptools until either the risk is accepted with a recorded reason (setuptools is a build-time helper that the API never calls at runtime), or torch is moved to a release without the cap and the reproduction tests are re-run.
+   - torch itself would still need a separate check, because its CPU build is not on PyPI.
+   - CI is unchanged on this branch.
 2. **Image (W05, WS5; MR-5).** The Dockerfile installs neither the `encoder` extra nor `/models`, so a container would run the TF-IDF fallback. The base image also grows with scikit-learn, numpy and scipy.
 3. **Merge conflict to expect.** W03-03 also changes `pyproject.toml` and `uv.lock` (it adds Hypothesis). Re-lock when the branches are combined.
 4. **T-CL-08 (p95 latency on the deployment CPU)** was not measured. The deployment VM is not known yet (O-1).
