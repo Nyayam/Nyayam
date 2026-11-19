@@ -44,14 +44,22 @@
 - the red is the `brand` token, `#b42318`;
 - the favicon is the same mark, white and red on dark, replacing the old navy-and-amber icon.
 
+**The opening's centrepiece (the lead's request, 20 Nov 2026; DEC-066).** The empty space beside "WE, THE PEOPLE OF INDIA," now holds the real illuminated Preamble page of the hand-written Constitution, in the dark, under a moving light (`src/landing/Hero.jsx`, `hero.js`).
+- The page's relief comes from the scan itself, so the ink and painted gold catch the light. Its edges dissolve into the opening's night.
+- After the opening words arrive, the light finds the manuscript's own "WE, THE PEOPLE OF INDIA", then JUSTICE, LIBERTY, EQUALITY and FRATERNITY where the calligrapher wrote them (positions from Windows OCR word boxes on the scan, checked by eye), then opens over the page.
+- Afterwards it follows a fine pointer, or drifts with scrolling on touch screens. It draws only while something moves, then stops.
+- Reduced motion: drawn once, lit, still. No WebGL: the same page as a dimmed still image.
+- **Nothing is added that is not on the page.** A first version (a floating 3D page with gold 3D lettering) was dropped as not fitting the page.
+- **The Lion Capital (Ashok Stambh)** is not used. A 3D Lion Capital beside the heading could read as the State Emblem of India, which the State Emblem of India (Prohibition of Improper Use) Act, 2005 protects. The lead's option of showing it as a credited museum object needs a properly licensed real 3D scan, so it is still open.
+
 ## Evidence
 
 | Check | Result |
 |---|---|
-| Unit tests (Vitest) | **119 passed**, including 4 brand-mark tests (on `/`, `/start`, `/describe` and the not-found page) and 9 new landing tests: first screen, both buttons to `/start`, no research or Constitution links, external links only as source citations, Articles not linked, disclaimer in footer, axe (serious and critical), document title, focus target |
+| Unit tests (Vitest) | **120 passed** (1 for the centrepiece: decorative, real page as still image), including 4 brand-mark tests (on `/`, `/start`, `/describe` and the not-found page) and 9 new landing tests: first screen, both buttons to `/start`, no research or Constitution links, external links only as source citations, Articles not linked, disclaimer in footer, axe (serious and critical), document title, focus target |
 | ESLint (with the motion rules) | clean |
 | Build and bundle | Initial JS **84.5 KB** brotli of 90 KB (was 84.2 KB). Landing chunk 27.9 KB, landing CSS 5.3 KB, OGL 12.4 KB: all lazy. |
-| E2E (Playwright, production build, exact production CSP, desktop and 360 px phone) | **47 passed, 3 skipped**; the 3 skips are by design (desktop-only checks). New: the landing page is axe-clean (every rule, contrast included) at the top, after scrolling, and under reduced motion. OGL is not requested on first load. The page works with WebGL and Canvas unavailable. No CSP violation; no request leaves the origin while scrolling the whole page; no sideways scroll; the landing page leads to `/start`. |
+| E2E (Playwright, production build, exact production CSP, desktop and 360 px phone) | **53 passed, 3 skipped** (3 new centrepiece tests on both viewports: its code is not requested before the page's load event; it goes live and then stops drawing; under reduced motion it draws once; without WebGL the still page stays); the 3 skips are by design (desktop-only checks). New: the landing page is axe-clean (every rule, contrast included) at the top, after scrolling, and under reduced motion. OGL is not requested on first load. The page works with WebGL and Canvas unavailable. No CSP violation; no request leaves the origin while scrolling the whole page; no sideways scroll; the landing page leads to `/start`. |
 | Visual check | Screenshots of `/` (top and bridge), `/start` and `/describe`, reviewed |
 
 **Two corrections to my own tests, not to the code:**

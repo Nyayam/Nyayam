@@ -13,6 +13,7 @@ import { Link, useLocation } from 'react-router';
 import { useReducedMotion } from '../motion/index.js';
 import { ARTICLES, IN_FORCE, PARTS, getPart } from './constitution.js';
 import Amendments from './Amendments.jsx';
+import Hero from './Hero.jsx';
 import { IMAGES } from './images.js';
 import Manuscript from './Manuscript.jsx';
 import register from './register.json';
@@ -141,7 +142,7 @@ function ImageSource({ id }) {
 }
 
 // ---------- Opening ----------
-function Opening({ onBegin, titleRef }) {
+function Opening({ onBegin, titleRef, reduced }) {
   const words = OPENING.q.split(' ');
   return (
     <section className="hp-dark hp-open" aria-labelledby="hp-title">
@@ -167,6 +168,7 @@ function Opening({ onBegin, titleRef }) {
           </Link>
         </div>
       </div>
+      <Hero reduced={reduced} />
     </section>
   );
 }
@@ -744,7 +746,7 @@ export default function LandingPage() {
   };
   return (
     <div className="hp-story">
-      <Opening onBegin={begin} titleRef={title} />
+      <Opening onBegin={begin} titleRef={title} reduced={reduced} />
       <Struggle titleRef={first} />
       <Assembly reduced={reduced} />
       <Draft reduced={reduced} />

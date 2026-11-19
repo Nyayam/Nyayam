@@ -68,6 +68,23 @@
 
 /* Opening: the first words alone on the night, arriving one at a time. */
 .hp-open { display: flex; align-items: center; min-height: calc(100svh - 6.5rem); padding-block: 3rem 4rem; }
+/* The centrepiece (Hero.jsx, hero.js; DEC-066): the Preamble page in the empty space beside the opening words, its
+   four ideals lifting off in gold. Below the words on narrower screens; beside them from 1024 px. Decorative. */
+.hp-open { position: relative; flex-wrap: wrap; }
+.hp-open > .hp-wrap { position: relative; z-index: 1; }
+.hp-hero { position: relative; width: 100%; height: min(94vw, 30rem); margin-top: 2.5rem; pointer-events: none; }
+.hp-hero-still, .hp-hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Without WebGL (or before it starts): the same page, dimmed, its edges dissolving into the night. */
+.hp-hero-still { object-fit: cover; object-position: 46% 50%; filter: brightness(0.6) saturate(0.95); transition: opacity 700ms var(--ease-out);
+  -webkit-mask-image: radial-gradient(ellipse 58% 56% at 54% 50%, #000 35%, transparent 100%); mask-image: radial-gradient(ellipse 58% 56% at 54% 50%, #000 35%, transparent 100%); }
+.hp-hero-canvas { opacity: 0; transition: opacity 900ms var(--ease-out); }
+.hp-hero[data-live] .hp-hero-canvas { opacity: 1; }
+.hp-hero[data-live] .hp-hero-still { opacity: 0; }
+@media (min-width: 1024px) {
+  .hp-open { flex-wrap: nowrap; }
+  .hp-hero { position: absolute; top: 0; bottom: 0; right: 0; width: clamp(24rem, 46vw, 56rem); height: auto; margin: 0; }
+  .hp-hero-still { object-position: 52% 50%; }
+}
 .hp-opening { margin-top: 1rem; font-family: var(--font-serif); font-optical-sizing: auto; font-weight: 500; font-size: clamp(2.875rem, 13.2vw, 10rem); line-height: 0.92; letter-spacing: 0.005em; text-wrap: balance; }
 .hp-word { display: inline-block; animation: hp-arrive 1000ms var(--ease-out) both; animation-delay: calc(150ms + var(--i) * 170ms); }
 @keyframes hp-arrive { from { opacity: 0; translate: 0 0.14em; } to { opacity: 1; translate: 0 0; } }

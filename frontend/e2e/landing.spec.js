@@ -84,3 +84,37 @@ test('reduced motion: no errors, no CSP violations, and the flow is one link awa
   await page.getByRole('link', { name: /start with your situation/i }).last().click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Before you start');
 });
+
+test('the lit manuscript loads after the page, then stops drawing once the light settles', async ({ page }) => {
+  const heroBeforeLoad = [];
+  let loaded = false;
+  page.on('load', () => (loaded = true));
+  page.on('request', (r) => /\/assets\/hero-[\w-]+\.js$/.test(r.url()) && !loaded && heroBeforeLoad.push(r.url()));
+  const errors = collectErrors(page);
+  await page.goto('/');
+  const hero = page.locator('.hp-hero');
+  await expect(hero).toHaveAttribute('data-live', '', { timeout: 15000 });
+  expect(heroBeforeLoad).toEqual([]); // not part of the first load
+  await expect(hero).toHaveAttribute('data-motion', 'idle', { timeout: 20000 }); // the arrival has played and ended
+  expect(errors).toEqual([]);
+  expect(await page.evaluate(() => window.__cspViolations)).toEqual([]);
+});
+
+test('reduced motion: the manuscript is drawn once, lit, and never moves', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const hero = page.locator('.hp-hero');
+  await expect(hero).toHaveAttribute('data-live', '', { timeout: 15000 });
+  await expect(hero).toHaveAttribute('data-motion', 'idle', { timeout: 3000 });
+});
+
+test('without WebGL the still page stays in the opening', async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  await page.goto('/');
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(800);
+  await expect(page.locator('.hp-hero')).not.toHaveAttribute('data-live', '');
+  await expect(page.locator('.hp-hero-still')).toBeVisible();
+});

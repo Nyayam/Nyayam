@@ -4,6 +4,7 @@
 // (Manuscript.jsx), so OGL is not part of the page's first load; if WebGL is unavailable or the context is lost the
 // page keeps the <img> and crossfades instead. Approved by the lead, 7 Oct 2026.
 import { Mesh, Program, Renderer, Texture, Triangle } from 'ogl';
+import { webglAvailable } from './webgl.js';
 
 const vertex = /* glsl */ `
 attribute vec2 uv;
@@ -56,14 +57,6 @@ void main() {
  * The texture is not flipped at upload: flipping (and the pixel conversion it brings) would run on the main thread,
  * and browsers ignore the flip for an ImageBitmap anyway; the shader flips instead.
  */
-/** Whether this browser can make a WebGL context, probed on a scratch canvas so that OGL never logs a failure. */
-function webglAvailable() {
-  const probe = document.createElement('canvas');
-  const gl = probe.getContext('webgl2') || probe.getContext('webgl');
-  gl?.getExtension('WEBGL_lose_context')?.loseContext();
-  return Boolean(gl);
-}
-
 export function createInk(canvas, image, { onLost } = {}) {
   if (!webglAvailable()) return null; // the caller keeps its fallback (DEC-066)
   let renderer;

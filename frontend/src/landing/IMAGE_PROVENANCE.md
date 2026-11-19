@@ -1,3 +1,5 @@
+> **Also used by the opening's lit manuscript (20 Nov 2026):** `manuscript-preamble`, unchanged, is the texture of `src/landing/hero.js`. No other image is added.
+>
 > **Product copy (DEC-065).** Copied unchanged from `research/visual-direction/HOMEPAGE_IMAGE_PROVENANCE.md` (branch `research/nyayam-visual-direction`, `d23b4bb`) together with the images in `./img/`. Keep the two in step: every image added here gets its row here first. Paths below that start with `src/nyayam/home/img/` are `frontend/src/landing/img/` in the product.
 
 # Homepage image provenance

@@ -96,3 +96,15 @@ describe('landing page in the product frame', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveAttribute('tabindex', '-1');
   });
 });
+
+describe('the opening centrepiece (DEC-066)', () => {
+  it('is decorative, with the real Preamble page as its still image until WebGL starts', async () => {
+    await openLanding();
+    const hero = document.querySelector('.hp-hero');
+    expect(hero).toHaveAttribute('aria-hidden', 'true');
+    const still = hero.querySelector('img');
+    expect(still).toHaveAttribute('alt', '');
+    expect(still.getAttribute('src')).toMatch(/manuscript-preamble/);
+    expect(hero).not.toHaveAttribute('data-live'); // jsdom: no WebGL, nothing started
+  });
+});
