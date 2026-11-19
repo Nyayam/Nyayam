@@ -53,5 +53,5 @@ export default function FlowProviders({ client, children }) {
 export function RequireDisclaimer() {
   const { seen } = useDisclaimer();
   const location = useLocation();
-  return seen ? <Outlet /> : <Navigate to="/" replace state={{ from: location.pathname }} />;
+  return seen ? <Outlet /> : <Navigate to="/start" replace state={{ from: location.pathname }} />;
 }

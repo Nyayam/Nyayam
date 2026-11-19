@@ -25,7 +25,7 @@ beforeEach(() => window.sessionStorage.clear());
 
 describe('first-use disclaimer', () => {
   it('is a page, not a dialog, with the approved text and what happens next', () => {
-    renderApp('/', { disclaimerSeen: false });
+    renderApp('/start', { disclaimerSeen: false });
     expect(h1()).toHaveTextContent('Before you start');
     const main = screen.getByRole('main');
     expect(main).toHaveTextContent(DISCLAIMER);

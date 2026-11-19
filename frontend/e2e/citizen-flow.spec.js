@@ -31,7 +31,7 @@ async function expectSound(page) {
 }
 
 async function start(page, sample) {
-  await page.goto(`/?sample=${sample}`);
+  await page.goto(`/start?sample=${sample}`);
   await page.getByRole('button', { name: 'I understand, continue' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('What happened?');
 }
@@ -41,8 +41,16 @@ async function describe(page, text = TEXT) {
   await page.getByRole('button', { name: 'Continue' }).click();
 }
 
-test('first use: the disclaimer page is accessible and leads to the input', async ({ page }) => {
+test('the landing page leads into the flow (DEC-065)', async ({ page }) => {
   await page.goto('/');
+  await page.getByRole('link', { name: 'Or start with your situation' }).click();
+  await expect(page).toHaveURL(/\/start$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Before you start');
+  await expectSound(page);
+});
+
+test('first use: the disclaimer page is accessible and leads to the input', async ({ page }) => {
+  await page.goto('/start');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Before you start');
   await expect(page.getByRole('main')).toContainText('It is not legal advice');
   await expectAccessible(page);
@@ -197,7 +205,7 @@ test('reflows at 320 px with no horizontal scroll, on every screen (WCAG 1.4.10)
   await page.setViewportSize({ width: 320, height: 700 });
   const fits = async () =>
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
-  await page.goto('/?sample=out_of_scope');
+  await page.goto('/start?sample=out_of_scope');
   await fits();
   await page.getByRole('button', { name: 'I understand, continue' }).click();
   await describe(page, 'x'.repeat(1200));

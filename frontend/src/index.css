@@ -1,27 +1,48 @@
 @import "tailwindcss";
 
+/* Self-hosted fonts from the landing page (DEC-065; OFL-1.1). Bundled by Vite and served from the app's own origin:
+   no external requests (C3, C6, baseline L5). */
+@import "@fontsource-variable/anek-latin/wdth.css";
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/opsz-italic.css";
+
 /*
  * Design tokens (W02-08; MEP §11.1). Components use these names (bg-surface, text-ink, text-step-file, …),
- * never raw hex values. System fonts only: no web fonts, no third-party assets (constraints C3/C6).
+ * never raw hex values. Since DEC-065 the values follow the approved landing page ("The Hand and the Word"), so the
+ * whole product reads as one thing: its type (Anek Latin; Newsreader for the law's words), ink, paper and rules.
+ * The names stay, so the flow's components did not change; `navy` is now the landing page's ink.
  * Contrast is checked by src/design/tokens.test.js: every text colour ≥ 4.5:1 on the surfaces, the
  * focus ring and non-text accents ≥ 3:1.
  */
 @theme {
-  --font-sans: "Segoe UI", system-ui, -apple-system, "Noto Sans", Roboto, Arial, sans-serif;
+  --font-sans: "Anek Latin Variable", "Segoe UI", system-ui, -apple-system, "Noto Sans", Roboto, Arial, sans-serif;
+  --font-serif: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
 
   /* Brand and neutrals */
-  --color-navy: #14274e;
+  --color-navy: #15171c;           /* primary actions: the landing page's ink */
   --color-saffron: #d97706;        /* accent for non-text marks only (3.2:1 on white) */
-  --color-saffron-text: #b45309;   /* saffron for text */
-  --color-ink: #0f172a;
-  --color-ink-muted: #475569;
+  --color-saffron-text: #ac4f08;   /* saffron for text (>= 4.5:1 on the landing grey, DEC-065) */
+  --color-ink: #15171c;
+  --color-ink-muted: #4b5260;
   --color-surface: #ffffff;
-  --color-surface-muted: #f8fafc;
-  --color-border: #cbd5e1;
+  --color-surface-muted: #eceef1;
+  --color-border: #d3d7de;
   --color-focus: #1d4ed8;
-  --color-navy-strong: #0c1a36;    /* hover/pressed state of navy buttons */
+  --color-navy-strong: #2b2f38;    /* hover/pressed state of navy buttons */
   --color-danger: #b91c1c;         /* errors only, always with text (never colour alone) */
   --color-surface-selected: #f0f4fa; /* background of a selected choice (W03-10) */
+
+  /* The landing page's own names (src/landing/landing.css uses them) */
+  --color-paper: #ffffff;
+  --color-ink-2: #4b5260;          /* secondary text (>= 4.5:1 on paper) */
+  --color-rule: #d3d7de;           /* separators only */
+  --color-mark: #ffe15a;           /* highlighter behind ink text */
+  --color-except: #8a5100;
+  /* Night: the landing page's opening ground, also behind the header on that page */
+  --color-night: #0e1014;
+  --color-night-text: #ece7dc;     /* 15:1 on night */
+  --color-night-text-2: #aab0bb;   /* 8.6:1 on night */
+  --color-night-rule: #2a2f38;
 
   /* Step kinds (KNOWLEDGE_MODEL §2.2 step_kind). Colour is never the only cue: the kind is also text. */
   --color-step-prepare: #1d4ed8;
@@ -30,11 +51,11 @@
   --color-step-wait: #92400e;
   --color-step-decide: #a21caf;
   --color-step-escalate: #b91c1c;
-  --color-step-outcome: #15803d;
+  --color-step-outcome: #147a3a;   /* darkened for 4.5:1 on the landing grey (DEC-065) */
 
   /* Type scale: life-event title → step title → section heading → body (16 px minimum body). */
-  --text-title: 1.75rem;
-  --text-title--line-height: 2.25rem;
+  --text-title: 2.25rem;           /* the condensed display face is narrow (DEC-065) */
+  --text-title--line-height: 2.5rem;
   --text-step: 1.25rem;
   --text-step--line-height: 1.75rem;
   --text-section: 1.0625rem;
@@ -45,7 +66,7 @@
   /* Shape and elevation */
   --radius-card: 0.75rem;
   --radius-chip: 9999px;
-  --radius-control: 0.5rem;        /* inputs, buttons and choices; cards keep --radius-card */
+  --radius-control: 0.375rem;      /* inputs, buttons and choices (6 px, as on the landing page) */
   --shadow-card: 0 1px 2px rgb(15 23 42 / 0.08), 0 1px 3px rgb(15 23 42 / 0.06);
 
   /* Primary touch target: 44 px (UX constraint C8). Use min-h-target / min-w-target. */
@@ -63,7 +84,15 @@
   --duration-completion: 360ms;
 }
 
-html { font-family: var(--font-sans); }
+html { font-family: var(--font-sans); color: var(--color-ink); }
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+/* The landing page's display voice (Anek Latin's width axis), for page titles across the product. */
+.display { font-stretch: 75%; font-weight: 750; letter-spacing: -0.02em; }
+
+/* On the landing page the header takes the opening scene's night (set here, not in the lazy landing chunk, so it
+   never flashes light while that chunk loads). */
+[data-landing] .app-header :focus-visible { outline-color: #8ab4ff; }
 
 /* Visible focus on every interactive element (constraint C7). */
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
