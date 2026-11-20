@@ -51,4 +51,4 @@ npm run e2e        # Playwright: builds, serves with the production CSP, desktop
 | 25 Sep 2026, motion module (W02-08) | **78.7 KB** of 90 KB | Motion `domMax` features 25.8 KB | Async `LazyMotion`; the UX report predicted about +14 KB, measured +9.4 KB |
 | 20 Nov 2026, landing page (DEC-065) | **84.5 KB** of 90 KB | Landing page 27.9 KB + 5.3 KB CSS; OGL (WebGL, DEC-066) 12.4 KB, only at its scene | Images (2.0 MB WebP) load per scene; fonts are self-hosted WOFF2 subsets (732 KB in all, fetched per script used) |
 
-Headroom is **11.3 KB** for all Week 3–5 citizen code. Split routes, and keep React Flow and GSAP lazy (T-PERF-UI-01).
+Headroom is **11.3 KB** for all Week 3–5 citizen code. Split routes, and keep React Flow and GSAP lazy (T-PERF-UI-01). Advanced Visualization Layer modules (DEC-056, ADR-0013) are never part of the initial bundle.

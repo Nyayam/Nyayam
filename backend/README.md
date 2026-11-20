@@ -13,6 +13,10 @@ Owner: WS2 (with WS3 for `classify`, `retrieval` and `explain`; WS5 for `auth`, 
   - `yaml_io.py` and `cli.py`: the `ks` command (see [content/FORMAT.md](../content/FORMAT.md)).
 - **W02-04:** Alembic migration `0001` (`migrations/`).
 
+## Status (Week 3)
+
+- **W03-07, `app/model_registry.py`:** model path resolver. Every model file is found through `ml/model_manifest.json` and verified against its size and SHA-256 before use. A missing or damaged file raises `ModelFileError`, with no download (T-OFF-03). `enforce_offline_env()` forces `HF_HUB_OFFLINE`, `TRANSFORMERS_OFFLINE` and `HF_HUB_DISABLE_TELEMETRY` to `1`. Settings: `KS_MODELS_MANIFEST`, `KS_MODELS_ROOT`, `KS_MODELS_LAYOUT` (`dev` or `container`). `tests/test_offline_policy.py` is T-OFF-05.
+
 There is still no journey or ML logic.
 
 ## Commands
