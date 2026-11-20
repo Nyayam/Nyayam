@@ -11,6 +11,11 @@ export const PRODUCTION_CSP =
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // The lab's home page is the product's landing page itself (frontend/src/landing; DEC-065), not a copy. Its files
+  // import react, react-router and ogl by name, and the nearest node_modules to them is the product's; dedupe makes
+  // them use the lab's single copies (two Reacts break hooks). The dev server may read the product's source.
+  resolve: { dedupe: ['react', 'react-dom', 'react-router', 'ogl', 'motion'] },
+  server: { fs: { allow: ['.', '../../frontend/src'] } },
   build: {
     sourcemap: false,
     manifest: true,

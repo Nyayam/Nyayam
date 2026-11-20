@@ -1,8 +1,8 @@
 # The homepage's historical sources, turned into the two data files the page and its tests read.
-#   python scripts/home_sources.py <dir> <edition.pdf>   → src/nyayam/home/register.json and excerpts.json
+#   python scripts/home_sources.py <dir> <edition.pdf>   → frontend/src/landing/register.json and src/data/landing-excerpts.json
 #
 # <edition.pdf> is the lab's Constitution edition (SHA-256 819ba7ad…, see src/data/constitution.json): the Preamble.
-# <dir> holds what was retrieved on 7 October 2026 (see src/nyayam/home/story.js, SOURCES):
+# <dir> holds what was retrieved on 7 October 2026 (see frontend/src/landing/story.js, SOURCES):
 #   sansad-vol1-9dec.pdf          Constituent Assembly Debates, Vol. I, 9 Dec 1946 (sansad.in, official scan)
 #   official-<date>-*.txt         text layers of the official scans from the Lok Sabha e-library (elibrary.sansad.in)
 #   karachi2.txt, iia.txt         CLPR transcriptions (constitutionofindia.net): Karachi Resolution 1931; Indian
@@ -16,8 +16,9 @@ import glob, json, os, re, subprocess, sys
 import pymupdf
 
 src, edition = sys.argv[1], sys.argv[2]
-out = os.path.join('src', 'nyayam', 'home')
-os.makedirs(out, exist_ok=True)
+# The landing page is the product's (DEC-065); the lab keeps only the evidence the quotation check reads.
+LANDING = os.path.join('..', '..', 'frontend', 'src', 'landing')
+DATA = os.path.join('src', 'data')
 
 def norm(s):
     s = s.replace('’', "'").replace('‘', "'").replace('“', '"').replace('”', '"')
@@ -50,7 +51,7 @@ register = {
     'note': 'As printed in the Constituent Assembly Debates, Vol. I, 9 December 1946, under "Presentation of Credentials and Signing of the Register". Names, titles and abbreviations exactly as printed, including printing errors.',
     'provinces': [{'printed': g['printed'], 'label': LABEL.get(g['printed'], g['printed'].title()), 'names': g['names']} for g in groups],
 }
-json.dump(register, open(os.path.join(out, 'register.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
+json.dump(register, open(os.path.join(LANDING, 'register.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
 print('register', sum(len(g['names']) for g in groups), 'entries in', len(groups), 'provinces')
 
 # ---------- excerpts ----------
@@ -82,7 +83,7 @@ for wrong, right in [('sign the; Draft', 'sign the Draft'), ('Shri S, N. Mukerje
 texts['gazette-1948'] = gazette + ' ' + norm('IN OUR CONSTITUENT ASSEMBLY this … day of May, 1948 A.D.), do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS CONSTITUTION.')
 
 # Every quotation the page uses from these sources, as story.js lists them.
-quotes = json.loads(subprocess.run(['node', '--input-type=module', '-e', "import('./src/nyayam/home/story.js').then((m) => console.log(JSON.stringify(m.sourceQuotes())))"], capture_output=True, encoding="utf-8", check=True).stdout)
+quotes = json.loads(subprocess.run(['node', '--input-type=module', '-e', "import('../../frontend/src/landing/story.js').then((m) => console.log(JSON.stringify(m.sourceQuotes())))"], capture_output=True, encoding="utf-8", check=True).stdout)
 excerpts, seen = [], set()
 for source, q in quotes:
     t, nq = texts[source], norm(q)
@@ -95,6 +96,6 @@ for source, q in quotes:
     if (source, passage) not in seen:
         seen.add((source, passage))
         excerpts.append({'source': source, 'passage': passage})
-NOTE = 'Passages around each quotation on the homepage, from the sources in src/nyayam/home/story.js (retrieved 7 October 2026), whitespace-normalised and with curly quotes made straight. Built by scripts/home_sources.py; read by e2e/nyayam-content.spec.js.'
-json.dump({'note': NOTE, 'excerpts': excerpts}, open(os.path.join(out, 'excerpts.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
+NOTE = 'Passages around each quotation on the homepage, from the sources in frontend/src/landing/story.js (retrieved 7 October 2026), whitespace-normalised and with curly quotes made straight. Built by scripts/home_sources.py; read by e2e/nyayam-content.spec.js.'
+json.dump({'note': NOTE, 'excerpts': excerpts}, open(os.path.join(DATA, 'landing-excerpts.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False, indent=1)
 print('quotes', len(quotes), 'excerpts', len(excerpts))

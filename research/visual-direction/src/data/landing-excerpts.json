@@ -1,5 +1,5 @@
 {
- "note": "Passages around each quotation on the homepage, from the sources in src/nyayam/home/story.js (retrieved 7 October 2026), whitespace-normalised and with curly quotes made straight. Built by scripts/home_sources.py; read by e2e/nyayam-content.spec.js.",
+ "note": "Passages around each quotation on the homepage, from the sources in frontend/src/landing/story.js (retrieved 7 October 2026), whitespace-normalised and with curly quotes made straight. Built by scripts/home_sources.py; read by e2e/nyayam-content.spec.js.",
  "excerpts": [
   {
    "source": "coi-2024",

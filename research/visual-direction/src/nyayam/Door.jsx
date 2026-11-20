@@ -4,7 +4,7 @@
 // contents. It continues the homepage's warm paper (its "living framework" ground), so the step from story to
 // product is a change of task, not of world. Concept — not approved.
 import { useEffect, useId, useMemo, useState } from 'react';
-import { PREAMBLE } from './home/story.js';
+import { PREAMBLE } from '../../../../frontend/src/landing/story.js'; // the landing page's own text (one copy)
 import AskField from './AskField.jsx';
 import { ENTRY_QUESTIONS, FIND_EXAMPLES } from './data/door.js';
 import { ARTICLES, IN_FORCE, PARTS, getArticle, headingOf, recordOf } from './data/law.js';

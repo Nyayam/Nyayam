@@ -6,8 +6,9 @@ import { Stamp } from '../lab/Shell.jsx';
 import { useMotionPreference } from '../lab/motion.js';
 import { useHashQuery } from '../lab/router.js';
 import AskField from './AskField.jsx';
-import Home from './home/Home.jsx';
 
+// The home page is Nyayam's one landing page, the product's own (Landing.jsx).
+const Landing = lazy(() => import('./Landing.jsx'));
 const ArticlePage = lazy(() => import('./Article.jsx'));
 const ConstitutionIndex = lazy(() => import('./Index.jsx'));
 const Door = lazy(() => import('./Door.jsx'));
@@ -38,8 +39,16 @@ function MotionSetting() {
   );
 }
 
+/** The landing page's "Start with your situation" leads into the product's flow (/start). That flow is the product
+ *  app's; in the lab, the same buttons open the prototype's consumer situation, its nearest page. */
+function ToSituation() {
+  useEffect(() => window.location.replace('#/situations/defective-product'), []);
+  return null;
+}
+
 function Route({ path, query }) {
-  if (path === '/') return <Home />;
+  if (path === '/') return <Landing />;
+  if (path === '/start') return <ToSituation />;
   if (path === '/ask') return <Results key={query} />;
   if (path === '/understand') return <Door />;
   if (path === '/constitution') return <ConstitutionIndex />;
@@ -129,6 +138,10 @@ export default function Product({ path }) {
               <Mark />
               <div className="order-3 w-full sm:order-none sm:w-auto sm:min-w-[20rem] sm:flex-1 lg:max-w-[30rem]" />
               <nav aria-label="Explore" className="ms-auto flex items-center gap-1 text-[0.9375rem]">
+                {/* The landing page is the product's and links no research page, so the way in is named here. */}
+                <a href="#/understand" className="nav-link">
+                  Understand the law
+                </a>
                 <a href="#/constitution" className="nav-link">
                   The Constitution
                 </a>

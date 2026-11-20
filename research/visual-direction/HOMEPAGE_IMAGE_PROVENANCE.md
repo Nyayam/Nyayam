@@ -2,6 +2,8 @@
 
 **Concept — not approved. Research prototype only.**
 
+> **21 Nov 2026:** the homepage at `#/` is now the product's landing page itself (`frontend/src/landing/`), and the lab's copy of its images was removed. The current record is `frontend/src/landing/IMAGE_PROVENANCE.md`, which the content checks read. This file is kept as the research made on 7 October 2026.
+
 This file covers every image on the homepage at `#/`: who or what it shows, where it came from, its rights status, its date, why it is used, and what about it is uncertain. It was researched on 7 October 2026. The B. R. Ambedkar refinement (his portrait, the 1948 Draft, the "credit" scene) was researched the same day.
 
 ## The rules
