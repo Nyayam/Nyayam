@@ -87,3 +87,33 @@ Remaining blockers (not in the implementation's control):
 - editor schemas are current.
 
 WS2 and WS4 have not signed yet. No sign-off is recorded on their behalf.
+
+## Addendum — 5 Oct 2026: first GitHub CI run and repository settings
+
+The branch was pushed and [PR #1](https://github.com/Nyayam/Nyayam/pull/1) was opened on 4 Oct 2026. Both gates keep their status. Nothing below is a sign-off.
+
+**CI on GitHub: green.** Run [37224107444](https://github.com/Nyayam/Nyayam/actions/runs/37224107444) (`pull_request`, head `6ed1220`) passed all 4 jobs in 2 min 53 s:
+
+| Job | Duration | Evidence |
+|---|---|---|
+| backend | 52 s | ruff, mypy, import contracts, `183 passed` with PostgreSQL, `ks validate`, schemas current, dataset v2 checks |
+| frontend | 41 s | Vitest 64/64; Playwright under the production CSP; initial JS 78.8 KB br of 90 |
+| security | 27 s | gitleaks history, pip-audit, npm audit |
+| compose | 1 min 17 s | default profile boots; offline profile T-OFF-01 skeleton |
+
+The Gate 1 criterion "CI green" is met for the PR. W02-02's acceptance "CI green on `main`" is met only after PR #1 is merged with the reviews REPOSITORY_CONVENTIONS §4 requires.
+
+**Gate 1: still BLOCKED.**
+- Laptop verification is still 1/6 (needs ≥ 5/6, MEP §15).
+- WS5 and WS6 have not signed.
+
+**Gate 2: still PASS — SIGN-OFF PENDING.** WS2 and WS4 have not signed.
+
+**Repository settings found on 5 Oct 2026** (W01-03 sub-item, O-2):
+
+| Item | Finding | Owner |
+|---|---|---|
+| Hosting | The organisation is `Nyayam`, and the repository moved to `Nyayam/Nyayam`. The old URL redirects. | — |
+| Branch protection | Not configured. The repository settings state that rulesets "won't be enforced on this private repository until you upgrade this organization account to GitHub Team". The protection in REPOSITORY_CONVENTIONS §3 cannot be enforced on the current plan. | WS6 decides: GitHub Team (paid, or an education offer if the team qualifies), a public repository, or a recorded interim rule (§3 followed by convention, with CI as the only automatic check) |
+| CODEOWNERS | It names `@kanoonsetu/ws*` teams. The organisation has 0 teams, and members are outside collaborators, who cannot be in organisation teams. **CODEOWNERS requests no reviewers today.** | WS6: either make members organisation members and create the six teams, or list individual handles |
+| Access | Two members' repository invitations expired before they were accepted (the WS3 and WS4 leads). Without access they cannot review, sign or approve anything recorded here. | Repository admin re-sends; the member accepts |

@@ -203,3 +203,17 @@ Nothing was closed. Each item still needs the approved process: WS4 confirms, an
 | V-08 | Evidence is in the registered Gazette text | **REVIEW REQUIRED**; also depends on V-09 |
 | V-09 | India Code unreachable (retried 25 Sep 2026) | **BLOCKED**: as V-03 |
 | V-10 | Passages exist in the registered Gazette text | **REVIEW REQUIRED** (WS4 selects clauses in W03-06) |
+
+## Addendum — 5 Oct 2026 (access retry)
+
+Nothing was closed, and no source was registered.
+
+| URL | Result (5 Oct 2026) |
+|---|---|
+| `https://www.indiacode.nic.in/` (home page) | HTTP 200 in 0.6 s |
+| India Code page for Act 35 of 2019 | Timed out at 45 s |
+| India Code search for "Consumer Protection Act 2019" | Timed out at 60 s (command line), and the page did not respond in a browser |
+| `https://egazette.gov.in/` | HTTP 200 in 1.5 s |
+
+- **V-03 and V-09 stay BLOCKED for India Code.** The eGazette is reachable, so WS4 can do the fallback the research recommends: search the eGazette for amendments to G.S.R. 912(E) (V-03) and for a "Consumer Protection (Amendment) Act" (V-09). Record the search terms, date and result here.
+- **The eGazette search form may use a CAPTCHA, so a person must run that search.**

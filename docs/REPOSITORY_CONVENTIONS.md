@@ -32,6 +32,8 @@ For `main`:
 
 **Status on 24 Sep 2026:** not applied, because no hosting platform has been chosen yet. Tracked as a blocked sub-item of W01-03.
 
+**Status on 5 Oct 2026:** hosting exists (`Nyayam/Nyayam` on GitHub), but this protection still cannot be enforced. The organisation is on the free plan, and GitHub does not enforce rulesets on its private repositories without GitHub Team. CODEOWNERS teams do not exist yet. Until WS6 decides, these rules are followed by convention, and CI is the only automatic check. See the [gate review addendum](status/W02_GATE_REVIEW.md#addendum--5-oct-2026-first-github-ci-run-and-repository-settings).
+
 ## 4. Pull requests
 
 - Use `.github/pull_request_template.md`.
