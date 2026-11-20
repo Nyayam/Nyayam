@@ -1,7 +1,7 @@
 """Open legal facts on knowledge objects: ``knowledge_object.verify`` (P-2 option 1; O-7, Gate review F-2).
 
-PROPOSAL - NOT APPROVED. Applies only after WS5 + WS2 approve P-2 (docs/proposals/W02_DECISIONS_REQUIRED.md)
-and DATABASE_SCHEMA §3 is updated in the same PR.
+Decided by the lead as DEC-059 (19 Nov 2026), from proposal P-2 (docs/proposals/W02_DECISIONS_REQUIRED.md).
+DATABASE_SCHEMA §3 is updated in the same PR.
 
 MEP §9.1 carries open legal facts as ``verify:`` items that block approval. The Pydantic model enforces
 this, but 0001 has no column to keep them, so ``ks import`` (W03-02) would lose them. This migration adds:

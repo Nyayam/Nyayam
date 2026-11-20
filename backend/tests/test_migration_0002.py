@@ -1,4 +1,4 @@
-"""Migration 0002 (P-2 option 1, proposal): ``knowledge_object.verify`` against a real PostgreSQL.
+"""Migration 0002 (P-2 option 1, DEC-059): ``knowledge_object.verify`` against a real PostgreSQL.
 
 Same setup as test_migration_0001: needs ``KS_TEST_DATABASE_URL`` (CI provides it); each test runs in a
 transaction that is rolled back. The text check at the end needs no database.
