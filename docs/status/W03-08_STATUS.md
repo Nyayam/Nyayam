@@ -73,3 +73,13 @@ The diff from `e5307ff` to `691c1ce` was read in full after the commits. No defe
 2. **Image (W05, WS5; MR-5).** The Dockerfile installs neither the `encoder` extra nor `/models`, so a container would run the TF-IDF fallback. The base image also grows with scikit-learn, numpy and scipy.
 3. **Merge conflict to expect.** W03-03 also changes `pyproject.toml` and `uv.lock` (it adds Hypothesis). Re-lock when the branches are combined.
 4. **T-CL-08 (p95 latency on the deployment CPU)** was not measured. The deployment VM is not known yet (O-1).
+
+## Addendum — 20 Nov 2026: review findings and merge
+
+The text above is kept as it was written.
+
+- **Code review of PR #7, two findings:**
+  - *The LR head was loaded outside the fallback's `try`* (finding 9). A head that failed to unpickle took the classifier down instead of leaving TF-IDF serving. Fixed in `ed0e06a`: head and encoder load together as the primary; a failure of either leaves the fallback serving. Test: `test_a_head_that_cannot_load_leaves_the_fallback_serving`.
+  - *Can an object array carry code past the allow-list?* (finding 2). Answered: no, with the pinned joblib 1.6.0. Its `NumpyArrayWrapper.read_array` unpickles a nested object array through the same restricted unpickler, so the allow-list holds. Test: `test_an_object_array_cannot_carry_code_past_the_allow_list`. A fault-injection run checked the test: with a `read_array` that uses a plain unpickler, the planted code runs and the test fails.
+- **Open point 3 is done.** With W03-03 in `main`, `uv.lock` was rebuilt from this branch's lock with `uv lock` (certifi 2026.10.23 as in `main`, Hypothesis 6.170.15 as in W03-03). The result is byte-identical to the lock CI tested on `integration/all`. `uv lock --check` passes.
+- **Merge:** on the lead's go under DEC-064, once CI is green on the merged branch. Gate 2 (MEP §7) is not signed, and no independent human review is recorded. Open points 1, 2 and 4 are unchanged.
