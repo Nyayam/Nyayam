@@ -1,0 +1,13 @@
+{
+  "situation_id": "sit_7Q2MFIXTURE",
+  "decision": "accept",
+  "proposed_life_event": { "id": "LE-CONS-0001", "slug": "consumer_refund", "display_name": "Defective product / refund refused" },
+  "confidence": 0.85,
+  "confidence_band": "high",
+  "options": [
+    { "life_event_id": "LE-CONS-0001", "display_name": "Defective product / refund refused", "score": 0.85 },
+    { "life_event_id": "LE-TEN-0001", "display_name": "Tenant security deposit not returned", "score": 0.05 },
+    { "life_event_id": "LE-POL-0001", "display_name": "Filing a police complaint", "score": 0.03 }
+  ],
+  "urgent_notice": null
+}

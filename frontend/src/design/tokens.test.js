@@ -27,12 +27,13 @@ export function contrast(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-const SURFACES = ['color-surface', 'color-surface-muted'];
+const SURFACES = ['color-surface', 'color-surface-muted', 'color-surface-selected'];
 const TEXT = [
   'color-ink',
   'color-ink-muted',
   'color-navy',
   'color-saffron-text',
+  'color-danger',
   ...['prepare', 'contact', 'file', 'wait', 'decide', 'escalate', 'outcome'].map((k) => `color-step-${k}`),
 ];
 
@@ -44,6 +45,14 @@ describe('colour tokens (WCAG 2.1 AA)', () => {
   it.each(['color-focus', 'color-saffron', 'color-border'])('%s (non-text) has at least 3:1 on white', (name) => {
     const minimum = name === 'color-border' ? 1.4 : 3; // borders are decorative; focus and accents are not
     expect(contrast(token(name), token('color-surface'))).toBeGreaterThanOrEqual(minimum);
+  });
+
+  it('white text on navy buttons, at rest and on hover, has at least 4.5:1', () => {
+    for (const fill of ['color-navy', 'color-navy-strong']) expect(contrast('#ffffff', token(fill))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('the boundary of a form control (ink-muted) has at least 3:1 on every surface (WCAG 1.4.11)', () => {
+    for (const surface of SURFACES) expect(contrast(token('color-ink-muted'), token(surface))).toBeGreaterThanOrEqual(3);
   });
 
   it('saffron is not used for text (it is below 4.5:1)', () => {

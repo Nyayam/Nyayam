@@ -1,0 +1,70 @@
+# W03-10 status — UI on fixtures: situation input, decision screens, first-use disclaimer
+
+| | |
+|---|---|
+| Task | W03-10 (MEP §26; BACKLOG E6-1, E6-2, E6-8). Owner WS1. Dependencies W02-08 and W01-11 are both DONE. |
+| Branch | `ws1/W03-10-ui-fixtures`, from `w02-foundation` at `9d256c4`. It needs the W02-08 tokens and motion module, which are on that branch until PR #1 merges. Not pushed, not merged. |
+| Built by | Swastik Singh (WS2 lead), in parallel with WS1's availability. **WS1 review is still required**; nothing here records a WS1 approval. |
+| Status | **DONE on branch (not merged)**. Merge needs: WS1 review, PR #1 merged first, a rebase onto `main`. Week 3's Gate 2 dependency (MEP §7) is not signed. |
+
+## What was built
+
+Implemented from the wireframes (W01-11 §0–§2), baseline U3/U11/U16 and API_SPECIFICATION §2/§5:
+
+- **Start page.** The first-use disclaimer, as a page rather than a dialog (wireframes §0). It shows the approved text, what happens next and the privacy warning. It is acknowledged once per browser session (sessionStorage, DEC-047), and flow pages redirect to it until then. The footer still shows the disclaimer on every page.
+- **Describe page:**
+  - a labelled field with a linked character counter (code points after NFC and trim, as the server counts);
+  - errors under 3 and over 1,000 characters, shown on submit and updated while typing; nothing is truncated;
+  - the PII warning, with the SECURITY_SPECIFICATION §6 text verbatim;
+  - an unticked consent box;
+  - on a failed check, the text is kept and the manual list is offered.
+- **Understand page** (`accept`, `clarify`, `out_of_scope`):
+  - The citizen always confirms; nothing is pre-selected and the confidence is not shown.
+  - "No, show other options" lists the remaining options.
+  - `clarify` and `out_of_scope` offer "none of these" and "describe it differently"; `out_of_scope` adds the legal-aid pointer.
+- **Choose page:** the manual list (`GET /life-events`, risk R4), always reachable.
+- **Not covered:** said plainly, with legal aid and two ways back. Never a dead end.
+- **Confirmed:** the chosen situation, with a way to change it, and the number of questions that come next. The question screens are W04-10, and the page says so.
+
+Every new screen has no motion (MEP §8 stages 1 and 3; baseline §6.3). After an in-app navigation, focus moves to the page heading.
+
+## DEC-049 (O-5): left open
+
+DEC-049 is still awaiting WS1 and team confirmation (DECISIONS.md O-5, "before W03-10"). This task does not settle it.
+
+- W03-10 needs no dialog and no disclosure widget. The disclaimer is a page by design (wireframes §0). "Choose your situation" is a page. "Why we ask" is a disclosure, but it belongs to W04-10.
+- The controls used are plain native elements, which every option under DEC-049 keeps: `<fieldset>` with radios, a checkbox, a textarea, buttons, links and one `<select>` in the preview bar.
+- No headless UI library was added.
+- O-5 still decides the dialog and disclosure primitives for W04-10 (why we ask) and W06-06 (citation dialog).
+
+## Fixtures
+
+See `frontend/src/fixtures/README.md`. The fixture shapes follow API_SPECIFICATION. Three shapes are **proposals for W03-11**, because the API does not define them yet:
+
+- the `GET /life-events` wrapper;
+- how the legal-aid pointer reaches the screens;
+- the response to "none of these".
+
+One more gap for W03-11: the manual path confirms a life event without a `situation_id`, but `POST /situations/{id}/confirm` needs one. The legal-aid text is marked as a sample pending WS4 review. No legal statements were written.
+
+## Evidence
+
+- **Unit:** 105 passed (64 before).
+  - 20 flow tests, 9 axe-core tests across all screens and states, 8 fixture-contract tests, and 2 new token tests.
+  - 7 deliberate code mutations were each caught.
+- **Browser** (production build, production CSP, desktop and 360 px): 35 passed, 3 skipped by design (keyboard-only on desktop; 320 px reflow runs once). The suite checks:
+  - axe with every rule, colour contrast included, on every screen and error state;
+  - no CSP violation and no request off the origin;
+  - the situation text is not sent or stored;
+  - a keyboard-only path;
+  - 44 px targets;
+  - no horizontal scroll at 360 px and 320 px;
+  - identical text with reduced motion, and only short, finite feedback transitions otherwise.
+- **Bundle:** initial JS 84.2 KB brotli of the 90 KB budget (78.8 KB before; +5.4 KB). See the finding below.
+- **Tokens:** `--color-danger`, `--color-navy-strong`, `--color-surface-selected` and `--radius-control` were added, each covered by contrast tests.
+
+## Findings for later tasks
+
+1. **Bundle headroom is 5.8 KB.** W04-10 and W05-08 should split by route (lazy screens) before adding the journey.
+2. **Open WS1 review question** (wireframes): a separate start page or one combined with the input. It is built as a separate page, the wireframe default.
+3. The progress path marks "Describe" as done on the manual path too. That is acceptable for W03-10; revisit when W05-08 turns the path into the journey rail.

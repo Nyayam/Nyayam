@@ -15,7 +15,10 @@
     "bundle-report": "node scripts/bundle-report.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/anek-latin": "5.3.0",
+    "@fontsource-variable/newsreader": "5.3.0",
     "motion": "^13.4.3",
+    "ogl": "1.0.11",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-router": "^7.18.4"
@@ -27,6 +30,7 @@
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@vitejs/plugin-react": "^6.1.1",
+    "axe-core": "^4.13.0",
     "eslint": "^9.39.5",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-react-hooks": "^7.1.1",
