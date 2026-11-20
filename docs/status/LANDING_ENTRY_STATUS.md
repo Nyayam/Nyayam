@@ -100,3 +100,18 @@
 6. **Merging** waits for PR #1 and DEC-064 (CI, a review pass, the lead's go). W03-10's base predates `e5307ff`; it is merged in here, not rebased.
 7. **The Lion Capital's shaped crop.** The lead should confirm the reading of "kept as found" recorded in `IMAGE_PROVENANCE.md`.
 8. **The Lion Capital and the State Emblem Act.** A mentor or legal check is advised before any public release.
+
+## Addendum — 20 Nov 2026: review fixes and merge
+
+The text above is kept as it was written. An automated code review of the branch reported four minor findings. Each is fixed, and three have a test that failed before its fix:
+
+| # | Finding | Fix | Test |
+|---|---|---|---|
+| 5 | `useLazyScene` did not cancel a start that was still waiting for idle time, so a page that went away could still start its scene. | The pending `requestIdleCallback` (or its `setTimeout` stand-in) is cancelled on cleanup, and a cancelled start does nothing. | `src/landing/lazyScene.test.js` |
+| 6 | The Manuscript scene waited only for the page image's `load`. A broken image left the wait open for good. | It waits for `load` or `error`, and stays on the still page and button if the image has no pixels. What the reader sees does not change: the still page stayed before as well. | None: no visible difference to test. |
+| 7 | The landing page is a lazy chunk with no error boundary. If the chunk could not load, the first screen went blank. | An error boundary around the lazy route shows "Nyayam" and a "Start with your situation" link to `/start`. The homepage design is unchanged. | `src/App.landingFallback.test.jsx` |
+| 8 | After a description that could not be checked, a choice from the list was sent with the earlier description's `situation_id`. | The describe page clears the earlier result when it sends a new description. A list choice after a described situation that *was* checked still records against it: the API allows a choice that differs from the proposal. | `citizenFlow.test.jsx`, "after a description that could not be checked…" |
+
+Local checks after the fixes: eslint clean; vitest 131 passed; build; initial JS 84.7 KB brotli of the 90 KB budget; Playwright under the production CSP 60 passed, 4 skipped.
+
+Open point 6 is settled as follows: the branch merges on the lead's go under DEC-064, with CI and the review above. Gate 2 is not signed, and no independent human review is recorded. Open points 1–5, 7 and 8 are unchanged.

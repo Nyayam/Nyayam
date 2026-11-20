@@ -18,7 +18,9 @@ export function useLazyScene(start, reduced, margin = '0px') {
     const el = box.current;
     let cancelled = false;
     let scene = null;
+    let cancelIdle = () => {};
     const begin = () => {
+      if (cancelled) return;
       startRef
         .current(el, canvas.current, {
           reduced,
@@ -31,9 +33,15 @@ export function useLazyScene(start, reduced, margin = '0px') {
         })
         .catch(() => {}); // the still fallback stays
     };
+    // A start still waiting for idle time is cancelled with the page: it would start a scene nobody sees.
     const whenIdle = () => {
-      const idle = window.requestIdleCallback ?? ((f) => window.setTimeout(f, 200));
-      idle(begin);
+      if (window.requestIdleCallback) {
+        const id = window.requestIdleCallback(begin);
+        cancelIdle = () => window.cancelIdleCallback(id);
+      } else {
+        const id = window.setTimeout(begin, 200);
+        cancelIdle = () => window.clearTimeout(id);
+      }
     };
     const onScreen = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
@@ -44,6 +52,7 @@ export function useLazyScene(start, reduced, margin = '0px') {
     onScreen.observe(el);
     return () => {
       cancelled = true;
+      cancelIdle();
       onScreen.disconnect();
       window.removeEventListener('load', whenIdle);
       scene?.destroy();

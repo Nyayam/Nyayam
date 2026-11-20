@@ -87,7 +87,13 @@ export default function Manuscript() {
         if (!e.isIntersecting) return;
         io.disconnect();
         const img = imgRef.current;
-        if (!img.complete || !img.naturalWidth) await new Promise((res) => img.addEventListener('load', res, { once: true }));
+        if (!img.complete) {
+          await new Promise((res) => {
+            img.addEventListener('load', res, { once: true });
+            img.addEventListener('error', res, { once: true });
+          });
+        }
+        if (cancelled || !img.naturalWidth) return; // the page image did not load: the still page and button stay
         // Decode the page off the main thread before the texture upload. Uploading the <img> itself decoded and
         // converted it on the main thread, in the same task as the renderer's start: the page's longest frame at
         // 6× CPU on a phone. A bitmap made from the file's bytes (the same URL, from the cache) is decoded in the

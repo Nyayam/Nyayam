@@ -52,6 +52,9 @@ export default function DescribePage() {
     }
     setFailed(false);
     setPending(true);
+    // A new description replaces the last one. If it cannot be checked, the citizen may go on to the list, and
+    // that choice must not be recorded against the earlier description (useConfirmChoice sends its situation).
+    setResult(null);
     try {
       setResult(await client.submitSituation({ text: normaliseSituation(draft), consentToImprove: consent }));
       navigate('/understand');

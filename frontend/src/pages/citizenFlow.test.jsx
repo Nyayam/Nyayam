@@ -216,6 +216,22 @@ describe('manual choice', () => {
     expect(h1()).toHaveTextContent('Salary not paid');
   });
 
+  it('after a description that could not be checked, the list choice is not tied to an earlier one', async () => {
+    const client = spyClient('clarify');
+    renderApp('/describe', { client });
+    await describeAndSubmit('Seller refuses a refund'); // checked: situation sit_3K8PFIXTURE
+    await act(async () => fireEvent.click(screen.getByRole('link', { name: 'Describe it differently' })));
+    client.submitSituation.mockRejectedValueOnce(new ApiError('network', 'down'));
+    await describeAndSubmit('My employer has not paid my salary for two months');
+    const alert = screen.getByRole('alert');
+    await act(async () =>
+      fireEvent.click(within(alert).getByRole('link', { name: 'Choose your situation from the list' })),
+    );
+    fireEvent.click(await screen.findByRole('radio', { name: /Salary not paid/ }));
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Continue' })));
+    expect(client.confirmSituation).toHaveBeenLastCalledWith(null, 'LE-WAGE-0001');
+  });
+
   it('a failed list load explains and offers a retry', async () => {
     const client = {
       ...spyClient(),
