@@ -32,6 +32,11 @@ Every model or trained artifact used by Nyayam must be listed here, with its exa
 | MR-4 | **joblib pickles are scikit-learn-version-bound.** | Pin scikit-learn 1.9.1 in the ML/API environment, or retrain the artifacts under the pinned version (W09-03 retrains on dataset v2 anyway). | WS3, W03-08 |
 | MR-5 | Model weights are not in the repository (gitignored). | The build (X3) downloads by the pinned revision and verifies every SHA-256 in `model_manifest.json` before baking the image. | WS5, W02/W03 |
 
+**Status, 19 Nov 2026 (W03-07, W03-08):**
+- **MR-3 handled.** `backend/app/classify/` loads the encoder only from the verified `models/e5-small/` path, with `local_files_only=True` and the offline variables forced. The Hub name stored in the pickled head is ignored. A test checks the path that is passed.
+- **MR-4 handled.** `backend/pyproject.toml` pins scikit-learn 1.9.1, joblib 1.6.0 and numpy 2.5.3. Both artifacts load unchanged (same SHA-256), and reproduce the sprint's test-set metrics exactly.
+- **MR-5 still open (WS5).** The image build does not yet install the `encoder` extra or provide `/models`.
+
 ## Evaluated in the feasibility sprint, not used in the product (evaluation-only record, unchanged)
 
 | Model | Role tested | Revision | Licence | Why not proposed |
