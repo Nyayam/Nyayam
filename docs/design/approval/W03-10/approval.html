@@ -1,0 +1,189 @@
+<title>Nyayam First Screens</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* Layout: a night opening band (as in the product), then one reading column for the argument and a wide gallery where each screen shows desktop beside phone. */
+  :root {
+    --bg: #f5f7fb; --panel: #ffffff; --sunken: #eceff5; --ink: #0f172a; --muted: #475569; --line: #dde2ec;
+    --navy: #14274e; --thread: #c86a04; --thread-tint: #fdf3e6; --thread-text: #b45309;
+    --night: #0b1630; --on-night: #ffffff; --on-night-muted: #b9c4da; --thread-on-night: #f2a33a; --ok: #15803d;
+    --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Noto Serif", serif;
+    --sans: "Segoe UI", system-ui, -apple-system, "Noto Sans", Roboto, Arial, sans-serif;
+    --shadow: 0 1px 2px rgb(11 22 48 / .06), 0 2px 6px -2px rgb(11 22 48 / .08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b1220; --panel: #111a2e; --sunken: #18233b; --ink: #e5e9f0; --muted: #a3afc2; --line: #2a3650;
+      --navy: #a9bfeb; --thread: #f0a54a; --thread-tint: #3a2a12; --thread-text: #f6c98a; --ok: #6ccf8e;
+      --night: #070e1f; --shadow: none; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1220; --panel: #111a2e; --sunken: #18233b; --ink: #e5e9f0; --muted: #a3afc2; --line: #2a3650;
+    --navy: #a9bfeb; --thread: #f0a54a; --thread-tint: #3a2a12; --thread-text: #f6c98a; --ok: #6ccf8e;
+    --night: #070e1f; --shadow: none; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); }
+  .wrap { max-width: 72rem; margin-inline: auto; padding-inline: 20px; }
+  .read { max-width: 44rem; }
+  .band { background: var(--night); color: var(--on-night); padding-block: 40px 56px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font: 600 1.35rem/1 var(--serif); color: var(--on-night); }
+  .brand svg { width: 28px; height: 28px; }
+  h1 { font: 600 clamp(2.3rem, 5vw, 3.6rem)/1.05 var(--serif); letter-spacing: -0.01em; margin: 36px 0 16px; text-wrap: balance; }
+  h1 span { display: block; color: var(--on-night-muted); }
+  .band p { color: var(--on-night-muted); font-size: 1.15rem; max-width: 40rem; text-wrap: pretty; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 18px; font-size: .92rem; color: var(--on-night-muted); }
+  .chip { display: inline-block; padding: 2px 11px; border-radius: 999px; background: var(--thread-on-night); color: var(--night); font-weight: 700; font-size: .85rem; }
+  h2 { font: 600 1.6rem/1.2 var(--serif); color: var(--navy); margin: 56px 0 14px; text-wrap: balance; }
+  h3 { font-size: 1.02rem; margin: 0 0 4px; }
+  p { margin: 0 0 12px; text-wrap: pretty; }
+  .muted { color: var(--muted); }
+  .decide { background: var(--panel); box-shadow: var(--shadow); border-radius: 16px; padding: 22px 26px; margin-top: -28px; position: relative; }
+  .decide ol { margin: 8px 0 0; padding-inline-start: 1.25rem; }
+  .decide li { margin-bottom: 6px; }
+  .thread { list-style: none; padding: 0; margin: 18px 0 0; }
+  .thread li { position: relative; padding-inline-start: 34px; padding-bottom: 18px; }
+  .thread li::before { content: ""; position: absolute; inset-inline-start: 6px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--thread); }
+  .thread li::after { content: ""; position: absolute; inset-inline-start: 11px; top: 20px; bottom: 0; width: 2px; background: var(--line); }
+  .thread li:last-child::after { display: none; }
+  .two { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .tile { background: var(--panel); box-shadow: var(--shadow); border-radius: 16px; padding: 18px 20px; }
+  .tile .k { font-size: .82rem; font-weight: 700; color: var(--thread-text); }
+  .screen { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 20px; align-items: start; padding-block: 30px; border-top: 1px solid var(--line); }
+  .screen .head { grid-column: 1 / -1; }
+  .screen .num { color: var(--thread); font-weight: 700; margin-inline-end: 10px; font-variant-numeric: tabular-nums; }
+  .screen .note { color: var(--muted); font-size: .95rem; margin: 2px 0 0; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow); background: #fff; }
+  figcaption { color: var(--muted); font-size: .82rem; margin-top: 6px; }
+  .route { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .85rem; color: var(--navy); overflow-wrap: anywhere; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: .85rem; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .ok { color: var(--ok); font-weight: 600; }
+  ul.points { padding-inline-start: 1.1rem; margin: 0; }
+  ul.points li { margin-bottom: 8px; }
+  footer { margin-top: 64px; padding-block: 28px 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+  @media (max-width: 720px) {
+    .screen { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .screen figure.desktop { grid-column: 1 / -1; }
+  }
+</style>
+
+<div class="band">
+  <div class="wrap">
+    <span class="brand">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 19.5C11 19.5 12 8.5 21 8.5" fill="none" stroke="#f2a33a" stroke-width="2" stroke-linecap="round"/><circle cx="7" cy="19.5" r="3.25" fill="#fff"/><circle cx="21" cy="8.5" r="3.25" fill="#f2a33a"/></svg>
+      Nyayam
+    </span>
+    <h1>You don’t need to know the law. <span>Just tell us what happened.</span></h1>
+    <p>Direction 2 for the first Nyayam screens: a clickable prototype built with the production frontend, on sample data, for the team to approve as the visual foundation of the product.</p>
+    <div class="meta">
+      <span class="chip">For team approval</span>
+      <span>Task W03-10, in progress until approved</span>
+      <span>Replaces direction 1 (rejected)</span>
+      <span>5 October 2026</span>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="read decide" aria-labelledby="decide">
+    <h3 id="decide">What we are asking you to decide</h3>
+    <ol>
+      <li>Approve <strong>the Nyayam thread</strong> as the visual direction: the serif-and-sans voices, the night moments, the thread, situation cards and the story column.</li>
+      <li>Review the draft wording. In the prototype, “Mark draft copy” outlines every sentence that is not yet approved. The disclaimer and the privacy warning are approved text and are never reworded.</li>
+      <li>Note what stays open: explanatory motion needs approval under DEC-045, and the headless-UI decision (DEC-049) is untouched.</li>
+    </ol>
+  </section>
+
+  <section class="read" aria-labelledby="idea">
+    <h2 id="idea">The idea: law becomes understandable when you can see how it connects</h2>
+    <p>Direction 1 felt like form, form, form. Direction 2 is organised the way understanding happens: tell what happened, see your situation, confirm it, discover what comes next. Its signature is a single saffron <strong>thread</strong> that connects things:</p>
+    <ul class="thread">
+      <li><strong>Your words to their meaning.</strong> On desktop the thread runs out of “In your words” toward the decision.</li>
+      <li><strong>Where you are.</strong> The journey thread in the header fills as you move: what happened, your situation, a few questions, your route.</li>
+      <li><strong>What comes next.</strong> After a choice, the next stages are drawn as the thread, the first one marked.</li>
+      <li><strong>Later: the whole of law.</strong> The same line becomes the step-by-step route, a decision that branches, a timeline that unfolds, and the links between Articles of the Constitution.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="system">
+    <h2 id="system">The system in four parts</h2>
+    <div class="two">
+      <div class="tile"><p class="k">Two voices</p><p>A serif for meaning and story: titles, situation names, the person’s own words, the disclaimer. A clean sans for the interface. System fonts only, so nothing is downloaded.</p></div>
+      <div class="tile"><p class="k">Colour by role</p><p>Navy means “act”. The thread colour means “where you are” and “what connects”. Night is for full-width moments. Every pairing is measured for contrast.</p></div>
+      <div class="tile"><p class="k">Depth, not lines</p><p>Raised sheets, lifted cards and recessed notes instead of boxes everywhere. One raised surface leads each screen.</p></div>
+      <div class="tile"><p class="k">Motion that explains</p><p>Today: the thread moves when the stage changes, a chosen card lifts, revealed options rise in. Questions and the confirmation stay instantly readable. Explanatory motion comes next, after approval.</p></div>
+    </div>
+  </section>
+
+  <h2 id="screens">Every screen and state</h2>
+  <p class="read muted">Real renders of the production build in Chrome: desktop at 1440 px, phone at 375 px. Also checked at 1024, 768 and 360 px. The dark bar at the top of each is review chrome, not part of the product.</p>
+  <div id="gallery"></div>
+
+  <section class="read" aria-labelledby="checks">
+    <h2 id="checks">What was checked</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Check</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>Accessibility (axe, every rule including colour contrast), every screen, desktop and 360 px phone</td><td class="ok">0 violations</td></tr>
+          <tr><td>Keyboard: skip link, focus to each new title, arrow keys between cards, focus to a failure message</td><td class="ok">Pass</td></tr>
+          <tr><td>No sideways scrolling at 1440, 1024, 768, 375 and 360 px (and 320 px on the main path)</td><td class="ok">Pass</td></tr>
+          <tr><td>Browser tests under the production security policy (no outside requests; the description never stored)</td><td class="num">41 passed, 5 skipped by design</td></tr>
+          <tr><td>Component, contrast and policy tests</td><td class="num">117 passed</td></tr>
+          <tr><td>Reduced motion: same text, nothing moves</td><td class="ok">Pass</td></tr>
+          <tr><td>First-load JavaScript (budget 90 KB compressed)</td><td class="num">87.2 KB</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="read" aria-labelledby="next">
+    <h2 id="next">After approval</h2>
+    <ul class="points">
+      <li>These components become production W03-10 as they are; no visual rework is planned.</li>
+      <li>WS1 finalizes the interface wording; WS4 the sentences about what Nyayam does and stores.</li>
+      <li>Explanatory motion along the thread (your words becoming the situation, a decision branching) goes to approval under DEC-045 first.</li>
+      <li>The review chrome disappears when the real connection replaces the sample data.</li>
+      <li>Watch: 2.8 KB of the JavaScript budget is left, so later screens keep loading separately.</li>
+    </ul>
+  </section>
+
+  <footer>Nyayam provides general legal information and process guidance. It is not legal advice. For complex, urgent or disputed matters, consult a qualified advocate or a legal-aid service.</footer>
+</div>
+
+<script>
+  const SCREENS = [
+    ['01-disclaimer', 'Welcome', 'Reassurance first, in the night moment. Then what Nyayam can help with, how it works (the thread), and the safeguards: the approved disclaimer, what Nyayam is and is not, privacy, one action.', '/'],
+    ['02-input-empty', 'What happened? (empty)', 'The writing sheet is the hero. A sample story shows what helps; privacy and the counter sit inside the sheet; guidance sits beside it.', '/describe'],
+    ['03-input-filled', 'What happened? (with a story)', 'Large, calm reading text. Consent is one clear row; one main action.', '/describe?seed=example'],
+    ['04-input-error', 'Too short', 'The sheet outlines in red and the fix is stated beside it.', '/describe?seed=too-short'],
+    ['05-input-too-long', 'Too long', 'Nothing is cut off; the counter says how many characters to remove.', '/describe?seed=too-long'],
+    ['06-input-service-error', 'The check failed', 'The text is kept, the list of situations is offered, and the message takes focus.', '/describe?sample=error&seed=example'],
+    ['07-decision-accept', 'Is this your situation?', 'The person’s words stay in view; the proposal is one raised sheet with its icon. A yes is still required; no score is shown.', '/understand?sample=accept&seed=example'],
+    ['08-decision-accept-options', 'Other options, nothing chosen yet', 'After “No”, the remaining situations rise in as cards. Continue without a choice explains what is needed.', '/understand?sample=accept&seed=example'],
+    ['09-decision-clarify-selected', 'Which is closest?', 'Rich situation cards over native radio buttons. The chosen card lifts, outlines and fills its badge.', '/understand?sample=clarify&seed=example'],
+    ['10-decision-out-of-scope', 'This might not be covered yet', 'Still offers the closest situations, and an anchored block points to free legal help.', '/understand?sample=out_of_scope&seed=example'],
+    ['11-choose', 'Choose from the list', 'The five situations Nyayam covers, each with an icon and one line.', '/choose'],
+    ['12-not-covered', 'None of these', 'Said plainly and never a dead end: two ways forward, and legal help.', '/not-covered'],
+    ['13-transition-confirmed', 'We understand what you’re dealing with', 'The person’s words, the situation Nyayam understood, a reminder that they are in control, and what happens next as the thread. Nothing claims a route exists yet.', '/confirmed?seed=confirmed'],
+    ['14-review-index', 'Prototype showroom', 'Every screen and state in journey order, with real previews. Exists only on sample data.', '/review'],
+  ];
+  const gallery = document.getElementById('gallery');
+  SCREENS.forEach(([file, title, note, route], i) => {
+    const section = document.createElement('section');
+    section.className = 'screen';
+    section.setAttribute('aria-label', title);
+    section.innerHTML =
+      `<div class="head"><h3><span class="num">${String(i + 1).padStart(2, '0')}</span>${title}</h3>` +
+      `<p class="note">${note}</p><p class="note">Route: <span class="route"></span></p></div>` +
+      `<figure class="desktop"><img loading="lazy" src="desktop-1440/${file}.png" alt="${title}, desktop at 1440 pixels wide"><figcaption>Desktop, 1440 px</figcaption></figure>` +
+      `<figure class="phone"><img loading="lazy" src="mobile-375/${file}.png" alt="${title}, phone at 375 pixels wide"><figcaption>Phone, 375 px</figcaption></figure>`;
+    section.querySelector('.route').textContent = route;
+    gallery.appendChild(section);
+  });
+</script>

@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Task | W03-10 (MEP §26; BACKLOG E6-1, E6-2, E6-8). Owner WS1. Dependencies W02-08 and W01-11 are both DONE. |
-| Branch | `ws1/W03-10-ui-fixtures`, from `w02-foundation` at `9d256c4`. It needs the W02-08 tokens and motion module, which are on that branch until PR #1 merges. Not pushed, not merged. |
+| Branch | `ws1/W03-10-ui-fixtures`, from `w02-foundation` at `9d256c4`. In `main` from 20 Nov 2026, through `ws1/landing-entry` (addendum of 20 Nov 2026). |
 | Built by | Swastik Singh (WS2 lead), in parallel with WS1's availability. **WS1 review is still required**; nothing here records a WS1 approval. |
-| Status | **DONE on branch (not merged)**. Merge needs: WS1 review, PR #1 merged first, a rebase onto `main`. Week 3's Gate 2 dependency (MEP §7) is not signed. |
+| Status | **IN PROGRESS.** The pages run on sample data, and WS1 review is still required. First recorded as DONE on branch `ws1/W03-10-ui-fixtures`; the visual-approval pass reopened it. Merged into `main` on 20 Nov 2026 on the lead's go (DEC-064), without WS1 review and before Week 3's Gate 2 dependency (MEP §7) was signed. |
 
 ## What was built
 
@@ -68,3 +68,53 @@ One more gap for W03-11: the manual path confirms a life event without a `situat
 1. **Bundle headroom is 5.8 KB.** W04-10 and W05-08 should split by route (lazy screens) before adding the journey.
 2. **Open WS1 review question** (wireframes): a separate start page or one combined with the input. It is built as a separate page, the wireframe default.
 3. The progress path marks "Describe" as done on the manual path too. That is acceptable for W03-10; revisit when W05-08 turns the path into the journey rail.
+
+## Addendum — 5 Oct 2026: visual-approval prototype
+
+Branch `ws1/W03-10-visual-approval`, from `ws1/W03-10-ui-fixtures`. The approval package, with routes, rationale, screenshots, inventory and results, is [docs/design/approval/W03-10/](../design/approval/W03-10/README.md).
+
+- **Visual system:**
+  - a progress rail beside the content from 1024 px, and the path above it below 1024 px;
+  - shared primitives for titles, leads, panels, buttons, fields, choices and notices;
+  - a Back link and the citizen's own words on every decision screen;
+  - a transition screen after a choice.
+- **Motion:** only the rail moves on a stage change (240 ms, CSS, instant under reduced motion). Content never animates (baseline §6.3).
+- **Review aids (fixtures only):** a preview bar to switch the sample response and mark draft copy; a screen index at `/review`; seeded deep links.
+- **Results:**
+  - unit tests 113 passed;
+  - browser tests 41 passed, 5 skipped by design;
+  - axe 0 violations, contrast included, on every screen on desktop and at 360 px;
+  - no overflow at 1440, 1024, 768, 375 or 360 px;
+  - initial JS 86.6 of 90 KB brotli.
+- **Not done:** draft copy review (WS1 and WS4), the WS1 review itself, and DEC-049 (O-5), which W04-10 needs. W03-10 stays IN PROGRESS until the team approves the direction.
+
+## Addendum — 5 Oct 2026: direction 1 rejected; direction 2 for approval
+
+- **Direction 1** (commit `37fdf00`) was rejected by the product lead: technically solid, but visually a formal portal.
+- **Direction 2** ("the Nyayam thread") rethinks the experience from the product's purpose, which is to make law understandable. The engineering foundation is unchanged: routing, fixtures, client, flow state, CSP, motion rules and tests.
+- **What changed:**
+  - a welcome with a night moment;
+  - a writing sheet as the hero;
+  - situation cards over native radios;
+  - the citizen's words in a story column;
+  - a "we understand you" transition with the next stages as a thread;
+  - the journey thread in the header;
+  - a showroom with real previews;
+  - a display serif for meaning and story (system fonts only);
+  - new role tokens (canvas, sunken, control, thread, night), with every pair measured.
+- **Motion:** the approved M0 uses only (the thread fills, cards lift, options reveal; CSS, instant under reduced motion). Explanatory motion (M1) is designed but not built, pending DEC-045 approval.
+- **Results:**
+  - unit tests 117 passed;
+  - browser tests 41 passed, 5 skipped by design;
+  - axe 0 violations, contrast included, on every screen on desktop and at 360 px;
+  - no overflow at 1440, 1024, 768, 375 or 360 px, or at 320 px on the main path.
+- **Bundle:** initial JS 87.2 of 90 KB brotli. Later screens are lazy chunks, prefetched in idle time.
+- **Package:** [docs/design/approval/W03-10/](../design/approval/W03-10/README.md). W03-10 stays IN PROGRESS until the team approves.
+
+## Addendum — 20 Nov 2026: what is in `main`
+
+- **The screens.** The W03-10 screens reached `main` through `ws1/landing-entry` (DEC-065). They are this branch's screens, at `/start` onwards, in the landing page's look (`docs/status/LANDING_ENTRY_STATUS.md`).
+- **Direction 2 is in `main` as a record only** (the lead's choice, 20 Nov 2026). `ws1/W03-10-visual-approval` is merged so that its approval package, [docs/design/approval/W03-10/](../design/approval/W03-10/README.md), and the addenda above are kept.
+  - Its page code is not in `main`. It stays in the branch history at `3d9e412`.
+  - The package's `/review` screen index and its previews were part of that code. Its links to them do not work in `main`.
+- **Not recorded:** a team approval of any visual direction, or a WS1 review. The lead chose the landing page's look for the flow under DEC-065.
