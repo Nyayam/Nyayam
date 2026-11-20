@@ -4,6 +4,7 @@
 |---|---|
 | Status | **Approved — 24 September 2026** (team/mentor approval recorded in [DECISIONS.md](DECISIONS.md)) |
 | Date | 2026-09-24 |
+| Revised | 5 Oct 2026: rendering layers and the Advanced Visualization Layer (DEC-056, [ADR-0013](ADR/ADR-0013-advanced-visualization-layer.md)); scroll-driven motion (DEC-057). |
 | Inputs | Approved report (`KanoonSetu_Capstone_Report.md/.pdf`, 18 Sep 2026); [FEASIBILITY_REPORT.md](FEASIBILITY_REPORT.md); Interactive Legal Learning Scope Audit (delivered in the sprint conversation, 24 Sep 2026 — not stored as a file); [TECHNICAL_SPECIFICATION.md](TECHNICAL_SPECIFICATION.md); [ADR/](ADR/README.md); [KNOWLEDGE_MODEL.md](KNOWLEDGE_MODEL.md); [API_SPECIFICATION.md](API_SPECIFICATION.md); [BACKLOG.md](BACKLOG.md); [TESTING_STRATEGY.md](TESTING_STRATEGY.md); [TEAM_WORKSTREAMS.md](TEAM_WORKSTREAMS.md) |
 | New inputs in this pass | (1) Team decision: **no TypeScript**; frontend is React + JavaScript/JSX + Vite + Tailwind + Framer Motion, GSAP and React Flow where justified. (2) Team direction: make the existing visual journey genuinely interactive, without rewriting project history. |
 
@@ -102,15 +103,16 @@ Nyayam is a **situation-first legal navigation product** for Indian citizens. It
 | **Vite** | Dev server and build | Core | Static SPA served behind the API's reverse proxy (ADR-0002, ADR-0012). |
 | **React Router** | Routing | Core | Already in the tech spec; `/` citizen, `/admin` console. |
 | **Tailwind CSS** | Styling | Core | Replaces the "CSS modules/Tailwind" choice left open in ADR-0002. Emits a static stylesheet, which is compatible with the strict CSP (§3.4). Design tokens (colours, spacing, step-kind colours checked for contrast) live in the Tailwind theme. |
-| **Headless accessible primitives** (Radix UI *or* React Aria Components; one, chosen in Week 1) | Disclosure, dialog, tabs, focus management | Core | Already proposed in ADR-0002. Kept because accessible disclosure, dialogs and focus handling are what the step cards, citation viewer and decision screens need. Both libraries work from plain JavaScript. |
+| **Headless accessible primitives** (Radix UI *or* React Aria Components; one, chosen in Week 1) | Disclosure, dialog, tabs, focus management | Core | Already proposed in ADR-0002. Kept because accessible disclosure, dialogs and focus handling are what the step cards, citation viewer and decision screens need. Both libraries work from plain JavaScript. *W1 result (DEC-049, `DECIDED (W1)`, confirmation O-5 open): both violate the strict CSP; native HTML primitives are used instead.* |
 | **Framer Motion** | Class M0 transitions (and class M1 motion if approved) | Core, used sparingly | Now published as **`motion`** (`motion/react`); pin whichever package name is current at install. Used through one wrapper module (§6.5) so that reduced-motion rules are applied in one place. |
 | **React Flow** (`@xyflow/react`) | Secondary journey graph view | Core, lazy-loaded | Only for the graph view (backlog E6-5). The list/timeline view is plain React + Tailwind and stays the primary, accessible view. Loaded on demand, outside the citizen's critical path. |
-| **GSAP** | Choreographed multi-step sequences | **Conditional — not installed in the MVP skeleton** | Added only when an **approved** class-M1 sequence needs timeline choreography that Framer Motion cannot express simply (for example, a scenario walkthrough stepping through a branch). Lazy-loaded, confined to `src/motion/sequences/` by a lint rule. GSAP is free to use but under its own licence, not an OSI licence; confirm the licence terms at adoption. |
+| **GSAP** | Choreographed multi-step sequences | **Conditional — not installed in the MVP skeleton** | Added only when an **approved** complex sequence (DEC-042) needs choreography that Framer Motion cannot express simply: a class-M1 sequence (for example, a scenario walkthrough stepping through a branch), or a pinned or scrubbed scroll overview under DEC-057. Lazy-loaded, confined to `src/motion/sequences/` by a lint rule. GSAP is free to use but under its own licence, not an OSI licence; confirm the licence terms at adoption. |
+| **Advanced Visualization Layer** (any suitable rendering technology: e.g. Canvas 2D, WebGL, WebGPU, three.js, React Three Fiber, OGL) | Specific legal-understanding experiences that the core layer cannot express as well | **Conditional — nothing installed** | DEC-056, [ADR-0013](ADR/ADR-0013-advanced-visualization-layer.md): feature-scoped, loaded on demand, never in the initial citizen bundle; semantic DOM equivalent and fallback; CSP and local-only unchanged; production use only as an approved Tier-B feature; review-only experiments under ADR-0013 requirement 9. |
 | **Zod** | Runtime validation at the API boundary | Core (small) | The one new dependency, added to compensate for removing TypeScript (§3.3). |
 | **ESLint** (flat config) with `eslint-plugin-react-hooks`, `eslint-plugin-jsx-a11y`, `eslint-plugin-react-refresh` | Static checks | Core | `jsx-a11y` catches accessibility mistakes at authoring time. |
 | **Vitest + React Testing Library, Playwright, axe-core** | Tests | Core | Unchanged from ADR-0002 / TESTING_STRATEGY. |
 
-**Not introduced:** Next.js, a state-management library (React state plus a small context is enough for one journey), a CSS-in-JS runtime, a second animation library beyond Framer Motion and conditional GSAP, a UI kit with its own visual theme.
+**Not introduced:** Next.js, a state-management library (React state plus a small context is enough for one journey), a CSS-in-JS runtime, a second animation library beyond Framer Motion and conditional GSAP in the core layer (the Advanced Visualization Layer is governed by DEC-056), a UI kit with its own visual theme.
 
 ### 3.2 Why TypeScript is no longer part of the stack
 
@@ -257,7 +259,7 @@ Situation (free text)                         FR1
 - Forecasting outcomes (e.g. an animation implying "you will get a refund"). Report §18.1: the platform does not guarantee outcomes.
 - The clarification questions and the confirmation of the life event. These must be instantly readable.
 - Autoplay of any kind, including scenario walkthroughs.
-- Scroll-jacking, and motion tied to scroll position.
+- Scroll-jacking (taking over, re-mapping, snapping against or trapping the reader's scrolling), and any scroll-linked motion that hides, fades below contrast, delays or controls access to essential information. *Revised 5 Oct 2026 (DEC-057):* the earlier wording "motion tied to scroll position" contradicted the approved MEP §11.2 "Scroll overview" class. Scroll-driven progress or overview cues are allowed only as that class (P1, if kept): all text present and at full contrast at every scroll position, the reader's scrolling never altered, CSS scroll-driven first, and a static list under reduced motion or where unsupported.
 
 ### 6.4 Accessibility and safety rules for motion
 
@@ -279,12 +281,12 @@ Situation (free text)                         FR1
 
 ### 6.6 Performance on low-end phones
 
-The targets below are **proposed**: they have not been measured and are to be confirmed on the Week-1 skeleton.
+The targets below are **proposed**: they have not been measured and are to be confirmed on the Week-1 skeleton. *Superseded for the bundle by DEC-048 (initial citizen JS ≤ 90 KB brotli; interaction latency ≤ 150 ms; no frame interval > 50 ms during M0 on the 6× profile).*
 
 | Measure | Proposed target | How measured |
 |---|---|---|
 | Citizen route initial JS (gzipped) | Budget set in Week 2 from the measured skeleton; CI fails if exceeded by more than 10% | Vite build report in CI |
-| React Flow, GSAP, admin console | Not in the citizen initial bundle | Build report |
+| React Flow, GSAP, admin console, any Advanced Visualization Layer module (DEC-056) | Not in the citizen initial bundle | Build report |
 | Long tasks during any M0 transition | None > 50 ms (the standard long-task threshold) on a 4× CPU-throttled mobile profile | Playwright + Chrome DevTools trace |
 | Journey render with the slice's ~10 steps | Interactive without jank on the throttled profile, and on at least one real low-end Android phone owned by a team member | Manual check per iteration |
 
@@ -409,7 +411,8 @@ New IDs extend [TESTING_STRATEGY.md](TESTING_STRATEGY.md). Existing tests are un
 | T-MO-02 | Motion disabled entirely (test flag): every E2E scenario still passes, so no behaviour depends on animation callbacks |
 | T-MO-03 | No element animates for longer than its class limit; no infinite animations; no flashing (automated check of computed animation durations and iteration counts on citizen pages) |
 | T-UX-07 | Playwright screenshots of each journey state at 360 px and 1280 px, for review (visual regression) |
-| T-PERF-UI-01 | Citizen bundle within budget; React Flow and GSAP absent from the initial bundle; no long task > 50 ms during M0 transitions on the throttled profile |
+| T-PERF-UI-01 | Citizen bundle within budget; React Flow, GSAP and any Advanced Visualization Layer module (DEC-056) absent from the initial bundle; no long task > 50 ms during M0 transitions on the throttled profile |
+| T-AVL-01 | For each Advanced Visualization Layer feature (ADR-0013): with the module blocked from loading, with the rendering technology unavailable, and with reduced motion, the page works, the semantic DOM equivalent is shown, and its text and accessibility tree equal those with the feature active. Added with the first approved feature |
 
 ### 10.3 Accessibility tests
 

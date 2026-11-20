@@ -56,6 +56,23 @@ def test_c1_contract_is_configured_for_every_ml_module() -> None:
         assert forbidden in journey["forbidden_modules"]
 
 
+def test_a2_contract_covers_the_citizen_read_path() -> None:
+    """A2: citizen-facing code reads the active release only, never through the staff repositories."""
+    cfg = tomllib.loads((BACKEND / "pyproject.toml").read_text(encoding="utf-8"))
+    contracts = cfg["tool"]["importlinter"]["contracts"]
+    a2 = next(c for c in contracts if c["name"].startswith("A2: citizen side"))
+    assert a2["forbidden_modules"] == ["app.knowledge.repository"]
+    for module in (
+        "app.api",
+        "app.knowledge.active_release",
+        "app.journey",
+        "app.clarify",
+        "app.retrieval",
+        "app.explain",
+    ):
+        assert module in a2["source_modules"]
+
+
 @pytest.mark.parametrize(
     ("planted_file", "source", "expected_contract"),
     [
@@ -66,6 +83,10 @@ def test_c1_contract_is_configured_for_every_ml_module() -> None:
         ("app/knowledge/_violation.py", "import app.retrieval  # noqa\n", "C1/C2: knowledge platform"),
         ("app/classify/_violation.py", "import openai  # noqa\n", "C3: no hosted-AI SDKs"),
         ("app/classify/_violation.py", "import huggingface_hub  # noqa\n", "C3: no hosted-AI SDKs"),
+        ("app/journey/_violation.py", "from app.knowledge import repository  # noqa\n", "A2: citizen side"),
+        ("app/clarify/_violation.py", "import app.knowledge.repository  # noqa\n", "A2: citizen side"),
+        ("app/knowledge/active_release.py", "import app.knowledge.repository  # noqa\n", "A2: citizen side"),
+        ("app/api/_violation.py", "from app.knowledge import repository  # noqa\n", "A2: citizen side"),
     ],
 )
 def test_contract_fails_on_planted_violation(

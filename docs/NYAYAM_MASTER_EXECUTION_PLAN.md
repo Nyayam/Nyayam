@@ -75,7 +75,7 @@
   - an offline test mode is mandatory;
   - the project's own FastAPI API is allowed.
 - **Backend:** Python, FastAPI, Pydantic, SQLAlchemy, Alembic, PostgreSQL + pgvector. Knowledge graph as relational node/edge tables. Docker Compose on one VM; no GPU required.
-- **Frontend:** React + **JavaScript/JSX** + Vite + Tailwind CSS + Framer Motion, with GSAP for genuinely complex sequences and React Flow as a **secondary** map view. No TypeScript. 3D/WebGL is not in the baseline.
+- **Frontend:** React + **JavaScript/JSX** + Vite + Tailwind CSS + Framer Motion, with GSAP for genuinely complex sequences and React Flow as a **secondary** map view. No TypeScript. Canvas/WebGL/WebGPU/3D are not in the core layer; an isolated Advanced Visualization Layer is allowed per approved feature (DEC-056, ADR-0013).
 - **Explanation:** a reviewed plain-language summary with verbatim cited passages is the **mandatory baseline**. The local LLM (llama.cpp) is optional, validated, behind a flag and never the only explanation.
 - **ML:** e5-small + logistic-regression classifier (TF-IDF fallback) with mandatory citizen confirmation. Dense-primary, graph-restricted retrieval; keyword search only for exact legal references.
 - **First vertical slice:** **Consumer — defective product / refund refused.**
@@ -662,7 +662,7 @@ Task IDs refer to the checklist in §26. "Parallel" lists what runs at the same 
   - checklist item;
   - notice (disclaimer, fallback, urgent cue);
   - empty, loading and error states.
-- **Headless accessible primitives:** one library chosen in W1 (Radix UI or React Aria, decision T6) for disclosure, dialog and radio group.
+- **Headless accessible primitives:** one library chosen in W1 (Radix UI or React Aria, decision T6) for disclosure, dialog and radio group. *W1 result (DEC-049, `DECIDED (W1)`, confirmation O-5 open):* both libraries violate the strict CSP, so native HTML primitives are used instead.
 - **Icons and illustrations:** self-hosted SVG only; one static illustration set for authority, document and outcome types (Advanced, W13+).
 
 ### 11.2 Motion system (W2, WS1) — one language, one module
@@ -675,7 +675,7 @@ Task IDs refer to the checklist in §26. "Parallel" lists what runs at the same 
 | Focus | "You are here" marker, progress path | 250–350 ms, critically damped | Framer Motion / CSS | Instant; "Step 3 of 8" text always present |
 | Branch | Choosing an option at a decision point | 240–300 ms | Framer Motion | Instant emphasis |
 | Explain *(approved sequences only)* | "Show how this connects" (step → documents → authority → time limit) | 350–450 ms per beat, ≤ 5 beats, citizen-triggered | Framer Motion `animate()` sequence; **GSAP timeline** when a sequence needs scrubbing, reversal or SVG path choreography | Manual Next/Previous step-through |
-| Scroll overview | "How the process moves" section | Scroll-linked | CSS scroll-driven animations; Framer Motion `useScroll` fallback; **GSAP ScrollTrigger** only for pinned or scrubbed sequences | Static list |
+| Scroll overview | "How the process moves" section (P1, if kept): progress and overview cues only, all text present and at full contrast at every scroll position, the reader's scrolling never altered (DEC-057) | Scroll-linked | CSS scroll-driven animations; Framer Motion `useScroll` fallback; **GSAP ScrollTrigger** only for pinned or scrubbed sequences approved under DEC-042 | Static list |
 | Completion | Last checklist item | ≤ 400 ms, once | Framer Motion | Static message |
 
 **Module rules (lint-enforced):**
@@ -685,6 +685,7 @@ Task IDs refer to the checklist in §26. "Parallel" lists what runs at the same 
 - `MotionConfig reducedMotion="user"`, plus the in-app toggle.
 - Banned: `AnimatePresence mode="popLayout"` and Motion `AnimateView` (CSP; UX report §7).
 - No bounce on legal content; no looping; no entrance animation on essential content.
+- No scroll-jacking, and no scroll-linked motion that hides, fades below contrast, delays or controls access to essential information (DEC-057).
 
 ### 11.3 Core interactive experience (P0 — the MVP)
 
@@ -707,7 +708,7 @@ Task IDs refer to the checklist in §26. "Parallel" lists what runs at the same 
 
 | Element | Condition to build | Tool |
 |---|---|---|
-| **Secondary journey map** (tablet/desktop "see the whole route") | Always planned (backlog E6-5) as a *secondary, lazy* view with accessible node labels, visible focus, a skip link, no `aria-hidden` wrapper; not the default on phones | React Flow |
+| **Secondary journey map** (tablet/desktop "see the whole route") | Always planned: P0 in backlog E6-5 (W06-05), and the first item cut if it is still inaccessible (DEC-043; §20 cut order). A *secondary, lazy* view with accessible node labels, visible focus, a skip link, no `aria-hidden` wrapper; not the default on phones | React Flow |
 | **"Show how this connects" sequence** (data-driven per step) | Comprehension study (W9–W10) shows condition D ≥ C | Framer Motion; GSAP only for scrub, reverse or path |
 | **Shared-element transition** (overview card → focused step view) | Focus management verified | Framer Motion `layoutId` |
 | **Scroll-driven process overview** | No low-contrast fades; `@supports` fallback | CSS scroll-driven; GSAP ScrollTrigger only if pinning |
@@ -722,11 +723,13 @@ Task IDs refer to the checklist in §26. "Parallel" lists what runs at the same 
 | GSAP-scrubbed narrative for one concept (e.g. how a complaint moves between Commissions) | Bespoke choreography; React integration hazard measured in the UX audit |
 | What-if side-by-side comparison | Needs `POST /journeys/preview` (A4) and careful non-recommendation wording |
 
-### 11.6 Not in the baseline
+### 11.6 Not in the core layer
 
-Canvas and WebGL/three.js/2.5D/3D scenes, shaders, particle or ambient backgrounds, scroll-jacking, autoplay intros, gamification, Learning Mode, lessons and quizzes, generated stories.
+**Never** (no comprehension case): shaders as transitions, particle or ambient backgrounds, scroll-jacking (DEC-057), autoplay intros, gamification, Learning Mode, lessons and quizzes, generated stories.
 
-**Reason:** measured cost with no comprehension case (UX report §4.4, §13.4).
+**Advanced Visualization Layer only, one approved feature at a time** (DEC-056, ADR-0013): Canvas, WebGL, WebGPU, three.js / React Three Fiber / OGL, 2.5D/3D scenes, or any other rendering technology a specific legal-understanding experience genuinely needs. Never in core screens and never in the initial citizen bundle. Review-only experiments follow ADR-0013 requirement 9.
+
+**Reason:** measured cost with no comprehension case in the core journey (UX report §4.4, §13.4); a separate feature with a real comprehension case may pass the ADR-0013 gate.
 
 ### 11.7 Where each tool may be used
 
@@ -737,7 +740,7 @@ Canvas and WebGL/three.js/2.5D/3D scenes, shaders, particle or ambient backgroun
 | **React Flow** | Secondary journey map; admin read-only graph (E7-7, P1) | Primary journey; phone default |
 | **SVG** | Progress path, connectors, icons, illustrations | Meaning that is not also in text |
 | **CSS** | Feedback, focus, simple transitions, scroll-driven overview | — |
-| **Canvas / WebGL** | — (not in the baseline; a future approved interaction must show a comprehension benefit first) | — |
+| **Advanced Visualization Layer** (Canvas, WebGL, WebGPU or any other suitable rendering technology; DEC-056) | One approved feature at a time under ADR-0013: feature-scoped, lazy, with a semantic DOM equivalent that is the phone and reduced-motion default; review-only experiments under ADR-0013 requirement 9 | Core screens, decoration, the initial citizen bundle |
 
 ### 11.8 Comprehension study (evidence for motion)
 
@@ -750,6 +753,8 @@ Canvas and WebGL/three.js/2.5D/3D scenes, shaders, particle or ambient backgroun
 
 ### 11.9 Mandatory constraints (from the UX audit — all apply)
 
+These are cited as **"UX constraint Cn"**. They are a different list from the project constraints C1–C8 in [DECISIONS.md](DECISIONS.md) §1 (for example, project C3 is the local-only runtime; UX constraint C3 is text parity).
+
 | # | Constraint |
 |---|---|
 | C1 | Framer Motion is the default motion system behind one module. GSAP is used only by approved complex sequences, lazy-loaded. |
@@ -761,7 +766,7 @@ Canvas and WebGL/three.js/2.5D/3D scenes, shaders, particle or ambient backgroun
 | C7 | Budgets: initial citizen JS ≤ 90 KB br; interaction latency ≤ 150 ms and no frame interval > 50 ms during M0 on the 6× profile. |
 | C8 | Primary touch targets 44 px (minimum 24 px); no text faded below contrast; axe clean at serious and above. |
 | C9 | No per-life-event visual scenes; everything is data-driven. |
-| C10 | No Canvas/WebGL/3D/shaders in the baseline. |
+| C10 | No Canvas/WebGL/WebGPU/3D/shaders in the core layer. The Advanced Visualization Layer only through DEC-056/ADR-0013, never in the initial citizen bundle. |
 | C11 | Explanatory motion kept only if the study shows D ≥ C, and only after Gate 4. |
 | C12 | Real low-end Android check before the end of Month 3 (W12), repeated in W17. |
 
@@ -991,7 +996,8 @@ G0 ─> W01 decisions/specs sync ─> W02 schema+validator (G2) ─> W03–W04 c
 | Generated legal routes; AI-generated rights, duties, documents, authorities or timelines | Violates the deterministic legal architecture | Never |
 | Generated Hindi explanations | Failed in the sprint; unreviewed | Hindi only from human-translated reviewed summaries (P2) |
 | Gamification, full Learning Mode, lessons, quizzes | Future scope (report §11.3, §29) | After the capstone |
-| 3D / WebGL / shaders / particles | No comprehension case; measured cost | Only a future approved interaction with demonstrated benefit |
+| Canvas / WebGL / WebGPU / 3D in core screens; shaders as decoration; particles | No comprehension case; measured cost | Core screens: never. Advanced Visualization Layer: one approved feature via ADR-0013 (Tier B, after G4); review-only experiments under ADR-0013 requirement 9 |
+| Constitution explorer | Future scope (report §11.3, §29) | Review-only concepts only; scheduling it is a scope change for the team and the mentor |
 | Worked examples, what-if comparison, GSAP narratives | Stretch; need approval and slack | After G4 with approval (§11.5) |
 | Extra infrastructure (microservices, Kubernetes, Neo4j, Qdrant, Redis, OpenSearch/Elasticsearch, MinIO) | Not required; ADRs 0001/0003/0004/0012 | Only if an approved requirement changes |
 | State-by-state tenancy coverage | Out of scope (report §27.3) | One stated jurisdiction only |
@@ -1376,3 +1382,4 @@ None of these make implementation impossible. Each is assigned to a Week-1 task.
 | Date | Change | By |
 |---|---|---|
 | 24 Sep 2026 | v1.0: master execution plan created from approved documents; reconciliation notes N1–N12 | Engineering agent, for WS6 |
+| 5 Oct 2026 | DEC-056 (rendering layers; supersedes DEC-044) and DEC-057 (scroll-driven motion) recorded, with ADR-0013. Updated §1.3, §11.1, §11.2, §11.4, §11.6, §11.7, §11.9 and §19. No change to scope, schedule, gates or budgets. Team confirmation at the next iteration review pending. **The PDF was not regenerated** (no Markdown renderer installed on the recording machine); regenerate it before it is shared. | Implementation agent, at the direction of Swastik Singh (WS2 lead) |

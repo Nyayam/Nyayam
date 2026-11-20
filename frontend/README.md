@@ -50,4 +50,4 @@ npm run e2e        # Playwright: builds, serves with the production CSP, desktop
 | 24 Sep 2026, skeleton (W01-06) | 69.3 KB | — | React + React Router |
 | 25 Sep 2026, motion module (W02-08) | **78.7 KB** of 90 KB | Motion `domMax` features 25.8 KB | Async `LazyMotion`; the UX report predicted about +14 KB, measured +9.4 KB |
 
-Headroom is **11.3 KB** for all Week 3–5 citizen code. Split routes, and keep React Flow and GSAP lazy (T-PERF-UI-01).
+Headroom is **11.3 KB** for all Week 3–5 citizen code. Split routes, and keep React Flow and GSAP lazy (T-PERF-UI-01). Advanced Visualization Layer modules (DEC-056, ADR-0013) are never part of the initial bundle.

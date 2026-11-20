@@ -1,0 +1,293 @@
+{
+ "note": "Passages around each quotation on the homepage, from the sources in src/nyayam/home/story.js (retrieved 7 October 2026), whitespace-normalised and with curly quotes made straight. Built by scripts/home_sources.py; read by e2e/nyayam-content.spec.js.",
+ "excerpts": [
+  {
+   "source": "coi-2024",
+   "passage": "THE CONSTITUTION OF INDIA PREAMBLE WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens: JUSTICE, social, economic"
+  },
+  {
+   "source": "karachi-1931",
+   "passage": "order to end the exploitation of the masses, political freedom must include real economic freedom of the starving millions. The Congress, therefore, declares that any Constitution which may be agreed to on its behalf should provide, or enable the Swaraj Government to provide, for the following: FUNDAMENTAL RIGHTS AND DUTIES KR.2 1. (1) Every citizen of India has the right of free expression of opinion, the rights of free association and combination, and"
+  },
+  {
+   "source": "karachi-1931",
+   "passage": "Constitution which may be agreed to on its behalf should provide, or enable the Swaraj Government to provide, for the following: FUNDAMENTAL RIGHTS AND DUTIES KR.2 1. (1) Every citizen of India has the right of free expression of opinion, the rights of free association and combination, and the right to assemble peacefully and without arms, for purposes not opposed to law or morality. (2) Every citizen shall enjoy freedom of conscience and the right freely to profess and practise his religion, subject to public order and morality. (3) The culture,"
+  },
+  {
+   "source": "karachi-1931",
+   "passage": "religion, subject to public order and morality. (3) The culture, language and script of the minorities and of the different linguistic areas shall be protected. (4) All citizens are equal before the law, irrespective of caste, creed or sex. (5) No disability attaches to any citizen, by reason of his or her religion, caste, creed or sex, in regard to public employment, office of power or honour, and"
+  },
+  {
+   "source": "karachi-1931",
+   "passage": "for the use of the general public. (7) Every citizen has the right to keep and bear arms, in accordance with regulations and reservations made in that behalf. (8) No person shall be deprived of his liberty nor shall his dwelling or property be entered, sequestered or confiscated, save in accordance with law. (9) The State shall observe neutrality in regard to all religions. (10) The franchise shall be on the basis of universal adult suffrage. (11) The State shall provide"
+  },
+  {
+   "source": "karachi-1931",
+   "passage": "dwelling or property be entered, sequestered or confiscated, save in accordance with law. (9) The State shall observe neutrality in regard to all religions. (10) The franchise shall be on the basis of universal adult suffrage. (11) The State shall provide for free and compulsory primary education. (12) The State shall confer no titles. (13) There shall be no capital punishment. (14) Every"
+  },
+  {
+   "source": "karachi-1931",
+   "passage": "all religions. (10) The franchise shall be on the basis of universal adult suffrage. (11) The State shall provide for free and compulsory primary education. (12) The State shall confer no titles. (13) There shall be no capital punishment. (14) Every citizen is free to move throughout India and to stay and settle in any part thereof, to acquire property and"
+  },
+  {
+   "source": "cad-1946-12-09",
+   "passage": "CONSTITUENT ASSEMBLY OF INDIA DEBATES (PROCEEDINGS)- VOLUME I Constituent Assembly of India Monday, the 9th December 1946 --------------------------------- The first meeting of the Constituent Assembly of India took place in Constitution Hall, New Delhi, on Monday, the 9th December 1946, at Eleven of the Clock. --------------------------------- ELECTION OF TEMPORARY CHAIRMAN Acharya J. B. Kripalani (United Provinces: General): (in requesting Dr. Sachchidananda Sinha to"
+  },
+  {
+   "source": "cad-1946-12-09",
+   "passage": "The Secretary will now call out the names of Hon'ble Members, who will come up, present to him their credentials, sign the Register, and go back to their seats. The following Members then presented their credentials and signed their names in the Register:- MADRAS 1. The Hon'ble Sri C. Rajagopalachariar. 2. Dr. B. Pattabhi Sitaramayya. 3. The Hon'ble Sri T. Prakasam. 4. The Hon'ble Dewan Bahadur Sir N. Gopalaswami"
+  },
+  {
+   "source": "cad-1946-12-13",
+   "passage": "therefore not take more of your time to read it one way, or, I will, however, read it in English and speak further on it in that language.]* I beg to move: \"(1) This Constituent Assembly declares its firm and solemn resolve to proclaim India as an Independent Sovereign Republic and to draw up for her future governance a Constitution; (2) WHEREIN the territories that now comprise British India, the territories that now form the Indian States, and such other parts of India as are outside British"
+  },
+  {
+   "source": "cad-1946-12-13",
+   "passage": "Independent India, its constituent parts and organs of government, are derived from the people; and (5) WHEREIN shall be guaranteed and secured to all the people of India justice, social, economic and political; equality of status, of opportunity, and before the law; freedom of thought, expression, belief, faith, worship, vocation, association and action, subject to law and public morality; and (6) WHEREIN adequate safeguards"
+  },
+  {
+   "source": "cad-1947-01-22",
+   "passage": "Saksena then read the Urdu translation of the Resolution.) Mr. President: I will request Members now to stand in their places and vote in favour of this Resolution. The Resolution was adopted, all members standing. RESOLUTION TO INCLUDE BHUTAN AND SIKKIM WITHIN THE SCOPE OF THE NEGOTIATING COMMITTEE Mr. President: We have got the next resolution relating to Sikkim and Bhutan."
+  },
+  {
+   "source": "cad-1946-12-13",
+   "passage": "........................................... 36—52 Election of the Committee for Rules of Procedure ..................................... 52—53 Thursday, 12th December, 1946— Resolution on Aims and Objects of the Assembly by the Hon'ble Pandit Jawahar Lal Nehru— Discussion postponed ...................... 55—56 (vii) 57 CONSTITUENT ASSEMBLY OF INDIA Friday, the 13th December, 1946 The Constituent Assembly of India met"
+  },
+  {
+   "source": "cad-1949-11-26",
+   "passage": "Resolution which was moved by Pandit Jawaharlal Nehru in as [Mr. President] 986 CONSTITUENT ASSEMBLY OF INDIA [26TH NOV. 1949 DRAFT CONSTITUTION 987 inspiring speech and which constitutes now the Preamble to our Constitution. It then proceeded to appoint a number of committees to deal with different aspects of the Constitutional problem. Dr. Ambedkar mentioned the names of these Committees."
+  },
+  {
+   "source": "cad-1946-12-19",
+   "passage": "on my part if I do not acknowledge the great debt of gratitude that Indian women owe to Mahatma Gandhi for all that he has done for them. In spite of all these, we have never asked for privileges. The women's organisation to which I have the honour to belong has never asked for reserved seats, for quotas, or for separate electorates. What we have asked for is social justice, economic justice, and political justice. We have asked for that equality which can alone be the basis of mutual respect"
+  },
+  {
+   "source": "cad-1946-12-19",
+   "passage": "it is a resolution which gives expression to sentiments that throb in every heart in this country. I have no quarrel with the wording of this Resolution at all. As a jungli, as an Adibasi, I am not expected to understand the legal intricacies of the Resolution. But my common sense tells me, the common sense of my people tells me that every one of us should march in that road of freedom and fight together. Sir, if there"
+  },
+  {
+   "source": "cad-1946-12-19",
+   "passage": "and go forward in his struggle against the witch's plan, against British imperialism and not against the Mussalmans. Mrs. Hansa Mehta (Bombay : General) : Sir, I consider it a proud privilege to speak in support of this historic Resolution so ably moved by Pandit Jawahar Lal Nehru. I do not wish to refer to the issue raised by Dr. Jayakar or speak on the speeches made six thousand miles away by people who either mean mischief or are totally"
+  },
+  {
+   "source": "cad-1946-12-19",
+   "passage": "asked for privileges. The women's organisation to which I have the honour to belong has never asked for reserved seats, for quotas, or for separate electorates. What we have asked for is social justice, economic justice, and political justice. We have asked for that equality which can alone be the basis of mutual respect and understanding and without which real cooperation is not possible between man"
+  },
+  {
+   "source": "cad-1946-12-19",
+   "passage": "concerned—it is the new comers who have driven away my people from the Indus Valley to the jungle fastnesses. This Resolution is not going to teach Adibasis democracy. You cannot teach democracy to the tribal people; you have to learn democratic ways from them. They are the most democratic people on earth. What my people require, Sir, is not adequate safeguards as Pandit Jawahar Lal Nehru has put it. They require protection"
+  },
+  {
+   "source": "iia-1947",
+   "passage": "advice and consent of the Lords Spiritual and Temporal, and Commons, in this present Parliament assembled, and by the authority of the same, as follows:- IIA.1 1 (i) As from the fifteenth day of August, nineteen hundred and forty-seven, two independent Dominions shall be set up in India, to be known respectively as India and Pakistan. (2) The said Dominions are hereafter in this Act referred to as the new Dominions \", and the said fifteenth day of August is hereafter in this Act referred to as"
+  },
+  {
+   "source": "cad-1947-08-29",
+   "passage": "amendments to the draft Constitution of India prepared in the Office of the Assembly on the basis of the decisions taken in the Assembly\" the following be substituted:— \"to scrutinise the draft of the text of the Constitution of India prepared by the Constitutional Adviser giving effect to the decisions taken already in the Assembly and including all matters which are ancillary thereto or which have to be provided in such a Constitution,"
+  },
+  {
+   "source": "cad-1947-08-29",
+   "passage": "President: He will begin to function after signing the Roll. Begum Aizaz Rasul (United Provinces: Muslim) : Mr. President, though I have not given notice of this motion, I would like to move with your permission that this House gives the Honourable the President the power to nominate any other Member to this Committee, if any Member who has been nominated on it is not able to serve for any reason. I hope the House will kindly accept this amendment of mine and give this power to the Honourable the President. Mr. President: Have you given notice of this amendment.?"
+  },
+  {
+   "source": "cad-1947-08-29",
+   "passage": "Constitution, and to submit to the Assembly for consideration the text of the draft Constitution as revised by the Committee'.\" The motion was adopted. Mr. President: I now put the resolution, as amended to vote. The motion was adopted. Mr. President: Now, with regard to the names of the Members who are to constitute the Committee I find that there are several amendments. Honourable Members: We"
+  },
+  {
+   "source": "cad-1947-08-29",
+   "passage": "of proportional representation by means of the single transferable vote. COMMITTEE TO SCRUTINISE DRAFT CONSTITUTION Shri Satyanarayan Sinha: Sir, I beg to move— \"This Assembly resolves that a Committee consisting of— (1) Shri Alladi Krishnaswami Ayyar, (2) Shri N. Gopalaswami Ayyangar, (3) The Honourable Dr. B. R. Ambedkar, (4) Shri K. M. Munshi, (5) Saiyid Mohd. Saadulla,"
+  },
+  {
+   "source": "cad-1947-08-29",
+   "passage": "transferable vote. COMMITTEE TO SCRUTINISE DRAFT CONSTITUTION Shri Satyanarayan Sinha: Sir, I beg to move— \"This Assembly resolves that a Committee consisting of— (1) Shri Alladi Krishnaswami Ayyar, (2) Shri N. Gopalaswami Ayyangar, (3) The Honourable Dr. B. R. Ambedkar, (4) Shri K. M. Munshi, (5) Saiyid Mohd. Saadulla, (6) Sir B. L. Mitter, (7) Shri D. P."
+  },
+  {
+   "source": "cad-1947-08-29",
+   "passage": "DRAFT CONSTITUTION Shri Satyanarayan Sinha: Sir, I beg to move— \"This Assembly resolves that a Committee consisting of— (1) Shri Alladi Krishnaswami Ayyar, (2) Shri N. Gopalaswami Ayyangar, (3) The Honourable Dr. B. R. Ambedkar, (4) Shri K. M. Munshi, (5) Saiyid Mohd. Saadulla, (6) Sir B. L. Mitter, (7) Shri D. P. Khaitan, be appointed to scrutinise"
+  },
+  {
+   "source": "cad-1947-08-29",
+   "passage": "Satyanarayan Sinha: Sir, I beg to move— \"This Assembly resolves that a Committee consisting of— (1) Shri Alladi Krishnaswami Ayyar, (2) Shri N. Gopalaswami Ayyangar, (3) The Honourable Dr. B. R. Ambedkar, (4) Shri K. M. Munshi, (5) Saiyid Mohd. Saadulla, (6) Sir B. L. Mitter, (7) Shri D. P. Khaitan, be appointed to scrutinise and to suggest necessary amendment to"
+  },
+  {
+   "source": "cad-1947-08-29",
+   "passage": "Assembly resolves that a Committee consisting of— (1) Shri Alladi Krishnaswami Ayyar, (2) Shri N. Gopalaswami Ayyangar, (3) The Honourable Dr. B. R. Ambedkar, (4) Shri K. M. Munshi, (5) Saiyid Mohd. Saadulla, (6) Sir B. L. Mitter, (7) Shri D. P. Khaitan, be appointed to scrutinise and to suggest necessary amendment to the draft Constitution"
+  },
+  {
+   "source": "cad-1947-08-29",
+   "passage": "Committee consisting of— (1) Shri Alladi Krishnaswami Ayyar, (2) Shri N. Gopalaswami Ayyangar, (3) The Honourable Dr. B. R. Ambedkar, (4) Shri K. M. Munshi, (5) Saiyid Mohd. Saadulla, (6) Sir B. L. Mitter, (7) Shri D. P. Khaitan, be appointed to scrutinise and to suggest necessary amendment to the draft Constitution of India prepared in the"
+  },
+  {
+   "source": "cad-1947-08-29",
+   "passage": "(1) Shri Alladi Krishnaswami Ayyar, (2) Shri N. Gopalaswami Ayyangar, (3) The Honourable Dr. B. R. Ambedkar, (4) Shri K. M. Munshi, (5) Saiyid Mohd. Saadulla, (6) Sir B. L. Mitter, (7) Shri D. P. Khaitan, be appointed to scrutinise and to suggest necessary amendment to the draft Constitution of India prepared in the Office of the Assembly"
+  },
+  {
+   "source": "cad-1947-08-29",
+   "passage": "Krishnaswami Ayyar, (2) Shri N. Gopalaswami Ayyangar, (3) The Honourable Dr. B. R. Ambedkar, (4) Shri K. M. Munshi, (5) Saiyid Mohd. Saadulla, (6) Sir B. L. Mitter, (7) Shri D. P. Khaitan, be appointed to scrutinise and to suggest necessary amendment to the draft Constitution of India prepared in the Office of the Assembly on the basis of the decisions"
+  },
+  {
+   "source": "gazette-1948",
+   "passage": "EXTRAORDINARY PUBLISHED BY AUTHORITY NEW DELHI, THURSDAY, FEBRUARY 26, 1948 CONSTITUENT ASSEMBLY OF INDIA. New Delhi, the 26th February. 1948. No. CA/99/Cons./47.—The Draft Constitution of India, as settled by the Drafting Committee of the Constituent Assembly, together with a letter from the Chairman of the Committee to the President of the Constituent Assembly, is hereby published for general information. The Draft will be taken into consideration at the next session of the Constituent. Assembly:— New Delhi, 21st February, 1948. To The Hon'ble The PRESIDENT of the"
+  },
+  {
+   "source": "gazette-1948",
+   "passage": "separate note recorded by Shri AUadi Krishnaswami Ayyar on certain points (not involving any question of principle) is appended to the Draft at his request. 23. I cannot transmit to you this Draft Constitution without placing on record the Committee's gratitude for the assistance the Committee has received in this difficult task from Sir B. N. Rau, the Constitutional Adviser, Shri S. N. Mukerjee, Joint Secretary and Draftsman, and the staff of the Constituent Assembly Secretariat. Yours truly, B. R. AMBEDKAR. DRAFT CONSTITUTION OF INDIA THE GAZETTE OF INDIA EXTEAOEDINAEY, FEB. 26, 1948 187 WE, THE PEOPLE OF INDIA, having solemnly resolved"
+  },
+  {
+   "source": "gazette-1948",
+   "passage": "appointed by the resolution of the Constituent Assembly of August 29, 1947, I submit herewith the Draft of the new Constitution of India as settled by the Committee. Although I have been authorized to sign the Draft on behalf of the members of the Committee, I should make it clear that not all the members were present at all the meetings of the Committee. But at every meeting at which any decision was taken the necessary"
+  },
+  {
+   "source": "cad-1948-11-04",
+   "passage": "Committee and move that it be taken into consideration. The Drafting Committee was appointed by a Resolution passed by the Constituent Assembly on August 29, 1947. The Drafting Committee was in effect charged with the duty of preparing a Constitution in accordance with the decisions of the Constituent Assembly on the reports made by the various Committees appointed by it such as the Union Powers Committee, the Union Constitution Committee, the Provincial Constitution Committee and the Advisory Committee on Fundamental Rights, Minorities,"
+  },
+  {
+   "source": "cad-1948-11-04",
+   "passage": "proceed with the discussion. I call upon the Honourable Dr. Ambedkar to move his motion. The Honourable Dr. B. R. Ambedkar (Bombay : General): Mr. President, Sir, I introduce the Draft Constitution as settled by the Drafting Committee and move that it be taken into consideration. The Drafting Committee was appointed by a Resolution passed by the Constituent Assembly on August 29, 1947. The Drafting Committee was in effect charged with the"
+  },
+  {
+   "source": "cad-1949-11-25",
+   "passage": "consideration stage, the number of articles in the Draft Constitution increased to 386. In its final form, the Draft Constitution contains 395 articles and 8 Schedules. The total number of amendments to the Draft Constitution tabled was approximately 7,635. Of them, the total number of amendments actually moved in the house were 2,473. I mention these facts because at one stage it was being said that the Assembly had taken too long a time to finish its work, that it was going on leisurely and"
+  },
+  {
+   "source": "cad-1949-11-25",
+   "passage": "The Draft Constitution, as prepared by the Constitutional Adviser as a text for the Drafting Committee to work upon, consisted of 243 articles and 13 Schedules. The first Draft Constitution as presented by the Drafting Committee to the Constituent Assembly contained 315 articles and 8 Schedules. At the end of the consideration stage, the number of articles in the Draft Constitution increased to 386. In its final form, the Draft Constitution contains 395 articles and 8 Schedules. The total number of amendments to the Draft Constitution tabled was approximately 7,635. Of them, the total number of amendments actually moved in the house were"
+  },
+  {
+   "source": "cad-1949-11-26",
+   "passage": "admitted to the Visitors gallery during the period when the Constitution has been under consideration. In the result, the Draft Constitution has increased in size, and by the time it has been passed, it has come to have 395 articles and 8 schedules, instead of the 243 articles and 13 schedules of the original Draft of Mr. B. N. Rau. I do not attach much importance to the complaint which is sometimes mad that it has become too bulky. If the provisions have been well thought out, the bulk need"
+  },
+  {
+   "source": "cad-1949-11-26",
+   "passage": "every word in very article. It may interest honourable Members to know that the public were taking great interest in its proceedings and I have discovered that not less than 53,000 visitors were admitted to the Visitors gallery during the period when the Constitution has been under consideration. In the result, the Draft Constitution has increased in size, and by the time it has been passed, it has come to have 395 articles and 8 schedules, instead of the"
+  },
+  {
+   "source": "cad-1948-11-04",
+   "passage": "your attention to the question which has been raised by my friend Seth Govind Das. After the motion which the Honourable Dr. Ambedkar is to move has been carried, we shall certainly consider the Constitution clause by clause. As you know, Sir, I am one of those who had given notice that the National language of India be Hindi and the script * [ ] Translation of Hindustani speech. CONSTITUENT"
+  },
+  {
+   "source": "cad-1948-11-29",
+   "passage": "inequity in the country may be removed. Sir, I support the clause whole-heartedly.] Shrimati Dakshayani Velayudhan (Madras : General): Mr. Vice-President, Sir, we cannot expect a Constitution without a clause relating to untouchability because the Chairman of the Drafting Committee himself belongs to the untouchable community. I am not going into the details of the history and the work done by all the religious heads from time immemorial. You know that all the religious teachers were"
+  },
+  {
+   "source": "cad-1948-11-29",
+   "passage": "inequity in the country may be removed. Sir, I support the clause whole-heartedly.] Shrimati Dakshayani Velayudhan (Madras : General): Mr. Vice-President, Sir, we cannot expect a Constitution without a clause relating to untouchability because the Chairman of the Drafting Committee himself belongs to the untouchable community. I am not going into the details of the history and the work done by"
+  },
+  {
+   "source": "cad-1948-11-29",
+   "passage": "[29TH Nov. 1948 668 Mr. Vice-President : You have exceeded the time-limit. It is only because you are a lady I am allowing you. Shrimati Dakshayani Velayudhan : The working of the Constitution will depend upon how the people will conduct themselves in the future, not on the actual execution of the law. So I hope that in course of time there will not be such a community known as Untouchables and that our delegates abroad will not have to hang their heads in shame"
+  },
+  {
+   "source": "gazette-1948",
+   "passage": "relationship bofrwoen this Democratic Republic and the Bvitiah Commonwealth of Nations romaina to bo decided Subsequently. Preamble. IN OUR CONSTITUENT ASSEMBLY this … day of May, 1948 A.D.), do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS CONSTITUTION."
+  },
+  {
+   "source": "coi-2024",
+   "passage": "EQUALITY of status and of opportunity; and to promote among them all FRATERNITY assuring the dignity of the individual and the unity and integrity of the Nation; IN OUR CONSTITUENT ASSEMBLY this twenty-sixth day of November, 1949, do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS CONSTITUTION. Subs. by the Constitution (Forty-second Amendment) Act, 1976, s.2, for \"SOVEREIGN DEMOCRATIC REPUBLIC\" (w.e.f. 3-1-1977). Subs. by s. 2, ibid., for \"Unity of the"
+  },
+  {
+   "source": "coi-2024",
+   "passage": "opportunity; and to promote among them all FRATERNITY assuring the dignity of the individual and the unity and integrity of the Nation; IN OUR CONSTITUENT ASSEMBLY this twenty-sixth day of November, 1949, do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS CONSTITUTION. Subs. by the Constitution (Forty-second Amendment) Act, 1976, s.2, for \"SOVEREIGN DEMOCRATIC REPUBLIC\""
+  },
+  {
+   "source": "cad-1949-11-25",
+   "passage": "Committee for reposing in me so much trust and confidence and to have chosen me as their instrument and given me this opportunity of serving the country. (Cheers.) The credit that is given to me does not really belong to me. It blongs partly to Sir B. N. Rau, the Constitutional Adviser to the Constituent Assembly who prepared a rough draft of the Constitution for the consideration of the Drafting Committee. A part of the credit must go to the members of the Drafting Committe who, as I have said, have sat for 141 days and without whose ingenuity to devise new formulae"
+  },
+  {
+   "source": "cad-1949-11-25",
+   "passage": "B. N. Rau, the Constitutional Adviser to the Constituent Assembly who prepared a rough draft of the Constitution for the consideration of the Drafting Committee. A part of the credit must go to the members of the Drafting Committe who, as I have said, have sat for 141 days and without whose ingenuity to devise new formulae and capacity to tolerate and to accomodate different points of view, the task of framing the Constitution could"
+  },
+  {
+   "source": "cad-1949-11-25",
+   "passage": "formulae and capacity to tolerate and to accomodate different points of view, the task of framing the Constitution could not have come to so successful a conclusion. Much greater share of the credit must go to Mr. S. N. Mukherjee, the Chief Draftsman of the Constitution. His ability to put the most intricate proposals in the simplest and clearest legal form can rarely be equalled, nor his capacity for hard work. He has been an acquisition"
+  },
+  {
+   "source": "cad-1949-11-25",
+   "passage": "capacity for hard work. He has been an acquisition to the Assembly. Without his help, this Assembly would have taken many more years to finalise the Constitution. I must not omit to mention the members of the staff working under Mr. Mukherjee. For, I known how hard they worked and how long they have toiled sometimes even beyond midnight. I want to thank them all for their effort and their co-operation."
+  },
+  {
+   "source": "cad-1949-11-25",
+   "passage": "their instrument and given me this opportunity of serving the country. (Cheers.) The credit that is given to me does not really belong to me. It blongs partly to Sir B. N. Rau, the Constitutional Adviser to the Constituent Assembly who prepared a rough draft of the Constitution for the consideration of the Drafting Committee. A part of the credit must go to the members of the Drafting Committe who, as I have said, have sat for 141 days and without whose ingenuity to devise new formulae"
+  },
+  {
+   "source": "cad-1949-11-25",
+   "passage": "B. N. Rau, the Constitutional Adviser to the Constituent Assembly who prepared a rough draft of the Constitution for the consideration of the Drafting Committee. A part of the credit must go to the members of the Drafting Committe who, as I have said, have sat for 141 days and without whose ingenuity to devise new formulae and capacity to tolerate and to accomodate different points of view,"
+  },
+  {
+   "source": "cad-1949-11-25",
+   "passage": "Committee for reposing in me so much trust and confidence and to have chosen me as their instrument and given me this opportunity of serving the country. (Cheers.) The credit that is given to me does not really belong to me. It blongs partly to Sir B. N. Rau, the Constitutional Adviser to the Constituent Assembly who prepared a rough draft of the Constitution for the consideration of"
+  },
+  {
+   "source": "cad-1949-11-26",
+   "passage": "proceeded to appoint a number of committees to deal with different aspects of the Constitutional problem. Dr. Ambedkar mentioned the names of these Committees. Several of these had as their Chaairman either Pandit Jawaharlal Nehru or Sardar Patel to whom thus goes the credit for the fundamentals of our Constitution. I have only to add that they all worked in a business-like manner and produced reports which were considered by the Assembly and their recommendations were adopted"
+  },
+  {
+   "source": "cad-1949-11-26",
+   "passage": "proceeded to appoint a number of committees to deal with different aspects of the Constitutional problem. Dr. Ambedkar mentioned the names of these Committees. Several of these had as their Chaairman either Pandit Jawaharlal Nehru or Sardar Patel to whom thus goes the credit for the fundamentals of our Constitution. I have only to add that they all worked in a business-like manner and produced reports which"
+  },
+  {
+   "source": "cad-1949-11-26",
+   "passage": "Constitutional problem. Dr. Ambedkar mentioned the names of these Committees. Several of these had as their Chaairman either Pandit Jawaharlal Nehru or Sardar Patel to whom thus goes the credit for the fundamentals of our Constitution. I have only to add that they all worked in a business-like manner and produced reports which were considered by the Assembly and their recommendations were adopted"
+  },
+  {
+   "source": "cad-1949-11-26",
+   "passage": "co-operation and loyal service from all. (Prolonged Cheers). It now remains to put the motion which was moved by Dr. Ambedkar, to the vote of the House. The question is : \"That the Constitution as settled by the Assembly be passed.\" The motion was adopted. (Prolonged Cheers). Mr. President : I hav now formally to sign the Bill which has now become an Act, by way of its authentication so that"
+  },
+  {
+   "source": "cad-1949-11-26",
+   "passage": "remains to put the motion which was moved by Dr. Ambedkar, to the vote of the House. The question is : \"That the Constitution as settled by the Assembly be passed.\" The motion was adopted. (Prolonged Cheers). Mr. President : I hav now formally to sign the Bill which has now become an Act, by way of its authentication so that it may get authority and come into force immediately."
+  },
+  {
+   "source": "cad-1950-01-24",
+   "passage": "then signed them.) ———— SIGNING OF THE CONSTITUTION Mr. President : The only thing that now remains is the signing of the copy of the Constitution by the Members. There are three copies ready. One is in English completely hand-written and illuminated by artists. The second copy is in print in English. The third copy is also hand-written in Hindi. All the three copies are laid on the table and Members will be requested one by one to come and sign the copies. The idea is to call them in the order in which"
+  },
+  {
+   "source": "cad-1950-01-24",
+   "passage": "the order in which they are sitting in the House now. But, as the Honourable the Prime Minister has to go on public duty, I will request him first to sign them. (The Honourable Shri Jawaharlal Nehru then signed the copies of the Constitution.) Shri Algu Rai Shastri (U.P. : General) : *[Mr. President, I want to submit that since the Constituent Assembly has accomplished its task, its office will now be"
+  },
+  {
+   "source": "cad-1950-01-24",
+   "passage": "sign as the names are called. That would, I think, be better; it will certainly look nicer. Mr. Khanna will call out the names of the Members, one after another. (The remaining Members present then signed the copies of the Constitution after which Mr. President signed the copies.) *[ ]Translation of Hindustani Speech. ELECTION OF PRESIDENT OF INDIA 7 CON-12-1.PM6 7 Mr. President : Is there any Member who has not yet signed? If any, he may"
+  },
+  {
+   "source": "cad-1950-01-24",
+   "passage": "and illuminated by artists. The second copy is in print in English. The third copy is also hand-written in Hindi. All the three copies are laid on the table and Members will be requested one by one to come and sign the copies. The idea is to call them in the order in which they are sitting in the House now. But, as the Honourable the Prime Minister has to go on public duty, I will request"
+  },
+  {
+   "source": "cad-1950-01-24",
+   "passage": "sign as the names are called. That would, I think, be better; it will certainly look nicer. Mr. Khanna will call out the names of the Members, one after another. (The remaining Members present then signed the copies of the Constitution after which Mr. President signed the copies.) *[ ]Translation of Hindustani Speech. ELECTION OF PRESIDENT OF INDIA 7 CON-12-1.PM6 7 Mr. President : Is there any"
+  },
+  {
+   "source": "wdl-manuscript",
+   "passage": "Calligraphed by Prem Behari Narain Raizada (Saxena) s/o Shree Brij Behari Narain Raizada of Delhi … Illuminated by Shri Nandalal Bose and other artists of Santiniketan Visvabharati. Photolithographed at"
+  },
+  {
+   "source": "wdl-manuscript",
+   "passage": "Calligraphed by Prem Behari Narain Raizada (Saxena) s/o Shree Brij Behari Narain Raizada of Delhi … Illuminated by Shri Nandalal Bose and other artists of Santiniketan Visvabharati. Photolithographed at the Survey of India Offices, Hathibarkala, Dehra Dun."
+  },
+  {
+   "source": "gazette-1948",
+   "passage": "INDIA. New Delhi, the 26th February. 1948. No. CA/99/Cons./47.—The Draft Constitution of India, as settled by the Drafting Committee of the Constituent Assembly, together with a letter from the Chairman of the Committee to the President of the Constituent Assembly, is hereby published for general information. The Draft will be taken into consideration at the next session of the Constituent. Assembly:— New Delhi, 21st February,"
+  },
+  {
+   "source": "cad-1949-11-26",
+   "passage": "what zeal and devotion the members of the Drafting Committee and especially its Chairman, Dr. Ambedkar in spite of his indifferent heath, have worked. (Cheers). We could never make a decision which was or could be ever so right as when we put him on the Drafting Committee and made him its Chairman. He has not only justified his selection but has added lustre to the work which he has done. In this connection, it would be invidious to make any distinction as"
+  },
+  {
+   "source": "coi-2024",
+   "passage": "THE CONSTITUTION OF INDIA PREAMBLE WE, THE PEOPLE OF INDIA, having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens: JUSTICE, social, economic and political; LIBERTY of thought, expression, belief, faith and worship; EQUALITY of status and of opportunity; and to promote among them all FRATERNITY assuring the dignity of the individual and the unity and integrity of the Nation; IN OUR CONSTITUENT ASSEMBLY this twenty-sixth day of November, 1949, do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS CONSTITUTION. Subs. by the Constitution (Forty-second Amendment) Act, 1976, s.2, for \"SOVEREIGN DEMOCRATIC REPUBLIC\" (w.e.f. 3-1-1977). Subs. by s. 2, ibid., for \"Unity of the"
+  },
+  {
+   "source": "coi-2024",
+   "passage": "and integrity of the Nation; IN OUR CONSTITUENT ASSEMBLY this twenty-sixth day of November, 1949, do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS CONSTITUTION. Subs. by the Constitution (Forty-second Amendment) Act, 1976, s.2, for \"SOVEREIGN DEMOCRATIC REPUBLIC\" (w.e.f. 3-1-1977). Subs. by s. 2, ibid., for \"Unity of the Nation\" (w.e.f. 3-1-1977)."
+  },
+  {
+   "source": "coi-2024",
+   "passage": "AND GIVE TO OURSELVES THIS CONSTITUTION. Subs. by the Constitution (Forty-second Amendment) Act, 1976, s.2, for \"SOVEREIGN DEMOCRATIC REPUBLIC\" (w.e.f. 3-1-1977). Subs. by s. 2, ibid., for \"Unity of the Nation\" (w.e.f. 3-1-1977)."
+  },
+  {
+   "source": "cad-1949-11-25",
+   "passage": "to work it, happen to be a bad lot. However, bad a Constitution may be, it may turn out to be good if those who are called to work it, happen to be a good lot. The working of a Constitution does not depend wholly upon the nature of the Constitution. The Constitution can provide only the organs of State such as the Legislature, the executive and the Judiciary. The factors on which the working of those organs"
+  }
+ ]
+}
