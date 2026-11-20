@@ -18,9 +18,20 @@ from typing import Any
 import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
+from pydantic import ValidationError
 
 from app.knowledge.conditions import UNKNOWN_ANSWER, Answer, Truth, evaluate
-from app.knowledge.model import AllOf, AnyOf, ConditionExpression, NotOf, Predicate, predicates
+from app.knowledge.model import (
+    AllOf,
+    AnyOf,
+    ClarifyingQuestion,
+    ConditionExpression,
+    NotOf,
+    Predicate,
+    QuestionKind,
+    QuestionOption,
+    predicates,
+)
 
 T, F, U = Truth.TRUE, Truth.FALSE, Truth.UNKNOWN
 
@@ -254,3 +265,21 @@ def test_ordering_with_a_non_finite_number_is_unknown(bad: float) -> None:
     # YAML can spell .nan and .inf. Every comparison with NaN is false, so it would be a silent FALSE.
     assert evaluate(p("n", "lt", bad), {"n": 1}) is U
     assert evaluate(p("n", "gte", 1), {"n": bad}) is U
+
+
+@pytest.mark.parametrize("kind", ["single_choice", "amount_band", "date_band"])
+def test_an_authored_option_cannot_be_the_reserved_not_sure_answer(kind: QuestionKind) -> None:
+    # The API adds "unknown" ("Not sure") to every question, and the evaluator reads it as no answer. An
+    # authored option with that value could never make a condition TRUE, and G6 would accept `eq "unknown"`.
+    with pytest.raises(ValidationError, match="reserved"):
+        ClarifyingQuestion(
+            key="paid_how",
+            text="Fixture?",
+            kind=kind,
+            options=[
+                QuestionOption(value="cash", label="Cash"),
+                QuestionOption(value=UNKNOWN_ANSWER, label="Something else"),
+            ],
+            required=True,
+            why_we_ask="Fixture.",
+        )

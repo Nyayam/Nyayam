@@ -22,10 +22,10 @@ from collections.abc import Mapping
 from enum import Enum
 from typing import TypeGuard
 
+from app.knowledge.model import UNKNOWN_ANSWER as UNKNOWN_ANSWER  # re-exported: one definition, in the model
 from app.knowledge.model import AllOf, AnyOf, ConditionExpression, NotOf, Predicate
 
 Answer = str | int | float | bool
-UNKNOWN_ANSWER = "unknown"
 
 
 class Truth(Enum):

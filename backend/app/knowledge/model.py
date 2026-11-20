@@ -274,6 +274,9 @@ def _shape(expression: ConditionExpression) -> tuple[int, int]:
 
 QuestionKind = Literal["single_choice", "yes_no", "amount_band", "date_band"]
 YES_NO_VALUES = ("yes", "no")
+# The "Not sure" answer the API adds to every question (API_SPECIFICATION §3). The condition evaluator reads
+# it as no answer, so an authored option can never use it.
+UNKNOWN_ANSWER = "unknown"
 
 
 class QuestionOption(Strict):
@@ -294,6 +297,11 @@ class ClarifyingQuestion(Strict):
         values = [o.value for o in self.options]
         if len(set(values)) != len(values):
             raise ValueError("option values must be unique")
+        if UNKNOWN_ANSWER in values:
+            raise ValueError(
+                f"option value {UNKNOWN_ANSWER!r} is reserved for the 'Not sure' answer the API adds; "
+                "use the is_unknown operator for it"
+            )
         if self.kind == "yes_no":
             if self.options and sorted(map(str, values)) != sorted(YES_NO_VALUES):
                 raise ValueError("a yes_no question has exactly the options 'yes' and 'no'")
