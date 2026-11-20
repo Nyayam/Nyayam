@@ -115,3 +115,5 @@ The text above is kept as it was written. An automated code review of the branch
 Local checks after the fixes: eslint clean; vitest 131 passed; build; initial JS 84.7 KB brotli of the 90 KB budget; Playwright under the production CSP 60 passed, 4 skipped.
 
 Open point 6 is settled as follows: the branch merges on the lead's go under DEC-064, with CI and the review above. Gate 2 is not signed, and no independent human review is recorded. Open points 1–5, 7 and 8 are unchanged.
+
+**CI flake fixed, 20 Nov 2026.** On PR #12, run #29 failed once in `e2e/smoke.spec.js` "keyboard: first Tab reaches the skip link" (desktop). The same frontend code had passed in run #27. Cause: `page.goto` returns at the load event, which can come before React's first render. A Tab pressed in that gap finds an empty page, and focus stays on `<body>`. Under 8x CPU throttling this happened in 20 of 40 runs, and the skip link was always focused when it existed at the time of the Tab. The test now waits for the skip link before pressing Tab: 40 of 40 under the same throttling. The product is unchanged.

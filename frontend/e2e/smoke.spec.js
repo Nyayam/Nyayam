@@ -48,8 +48,12 @@ test('no request leaves the app origin (local-only, T-OFF-04 precursor)', async 
 test('keyboard: first Tab reaches the skip link, which is visible when focused', async ({ page, isMobile }) => {
   test.skip(isMobile, 'keyboard path is checked on desktop');
   await page.goto('/');
-  await page.keyboard.press('Tab');
   const skip = page.getByRole('link', { name: 'Skip to content' });
+  // `goto` returns at the load event, which can come before React's first render. A Tab pressed then finds an empty
+  // page and focus stays on <body> (seen once in CI; 20 of 40 runs under 8x CPU throttling). Press it once the
+  // page frame has rendered.
+  await expect(skip).toBeAttached();
+  await page.keyboard.press('Tab');
   await expect(skip).toBeFocused();
   await expect(skip).toBeVisible();
 });
