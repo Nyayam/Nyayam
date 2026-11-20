@@ -132,6 +132,7 @@ CREATE TABLE knowledge.knowledge_object (
   reviewed_by       uuid REFERENCES app.staff_user(id),
   review_checklist  jsonb,
   change_note       text,
+  verify            text[] NOT NULL DEFAULT '{}',    -- open legal facts (MEP §9.1); migration 0002
   created_at        timestamptz NOT NULL DEFAULT now(),
   updated_at        timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (id, version, language),
@@ -140,7 +141,9 @@ CREATE TABLE knowledge.knowledge_object (
   CHECK (status NOT IN ('published','superseded')
          OR (reviewed_by IS NOT NULL AND review_checklist IS NOT NULL)),
   CHECK (version = 1 OR change_note IS NOT NULL),
-  CHECK (type IN ('Condition') OR plain_summary IS NOT NULL)
+  CHECK (type IN ('Condition') OR plain_summary IS NOT NULL),
+  CHECK (array_position(verify, NULL) IS NULL),
+  CHECK (status NOT IN ('published','superseded') OR cardinality(verify) = 0) -- open items block approval
 );
 CREATE UNIQUE INDEX one_published_ko_version
   ON knowledge.knowledge_object(id, language) WHERE status = 'published';
