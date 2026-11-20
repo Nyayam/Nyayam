@@ -50,5 +50,5 @@ The text above is kept as it was written on 19 Nov 2026.
 
 - **Note 3 is done.** An automated code review of the branch reported that an authored option could still use the value `unknown`, which the evaluator reads as "Not sure". Commit `4967b82` reserves it: `ClarifyingQuestion` rejects such an option (single choice, amount band and date band), `UNKNOWN_ANSWER` is defined once in `app.knowledge.model`, and KNOWLEDGE_MODEL §2.3 states the rule. A parametrised test covers the three kinds. The JSON Schema is unchanged (`ks schema --check` passes); the rule is a model validator.
 - **Note 2 is still open** (non-finite numbers in a Predicate).
-- **Branch:** pushed on 20 Nov 2026 with `main` merged in (PR #1 is in `main`).
+- **Branch:** pushed on 20 Nov 2026 with `main` merged in. The Week 2 base (`e5307ff`, the PR #1 branch) is already in `main`.
 - **Merge:** on the lead's go under DEC-064. Gate 2 (MEP §7) is not signed, and no independent human review is recorded.
