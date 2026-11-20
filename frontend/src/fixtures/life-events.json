@@ -1,0 +1,9 @@
+{
+  "life_events": [
+    { "id": "LE-CONS-0001", "slug": "consumer_refund", "display_name": "Defective product / refund refused", "description": "Something you bought is faulty, and the seller will not repair, replace or refund it." },
+    { "id": "LE-WAGE-0001", "slug": "salary_unpaid", "display_name": "Salary not paid", "description": "Your employer has not paid salary or wages you are owed." },
+    { "id": "LE-TEN-0001", "slug": "tenant_deposit", "display_name": "Tenant security deposit not returned", "description": "You have moved out, and the landlord has not returned your security deposit." },
+    { "id": "LE-CYB-0001", "slug": "online_fraud", "display_name": "Online fraud / cyber complaint", "description": "You lost money or data through an online scam, fake website or misused account." },
+    { "id": "LE-POL-0001", "slug": "police_complaint", "display_name": "Filing a police complaint", "description": "You want to report an incident to the police and are not sure how." }
+  ]
+}

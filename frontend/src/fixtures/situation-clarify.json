@@ -1,0 +1,13 @@
+{
+  "situation_id": "sit_3K8PFIXTURE",
+  "decision": "clarify",
+  "proposed_life_event": { "id": "LE-CONS-0001", "slug": "consumer_refund", "display_name": "Defective product / refund refused" },
+  "confidence": 0.41,
+  "confidence_band": "low",
+  "options": [
+    { "life_event_id": "LE-CONS-0001", "display_name": "Defective product / refund refused", "score": 0.41 },
+    { "life_event_id": "LE-CYB-0001", "display_name": "Online fraud / cyber complaint", "score": 0.33 },
+    { "life_event_id": "LE-POL-0001", "display_name": "Filing a police complaint", "score": 0.08 }
+  ],
+  "urgent_notice": null
+}

@@ -14,7 +14,7 @@ test('Motion features load lazily from the same origin with no CSP violation', a
   page.on('response', (r) => {
     if (/\/assets\/features-[\w-]+\.js$/.test(r.url())) chunks.push(r.status());
   });
-  await page.goto('/');
+  await page.goto('/start');
   await page.waitForLoadState('networkidle');
   expect(chunks).toEqual([200]);
   expect(await page.evaluate(() => window.__cspViolations)).toEqual([]);
@@ -22,7 +22,7 @@ test('Motion features load lazily from the same origin with no CSP violation', a
 
 test('the device reduced-motion setting is honoured and explained', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
+  await page.goto('/start');
   const toggle = page.getByRole('checkbox', { name: 'Reduce motion' });
   await expect(toggle).toBeChecked();
   await expect(toggle).toBeDisabled();
@@ -32,7 +32,7 @@ test('the device reduced-motion setting is honoured and explained', async ({ pag
 
 test('the in-app toggle reduces motion and is remembered across reloads', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
+  await page.goto('/start');
   const toggle = page.getByRole('checkbox', { name: 'Reduce motion' });
   await expect(toggle).not.toBeChecked();
   await toggle.check();
@@ -46,14 +46,14 @@ test('the in-app toggle reduces motion and is remembered across reloads', async 
 test('same visible text with and without reduced motion (T-MO-01 skeleton)', async ({ page }) => {
   const text = async (reducedMotion) => {
     await page.emulateMedia({ reducedMotion });
-    await page.goto('/');
+    await page.goto('/start');
     return (await page.locator('main').innerText()) + (await page.getByTestId('disclaimer').innerText());
   };
   expect(await text('reduce')).toBe(await text('no-preference'));
 });
 
 test('no infinite or over-long animation on the page (T-MO-03 skeleton)', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/start');
   await page.waitForLoadState('networkidle');
   const offenders = await page.evaluate(() =>
     document.getAnimations().flatMap((a) => {

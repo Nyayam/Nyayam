@@ -1,0 +1,13 @@
+{
+  "situation_id": "sit_9D4XFIXTURE",
+  "decision": "out_of_scope",
+  "proposed_life_event": null,
+  "confidence": 0.12,
+  "confidence_band": "low",
+  "options": [
+    { "life_event_id": "LE-TEN-0001", "display_name": "Tenant security deposit not returned", "score": 0.12 },
+    { "life_event_id": "LE-WAGE-0001", "display_name": "Salary not paid", "score": 0.09 },
+    { "life_event_id": "LE-CONS-0001", "display_name": "Defective product / refund refused", "score": 0.06 }
+  ],
+  "urgent_notice": null
+}

@@ -1,0 +1,8 @@
+[
+  { "key": "purchase_channel", "text": "Where did you buy the product?", "kind": "single_choice", "required": true,
+    "why_we_ask": "Sample text: online purchases may add a step.",
+    "options": [ { "value": "online", "label": "Online (website or app)" }, { "value": "offline", "label": "In a shop" } ] },
+  { "key": "contacted_seller", "text": "Have you already complained to the seller in writing?", "kind": "yes_no", "required": true,
+    "why_we_ask": "Sample text: the next step depends on it.",
+    "options": [ { "value": "yes", "label": "Yes" }, { "value": "no", "label": "No" }, { "value": "unknown", "label": "Not sure" } ] }
+]
