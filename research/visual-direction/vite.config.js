@@ -1,0 +1,26 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite';
+
+// The research lab is held to the production Content-Security-Policy (SECURITY_SPECIFICATION §8, constraint C6;
+// ADR-0013 requirement 6), copied verbatim from frontend/vite.config.js. `vite preview` serves the build with it,
+// and the Playwright suite fails on any violation or any request to another origin.
+export const PRODUCTION_CSP =
+  "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; " +
+  "frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+  build: {
+    sourcemap: false,
+    manifest: true,
+    chunkSizeWarningLimit: 2000,
+  },
+  preview: {
+    headers: {
+      'Content-Security-Policy': PRODUCTION_CSP,
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'no-referrer',
+    },
+  },
+});

@@ -1,0 +1,124 @@
+{
+  "measured": "2026-10-06T18:56:31.724Z",
+  "runs": 5,
+  "browser": "Google Chrome 154.0.8037.98 (Playwright, headless)",
+  "rows": [
+    {
+      "width": 1440,
+      "cpu": "1×",
+      "fcpMs": 76,
+      "summaryMs": 391,
+      "strataMs": 447,
+      "heapMb": 7.9,
+      "heapAfter": 15.1,
+      "scrub": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 8.1
+      },
+      "jump": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 4.4
+      },
+      "inspect": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 25
+      },
+      "topic": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 16.6
+      }
+    },
+    {
+      "width": 1440,
+      "cpu": "6×",
+      "fcpMs": 484,
+      "summaryMs": 829,
+      "strataMs": 1051,
+      "heapMb": 8.9,
+      "heapAfter": 12.4,
+      "scrub": {
+        "median": 12.5,
+        "p95": 20.7,
+        "worst": 25.1
+      },
+      "jump": {
+        "median": 4.2,
+        "p95": 12.6,
+        "worst": 29
+      },
+      "inspect": {
+        "median": 4.3,
+        "p95": 12.7,
+        "worst": 99.9
+      },
+      "topic": {
+        "median": 4.2,
+        "p95": 4.4,
+        "worst": 87.5
+      }
+    },
+    {
+      "width": 360,
+      "cpu": "1×",
+      "fcpMs": 76,
+      "summaryMs": 398,
+      "strataMs": 438,
+      "heapMb": 7.5,
+      "heapAfter": 14.7,
+      "scrub": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 8.3
+      },
+      "jump": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 4.4
+      },
+      "inspect": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 24.7
+      },
+      "topic": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 20.8
+      }
+    },
+    {
+      "width": 360,
+      "cpu": "6×",
+      "fcpMs": 476,
+      "summaryMs": 851,
+      "strataMs": 1068,
+      "heapMb": 8.7,
+      "heapAfter": 11.2,
+      "scrub": {
+        "median": 16.6,
+        "p95": 25,
+        "worst": 33.4
+      },
+      "jump": {
+        "median": 4.2,
+        "p95": 4.5,
+        "worst": 29.3
+      },
+      "inspect": {
+        "median": 4.3,
+        "p95": 20.9,
+        "worst": 104.2
+      },
+      "topic": {
+        "median": 4.2,
+        "p95": 4.8,
+        "worst": 91.7
+      }
+    }
+  ],
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

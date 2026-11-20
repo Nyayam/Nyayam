@@ -110,3 +110,41 @@ The approved report (§16) keeps its content, as a historical record.
 **Recommendation to put to the mentor.** Ask which reading they intend. If it is option 0, record the confirmation and nothing changes. If it is option 1 or 2, record a new decision and an ADR, and re-plan W03-08 and W09-03.
 
 **Until then the working system is not changed.**
+
+---
+
+## Status — 5 Oct 2026
+
+All four items are still **DECISION REQUIRED**. Nothing below is an approval.
+
+| # | Prepared so that approval can be acted on at once | Still needed |
+|---|---|---|
+| P-1 | **Option 1 is implemented** on branch `proposal/P-1-official-domains` (commit `1a737c6`): SECURITY_SPECIFICATION §11, `OFFICIAL_DOMAINS` and tests. A look-alike host is still rejected. Backend checks pass. | WS5 + WS4 approve, then record the decision in DECISIONS.md and merge |
+| P-2 | **Option 1 (the flags) is implemented** on branch `proposal/P-2-verify-flags` (commit `1543990`): migration `0002`, DATABASE_SCHEMA §3 and 6 tests. The downgrade restores 0001 exactly. **189 passed** with PostgreSQL. | WS5 + WS2 approve. The `SUPERSEDES` half still needs a choice: `amended_by` or a `source_relation` table |
+| P-3 | **No code is needed for option 1.** `valid_from`/`valid_to` already exist in the model (`app/knowledge/model.py`) and in migration 0001. | WS4 decides, with the mentor informed |
+| P-4 | See the clarification below. | Mentor confirmation |
+
+**P-4 clarification, given by Swastik Singh (WS2 lead) on 4 Oct 2026** (recorded as stated; not a mentor decision):
+- no external AI APIs;
+- Nyayam may use its own internal FastAPI API;
+- AI/ML must run locally;
+- the team wants a team-trained, project-owned ML component;
+- the architecture is not redesigned without explicit approval.
+
+This is what option 0 already delivers:
+- a classifier layer trained by the team on top of a local pre-trained model (e5-small);
+- a TF-IDF fallback trained entirely by the team;
+- no hosted AI.
+
+**What remains:** the mentor confirms that option 0 meets "own machine learning based on local data". Then record it under DEC-030 and close O-9. If the mentor wants more (option 1 or 2), a new decision and ADR follow, as written above.
+
+## Status — 19 Nov 2026
+
+From 19 Nov 2026 the WS2 lead, Swastik Singh, works on the project alone. The lead decided all four items as recommended. They are recorded in [DECISIONS.md](../DECISIONS.md) as `DECIDED (lead)`; the other leads named above did not take part.
+
+| # | Decision | Recorded as | Still to do |
+|---|---|---|---|
+| P-1 | Option 1: add both domains | DEC-058; O-6 closed | Merge PR #2 after PR #1 |
+| P-2 | Option 1: the `verify` flags (migration `0002`) | DEC-059 | Merge PR #3 after PR #1. Choose how `SUPERSEDES` is stored in W03-02 (O-7 stays open for that half) |
+| P-3 | Option 1: two dated versions, no engine change | DEC-060; O-8 closed | Inform the mentor |
+| P-4 | Option 0: DEC-030 unchanged | DEC-061; O-9 closed | Inform the mentor |

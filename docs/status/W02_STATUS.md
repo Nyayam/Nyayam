@@ -53,3 +53,14 @@ The table above is kept as recorded. This is the current state after the rename 
 | W02-12 | **DONE** (review recorded) | Gate 1 **BLOCKED**; Gate 2 **PASS — SIGN-OFF PENDING** ([gate review addendum](W02_GATE_REVIEW.md#addendum--25-sep-2026-re-verification-at-1592f07)) |
 
 Decisions needed from the team, mentor and legal owner are collected in [W02_DECISIONS_REQUIRED.md](../proposals/W02_DECISIONS_REQUIRED.md) (P-1…P-4, for O-6…O-9).
+
+## Addendum — 5 Oct 2026
+
+| Task | Status | Change since 25 Sep |
+|---|---|---|
+| W02-02 | **CI green on PR #1; "green on `main`" waits for the merge** | First GitHub run [37224107444](https://github.com/Nyayam/Nyayam/actions/runs/37224107444) passed all 4 jobs at `6ed1220` |
+| W02-09 | **Research DONE; resolution BLOCKED — LEGAL REVIEW** | India Code retried: the home page loads, but the Act page and the search still time out. The eGazette is reachable, so WS4 can use it for V-03 and V-09. |
+| W02-10 | **IN PROGRESS: BLOCKED — TEAM ACTION** | Unchanged: 0 rows, no author codes assigned |
+| W02-12 | Gate 1 **BLOCKED**; Gate 2 **PASS — SIGN-OFF PENDING** | Repository findings (protection not enforceable on the current GitHub plan; CODEOWNERS teams missing; two invitations expired) in the [gate review addendum](W02_GATE_REVIEW.md#addendum--5-oct-2026-first-github-ci-run-and-repository-settings) |
+
+P-1 and P-2 are now implemented on proposal branches, ready to merge once approved, and P-4 records a clarification. See [W02_DECISIONS_REQUIRED.md](../proposals/W02_DECISIONS_REQUIRED.md). What each person needs to do: [W02_ACTIONS_BY_PERSON.md](W02_ACTIONS_BY_PERSON.md).
