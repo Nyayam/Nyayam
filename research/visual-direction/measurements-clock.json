@@ -1,0 +1,164 @@
+{
+  "measured": "2026-10-06T18:28:03.275Z",
+  "runs": 5,
+  "browser": "Google Chrome 154.0.8037.98 (Playwright, headless)",
+  "rows": [
+    {
+      "width": 1440,
+      "cpu": "1×",
+      "fcpMs": 84,
+      "answerMs": 374,
+      "worldMs": 468,
+      "heapMb": 8.1,
+      "heapAfter": 13.7,
+      "drag": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 8.5
+      },
+      "step": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 8.2
+      },
+      "jump": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 20.9
+      },
+      "search": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 8.4
+      },
+      "view": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 8.3
+      },
+      "facts": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 8.3
+      }
+    },
+    {
+      "width": 1440,
+      "cpu": "6×",
+      "fcpMs": 484,
+      "answerMs": 807,
+      "worldMs": 1071,
+      "heapMb": 7.5,
+      "heapAfter": 15.6,
+      "drag": {
+        "median": 12.5,
+        "p95": 20.8,
+        "worst": 33.4
+      },
+      "step": {
+        "median": 4.2,
+        "p95": 4.4,
+        "worst": 20.9
+      },
+      "jump": {
+        "median": 4.2,
+        "p95": 8.4,
+        "worst": 87.4
+      },
+      "search": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 20.9
+      },
+      "view": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 25.2
+      },
+      "facts": {
+        "median": 4.2,
+        "p95": 8.4,
+        "worst": 45.8
+      }
+    },
+    {
+      "width": 360,
+      "cpu": "1×",
+      "fcpMs": 84,
+      "answerMs": 378,
+      "worldMs": 433,
+      "heapMb": 8.7,
+      "heapAfter": 15.9,
+      "drag": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 8.4
+      },
+      "step": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 4.5
+      },
+      "jump": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 16.7
+      },
+      "search": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 8
+      },
+      "view": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 4.6
+      },
+      "facts": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 8.3
+      }
+    },
+    {
+      "width": 360,
+      "cpu": "6×",
+      "fcpMs": 484,
+      "answerMs": 751,
+      "worldMs": 1010,
+      "heapMb": 7.3,
+      "heapAfter": 12.2,
+      "drag": {
+        "median": 4.2,
+        "p95": 12.7,
+        "worst": 24.8
+      },
+      "step": {
+        "median": 4.2,
+        "p95": 12.7,
+        "worst": 20.9
+      },
+      "jump": {
+        "median": 4.2,
+        "p95": 4.4,
+        "worst": 83.3
+      },
+      "search": {
+        "median": 4.2,
+        "p95": 4.4,
+        "worst": 37.5
+      },
+      "view": {
+        "median": 4.2,
+        "p95": 4.4,
+        "worst": 20.9
+      },
+      "facts": {
+        "median": 4.2,
+        "p95": 8.4,
+        "worst": 44.6
+      }
+    }
+  ],
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}
