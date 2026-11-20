@@ -1,4 +1,4 @@
-# KanoonSetu — Technical Specification
+# Nyayam — Technical Specification
 
 | | |
 |---|---|
@@ -16,7 +16,7 @@ This document turns the approved report into an engineering plan. Where the repo
 
 ### 1.1 Product scope (unchanged from the report)
 
-KanoonSetu takes a citizen's everyday description of a legal problem, identifies the matching supported **life event**, asks a few clarifying questions, and presents a **deterministic, source-backed journey** — rights, duties, procedure steps, documents, authorities, timelines — as a visual journey and an action checklist. On request it explains a selected step in simple language using **only retrieved, published source passages**, with citations.
+Nyayam takes a citizen's everyday description of a legal problem, identifies the matching supported **life event**, asks a few clarifying questions, and presents a **deterministic, source-backed journey** — rights, duties, procedure steps, documents, authorities, timelines — as a visual journey and an action checklist. On request it explains a selected step in simple language using **only retrieved, published source passages**, with citations.
 
 Flow: **Situation → Understand → Connect → Navigate → Act → Explain.**
 

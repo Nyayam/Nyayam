@@ -1,0 +1,14 @@
+# expect: SCHEMA | payload.step_kind | Input should be 'prepare'
+- id: PR-TEST-0009
+  type: Procedure
+  title: "Fixture step"
+  plain_summary: "Fixture summary."
+  life_events: [LE-TEST-0001]
+  version: 1
+  status: draft
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload: {action: "Fixture", step_kind: complain, optional: false}
+  relations:
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S1}

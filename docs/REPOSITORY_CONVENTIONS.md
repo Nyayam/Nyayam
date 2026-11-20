@@ -1,6 +1,6 @@
 # Repository conventions
 
-Operational rules for the KanoonSetu repository ([KANOONSETU_MASTER_EXECUTION_PLAN.md](KANOONSETU_MASTER_EXECUTION_PLAN.md) §21; DEC-054). Created in W01-03.
+Operational rules for the Nyayam repository ([NYAYAM_MASTER_EXECUTION_PLAN.md](NYAYAM_MASTER_EXECUTION_PLAN.md) §21; DEC-054). Created in W01-03.
 
 ## 1. Branches (trunk-based)
 
@@ -25,12 +25,14 @@ For `main`:
 | Required approvals | 1 (2 via CODEOWNERS for `journey/`, `knowledge/`, `auth/`, `audit/`, `explain/`, `content/`) |
 | Require review from code owners | on |
 | Dismiss stale approvals on new commits | on |
-| Require status checks to pass | CI jobs: backend (ruff, mypy, pytest, lint-imports), frontend (eslint, vitest, build, playwright), secret scan |
+| Require status checks to pass | CI jobs in `.github/workflows/ci.yml` (W02-02): `backend` (ruff, mypy, lint-imports, pytest incl. PostgreSQL, `ks validate`, schema check), `frontend` (eslint, vitest, build, bundle budget, playwright), `security` (gitleaks history, pip-audit, npm audit), `compose` (default profile boots; offline smoke T-OFF-01) |
 | Require branches to be up to date before merging | on |
 | Require linear history | on (squash or rebase merge) |
 | Allow force pushes / deletions | off |
 
 **Status on 24 Sep 2026:** not applied, because no hosting platform has been chosen yet. Tracked as a blocked sub-item of W01-03.
+
+**Status on 5 Oct 2026:** hosting exists (`Nyayam/Nyayam` on GitHub), but this protection still cannot be enforced. The organisation is on the free plan, and GitHub does not enforce rulesets on its private repositories without GitHub Team. CODEOWNERS teams do not exist yet. Until WS6 decides, these rules are followed by convention, and CI is the only automatic check. See the [gate review addendum](status/W02_GATE_REVIEW.md#addendum--5-oct-2026-first-github-ci-run-and-repository-settings).
 
 ## 4. Pull requests
 

@@ -1,12 +1,17 @@
+// @vitest-environment node
+// Reads files only; no DOM needed. Keeping jsdom out of this worker matters on a cold `npm ci`: jsdom
+// loading dominated cold runs (about 78% of 54-63 s) and Vitest 5 fails a worker that has not started
+// within its fixed 60 s START_TIMEOUT.
 // Repository policy for the frontend (constraints C3, C6, C8 in docs/DECISIONS.md).
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { PRODUCTION_CSP } from '../vite.config.js';
 
 // Vitest runs from the frontend directory (npm test); fail loudly if not.
 const ROOT = process.cwd();
 const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
-if (pkg.name !== 'kanoonsetu-frontend') throw new Error(`run the policy test from frontend/, not ${ROOT}`);
+if (pkg.name !== 'nyayam-frontend') throw new Error(`run the policy test from frontend/, not ${ROOT}`);
 const declared = Object.keys({ ...pkg.dependencies, ...pkg.devDependencies });
 
 function walk(dir) {
@@ -38,5 +43,11 @@ describe('frontend repository policy', () => {
       return urls.map((u) => `${f}: ${u}`);
     });
     expect(offenders).toEqual([]);
+  });
+
+  it('C6: the reverse proxy sends exactly the production CSP that the E2E suite tests', () => {
+    const caddyfile = readFileSync(join(ROOT, '..', 'deploy', 'proxy', 'Caddyfile'), 'utf8');
+    const sent = caddyfile.match(/Content-Security-Policy "([^"]+)"/g) ?? [];
+    expect(sent).toEqual([`Content-Security-Policy "${PRODUCTION_CSP}"`]);
   });
 });

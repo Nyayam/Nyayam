@@ -1,13 +1,86 @@
 @import "tailwindcss";
 
-/* System fonts only: no web fonts, no third-party assets (constraint C3/C6). */
+/*
+ * Design tokens (W02-08; MEP §11.1). Components use these names (bg-surface, text-ink, text-step-file, …),
+ * never raw hex values. System fonts only: no web fonts, no third-party assets (constraints C3/C6).
+ * Contrast is checked by src/design/tokens.test.js: every text colour ≥ 4.5:1 on the surfaces, the
+ * focus ring and non-text accents ≥ 3:1.
+ */
 @theme {
   --font-sans: "Segoe UI", system-ui, -apple-system, "Noto Sans", Roboto, Arial, sans-serif;
+
+  /* Brand and neutrals */
   --color-navy: #14274e;
-  --color-saffron: #d97706;
+  --color-saffron: #d97706;        /* accent for non-text marks only (3.2:1 on white) */
+  --color-saffron-text: #b45309;   /* saffron for text */
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-border: #cbd5e1;
+  --color-focus: #1d4ed8;
+
+  /* Step kinds (KNOWLEDGE_MODEL §2.2 step_kind). Colour is never the only cue: the kind is also text. */
+  --color-step-prepare: #1d4ed8;
+  --color-step-contact: #0f766e;
+  --color-step-file: #6d28d9;
+  --color-step-wait: #92400e;
+  --color-step-decide: #a21caf;
+  --color-step-escalate: #b91c1c;
+  --color-step-outcome: #15803d;
+
+  /* Type scale: life-event title → step title → section heading → body (16 px minimum body). */
+  --text-title: 1.75rem;
+  --text-title--line-height: 2.25rem;
+  --text-step: 1.25rem;
+  --text-step--line-height: 1.75rem;
+  --text-section: 1.0625rem;
+  --text-section--line-height: 1.5rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+
+  /* Shape and elevation */
+  --radius-card: 0.75rem;
+  --radius-chip: 9999px;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.08), 0 1px 3px rgb(15 23 42 / 0.06);
+
+  /* Primary touch target: 44 px (UX constraint C8). Use min-h-target / min-w-target. */
+  --spacing-target: 2.75rem;
+
+  /* Motion (mirrors src/motion/tokens.js; kept in sync by a test) */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0, 1);
+  --ease-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --duration-feedback: 120ms;
+  --duration-reveal: 200ms;
+  --duration-enter-exit: 240ms;
+  --duration-focus: 300ms;
+  --duration-branch: 260ms;
+  --duration-completion: 360ms;
 }
 
 html { font-family: var(--font-sans); }
 
 /* Visible focus on every interactive element (constraint C7). */
-:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+/*
+ * Reduced motion: the device setting or the in-app toggle (MotionProvider sets data-reduced-motion).
+ * CSS transitions and animations become instant; nothing loops.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

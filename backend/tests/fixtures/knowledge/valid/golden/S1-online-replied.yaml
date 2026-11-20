@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../../../../../../content/schema/golden-journey.schema.json
+# TEST FIXTURE: a golden journey over the fictional graph in ../objects.yaml (not legal content).
+scenario: S1
+title: "Fixture: bought online, seller replied"
+life_event: LE-TEST-0001
+answers:
+  purchase_channel: online
+  seller_replied: "yes"
+expected:
+  steps:
+    - {id: PR-TEST-0001, applicability: applies, documents: [DOC-TEST-0001]}
+    - {id: PR-TEST-0002, applicability: applies}
+    - {id: PR-TEST-0003, applicability: applies, applies_because: [CD-TEST-0001]}
+    - id: PR-TEST-0004
+      applicability: applies
+      authorities: [{id: AU-TEST-0001, role: receives}]
+      timelines: [TL-TEST-0001]
+    - {id: PR-TEST-0005, applicability: applies, applies_because: [CD-TEST-0002]}
+  decision_points: [PR-TEST-0002, PR-TEST-0004]
+  rights: [RT-TEST-0001]
+  duties: [DU-TEST-0001]
+sign_off:
+  status: draft
+notes: "Fixture only. Real scenarios S1-S6 are written and signed by WS4 (W04-07)."

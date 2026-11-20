@@ -1,10 +1,10 @@
-# KanoonSetu — Decision Register
+# Nyayam — Decision Register
 
 | Document control | |
 |---|---|
 | Purpose | Permanent register of approved project decisions: what was decided, where it is specified, and what it means for implementation. It prevents silent architectural drift. It is **not** a specification; the linked ADRs and specs remain the detailed source. |
 | Owner | WS6 Integration / QA (maintains); decisions are made by the team, with the mentor where noted |
-| Created | 24 September 2026 (execution task W01-01, [KANOONSETU_MASTER_EXECUTION_PLAN.md](KANOONSETU_MASTER_EXECUTION_PLAN.md) §26) |
+| Created | 24 September 2026 (execution task W01-01, [NYAYAM_MASTER_EXECUTION_PLAN.md](NYAYAM_MASTER_EXECUTION_PLAN.md) §26) |
 | Approval state recorded | **24 September 2026.** The team lead confirmed that all team and mentor approvals for the implementation baseline are complete. This register records those approvals. It does not reproduce meeting minutes, because none are held in the repository; the provenance column names the project artifact each decision comes from. |
 | Change policy | §4 |
 
@@ -15,6 +15,7 @@
 | `APPROVED` | Approved on 24 Sep 2026 per the approval state above |
 | `APPROVED (earlier)` | Approved before this register, with the date and artifact stated |
 | `DECIDED (W1)` | Taken during Week-1 execution from evidence; recorded here for team confirmation at the next iteration review |
+| `DECIDED (lead)` | Decided from 19 Nov 2026 by the WS2 lead, Swastik Singh, alone. The other leads named for the item did not take part. Where the mentor is named, the entry says whether they have been informed. |
 | `SUPERSEDED` | Replaced by a later decision, which is linked |
 | `OPEN` | Not yet decided; owner and due date given |
 
@@ -44,7 +45,7 @@ Provenance abbreviations:
 - **FR** = [FEASIBILITY_REPORT.md](FEASIBILITY_REPORT.md)
 - **BL** = [PRE_IMPLEMENTATION_BASELINE.md](PRE_IMPLEMENTATION_BASELINE.md)
 - **UX** = [INTERACTIVE_UX_FEASIBILITY_REPORT.md](INTERACTIVE_UX_FEASIBILITY_REPORT.md)
-- **MEP** = [KANOONSETU_MASTER_EXECUTION_PLAN.md](KANOONSETU_MASTER_EXECUTION_PLAN.md)
+- **MEP** = [NYAYAM_MASTER_EXECUTION_PLAN.md](NYAYAM_MASTER_EXECUTION_PLAN.md)
 
 ### 2.1 Product and scope
 
@@ -70,6 +71,7 @@ Provenance abbreviations:
 | DEC-017 | Staff auth: Argon2id, server-side sessions, CSRF; citizens anonymous | APPROVED | 24 Sep 2026 | ADR-0010; SECURITY_SPECIFICATION §4 | `auth/` | — |
 | DEC-018 | API additions A1–A3 enter contract v1: step fields already in the model; `applies_because`; `applicability: already_done` | APPROVED (was `ASSUMED`, T7) | 24 Sep 2026 | BL §9; MEP §25.1 N5 | [API_SPECIFICATION.md](API_SPECIFICATION.md) | Spec PR in W03-11 (interface change → spec first); frozen W04-13 |
 | DEC-019 | "Already done" steps are **shown as done**, not omitted, when an answer says the citizen already did them (e.g. already wrote to the seller) | APPROVED (was `ASSUMED`, T2) | 24 Sep 2026 | BL §5.2; MEP N10 | API, engine, UI | Engine emits `already_done`; FIRST_VERTICAL_SLICE §4 synced (W01-02) |
+| DEC-059 | **Open legal facts are stored** (P-2 option 1, O-7): `knowledge_object.verify text[] NOT NULL DEFAULT '{}'`, with no NULL items and a CHECK that a `published` or `superseded` object has no open items. Migration `0002`; its downgrade restores 0001 exactly. Storage for Source-owned `SUPERSEDES` edges is **not** decided here: it is chosen in W03-02, and O-7 stays open for that half. | DECIDED (lead) | 19 Nov 2026 | [P-2](proposals/W02_DECISIONS_REQUIRED.md#p-2--verify-flags-and-source-owned-edges-o-7--decision-required); PR #3 (`1543990`) | DATABASE_SCHEMA §3, DB | Merges after PR #1. Unblocks W03-02, except `SUPERSEDES` |
 
 ### 2.3 Legal knowledge process
 
@@ -80,6 +82,9 @@ Provenance abbreviations:
 | DEC-022 | Optional Procedure field `why_it_matters` (≤ 200 characters, reviewed like `plain_summary`, cited; empty → UI falls back to existing fields) | APPROVED (was `ASSUMED`, T3) | 24 Sep 2026 | BL §8 D-1 | KNOWLEDGE_MODEL, API, UI | KNOWLEDGE_MODEL synced (W01-02); Pydantic model W02-03 |
 | DEC-023 | The server never fetches legal sources. Editors download official documents and upload them. Official URLs are citizen-facing links only. | APPROVED | 24 Sep 2026 | BL §12A.4 L4; Report §30 | `knowledge/`, security | No outbound HTTP client in runtime code |
 | DEC-024 | Official sources only for citations; secondary sources may inform but are never cited | APPROVED (earlier) | 18 Sep 2026 | Report §17.1 | Content | Source register W01-08 |
+| DEC-058 | **Official-domain allow-list** adds `consumeraffairs.gov.in` and `edaakhil.nic.in` (P-1 option 1, O-6). Look-alike hosts such as `consumeraffairs.gov.in.evil.example` stay rejected. | DECIDED (lead) | 19 Nov 2026 | [P-1](proposals/W02_DECISIONS_REQUIRED.md#p-1--official-domain-allow-list-o-6--decision-required); PR #2 (`1a737c6`) | SECURITY_SPECIFICATION §11, `knowledge/` | Merges after PR #1. Plain summaries may then link these two hosts. |
+| DEC-060 | **E-Commerce (Amendment) Rules 2026** (G.S.R. 789(E), in force 1 Jan 2027; P-3 option 1, O-8): each affected object gets two reviewed versions, one with `valid_to: 2026-12-31` and one with `valid_from: 2027-01-01` in a later release activated in January 2027. No engine change. As P-3 requires, no draft may state the new "copy of the complaint" duty before 1 Jan 2027. | DECIDED (lead); mentor to be informed | 19 Nov 2026 | [P-3](proposals/W02_DECISIONS_REQUIRED.md#p-3--e-commerce-amendment-rules-2026-o-8--decision-required-legal) | Content (slice steps 3 and 5a) | No code: `valid_from`/`valid_to` already exist in the model and migration 0001 |
+| DEC-062 | **Second-person legal checks done by the lead alone.** From 19 Nov 2026 one person works on the project. The lead writes and reviews the legal objects and also does the release-level check. Each of these reviews is recorded as a self-review, with no independent check. | DECIDED (lead) — **not yet in effect** | 19 Nov 2026 | Lead's decision, 19 Nov 2026 | Content process, Gate 3 | Conflicts with approved rules that this entry does not change: DEC-020 (reviewer ≠ author, enforced by the service and a DB CHECK), DEC-021 (review #2 by a third member), and Gate 3's criterion "reviewed by a non-author" with its sign-off (WS4 lead + reviewer #2). Resolve this before W04-01, which builds the two-person rule service. |
 
 ### 2.4 ML, retrieval and explanation
 
@@ -93,6 +98,8 @@ Provenance abbreviations:
 | DEC-035 | Explanation baseline: reviewed `plain_summary` + up to three **verbatim** cited excerpts + citations + last reviewed. Always available, shown first. | APPROVED (mentor, D5) | 24 Sep 2026 | FR D5; ADR-0008 | `explain/`, UI | Template explainer W06-04 |
 | DEC-036 | Optional local LLM: Qwen3-1.7B Q4_K_M via llama.cpp from a local GGUF, prompt v2, internal network, **flag off by default**. Enabled only if the two-rater gate passes (≥ 95% supported sentences, zero wrong-party or reversed-meaning errors). No generative Hindi. | APPROVED (mentor, D5) | 24 Sep 2026 | ADR-0008/0009 | `explain/`, `deploy/` | Container W07-06 (P1); decision at Gate 6 |
 | DEC-037 | Output validator (citations, numbers, sections, URLs, length) on every explanation; NLI advisory only | APPROVED | 24 Sep 2026 | RAG_SPECIFICATION §9 | `explain/` | W06-04 |
+| DEC-061 | **The "own model" request is answered by option 0** (P-4, O-9). DEC-030 stays as approved: open pre-trained models run locally, plus the classifier head and the TF-IDF fallback that the team trains on its own data. "No API" means no third-party or hosted AI API; the project's own FastAPI stays (ADR-0001). | DECIDED (lead); mentor to be informed | 19 Nov 2026 | [P-4](proposals/W02_DECISIONS_REQUIRED.md#p-4--we-want-to-build-our-own-model-o-9--decision-required-mentor); the lead's clarification of 4 Oct 2026 | ML | No change to the working system. Unblocks W03-08. |
+| DEC-063 | **Dataset v2 written by the lead alone.** The lead writes all v2 rows, training and test. No separate author writes the test set, so shared phrasing can leak between the sets; every evaluation on v2 says so. Rows are still written by hand and never generated ([V2_WRITING_GUIDE.md](../ml/dataset/V2_WRITING_GUIDE.md)). | DECIDED (lead) | 19 Nov 2026 | Lead's decision, 19 Nov 2026 | `ml/dataset/v2/`, classifier evaluation | Replaces the "≥ 4 authors; separate test authors" target of W02-10 (MEP §10, §26) for authorship only; the class targets are unchanged. `check_v2.py` allows one role per author, so it is changed together with the lead's first test rows. |
 
 ### 2.5 Frontend and UX
 
@@ -119,6 +126,7 @@ Provenance abbreviations:
 | DEC-053 | Backups (exception X2): encrypted `pg_dump` + source-file volume to team-controlled storage reachable without the public internet where available; restore drill before the demo | APPROVED (was `ASSUMED`, T9) | 24 Sep 2026 | BL §12A.5; SECURITY_SPECIFICATION §13 | `deploy/` | W08-03, W19-02 |
 | DEC-054 | Trunk-based Git workflow: protected `main`, short-lived `ws<n>/<issue>-<slug>` branches, PR review rules as in MEP §21 | APPROVED | 24 Sep 2026 | TEAM_WORKSTREAMS §3; MEP §21 | Repository | W01-03 |
 | DEC-055 | Workstreams and owners as in [TEAM_WORKSTREAMS.md](TEAM_WORKSTREAMS.md) (report §24 allocation) | APPROVED (D10) | 24 Sep 2026 | FR D10 | Team | — |
+| DEC-064 | **Merging while one person works.** A PR merges into `main` only when all of these hold: CI is green; an automated code-review pass has run and each finding is fixed or answered; the lead gives the go for that PR. No second human reviewer is available, so the approval rules of MEP §21.2 are not met, and each merged PR says so. Nothing is force-pushed. | DECIDED (lead) | 19 Nov 2026 | Lead's decision, 19 Nov 2026 | Repository (DEC-054) | Order: PR #1, then PRs #2 and #3. Week 3 branches merge only after Gate 2 is signed (MEP §7: Week 3 depends on Gate 2); the gates are unchanged. |
 
 ---
 
@@ -127,10 +135,14 @@ Provenance abbreviations:
 | # | Item | Owner | Needed by | Blocks |
 |---|---|---|---|---|
 | O-1 | Deployment server identity and size (university server or cloud VM; vCPU and RAM) | WS5 via the mentor | W05 | W05-06 staging (laptop-staging fallback per MEP §20.2) |
-| O-2 | Git hosting platform and team accounts, for branch protection, CODEOWNERS teams and the board | WS6 | W02 | W01-03 protection sub-item; W01-07 live board |
+| O-2 | Git hosting platform and team accounts, for branch protection, CODEOWNERS teams and the board. **5 Oct 2026:** hosting exists (GitHub organisation `Nyayam`, repository `Nyayam/Nyayam`). Protection cannot be enforced on the current plan (private repository, free organisation). CODEOWNERS teams do not exist. See the [gate review addendum](status/W02_GATE_REVIEW.md#addendum--5-oct-2026-first-github-ci-run-and-repository-settings) | WS6 | W02 | W01-03 protection sub-item; W01-07 live board |
 | O-3 | University calendar (exams, holidays) mapped to W1–W20 | WS6 | W02 | W01-07 calendar |
 | O-4 | Whether the comprehension and usability studies need university ethics approval | WS6 → mentor | W06 (before the W8 pilot) | W08-02, W09-02 |
 | O-5 | Confirmation of DEC-049 (headless UI) by WS1 and the team | WS1 | W03 (before W03-10) | Choice of dialog and disclosure primitives |
+| O-6 | Official-domain allow-list lacks consumeraffairs.gov.in and edaakhil.nic.in (Gate review F-1). **DECISION REQUIRED**, proposal [P-1](proposals/W02_DECISIONS_REQUIRED.md#p-1--official-domain-allow-list-o-6--decision-required) | WS5 + WS4 | W03 (before W03-06 drafts) | Plain summaries naming them. **Closed 19 Nov 2026** by DEC-058 |
+| O-7 | Storage for `verify:` flags and for Source-owned `SUPERSEDES` edges in DATABASE_SCHEMA (Gate review F-2). **DECISION REQUIRED**, proposal [P-2](proposals/W02_DECISIONS_REQUIRED.md#p-2--verify-flags-and-source-owned-edges-o-7--decision-required) | WS5 + WS2 | W03 (before W03-02) | `ks import`; migration 0002. **19 Nov 2026:** the flags half is decided by DEC-059. Still open: storage for Source-owned `SUPERSEDES` edges, chosen in W03-02 |
+| O-8 | How content handles the E-Commerce (Amendment) Rules 2026, in force 1 Jan 2027 (W02-09 V-02, Gate review F-3). **DECISION REQUIRED (legal)**, proposal [P-3](proposals/W02_DECISIONS_REQUIRED.md#p-3--e-commerce-amendment-rules-2026-o-8--decision-required-legal) | WS4 + mentor | W04 (before review round 1) | Step 3 and step 5a approval. **Closed 19 Nov 2026** by DEC-060 (mentor to be informed) |
+| O-9 | Team request to "build our own model" (25 Sep 2026). DEC-030 (mentor-approved) currently defines "own ML" as open pre-trained models run locally plus a team-trained classifier. Also confirm that "no API" means no third-party AI API, not the project's own FastAPI. **DECISION REQUIRED (mentor)**, proposal [P-4](proposals/W02_DECISIONS_REQUIRED.md#p-4--we-want-to-build-our-own-model-o-9--decision-required-mentor) | Team + mentor | W03 (before W03-08) | Classifier packaging (W03-08), retraining plan (W09-03); no change to the working system until decided. **4 Oct 2026:** Swastik Singh (WS2 lead) clarified the intent (no external AI APIs; own FastAPI allowed; local ML; a team-trained component), which matches option 0. Mentor confirmation still required ([status](proposals/W02_DECISIONS_REQUIRED.md#status--5-oct-2026)). **Closed 19 Nov 2026** by DEC-061 (mentor to be informed) |
 
 ---
 
@@ -178,3 +190,8 @@ Provenance abbreviations:
 | Date | Change |
 |---|---|
 | 24 Sep 2026 | Register created (W01-01). Approvals recorded per the team lead's confirmation. DEC-049 (headless UI) decided from W1 CSP evidence and awaiting confirmation. |
+| 25 Sep 2026 | **Gate reviews (W02-12), [W02_GATE_REVIEW.md](status/W02_GATE_REVIEW.md):** Gate 1 **BLOCKED**: `/healthz`, `/readyz` and the offline profile pass from a clean checkout, but only 1/6 laptops is verified, and CI has not yet run on GitHub (branch not pushed). Gate 2 **PASS** on every criterion, WS2 + WS4 sign-off pending. O-2 update: GitHub hosting exists (KanoonSetu/kanoonsetu); branch protection is still not configured. Open items O-6…O-8 added. No decision or constraint changed. |
+| 25 Sep 2026 | **Project renamed from KanoonSetu to Nyayam** (team decision, name only). Changed in living documents, code, configuration and identifiers: packages `nyayam-backend` / `nyayam-frontend`; database `nyayam`; roles `nyayam_owner` / `nyayam_app`; Compose project `nyayam` and images `nyayam/*`; the plan is now [NYAYAM_MASTER_EXECUTION_PLAN.md](NYAYAM_MASTER_EXECUTION_PLAN.md). **Unchanged by decision:** the approved report, its figures, timeline and source audit (`KanoonSetu_*`); historical documentation; feasibility evidence and prototype code; dated status records and change-log entries; the GitHub organisation/repository (`KanoonSetu/kanoonsetu`) and CODEOWNERS handles, which change only if the organisation is renamed. No decision, constraint or scope changed. |
+| 25 Sep 2026 | **Week-2 remediation pass.** Frontend cold-start test fixed (root cause measured), dataset v2 checker completed (±15% class balance), two case-sensitive links fixed, CI job commands verified on Linux. Proposals P-1…P-4 written for O-6…O-9 ([W02_DECISIONS_REQUIRED.md](proposals/W02_DECISIONS_REQUIRED.md)). No approved decision changed. |
+| 5 Oct 2026 | **PR #1 opened; first GitHub CI run green** (4/4 jobs at `6ed1220`). Gate 1 still BLOCKED (laptops 1/6; WS5 and WS6 not signed); Gate 2 still PASS — SIGN-OFF PENDING. Repository findings: protection not enforceable on the current plan; CODEOWNERS teams missing; two invitations expired. P-1 and P-2 implemented on proposal branches, **not approved**. P-4 clarification recorded, mentor confirmation pending. No decision was taken. |
+| 19 Nov 2026 | **From 19 Nov 2026 the WS2 lead works on the project alone.** The lead decided DEC-058 (P-1, the allow-list), DEC-059 (P-2, the `verify` flags), DEC-060 (P-3, the 2027 rule change), DEC-061 (P-4, the own-model question), DEC-062 (second-person legal checks; not yet in effect), DEC-063 (dataset v2 authorship) and DEC-064 (merging). Closed: O-6, O-8, O-9. O-7 is now open only for `SUPERSEDES`. The mentor is still to be informed of DEC-060 and DEC-061. **The gates keep their named sign-offs** (the lead's choice): Gate 1 stays BLOCKED, Gate 2 stays PASS — SIGN-OFF PENDING. No sign-off is recorded. DEC-056 and DEC-057 are reserved for the pending P-5 proposal (local branch `proposal/P-5-advanced-visualization-layer`). |

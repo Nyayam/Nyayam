@@ -1,4 +1,4 @@
-# KanoonSetu — Team Workstreams
+# Nyayam — Team Workstreams
 
 | | |
 |---|---|

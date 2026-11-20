@@ -1,0 +1,15 @@
+# expect: SCHEMA | payload.expression | 'in' needs a non-empty list value
+- id: CD-TEST-0009
+  type: Condition
+  title: "Fixture condition"
+  life_events: [LE-TEST-0001]
+  version: 1
+  status: draft
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload:
+    expression: {fact: purchase_channel, op: in, value: online}
+    description: "Fixture."
+  relations:
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S1}

@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nyayam golden journey (one scenario)",
+  "$defs": {
+    "ExpectedAuthority": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^AU-[A-Z]{2,4}-\\d{4}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "receives",
+            "decides",
+            "helps"
+          ],
+          "title": "Role",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "role"
+      ],
+      "title": "ExpectedAuthority",
+      "type": "object"
+    },
+    "ExpectedJourney": {
+      "additionalProperties": false,
+      "properties": {
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/ExpectedStep"
+          },
+          "minItems": 1,
+          "title": "Steps",
+          "type": "array"
+        },
+        "decision_points": {
+          "items": {
+            "pattern": "^PR-[A-Z]{2,4}-\\d{4}$",
+            "type": "string"
+          },
+          "title": "Decision Points",
+          "type": "array"
+        },
+        "rights": {
+          "items": {
+            "pattern": "^RT-[A-Z]{2,4}-\\d{4}$",
+            "type": "string"
+          },
+          "title": "Rights",
+          "type": "array"
+        },
+        "duties": {
+          "items": {
+            "pattern": "^DU-[A-Z]{2,4}-\\d{4}$",
+            "type": "string"
+          },
+          "title": "Duties",
+          "type": "array"
+        }
+      },
+      "required": [
+        "steps"
+      ],
+      "title": "ExpectedJourney",
+      "type": "object"
+    },
+    "ExpectedStep": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^PR-[A-Z]{2,4}-\\d{4}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "applicability": {
+          "enum": [
+            "applies",
+            "may_apply",
+            "already_done"
+          ],
+          "title": "Applicability",
+          "type": "string"
+        },
+        "unknown_facts": {
+          "items": {
+            "pattern": "^[a-z][a-z0-9_]{0,39}$",
+            "type": "string"
+          },
+          "title": "Unknown Facts",
+          "type": "array"
+        },
+        "applies_because": {
+          "items": {
+            "pattern": "^CD-[A-Z]{2,4}-\\d{4}$",
+            "type": "string"
+          },
+          "title": "Applies Because",
+          "type": "array"
+        },
+        "documents": {
+          "items": {
+            "pattern": "^DOC-[A-Z]{2,4}-\\d{4}$",
+            "type": "string"
+          },
+          "title": "Documents",
+          "type": "array"
+        },
+        "authorities": {
+          "items": {
+            "$ref": "#/$defs/ExpectedAuthority"
+          },
+          "title": "Authorities",
+          "type": "array"
+        },
+        "timelines": {
+          "items": {
+            "pattern": "^TL-[A-Z]{2,4}-\\d{4}$",
+            "type": "string"
+          },
+          "title": "Timelines",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "applicability"
+      ],
+      "title": "ExpectedStep",
+      "type": "object"
+    },
+    "SignOff": {
+      "additionalProperties": false,
+      "description": "WS4 sign-off (W04-07). A signed scenario may change only in a reviewed PR.",
+      "properties": {
+        "status": {
+          "enum": [
+            "draft",
+            "signed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "by": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "By"
+        },
+        "on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "On"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "SignOff",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "scenario": {
+      "pattern": "^S[0-9]{1,3}[a-z]?$",
+      "title": "Scenario",
+      "type": "string"
+    },
+    "title": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "life_event": {
+      "pattern": "^LE-[A-Z]{2,4}-\\d{4}$",
+      "title": "Life Event",
+      "type": "string"
+    },
+    "answers": {
+      "patternProperties": {
+        "^[a-z][a-z0-9_]{0,39}$": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ]
+        }
+      },
+      "title": "Answers",
+      "type": "object"
+    },
+    "expected": {
+      "$ref": "#/$defs/ExpectedJourney"
+    },
+    "sign_off": {
+      "$ref": "#/$defs/SignOff"
+    },
+    "notes": {
+      "anyOf": [
+        {
+          "maxLength": 600,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Notes"
+    }
+  },
+  "required": [
+    "scenario",
+    "title",
+    "life_event",
+    "expected",
+    "sign_off"
+  ],
+  "type": "object"
+}

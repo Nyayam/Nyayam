@@ -1,9 +1,9 @@
 {
-  "name": "kanoonsetu-frontend",
+  "name": "nyayam-frontend",
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "KanoonSetu citizen app and admin console (React + JavaScript/JSX + Vite + Tailwind). No TypeScript (DEC-040).",
+  "description": "Nyayam citizen app and admin console (React + JavaScript/JSX + Vite + Tailwind). No TypeScript (DEC-040).",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -11,9 +11,11 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "bundle-report": "node scripts/bundle-report.mjs"
   },
   "dependencies": {
+    "motion": "^13.4.3",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-router": "^7.18.4"

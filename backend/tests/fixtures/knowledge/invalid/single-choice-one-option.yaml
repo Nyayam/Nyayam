@@ -1,0 +1,27 @@
+# expect: SCHEMA | payload.clarifying_questions.0 | needs at least two options
+- id: LE-TEST-0009
+  type: LifeEvent
+  title: "Fixture life event"
+  plain_summary: "Fixture summary."
+  life_events: [LE-TEST-0001]
+  version: 1
+  status: draft
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload:
+    slug: fixture_event
+    display_name: "Fixture"
+    description: "Fixture."
+    clarifying_questions:
+      - key: q1
+        text: "Fixture question?"
+        kind: single_choice
+        required: true
+        why_we_ask: "Fixture."
+        options: [{value: a, label: "A"}]
+    entry_step: PR-TEST-0001
+    out_of_scope_notes: "Fixture."
+  relations:
+    - {type: HAS_PROCEDURE, to: PR-TEST-0001}
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S1}

@@ -1,4 +1,4 @@
-# KanoonSetu — Master Execution Plan
+# Nyayam — Master Execution Plan
 
 **India's Legal Awareness & Action Platform** · B.Tech Final Year Capstone (two-semester combined, about five months)
 
@@ -8,7 +8,7 @@
 | Date | 24 September 2026 |
 | Team | Section K4C0204: Hardik Saini, Veronica, Swastik Singh, Vishal Baniwal, Mohit, Harsh Pawar |
 | Project mentor | Hitesh Jangid (as on the approved report cover) |
-| Canonical file | `docs/KANOONSETU_MASTER_EXECUTION_PLAN.md`. The PDF is rendered from this file; if the two ever differ, **the Markdown wins**. |
+| Canonical file | `docs/NYAYAM_MASTER_EXECUTION_PLAN.md`. The PDF is rendered from this file; if the two ever differ, **the Markdown wins**. |
 | Governing schedule | The approved **five-month** plan (report §23, `KanoonSetu_Project_Timeline.md`), milestones M1–M5. The 90-day plan in `KanoonSetu_finaldocumentation.pdf` is **historical only**. |
 | Owner of this plan | WS6 Integration / QA. Updated weekly: status column, checklist ticks and dated change notes (§21.6). |
 
@@ -116,7 +116,7 @@ Phases 0–5 are complete. Phases 6–12 are the execution weeks (W1–W20).
 
 | Phase | Purpose | Inputs → outputs | Owner | Acceptance | Must NOT begin before | Status |
 |---|---|---|---|---|---|---|
-| **0 Concept and initial documentation** | Choose a problem with a day-to-day use case and no vendor-data dependency | Mentor's NyayaSetu concept (9 Sep), chat decisions → KanoonSetu v2.0 documentation (12 Sep), members spreadsheet | All | Mentor accepts the topic | — | `DONE` |
+| **0 Concept and initial documentation** | Choose a problem with a day-to-day use case and no vendor-data dependency | Mentor's NyayaSetu concept (9 Sep), chat decisions → Nyayam v2.0 documentation (12 Sep), members spreadsheet | All | Mentor accepts the topic | — | `DONE` |
 | **1 Requirements and approved report** | One approved scope | v2.0 docs, chat, source audit → `KanoonSetu_Capstone_Report` (18 Sep), timeline, source audit | WS6 | Report approved; five life events; FR1–FR20; NFRs | — | `DONE` |
 | **2 Technical feasibility sprint** | Prove the local AI and architecture on this hardware | Report → feasibility report, 12 ADRs (*Proposed*), specs, `ml/` prototypes and results | All | Evidence for every recommendation; honest failures | Phase 1 | `DONE` |
 | **3 Interactive UX feasibility** | Find the real ceiling for interactive and animated UX | Baseline Tier A/B/C → UX feasibility report + evidence harness | WS1 (+WS5 CSP) | GO WITH CONSTRAINTS; 12 mandatory constraints | Phase 2 | `DONE` |
@@ -164,7 +164,7 @@ Every item below is `DONE`, with evidence in the repository.
 | Item | Evidence | Result | Implication |
 |---|---|---|---|
 | Browser and device benchmark | [INTERACTIVE_UX_FEASIBILITY_REPORT.md](INTERACTIVE_UX_FEASIBILITY_REPORT.md) §2, §5; `evidence/interactive-ux-feasibility/` | 6 variants × 3 profiles × 3 repetitions. On the 6× CPU + slow-4G profile, worst interaction latency **≤ 104 ms**; JS heap ≤ 9.2 MB. | Interactivity is affordable; download size is the main mobile cost |
-| Framer Motion vs GSAP | UX report §3 | Motion covers all 8 KanoonSetu use cases. GSAP overlaps on 7; its first React integration hid the current step (opacity 0) until fixed. | Motion is the default system. GSAP only for genuinely complex sequences, lazy-loaded. |
+| Framer Motion vs GSAP | UX report §3 | Motion covers all 8 Nyayam use cases. GSAP overlaps on 7; its first React integration hid the current step (opacity 0) until fixed. | Motion is the default system. GSAP only for genuinely complex sequences, lazy-loaded. |
 | React Flow | UX report §3.3, §6 | Map ready in 0.63 s (desktop) and 1.66 s (6×); pan smooth. Nodes 18 px tall at 360 px width. The `aria-hidden` wrapper **fails axe**; native keyboard mode adds ~50 tab stops without focus styles. | Secondary map only; the ADR-0002 approach must be replaced (W06-05) |
 | CSP testing | UX report §7 | Only Motion `AnimatePresence mode="popLayout"` (and `AnimateView`) violates `style-src 'self'`; a nonce fixes it. Everything else: 0 violations. | Ban those two features; CSP unchanged; CI fails on any violation |
 | Bundle testing | UX report §8 | Journey page 63 KB br; +Motion (async LazyMotion) +14 KB; +GSAP core+ScrollTrigger +39 KB; React Flow 51 KB lazy; three.js 104 KB | Initial citizen JS budget **≤ 90 KB br** |
@@ -1106,7 +1106,7 @@ G0 ─> W01 decisions/specs sync ─> W02 schema+validator (G2) ─> W03–W04 c
 1. **The problem (1 min).** "I bought a phone online, it stopped working, the seller refuses a refund." Contrast: a generic chatbot gives a paragraph with no sources and no process.
 2. **Situation understanding (1 min).**
    - Type it in plain words, optionally in Hinglish.
-   - KanoonSetu proposes "Defective product / refund refused" and asks the citizen to confirm.
+   - Nyayam proposes "Defective product / refund refused" and asks the citizen to confirm.
    - Show that an out-of-scope query (e.g. divorce) gets an honest "not covered yet" with options and legal aid.
 3. **Clarification (1 min).** Four or five closed questions, one per screen on a phone.
 4. **The legal journey (3 min).**

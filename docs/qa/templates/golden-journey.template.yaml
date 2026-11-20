@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=../../../content/schema/golden-journey.schema.json
+#
+# GOLDEN-JOURNEY TEMPLATE (W02-11, handoff H4, test T-JG-01). Copy to
+# content/<life_event>/golden/S<n>-<short-name>.yaml and replace every value.
+#
+# THIS TEMPLATE IS NOT LEGAL CONTENT. The ids and the expected journey below only show the SHAPE, using the
+# slice's question keys (FIRST_VERTICAL_SLICE §4). The real expected journey is written from the reviewed
+# knowledge objects by WS4, cross-checked by WS6, and signed (sign_off) before the engine is tested on it.
+#
+# Rules (checked by `ks validate`, rule GJ):
+# - answers: only questions of the life event, only their possible answers. Leave a question out to mean
+#   "not answered". Quote "yes" and "no".
+# - expected.steps: the exact ordered list the engine must return. Steps that do not apply are left out.
+#   applicability: applies | may_apply | already_done (DEC-018, DEC-019).
+#   A may_apply step lists the unanswered question(s) it depends on in unknown_facts.
+#   applies_because: the Condition(s) that made the step apply (A2).
+#   documents / authorities (with role) / timelines: exactly the REQUIRES / HANDLED_BY / HAS_TIMELINE
+#   relations shown for that step.
+# - decision_points: the steps with more than one next step. rights / duties: those the journey lists.
+# - sign_off: draft until WS4 signs; then status: signed, by, on. A signed scenario changes only in a
+#   reviewed pull request.
+scenario: S5
+title: "TEMPLATE: purchase channel not known"
+life_event: LE-CONS-0001
+answers:
+  contacted_seller: "no"
+  value_band: low
+  within_two_years: "yes"
+  has_invoice: "yes"
+  # purchase_channel intentionally not answered
+expected:
+  steps:
+    - {id: PR-CONS-0001, applicability: applies, documents: [DOC-CONS-0001]}
+    - {id: PR-CONS-0002, applicability: applies}
+    - {id: PR-CONS-0003, applicability: may_apply, unknown_facts: [purchase_channel]}
+    - id: PR-CONS-0004
+      applicability: applies
+      authorities: [{id: AU-GEN-0001, role: receives}]
+      timelines: [TL-CONS-0001]
+  decision_points: [PR-CONS-0004]
+  rights: [RT-CONS-0001]
+  duties: [DU-CONS-0001]
+sign_off:
+  status: draft
+notes: "TEMPLATE ONLY: replace every id and every expectation with values taken from the reviewed objects."

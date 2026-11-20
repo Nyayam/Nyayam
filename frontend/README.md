@@ -1,4 +1,4 @@
-# frontend/ — KanoonSetu citizen app and admin console
+# frontend/ — Nyayam citizen app and admin console
 
 Owner: WS1. Stack (DEC-040…DEC-049): React 19 · **JavaScript/JSX (no TypeScript)** · Vite 8 · Tailwind CSS 4 · React Router 7 · ESLint (react-hooks, jsx-a11y) · Vitest + Testing Library · Playwright (installed Chrome).
 
@@ -39,7 +39,15 @@ npm run e2e        # Playwright: builds, serves with the production CSP, desktop
 | Production CSP | `vite.config.js` → `preview.headers` | The exact policy from SECURITY_SPECIFICATION §8; `e2e/smoke.spec.js` fails on any `securitypolicyviolation` |
 | Local-only | `e2e/smoke.spec.js` | Fails if the page requests anything outside its own origin (precursor of T-OFF-04) |
 | Accessibility | ESLint `jsx-a11y`; e2e keyboard/skip-link test; 360 px no-horizontal-scroll test | Constraint C7 |
+| Motion module (W02-08) | `eslint.motion.js` (used by `eslint.config.js`); `policy/motion-lint.test.js` lints with exactly those rules and core ESLint only, so it stays fast on a cold `npm ci` | Motion only from `src/motion/`; GSAP only in `src/motion/sequences/`, loaded by dynamic `import()`; no `popLayout` or `AnimateView` (CSP); no entrance animation on `m.*` outside the module |
+| Design tokens (W02-08) | `src/index.css` `@theme`; `src/design/tokens.test.js` | Text colours ≥ 4.5:1, focus ring ≥ 3:1, 44 px target, body ≥ 16 px; CSS motion tokens equal `src/motion/tokens.js` |
+| Reduced motion (W02-08) | `src/motion/`; `e2e/motion.spec.js` | Device setting OR in-app toggle (footer); everything instant; same text either way (T-MO-01/03 skeletons) |
 
-## Bundle (measured 24 Sep 2026, skeleton)
+## Bundle (`npm run build && npm run bundle-report`; CI job summary)
 
-Initial JS: **69.3 KB brotli** (80.1 KB gzip); CSS 2.0 KB brotli. The citizen budget is ≤ 90 KB brotli (DEC-048). React + React Router already use most of it, so motion and application code must be budgeted carefully. Carried to Week 2: see `docs/status/W01_STATUS.md`.
+| When | Initial JS (brotli) | Lazy | Note |
+|---|---|---|---|
+| 24 Sep 2026, skeleton (W01-06) | 69.3 KB | — | React + React Router |
+| 25 Sep 2026, motion module (W02-08) | **78.7 KB** of 90 KB | Motion `domMax` features 25.8 KB | Async `LazyMotion`; the UX report predicted about +14 KB, measured +9.4 KB |
+
+Headroom is **11.3 KB** for all Week 3–5 citizen code. Split routes, and keep React Flow and GSAP lazy (T-PERF-UI-01).

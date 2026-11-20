@@ -5,11 +5,14 @@ Run locally with ``uv run uvicorn app.main:app --reload``.
 
 from __future__ import annotations
 
+from functools import partial
+
 from fastapi import FastAPI
 
 from app.api.health import ReadinessCheck
 from app.api.health import router as health_router
 from app.config import Settings, get_settings
+from app.db import create_db_engine, database_ready
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -25,6 +28,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = settings
     readiness_checks: dict[str, ReadinessCheck] = {}
+    if settings.database_url is not None:
+        readiness_checks["database"] = partial(database_ready, create_db_engine(settings))
     app.state.readiness_checks = readiness_checks
     app.include_router(health_router)
     return app

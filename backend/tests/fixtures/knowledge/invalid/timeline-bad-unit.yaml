@@ -1,0 +1,14 @@
+# expect: SCHEMA | payload.duration.unit | Input should be 'hours'
+- id: TL-TEST-0009
+  type: Timeline
+  title: "Fixture time limit"
+  plain_summary: "Fixture summary."
+  life_events: [LE-TEST-0001]
+  version: 1
+  status: draft
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload: {statement: "Fixture.", duration: {value: 2, unit: fortnights}, anchor: "Fixture."}
+  relations:
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S1}

@@ -1,4 +1,4 @@
-# KanoonSetu — Database Schema (v0.1, proposed)
+# Nyayam — Database Schema (v0.1, proposed)
 
 | | |
 |---|---|
@@ -288,7 +288,7 @@ CREATE TABLE audit.audit_log (
   row_hash    char(64) NOT NULL
 );
 REVOKE UPDATE, DELETE, TRUNCATE ON audit.audit_log FROM PUBLIC;
--- application role: GRANT INSERT, SELECT ON audit.audit_log TO kanoon_app;
+-- application role: GRANT INSERT, SELECT ON audit.audit_log TO nyayam_app;
 ```
 
 ## 4. Key queries

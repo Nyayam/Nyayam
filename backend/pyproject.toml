@@ -1,22 +1,31 @@
 [project]
-name = "kanoonsetu-backend"
+name = "nyayam-backend"
 version = "0.1.0"
-description = "KanoonSetu API: FastAPI modular monolith (situation-first legal navigation; deterministic journey engine; local-only ML)."
+description = "Nyayam API: FastAPI modular monolith (situation-first legal navigation; deterministic journey engine; local-only ML)."
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "alembic>=1.16",
     "fastapi>=0.118",
+    "psycopg[binary]>=3.2",
     "pydantic>=2.11",
     "pydantic-settings>=2.10",
+    "pyyaml>=6.0.2",
+    "sqlalchemy>=2.0.40",
     "uvicorn>=0.37",
 ]
+
+[project.scripts]
+ks = "app.knowledge.cli:main"
 
 [dependency-groups]
 dev = [
     "httpx>=0.28",
     "import-linter>=2.5",
+    "jsonschema>=4.25",
     "mypy>=1.18",
     "pytest>=8.4",
     "ruff>=0.13",
+    "types-pyyaml>=6.0.12.20260906",
 ]
 
 [build-system]
@@ -39,6 +48,8 @@ ignore = []
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S603"]
+# Migrations carry the DATABASE_SCHEMA DDL verbatim; SQL lines keep the spec's layout.
+"migrations/versions/**" = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"
@@ -49,6 +60,7 @@ plugins = ["pydantic.mypy"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+markers = ["integration: needs PostgreSQL (KS_TEST_DATABASE_URL); CI provides it"]
 
 # ---------------------------------------------------------------------------------------------
 # Architecture contracts (import-linter). Constraint C1 / DEC-015 / test T-JG-07:

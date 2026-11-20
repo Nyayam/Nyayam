@@ -1,0 +1,159 @@
+# Nyayam — Docker Compose (W02-01; ADR-0012 and its 24 Sep 2026 revision; baseline §12A).
+#
+#   cd deploy && cp .env.example .env   # then set real passwords
+#   docker compose up -d --build --wait                 # profile "default": db, migrate, api, proxy
+#   docker compose --profile explainer up -d --build    # + optional llama.cpp explainer (P1, off)
+#   ./scripts/offline-smoke.sh                           # profile "offline": every network internal
+#
+# Network rule (DEC-051, L2): every runtime container sits only on `internal: true` networks and has
+# no route to the internet. The single exception is the proxy's `edge` network, which exists only to
+# publish the port on 127.0.0.1; the offline profile makes `edge` internal as well (KS_EDGE_INTERNAL).
+# Images are pinned by digest. Secrets come from deploy/.env (gitignored), never from this file.
+
+name: nyayam
+
+x-offline-env: &offline-env
+  HF_HUB_OFFLINE: "1"
+  TRANSFORMERS_OFFLINE: "1"
+  HF_HUB_DISABLE_TELEMETRY: "1"
+
+services:
+  db:
+    image: pgvector/pgvector:pg17@sha256:cf134a767f474095eeba57e0117be8e568e011a63f33fbf252f14c9b760f8e6f
+    environment:
+      POSTGRES_DB: nyayam
+      POSTGRES_USER: nyayam_owner
+      POSTGRES_PASSWORD: ${KS_DB_OWNER_PASSWORD:?set KS_DB_OWNER_PASSWORD in deploy/.env}
+      KS_DB_APP_PASSWORD: ${KS_DB_APP_PASSWORD:?set KS_DB_APP_PASSWORD in deploy/.env}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nyayam_owner -d nyayam"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  # One-shot schema migration (W02-04) as the owner role; the API itself runs as nyayam_app.
+  migrate:
+    build:
+      context: ../backend
+    image: nyayam/api:dev
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      KS_MIGRATION_DATABASE_URL: postgresql+psycopg://nyayam_owner:${KS_DB_OWNER_PASSWORD}@db:5432/nyayam
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [data]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: "no"
+
+  api:
+    build:
+      context: ../backend
+    image: nyayam/api:dev
+    environment:
+      <<: *offline-env
+      KS_ENVIRONMENT: production
+      KS_DATABASE_URL: postgresql+psycopg://nyayam_app:${KS_DB_APP_PASSWORD}@db:5432/nyayam
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [data, app, explainer]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import sys, urllib.request; sys.exit(urllib.request.urlopen('http://127.0.0.1:8000/readyz', timeout=2).status != 200)"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  proxy:
+    build:
+      context: ..
+      dockerfile: deploy/proxy/Dockerfile
+    image: nyayam/proxy:dev
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${KS_HTTP_PORT:-8080}:8080"
+    networks: [app, edge]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  # Optional generative explainer (ADR-0009, DEC-036): off by default, P1, behind the Gate-6 study.
+  # llama-server serves one verified local GGUF (-m); it has no model-pull path. Internal network only.
+  explainer:
+    profiles: [explainer]
+    image: ghcr.io/ggml-org/llama.cpp:server@sha256:fffcc1af1105bafc713a47b6680fb7cf5856ed43ea2e9e8bca5a62bbd6365edf
+    command:
+      - "-m"
+      - "/models/qwen3-1.7b-q4km/Qwen3-1.7B-Q4_K_M.gguf"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8081"
+      - "--ctx-size"
+      - "4096"
+      - "--threads"
+      - "4"
+      - "--parallel"
+      - "1"
+    environment:
+      <<: *offline-env
+    volumes:
+      - ${KS_MODELS_DIR:-../models}:/models:ro
+    networks: [explainer]
+    mem_limit: 4g
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8081/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  # In-network test runner for T-OFF-01 (W02-07). Joins the internal networks and checks the stack
+  # from the inside, including that no container can reach the internet.
+  offline-runner:
+    profiles: [offline]
+    image: python:3.12-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e
+    command: ["python", "/smoke/offline_smoke.py"]
+    volumes:
+      - ./offline:/smoke:ro
+    depends_on:
+      proxy:
+        condition: service_healthy
+    networks: [app, edge]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+networks:
+  data:
+    internal: true
+  app:
+    internal: true
+  explainer:
+    internal: true
+  edge:
+    internal: ${KS_EDGE_INTERNAL:-false}
+
+volumes:
+  db-data:

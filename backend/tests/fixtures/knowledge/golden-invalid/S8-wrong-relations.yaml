@@ -1,0 +1,12 @@
+# expect: GJ | PR-TEST-0002: document DOC-TEST-0001 is not REQUIRES of this step
+# expect: GJ | PR-TEST-0004: authority AU-TEST-0001 with role decides is not HANDLED_BY of this step
+# expect: GJ | step PR-TEST-0099 is not a Procedure in the set
+scenario: S8
+title: "Fixture: relations that do not exist"
+life_event: LE-TEST-0001
+expected:
+  steps:
+    - {id: PR-TEST-0002, applicability: applies, documents: [DOC-TEST-0001]}
+    - {id: PR-TEST-0004, applicability: applies, authorities: [{id: AU-TEST-0001, role: decides}]}
+    - {id: PR-TEST-0099, applicability: applies}
+sign_off: {status: draft}

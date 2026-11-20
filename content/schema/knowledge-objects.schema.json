@@ -1,0 +1,2451 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nyayam knowledge objects (YAML drafts)",
+  "description": "A list of knowledge objects; see docs/KNOWLEDGE_MODEL.md and content/FORMAT.md.",
+  "$defs": {
+    "AllOf": {
+      "additionalProperties": false,
+      "properties": {
+        "all": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/AllOf"
+              },
+              {
+                "$ref": "#/$defs/AnyOf"
+              },
+              {
+                "$ref": "#/$defs/NotOf"
+              },
+              {
+                "$ref": "#/$defs/Predicate"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "All",
+          "type": "array"
+        }
+      },
+      "required": [
+        "all"
+      ],
+      "title": "AllOf",
+      "type": "object"
+    },
+    "AnyOf": {
+      "additionalProperties": false,
+      "properties": {
+        "any": {
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/AllOf"
+              },
+              {
+                "$ref": "#/$defs/AnyOf"
+              },
+              {
+                "$ref": "#/$defs/NotOf"
+              },
+              {
+                "$ref": "#/$defs/Predicate"
+              }
+            ]
+          },
+          "minItems": 1,
+          "title": "Any",
+          "type": "array"
+        }
+      },
+      "required": [
+        "any"
+      ],
+      "title": "AnyOf",
+      "type": "object"
+    },
+    "Authority": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^(LE|RT|DU|PR|DOC|AU|TL|CD)-[A-Z]{2,4}-\\d{4}$|^SRC-[A-Z0-9-]{3,40}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "status": {
+          "const": "draft",
+          "description": "YAML files contain drafts only (ADR-0011)."
+        },
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "plain_summary": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plain Summary"
+        },
+        "life_events": {
+          "items": {
+            "pattern": "^LE-[A-Z]{2,4}-\\d{4}$",
+            "type": "string"
+          },
+          "title": "Life Events",
+          "type": "array"
+        },
+        "jurisdiction": {
+          "pattern": "^IN(-[A-Z]{2})?$",
+          "title": "Jurisdiction",
+          "type": "string"
+        },
+        "language": {
+          "pattern": "^[a-z]{2}$",
+          "title": "Language",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "next_review_due": {
+          "format": "date",
+          "title": "Next Review Due",
+          "type": "string"
+        },
+        "change_note": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Change Note"
+        },
+        "verify": {
+          "items": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Verify",
+          "type": "array"
+        },
+        "relations": {
+          "items": {
+            "$ref": "#/$defs/Relation"
+          },
+          "title": "Relations",
+          "type": "array"
+        },
+        "type": {
+          "const": "Authority",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/AuthorityPayload"
+        },
+        "based_on_version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Import guard: the database version this draft was edited from (ks import)."
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "status",
+        "title",
+        "jurisdiction",
+        "language",
+        "next_review_due",
+        "type",
+        "payload"
+      ],
+      "title": "Authority",
+      "type": "object"
+    },
+    "AuthorityPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "authority_kind": {
+          "enum": [
+            "court",
+            "commission",
+            "police",
+            "helpline",
+            "portal",
+            "department",
+            "legal_aid"
+          ],
+          "title": "Authority Kind",
+          "type": "string"
+        },
+        "contact_channels": {
+          "items": {
+            "$ref": "#/$defs/ContactChannel"
+          },
+          "title": "Contact Channels",
+          "type": "array"
+        },
+        "jurisdiction_rule": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Jurisdiction Rule"
+        },
+        "hours": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hours"
+        }
+      },
+      "required": [
+        "name",
+        "authority_kind",
+        "contact_channels"
+      ],
+      "title": "AuthorityPayload",
+      "type": "object"
+    },
+    "ClarifyingQuestion": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "pattern": "^[a-z][a-z0-9_]{0,39}$",
+          "title": "Key",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "single_choice",
+            "yes_no",
+            "amount_band",
+            "date_band"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/QuestionOption"
+          },
+          "title": "Options",
+          "type": "array"
+        },
+        "required": {
+          "title": "Required",
+          "type": "boolean"
+        },
+        "why_we_ask": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Why We Ask",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "text",
+        "kind",
+        "required",
+        "why_we_ask"
+      ],
+      "title": "ClarifyingQuestion",
+      "type": "object"
+    },
+    "Condition": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^(LE|RT|DU|PR|DOC|AU|TL|CD)-[A-Z]{2,4}-\\d{4}$|^SRC-[A-Z0-9-]{3,40}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "status": {
+          "const": "draft",
+          "description": "YAML files contain drafts only (ADR-0011)."
+        },
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "plain_summary": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plain Summary"
+        },
+        "life_events": {
+          "items": {
+            "pattern": "^LE-[A-Z]{2,4}-\\d{4}$",
+            "type": "string"
+          },
+          "title": "Life Events",
+          "type": "array"
+        },
+        "jurisdiction": {
+          "pattern": "^IN(-[A-Z]{2})?$",
+          "title": "Jurisdiction",
+          "type": "string"
+        },
+        "language": {
+          "pattern": "^[a-z]{2}$",
+          "title": "Language",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "next_review_due": {
+          "format": "date",
+          "title": "Next Review Due",
+          "type": "string"
+        },
+        "change_note": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Change Note"
+        },
+        "verify": {
+          "items": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Verify",
+          "type": "array"
+        },
+        "relations": {
+          "items": {
+            "$ref": "#/$defs/Relation"
+          },
+          "title": "Relations",
+          "type": "array"
+        },
+        "type": {
+          "const": "Condition",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/ConditionPayload"
+        },
+        "based_on_version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Import guard: the database version this draft was edited from (ks import)."
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "status",
+        "title",
+        "jurisdiction",
+        "language",
+        "next_review_due",
+        "type",
+        "payload"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
+    "ConditionPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "expression": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/AllOf"
+            },
+            {
+              "$ref": "#/$defs/AnyOf"
+            },
+            {
+              "$ref": "#/$defs/NotOf"
+            },
+            {
+              "$ref": "#/$defs/Predicate"
+            }
+          ],
+          "title": "Expression"
+        },
+        "description": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expression",
+        "description"
+      ],
+      "title": "ConditionPayload",
+      "type": "object"
+    },
+    "ContactChannel": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "pattern": "^[a-z][a-z_]{1,20}$",
+          "title": "Kind",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        },
+        "verified_on": {
+          "format": "date",
+          "title": "Verified On",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "value",
+        "verified_on"
+      ],
+      "title": "ContactChannel",
+      "type": "object"
+    },
+    "Document": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^(LE|RT|DU|PR|DOC|AU|TL|CD)-[A-Z]{2,4}-\\d{4}$|^SRC-[A-Z0-9-]{3,40}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "status": {
+          "const": "draft",
+          "description": "YAML files contain drafts only (ADR-0011)."
+        },
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "plain_summary": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plain Summary"
+        },
+        "life_events": {
+          "items": {
+            "pattern": "^LE-[A-Z]{2,4}-\\d{4}$",
+            "type": "string"
+          },
+          "title": "Life Events",
+          "type": "array"
+        },
+        "jurisdiction": {
+          "pattern": "^IN(-[A-Z]{2})?$",
+          "title": "Jurisdiction",
+          "type": "string"
+        },
+        "language": {
+          "pattern": "^[a-z]{2}$",
+          "title": "Language",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "next_review_due": {
+          "format": "date",
+          "title": "Next Review Due",
+          "type": "string"
+        },
+        "change_note": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Change Note"
+        },
+        "verify": {
+          "items": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Verify",
+          "type": "array"
+        },
+        "relations": {
+          "items": {
+            "$ref": "#/$defs/Relation"
+          },
+          "title": "Relations",
+          "type": "array"
+        },
+        "type": {
+          "const": "Document",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/DocumentPayload"
+        },
+        "based_on_version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Import guard: the database version this draft was edited from (ks import)."
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "status",
+        "title",
+        "jurisdiction",
+        "language",
+        "next_review_due",
+        "type",
+        "payload"
+      ],
+      "title": "Document",
+      "type": "object"
+    },
+    "DocumentPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "purpose": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Purpose",
+          "type": "string"
+        },
+        "mandatory": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mandatory"
+        },
+        "format_notes": {
+          "anyOf": [
+            {
+              "maxLength": 400,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Format Notes"
+        }
+      },
+      "required": [
+        "name",
+        "purpose"
+      ],
+      "title": "DocumentPayload",
+      "type": "object"
+    },
+    "Duration": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "exclusiveMinimum": 0,
+              "type": "integer"
+            },
+            {
+              "exclusiveMinimum": 0,
+              "type": "number"
+            }
+          ],
+          "title": "Value"
+        },
+        "unit": {
+          "enum": [
+            "hours",
+            "days",
+            "weeks",
+            "months",
+            "years"
+          ],
+          "title": "Unit",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "title": "Duration",
+      "type": "object"
+    },
+    "Duty": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^(LE|RT|DU|PR|DOC|AU|TL|CD)-[A-Z]{2,4}-\\d{4}$|^SRC-[A-Z0-9-]{3,40}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "status": {
+          "const": "draft",
+          "description": "YAML files contain drafts only (ADR-0011)."
+        },
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "plain_summary": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plain Summary"
+        },
+        "life_events": {
+          "items": {
+            "pattern": "^LE-[A-Z]{2,4}-\\d{4}$",
+            "type": "string"
+          },
+          "title": "Life Events",
+          "type": "array"
+        },
+        "jurisdiction": {
+          "pattern": "^IN(-[A-Z]{2})?$",
+          "title": "Jurisdiction",
+          "type": "string"
+        },
+        "language": {
+          "pattern": "^[a-z]{2}$",
+          "title": "Language",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "next_review_due": {
+          "format": "date",
+          "title": "Next Review Due",
+          "type": "string"
+        },
+        "change_note": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Change Note"
+        },
+        "verify": {
+          "items": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Verify",
+          "type": "array"
+        },
+        "relations": {
+          "items": {
+            "$ref": "#/$defs/Relation"
+          },
+          "title": "Relations",
+          "type": "array"
+        },
+        "type": {
+          "const": "Duty",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/DutyPayload"
+        },
+        "based_on_version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Import guard: the database version this draft was edited from (ks import)."
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "status",
+        "title",
+        "jurisdiction",
+        "language",
+        "next_review_due",
+        "type",
+        "payload"
+      ],
+      "title": "Duty",
+      "type": "object"
+    },
+    "DutyPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "consequence_if_missed": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Consequence If Missed"
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "title": "DutyPayload",
+      "type": "object"
+    },
+    "LifeEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^(LE|RT|DU|PR|DOC|AU|TL|CD)-[A-Z]{2,4}-\\d{4}$|^SRC-[A-Z0-9-]{3,40}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "status": {
+          "const": "draft",
+          "description": "YAML files contain drafts only (ADR-0011)."
+        },
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "plain_summary": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plain Summary"
+        },
+        "life_events": {
+          "items": {
+            "pattern": "^LE-[A-Z]{2,4}-\\d{4}$",
+            "type": "string"
+          },
+          "title": "Life Events",
+          "type": "array"
+        },
+        "jurisdiction": {
+          "pattern": "^IN(-[A-Z]{2})?$",
+          "title": "Jurisdiction",
+          "type": "string"
+        },
+        "language": {
+          "pattern": "^[a-z]{2}$",
+          "title": "Language",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "next_review_due": {
+          "format": "date",
+          "title": "Next Review Due",
+          "type": "string"
+        },
+        "change_note": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Change Note"
+        },
+        "verify": {
+          "items": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Verify",
+          "type": "array"
+        },
+        "relations": {
+          "items": {
+            "$ref": "#/$defs/Relation"
+          },
+          "title": "Relations",
+          "type": "array"
+        },
+        "type": {
+          "const": "LifeEvent",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/LifeEventPayload"
+        },
+        "based_on_version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Import guard: the database version this draft was edited from (ks import)."
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "status",
+        "title",
+        "jurisdiction",
+        "language",
+        "next_review_due",
+        "type",
+        "payload"
+      ],
+      "title": "LifeEvent",
+      "type": "object"
+    },
+    "LifeEventPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "slug": {
+          "pattern": "^[a-z][a-z0-9_]{2,40}$",
+          "title": "Slug",
+          "type": "string"
+        },
+        "display_name": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Display Name",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Description",
+          "type": "string"
+        },
+        "clarifying_questions": {
+          "items": {
+            "$ref": "#/$defs/ClarifyingQuestion"
+          },
+          "maxItems": 5,
+          "title": "Clarifying Questions",
+          "type": "array"
+        },
+        "entry_step": {
+          "pattern": "^PR-[A-Z]{2,4}-\\d{4}$",
+          "title": "Entry Step",
+          "type": "string"
+        },
+        "out_of_scope_notes": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Out Of Scope Notes",
+          "type": "string"
+        },
+        "synonyms": {
+          "items": {
+            "maxLength": 80,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Synonyms",
+          "type": "array"
+        },
+        "related_life_events": {
+          "items": {
+            "pattern": "^LE-[A-Z]{2,4}-\\d{4}$",
+            "type": "string"
+          },
+          "title": "Related Life Events",
+          "type": "array"
+        }
+      },
+      "required": [
+        "slug",
+        "display_name",
+        "description",
+        "clarifying_questions",
+        "entry_step",
+        "out_of_scope_notes"
+      ],
+      "title": "LifeEventPayload",
+      "type": "object"
+    },
+    "NotOf": {
+      "additionalProperties": false,
+      "properties": {
+        "not": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/AllOf"
+            },
+            {
+              "$ref": "#/$defs/AnyOf"
+            },
+            {
+              "$ref": "#/$defs/NotOf"
+            },
+            {
+              "$ref": "#/$defs/Predicate"
+            }
+          ],
+          "title": "Not"
+        }
+      },
+      "required": [
+        "not"
+      ],
+      "title": "NotOf",
+      "type": "object"
+    },
+    "Predicate": {
+      "additionalProperties": false,
+      "description": "``{\"fact\": ..., \"op\": ..., \"value\": ...}``. ``is_unknown`` takes no value.",
+      "properties": {
+        "fact": {
+          "pattern": "^[a-z][a-z0-9_]{0,39}$",
+          "title": "Fact",
+          "type": "string"
+        },
+        "op": {
+          "enum": [
+            "eq",
+            "neq",
+            "in",
+            "lt",
+            "lte",
+            "gt",
+            "gte",
+            "is_unknown"
+          ],
+          "title": "Op",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "fact",
+        "op"
+      ],
+      "title": "Predicate",
+      "type": "object"
+    },
+    "Procedure": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^(LE|RT|DU|PR|DOC|AU|TL|CD)-[A-Z]{2,4}-\\d{4}$|^SRC-[A-Z0-9-]{3,40}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "status": {
+          "const": "draft",
+          "description": "YAML files contain drafts only (ADR-0011)."
+        },
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "plain_summary": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plain Summary"
+        },
+        "life_events": {
+          "items": {
+            "pattern": "^LE-[A-Z]{2,4}-\\d{4}$",
+            "type": "string"
+          },
+          "title": "Life Events",
+          "type": "array"
+        },
+        "jurisdiction": {
+          "pattern": "^IN(-[A-Z]{2})?$",
+          "title": "Jurisdiction",
+          "type": "string"
+        },
+        "language": {
+          "pattern": "^[a-z]{2}$",
+          "title": "Language",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "next_review_due": {
+          "format": "date",
+          "title": "Next Review Due",
+          "type": "string"
+        },
+        "change_note": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Change Note"
+        },
+        "verify": {
+          "items": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Verify",
+          "type": "array"
+        },
+        "relations": {
+          "items": {
+            "$ref": "#/$defs/Relation"
+          },
+          "title": "Relations",
+          "type": "array"
+        },
+        "type": {
+          "const": "Procedure",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/ProcedurePayload"
+        },
+        "based_on_version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Import guard: the database version this draft was edited from (ks import)."
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "status",
+        "title",
+        "jurisdiction",
+        "language",
+        "next_review_due",
+        "type",
+        "payload"
+      ],
+      "title": "Procedure",
+      "type": "object"
+    },
+    "ProcedurePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Action",
+          "type": "string"
+        },
+        "step_kind": {
+          "enum": [
+            "prepare",
+            "contact",
+            "file",
+            "wait",
+            "decide",
+            "escalate",
+            "outcome"
+          ],
+          "title": "Step Kind",
+          "type": "string"
+        },
+        "optional": {
+          "title": "Optional",
+          "type": "boolean"
+        },
+        "expected_outcome": {
+          "anyOf": [
+            {
+              "maxLength": 400,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Outcome"
+        },
+        "tips": {
+          "items": {
+            "maxLength": 300,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Tips",
+          "type": "array"
+        },
+        "channel": {
+          "anyOf": [
+            {
+              "enum": [
+                "online",
+                "offline",
+                "either"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Channel"
+        },
+        "why_it_matters": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Why It Matters"
+        }
+      },
+      "required": [
+        "action",
+        "step_kind",
+        "optional"
+      ],
+      "title": "ProcedurePayload",
+      "type": "object"
+    },
+    "PubStatus": {
+      "enum": [
+        "draft",
+        "in_review",
+        "published",
+        "superseded",
+        "withdrawn"
+      ],
+      "title": "PubStatus",
+      "type": "string"
+    },
+    "QuestionOption": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z0-9][a-z0-9_]{0,39}$",
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Value"
+        },
+        "label": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "label"
+      ],
+      "title": "QuestionOption",
+      "type": "object"
+    },
+    "RelType": {
+      "enum": [
+        "HAS_RIGHT",
+        "HAS_DUTY",
+        "HAS_PROCEDURE",
+        "NEXT_STEP",
+        "APPLIES_IF",
+        "REQUIRES",
+        "HANDLED_BY",
+        "HAS_TIMELINE",
+        "EXCEPTION",
+        "CITES",
+        "SUPERSEDES"
+      ],
+      "title": "RelType",
+      "type": "string"
+    },
+    "Relation": {
+      "additionalProperties": false,
+      "description": "An outgoing edge owned by the object it is listed on (§3: edges are versioned with their owner).",
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/RelType"
+        },
+        "to": {
+          "pattern": "^(LE|RT|DU|PR|DOC|AU|TL|CD)-[A-Z]{2,4}-\\d{4}$|^SRC-[A-Z0-9-]{3,40}$",
+          "title": "To",
+          "type": "string"
+        },
+        "order": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Order"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Label"
+        },
+        "applies_if": {
+          "anyOf": [
+            {
+              "pattern": "^CD-[A-Z]{2,4}-\\d{4}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Applies If"
+        },
+        "mandatory": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mandatory"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "enum": [
+                "receives",
+                "decides",
+                "helps"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Role"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "passage_id": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Z][A-Z0-9]*-S[0-9]+[A-Z]?(-[0-9A-Za-z]+)*(-P[0-9]+)?$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Passage Id"
+        },
+        "locator": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Locator"
+        },
+        "quote_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Quote Sha256"
+        },
+        "effective_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Date"
+        }
+      },
+      "required": [
+        "type",
+        "to"
+      ],
+      "title": "Relation",
+      "type": "object"
+    },
+    "ReviewChecklist": {
+      "additionalProperties": false,
+      "description": "The reviewer's §7.3 checklist. Items 7 and 8 apply only to some objects (None = not applicable).",
+      "properties": {
+        "passage_opened": {
+          "title": "Passage Opened",
+          "type": "boolean"
+        },
+        "numbers_in_passage": {
+          "title": "Numbers In Passage",
+          "type": "boolean"
+        },
+        "no_overstatement": {
+          "title": "No Overstatement",
+          "type": "boolean"
+        },
+        "jurisdiction_correct": {
+          "title": "Jurisdiction Correct",
+          "type": "boolean"
+        },
+        "neutral_language": {
+          "title": "Neutral Language",
+          "type": "boolean"
+        },
+        "next_review_due_set": {
+          "title": "Next Review Due Set",
+          "type": "boolean"
+        },
+        "contacts_verified": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Contacts Verified"
+        },
+        "why_it_matters_supported": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Why It Matters Supported"
+        }
+      },
+      "required": [
+        "passage_opened",
+        "numbers_in_passage",
+        "no_overstatement",
+        "jurisdiction_correct",
+        "neutral_language",
+        "next_review_due_set"
+      ],
+      "title": "ReviewChecklist",
+      "type": "object"
+    },
+    "Right": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^(LE|RT|DU|PR|DOC|AU|TL|CD)-[A-Z]{2,4}-\\d{4}$|^SRC-[A-Z0-9-]{3,40}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "status": {
+          "const": "draft",
+          "description": "YAML files contain drafts only (ADR-0011)."
+        },
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "plain_summary": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plain Summary"
+        },
+        "life_events": {
+          "items": {
+            "pattern": "^LE-[A-Z]{2,4}-\\d{4}$",
+            "type": "string"
+          },
+          "title": "Life Events",
+          "type": "array"
+        },
+        "jurisdiction": {
+          "pattern": "^IN(-[A-Z]{2})?$",
+          "title": "Jurisdiction",
+          "type": "string"
+        },
+        "language": {
+          "pattern": "^[a-z]{2}$",
+          "title": "Language",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "next_review_due": {
+          "format": "date",
+          "title": "Next Review Due",
+          "type": "string"
+        },
+        "change_note": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Change Note"
+        },
+        "verify": {
+          "items": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Verify",
+          "type": "array"
+        },
+        "relations": {
+          "items": {
+            "$ref": "#/$defs/Relation"
+          },
+          "title": "Relations",
+          "type": "array"
+        },
+        "type": {
+          "const": "Right",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/RightPayload"
+        },
+        "based_on_version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Import guard: the database version this draft was edited from (ks import)."
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "status",
+        "title",
+        "jurisdiction",
+        "language",
+        "next_review_due",
+        "type",
+        "payload"
+      ],
+      "title": "Right",
+      "type": "object"
+    },
+    "RightPayload": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "maxLength": 600,
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "limits": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Limits"
+        },
+        "holder": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Holder"
+        }
+      },
+      "required": [
+        "statement"
+      ],
+      "title": "RightPayload",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^(LE|RT|DU|PR|DOC|AU|TL|CD)-[A-Z]{2,4}-\\d{4}$|^SRC-[A-Z0-9-]{3,40}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "status": {
+          "const": "draft",
+          "description": "YAML files contain drafts only (ADR-0011)."
+        },
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "plain_summary": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plain Summary"
+        },
+        "life_events": {
+          "items": {
+            "pattern": "^LE-[A-Z]{2,4}-\\d{4}$",
+            "type": "string"
+          },
+          "title": "Life Events",
+          "type": "array"
+        },
+        "jurisdiction": {
+          "pattern": "^IN(-[A-Z]{2})?$",
+          "title": "Jurisdiction",
+          "type": "string"
+        },
+        "language": {
+          "pattern": "^[a-z]{2}$",
+          "title": "Language",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "next_review_due": {
+          "format": "date",
+          "title": "Next Review Due",
+          "type": "string"
+        },
+        "change_note": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Change Note"
+        },
+        "verify": {
+          "items": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Verify",
+          "type": "array"
+        },
+        "relations": {
+          "items": {
+            "$ref": "#/$defs/Relation"
+          },
+          "title": "Relations",
+          "type": "array"
+        },
+        "type": {
+          "const": "Source",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/SourcePayload"
+        },
+        "based_on_version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Import guard: the database version this draft was edited from (ks import)."
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "status",
+        "title",
+        "jurisdiction",
+        "language",
+        "next_review_due",
+        "type",
+        "payload"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "SourcePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "source_kind": {
+          "enum": [
+            "act",
+            "rules",
+            "notification",
+            "official_portal",
+            "official_guidance"
+          ],
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "issuing_body": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Issuing Body",
+          "type": "string"
+        },
+        "url": {
+          "maxLength": 500,
+          "pattern": "^https?://[^\\s]+$",
+          "title": "Url",
+          "type": "string"
+        },
+        "retrieved_on": {
+          "format": "date",
+          "title": "Retrieved On",
+          "type": "string"
+        },
+        "file_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "File Sha256",
+          "type": "string"
+        },
+        "authority_rank": {
+          "maximum": 3,
+          "minimum": 1,
+          "title": "Authority Rank",
+          "type": "integer"
+        },
+        "act_number": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Act Number"
+        },
+        "effective_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective Date"
+        },
+        "version_label": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version Label"
+        },
+        "amended_by": {
+          "items": {
+            "pattern": "^SRC-[A-Z0-9-]{3,40}$",
+            "type": "string"
+          },
+          "title": "Amended By",
+          "type": "array"
+        },
+        "notes": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Notes"
+        }
+      },
+      "required": [
+        "source_kind",
+        "issuing_body",
+        "url",
+        "retrieved_on",
+        "file_sha256",
+        "authority_rank"
+      ],
+      "title": "SourcePayload",
+      "type": "object"
+    },
+    "Timeline": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^(LE|RT|DU|PR|DOC|AU|TL|CD)-[A-Z]{2,4}-\\d{4}$|^SRC-[A-Z0-9-]{3,40}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "version": {
+          "minimum": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "status": {
+          "const": "draft",
+          "description": "YAML files contain drafts only (ADR-0011)."
+        },
+        "title": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "plain_summary": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Plain Summary"
+        },
+        "life_events": {
+          "items": {
+            "pattern": "^LE-[A-Z]{2,4}-\\d{4}$",
+            "type": "string"
+          },
+          "title": "Life Events",
+          "type": "array"
+        },
+        "jurisdiction": {
+          "pattern": "^IN(-[A-Z]{2})?$",
+          "title": "Jurisdiction",
+          "type": "string"
+        },
+        "language": {
+          "pattern": "^[a-z]{2}$",
+          "title": "Language",
+          "type": "string"
+        },
+        "valid_from": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid From"
+        },
+        "valid_to": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Valid To"
+        },
+        "next_review_due": {
+          "format": "date",
+          "title": "Next Review Due",
+          "type": "string"
+        },
+        "change_note": {
+          "anyOf": [
+            {
+              "maxLength": 600,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Change Note"
+        },
+        "verify": {
+          "items": {
+            "maxLength": 400,
+            "minLength": 1,
+            "type": "string"
+          },
+          "title": "Verify",
+          "type": "array"
+        },
+        "relations": {
+          "items": {
+            "$ref": "#/$defs/Relation"
+          },
+          "title": "Relations",
+          "type": "array"
+        },
+        "type": {
+          "const": "Timeline",
+          "title": "Type",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/TimelinePayload"
+        },
+        "based_on_version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Import guard: the database version this draft was edited from (ks import)."
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "status",
+        "title",
+        "jurisdiction",
+        "language",
+        "next_review_due",
+        "type",
+        "payload"
+      ],
+      "title": "Timeline",
+      "type": "object"
+    },
+    "TimelinePayload": {
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Statement",
+          "type": "string"
+        },
+        "duration": {
+          "$ref": "#/$defs/Duration"
+        },
+        "anchor": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Anchor",
+          "type": "string"
+        },
+        "extendable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Extendable"
+        },
+        "extension_rule": {
+          "anyOf": [
+            {
+              "maxLength": 400,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Extension Rule"
+        }
+      },
+      "required": [
+        "statement",
+        "duration",
+        "anchor"
+      ],
+      "title": "TimelinePayload",
+      "type": "object"
+    }
+  },
+  "items": {
+    "discriminator": {
+      "mapping": {
+        "Authority": "#/$defs/Authority",
+        "Condition": "#/$defs/Condition",
+        "Document": "#/$defs/Document",
+        "Duty": "#/$defs/Duty",
+        "LifeEvent": "#/$defs/LifeEvent",
+        "Procedure": "#/$defs/Procedure",
+        "Right": "#/$defs/Right",
+        "Source": "#/$defs/Source",
+        "Timeline": "#/$defs/Timeline"
+      },
+      "propertyName": "type"
+    },
+    "oneOf": [
+      {
+        "$ref": "#/$defs/LifeEvent"
+      },
+      {
+        "$ref": "#/$defs/Right"
+      },
+      {
+        "$ref": "#/$defs/Duty"
+      },
+      {
+        "$ref": "#/$defs/Procedure"
+      },
+      {
+        "$ref": "#/$defs/Document"
+      },
+      {
+        "$ref": "#/$defs/Authority"
+      },
+      {
+        "$ref": "#/$defs/Timeline"
+      },
+      {
+        "$ref": "#/$defs/Condition"
+      },
+      {
+        "$ref": "#/$defs/Source"
+      }
+    ]
+  },
+  "type": "array"
+}

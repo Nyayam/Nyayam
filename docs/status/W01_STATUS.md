@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Week | W1 (execution started Thu 24 Sep 2026) |
-| Roadmap | [KANOONSETU_MASTER_EXECUTION_PLAN.md](../KANOONSETU_MASTER_EXECUTION_PLAN.md) §7 Week 1, §26 W01-01…W01-11 |
+| Roadmap | [NYAYAM_MASTER_EXECUTION_PLAN.md](../NYAYAM_MASTER_EXECUTION_PLAN.md) §7 Week 1, §26 W01-01…W01-11 |
 | Reported by | Implementation agent, for WS6 (Hardik Saini) |
 | Status words | DONE · IN PROGRESS · BLOCKED · READY ([DEFINITION_OF_DONE.md](../qa/DEFINITION_OF_DONE.md)) |
 
@@ -59,3 +59,12 @@
 3. **W02-02** CI pipeline (after hosting, O-2); **W02-04** migration v1.
 4. **W02-09** Research every [VERIFY] item incl. alerts A-1…A-6 (WS4). **W02-10** Dataset v2 writing starts.
 5. **W02-08** Motion module + tokens (async LazyMotion, import restrictions). **W02-11** Golden-journey template. **W02-12** Gate 1 + Gate 2 review.
+
+## Addendum — 25 Sep 2026 (Week-2 remediation pass)
+
+The table above is kept as recorded on 24 Sep 2026. Two carried items have changed state since then:
+
+| Item | State on 25 Sep 2026 | Classification |
+|---|---|---|
+| W01-03 branch protection | Hosting now exists: GitHub `KanoonSetu/kanoonsetu` (private). Branch protection and CODEOWNERS teams are **not configured**; this needs a repository admin. | BLOCKED — TEAM ACTION |
+| W01-04 laptops | Still **1 of 6** verified (Swastik Singh). Gate 1 needs ≥ 5/6. | BLOCKED — TEAM ACTION |

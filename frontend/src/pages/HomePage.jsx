@@ -9,7 +9,7 @@ export default function HomePage() {
         Understand your legal situation and your next step
       </h1>
       <p className="text-slate-700">
-        KanoonSetu is under construction. This is the production foundation build; the guided journey is not
+        Nyayam is under construction. This is the production foundation build; the guided journey is not
         available yet.
       </p>
     </section>

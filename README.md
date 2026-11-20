@@ -1,12 +1,12 @@
-# KanoonSetu — India's Legal Awareness & Action Platform
+# Nyayam — India's Legal Awareness & Action Platform
 
 B.Tech Final Year Capstone (two-semester combined, about five months). Team: section K4C0204.
 
-A citizen describes a real-life legal problem. KanoonSetu identifies the situation and connects it to **reviewed, versioned legal knowledge**. It then presents an interactive, source-cited journey: rights, duties, documents, authorities, time limits and next steps.
+A citizen describes a real-life legal problem. Nyayam identifies the situation and connects it to **reviewed, versioned legal knowledge**. It then presents an interactive, source-cited journey: rights, duties, documents, authorities, time limits and next steps.
 
 **Situation → Understand → Connect → Navigate → Act → Explain.**
 
-KanoonSetu is **not** a chatbot, not legal advice and not an e-learning platform.
+Nyayam is **not** a chatbot, not legal advice and not an e-learning platform.
 
 ## Non-negotiables (see [docs/DECISIONS.md](docs/DECISIONS.md) §1)
 
@@ -30,7 +30,7 @@ KanoonSetu is **not** a chatbot, not legal advice and not an e-learning platform
 
 ## Start here
 
-1. [docs/KANOONSETU_MASTER_EXECUTION_PLAN.md](docs/KANOONSETU_MASTER_EXECUTION_PLAN.md): the roadmap. §26 is the task board.
+1. [docs/NYAYAM_MASTER_EXECUTION_PLAN.md](docs/NYAYAM_MASTER_EXECUTION_PLAN.md): the roadmap. §26 is the task board.
 2. [docs/DECISIONS.md](docs/DECISIONS.md): approved decisions and constraints.
 3. [docs/REPOSITORY_CONVENTIONS.md](docs/REPOSITORY_CONVENTIONS.md): branches, PRs, labels, review rules.
 4. [docs/qa/](docs/qa/README.md): test plan execution, Definition of Ready and Definition of Done.

@@ -1,0 +1,9 @@
+# expect: GJ | answer purchase_channel='by post' is not a possible answer
+scenario: S7
+title: "Fixture: impossible answer"
+life_event: LE-TEST-0001
+answers: {purchase_channel: "by post"}
+expected:
+  steps:
+    - {id: PR-TEST-0001, applicability: applies}
+sign_off: {status: draft}

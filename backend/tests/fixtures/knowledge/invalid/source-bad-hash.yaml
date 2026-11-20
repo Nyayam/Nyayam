@@ -1,0 +1,16 @@
+# expect: SCHEMA | payload.file_sha256 | should match pattern
+- id: SRC-TEST-BAD
+  type: Source
+  title: "Fixture source"
+  version: 1
+  status: draft
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  payload:
+    source_kind: act
+    issuing_body: "Fixture"
+    url: "https://egazette.gov.in/fixture"
+    retrieved_on: 2026-09-24
+    file_sha256: "not-a-hash"
+    authority_rank: 1

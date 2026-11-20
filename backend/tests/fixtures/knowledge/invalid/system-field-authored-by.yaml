@@ -1,0 +1,15 @@
+# expect: Y2 | authored_by | is set by the system
+- id: RT-TEST-0009
+  type: Right
+  title: "Fixture right"
+  plain_summary: "Fixture summary."
+  life_events: [LE-TEST-0001]
+  version: 1
+  status: draft
+  jurisdiction: IN
+  language: en
+  next_review_due: 2027-03-31
+  authored_by: someone
+  payload: {statement: "Fixture statement."}
+  relations:
+    - {type: CITES, to: SRC-TEST-ACT, passage_id: TESTACT-S1}
