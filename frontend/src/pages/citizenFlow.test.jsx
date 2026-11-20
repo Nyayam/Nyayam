@@ -23,25 +23,21 @@ beforeEach(() => window.sessionStorage.clear());
 
 // ------------------------------------------------------------------ first use (E6-8, FR14)
 
-describe('first use: the welcome', () => {
-  it('reassures first, then shows value, how it works, the approved disclaimer and privacy, then one action', async () => {
-    renderApp('/', { disclaimerSeen: false });
-    expect(h1()).toHaveTextContent(/You don’t need to know the law\.\s*Just tell us what happened\./);
+describe('first-use disclaimer', () => {
+  it('is a page, not a dialog, with the approved text and what happens next', () => {
+    renderApp('/start', { disclaimerSeen: false });
+    expect(h1()).toHaveTextContent('Before you start');
     const main = screen.getByRole('main');
-    const help = await within(main).findByRole('list', { name: 'What Nyayam can help with' });
-    expect(within(help).getAllByRole('listitem')).toHaveLength(5);
-    const how = within(main).getByRole('list', { name: 'How it works' });
-    expect(within(how).getAllByRole('listitem')).toHaveLength(4);
     expect(main).toHaveTextContent(DISCLAIMER);
     expect(main).toHaveTextContent(PII_WARNING);
-    expect(within(main).getByRole('button', { name: 'I understand, continue' })).toBeInTheDocument();
+    const steps = within(main).getByRole('list', { name: 'What happens next' });
+    expect(within(steps).getAllByRole('listitem')).toHaveLength(3);
     expect(screen.queryByRole('dialog')).toBeNull();
-    expect(screen.queryByRole('region', { name: 'Progress' })).toBeNull(); // the flow has not started
   });
 
   it('must be acknowledged before the flow starts, and is remembered for the session', async () => {
     renderApp('/describe', { disclaimerSeen: false });
-    expect(h1()).toHaveTextContent(/You don’t need to know the law/);
+    expect(h1()).toHaveTextContent('Before you start');
     await act(async () => fireEvent.click(screen.getByRole('button', { name: 'I understand, continue' })));
     expect(h1()).toHaveTextContent('What happened?');
     expect(window.sessionStorage.getItem(DISCLAIMER_SEEN_KEY)).toBe('yes');
@@ -63,7 +59,7 @@ describe('situation input', () => {
     const describedBy = field.getAttribute('aria-describedby').split(' ');
     const counter = screen.getByText('0 of 1,000 characters');
     expect(describedBy).toContain(counter.id);
-    expect(describedBy).toContain(screen.getByText(PII_WARNING).closest('[id]').id);
+    expect(describedBy).toContain(screen.getByText(PII_WARNING).id);
     expect(screen.getByRole('checkbox', { name: /Help improve Nyayam/ })).not.toBeChecked();
   });
 
@@ -105,7 +101,7 @@ describe('situation input', () => {
     renderApp('/describe', { client: createFixtureClient({ sample: 'error' }) });
     await describeAndSubmit('Seller refuses a refund');
     const alert = screen.getByRole('alert');
-    expect(alert).toHaveTextContent('Your description could not be checked right now.');
+    expect(alert).toHaveTextContent('We could not check your description right now.');
     expect(within(alert).getByRole('link', { name: 'Choose your situation from the list' })).toHaveAttribute(
       'href',
       '/choose',
@@ -122,7 +118,7 @@ describe('situation input', () => {
   it('shows where the citizen is in the flow', () => {
     renderApp('/describe');
     const progress = screen.getByRole('region', { name: 'Progress' });
-    expect(within(progress).getByText('What happened').closest('li')).toHaveAttribute('aria-current', 'step');
+    expect(within(progress).getByText('Describe').closest('li')).toHaveAttribute('aria-current', 'step');
     expect(progress).toHaveTextContent('Step 1 of 4');
   });
 });
@@ -220,6 +216,22 @@ describe('manual choice', () => {
     expect(h1()).toHaveTextContent('Salary not paid');
   });
 
+  it('after a description that could not be checked, the list choice is not tied to an earlier one', async () => {
+    const client = spyClient('clarify');
+    renderApp('/describe', { client });
+    await describeAndSubmit('Seller refuses a refund'); // checked: situation sit_3K8PFIXTURE
+    await act(async () => fireEvent.click(screen.getByRole('link', { name: 'Describe it differently' })));
+    client.submitSituation.mockRejectedValueOnce(new ApiError('network', 'down'));
+    await describeAndSubmit('My employer has not paid my salary for two months');
+    const alert = screen.getByRole('alert');
+    await act(async () =>
+      fireEvent.click(within(alert).getByRole('link', { name: 'Choose your situation from the list' })),
+    );
+    fireEvent.click(await screen.findByRole('radio', { name: /Salary not paid/ }));
+    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Continue' })));
+    expect(client.confirmSituation).toHaveBeenLastCalledWith(null, 'LE-WAGE-0001');
+  });
+
   it('a failed list load explains and offers a retry', async () => {
     const client = {
       ...spyClient(),
@@ -227,7 +239,7 @@ describe('manual choice', () => {
     };
     renderApp('/choose', { client });
     const alert = await screen.findByRole('alert');
-    expect(alert).toHaveTextContent('The list of situations could not be loaded right now.');
+    expect(alert).toHaveTextContent('We could not load the list of situations.');
     expect(within(alert).getByRole('button', { name: 'Try again' })).toBeInTheDocument();
   });
 });
@@ -236,89 +248,5 @@ describe('routing guards', () => {
   it('a decision screen without a description goes back to the input', () => {
     renderApp('/understand');
     expect(h1()).toHaveTextContent('What happened?');
-  });
-});
-
-// ------------------------------------------------------------------ visual-approval prototype (W03-10)
-
-describe('the journey thread (progress)', () => {
-  it('marks the current stage in text: "Step n of 4" and "You are here"', () => {
-    renderApp('/describe');
-    const progress = screen.getByRole('region', { name: 'Progress' });
-    const current = within(progress).getByText('What happened').closest('li');
-    expect(current).toHaveAttribute('aria-current', 'step');
-    expect(current).toHaveTextContent('You are here');
-    expect(within(progress).getAllByText('You are here')).toHaveLength(1);
-    expect(within(progress).getAllByRole('listitem')).toHaveLength(4);
-  });
-
-  it('names where the citizen has been and what comes next', () => {
-    renderApp('/confirmed?seed=confirmed', { disclaimerSeen: false });
-    const progress = screen.getByRole('region', { name: 'Progress' });
-    expect(progress).toHaveTextContent('Step 3 of 4');
-    expect(within(progress).getByText('A few questions').closest('li')).toHaveAttribute('aria-current', 'step');
-    expect(within(progress).getByText('What happened').closest('li')).toHaveTextContent('Done');
-    expect(within(progress).getByText('Your route').closest('li')).toHaveTextContent('Next');
-  });
-});
-
-describe('decision screens keep the citizen oriented', () => {
-  it('show their own words, with a way back to edit them', async () => {
-    renderApp('/describe', { client: spyClient('clarify') });
-    await describeAndSubmit('The mixer stopped working and the seller refuses a refund');
-    const recap = screen.getByRole('region', { name: 'In your words' });
-    expect(recap).toHaveTextContent('The mixer stopped working and the seller refuses a refund');
-    expect(within(recap).getByRole('link', { name: 'Edit your description' })).toHaveAttribute('href', '/describe');
-    expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute('href', '/describe');
-  });
-});
-
-describe('after a choice: the transition state', () => {
-  it('confirms the choice in text, keeps the citizen’s words, and does not claim a route exists', async () => {
-    renderApp('/describe', { client: spyClient('accept') });
-    await describeAndSubmit('The mixer stopped working and the seller refuses a refund');
-    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Yes, continue' })));
-    expect(h1()).toHaveTextContent('Defective product / refund refused');
-    expect(screen.getByText('We understand what you’re dealing with.')).toBeInTheDocument();
-    const next = screen.getByRole('list', { name: 'What happens next' });
-    expect(within(next).getAllByRole('listitem')).toHaveLength(3);
-    expect(screen.getByRole('region', { name: 'In your words' })).toHaveTextContent('The mixer stopped working');
-    expect(screen.getByText(/Your route is built from your answers/)).toBeInTheDocument();
-    await act(async () => fireEvent.click(screen.getByRole('link', { name: 'Continue to the questions' })));
-    expect(h1()).toHaveTextContent('The prototype ends here');
-  });
-});
-
-describe('review tools (fixtures only)', () => {
-  it('a review index links every screen and state', async () => {
-    renderApp('/review', { disclaimerSeen: false });
-    expect(await screen.findByRole('heading', { level: 1, name: 'Prototype showroom' })).toBeInTheDocument();
-    const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'));
-    expect(screen.getAllByRole('img').length).toBeGreaterThanOrEqual(8); // a preview of each screen
-    for (const path of ['/', '/describe', '/understand?sample=accept&seed=example', '/understand?sample=clarify&seed=example',
-      '/understand?sample=out_of_scope&seed=example', '/choose', '/not-covered', '/confirmed?seed=confirmed']) {
-      expect(hrefs).toContain(path);
-    }
-  });
-
-  it('a seeded link opens a screen directly, with sample text', () => {
-    renderApp('/understand?sample=clarify&seed=example', { disclaimerSeen: false });
-    expect(h1()).toHaveTextContent('Which is closest to your situation?');
-    expect(screen.getByRole('region', { name: 'In your words' })).not.toBeEmptyDOMElement();
-  });
-
-  it('a seeded validation state opens with its error shown', () => {
-    renderApp('/describe?seed=too-short', { disclaimerSeen: false });
-    expect(screen.getByText('Describe what happened in at least 3 characters.')).toBeInTheDocument();
-  });
-
-  it('"Mark draft copy" outlines wording that is not yet approved', () => {
-    renderApp('/');
-    const toggle = screen.getByRole('checkbox', { name: 'Mark draft copy' });
-    fireEvent.click(toggle);
-    expect(document.documentElement).toHaveAttribute('data-copy-review', 'true');
-    expect(document.querySelectorAll('[data-copy="draft"]').length).toBeGreaterThan(0);
-    fireEvent.click(toggle);
-    expect(document.documentElement).toHaveAttribute('data-copy-review', 'false');
   });
 });

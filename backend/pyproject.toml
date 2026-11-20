@@ -12,6 +12,20 @@ dependencies = [
     "pyyaml>=6.0.2",
     "sqlalchemy>=2.0.40",
     "uvicorn>=0.37",
+    # Situation classifier (W03-08, DEC-033). The team-trained joblib artifacts are pickles tied to these
+    # exact versions (ml/MODEL_REGISTRY.md MR-4): change them only together with retrained artifacts.
+    "joblib==1.6.0",
+    "numpy==2.5.3",
+    "scikit-learn==1.9.1",
+]
+
+[project.optional-dependencies]
+# The e5-small encoder of the primary classifier, run in the API process (ADR-0009), CPU-only. Without
+# this extra the TF-IDF fallback serves (ADR-0006), which needs no PyTorch. Versions as in the sprint.
+encoder = [
+    "sentence-transformers==6.1.0",
+    "torch==2.11.0",
+    "transformers==5.17.0",
 ]
 
 [project.scripts]
@@ -20,6 +34,7 @@ ks = "app.knowledge.cli:main"
 [dependency-groups]
 dev = [
     "httpx>=0.28",
+    "hypothesis>=6.170.15",
     "import-linter>=2.5",
     "jsonschema>=4.25",
     "mypy>=1.18",
@@ -27,6 +42,15 @@ dev = [
     "ruff>=0.13",
     "types-pyyaml>=6.0.12.20260906",
 ]
+
+# CPU-only PyTorch wheels, from PyTorch's own index; nothing else is taken from it.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
 
 [build-system]
 requires = ["hatchling"]
@@ -56,6 +80,11 @@ python_version = "3.12"
 strict = true
 packages = ["app"]
 plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+# The classifier's libraries ship no type information (W03-08).
+module = ["joblib.*", "sklearn.*", "sentence_transformers.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -95,6 +124,25 @@ name = "C1/C2: knowledge platform is independent of ML modules"
 type = "forbidden"
 source_modules = ["app.knowledge"]
 forbidden_modules = ["app.classify", "app.retrieval", "app.explain"]
+
+# TECHNICAL_SPECIFICATION §3.1 A2: citizen endpoints read only the active release. Citizen-side code reads
+# through app.knowledge.active_release; the staff repositories (which can read drafts) are out of reach.
+# app.api holds the citizen routers; staff routers belong in app.admin (TECHNICAL_SPECIFICATION §5).
+# app.main is not listed: it wires both sides together.
+[[tool.importlinter.contracts]]
+name = "A2: citizen side reads the active release only, never the staff repositories"
+type = "forbidden"
+source_modules = [
+    "app.api",
+    "app.knowledge.active_release",
+    "app.journey",
+    "app.clarify",
+    "app.classify",
+    "app.retrieval",
+    "app.explain",
+    "app.privacy",
+]
+forbidden_modules = ["app.knowledge.repository"]
 
 [[tool.importlinter.contracts]]
 name = "C3: no hosted-AI SDKs and no Hugging Face Hub client anywhere in the API (local-only runtime)"

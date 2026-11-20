@@ -9,7 +9,7 @@ The app shell has three parts:
 - the header, main and footer landmarks;
 - the approved disclaimer (report §18.1) on every page.
 
-There are two routes: `/` (foundation page) and a not-found page. **No journey UI yet**: the situation flow starts in W03 from [docs/design/WIREFRAMES.md](../docs/design/WIREFRAMES.md).
+Routes (DEC-065): `/` is the approved landing page (`src/landing/`, a lazy chunk). Its buttons lead to `/start` (first-use disclaimer), then `/describe` → `/understand` or `/choose` → `/confirmed` or `/not-covered` (W03-10, on sample data). Anything else is the not-found page. Login/signup is deferred (DEC-065).
 
 Not installed yet, because they belong to later tasks:
 
@@ -49,7 +49,6 @@ npm run e2e        # Playwright: builds, serves with the production CSP, desktop
 |---|---|---|---|
 | 24 Sep 2026, skeleton (W01-06) | 69.3 KB | — | React + React Router |
 | 25 Sep 2026, motion module (W02-08) | **78.7 KB** of 90 KB | Motion `domMax` features 25.8 KB | Async `LazyMotion`; the UX report predicted about +14 KB, measured +9.4 KB |
-| 5 Oct 2026, W03-10 citizen screens (visual approval) | **86.6 KB** of 90 KB | Motion `domMax` features 25.8 KB | +7.9 KB for six screens and the shell. Route splitting saved only 1.0 KB and was not kept. Make the W05-08 journey a lazy route. |
-| 5 Oct 2026, W03-10 direction 2 (visual approval) | **87.2 KB** of 90 KB | Motion features 25.8 KB; each screen after the input is a lazy chunk (0.3–1.6 KB); showroom 1.6 KB | Route splitting kept: later screens are prefetched in idle time. Showroom previews: 340 KB of JPEG in `public/review/` (prototype only). |
+| 20 Nov 2026, landing page (DEC-065) | **84.5 KB** of 90 KB | Landing page 27.9 KB + 5.3 KB CSS; OGL (WebGL, DEC-066) 12.4 KB, only at its scene | Images (2.0 MB WebP) load per scene; fonts are self-hosted WOFF2 subsets (732 KB in all, fetched per script used) |
 
-Headroom is **11.3 KB** for all Week 3–5 citizen code. Split routes, and keep React Flow and GSAP lazy (T-PERF-UI-01).
+Headroom is **11.3 KB** for all Week 3–5 citizen code. Split routes, and keep React Flow and GSAP lazy (T-PERF-UI-01). Advanced Visualization Layer modules (DEC-056, ADR-0013) are never part of the initial bundle.

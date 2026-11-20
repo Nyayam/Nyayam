@@ -137,3 +137,14 @@ This is what option 0 already delivers:
 - no hosted AI.
 
 **What remains:** the mentor confirms that option 0 meets "own machine learning based on local data". Then record it under DEC-030 and close O-9. If the mentor wants more (option 1 or 2), a new decision and ADR follow, as written above.
+
+## Status — 19 Nov 2026
+
+From 19 Nov 2026 the WS2 lead, Swastik Singh, works on the project alone. The lead decided all four items as recommended. They are recorded in [DECISIONS.md](../DECISIONS.md) as `DECIDED (lead)`; the other leads named above did not take part.
+
+| # | Decision | Recorded as | Still to do |
+|---|---|---|---|
+| P-1 | Option 1: add both domains | DEC-058; O-6 closed | Merge PR #2 after PR #1 |
+| P-2 | Option 1: the `verify` flags (migration `0002`) | DEC-059 | Merge PR #3 after PR #1. Choose how `SUPERSEDES` is stored in W03-02 (O-7 stays open for that half) |
+| P-3 | Option 1: two dated versions, no engine change | DEC-060; O-8 closed | Inform the mentor |
+| P-4 | Option 0: DEC-030 unchanged | DEC-061; O-9 closed | Inform the mentor |

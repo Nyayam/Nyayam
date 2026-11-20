@@ -1,6 +1,6 @@
 # Model registry
 
-Every model or trained artifact used by Nyayam must be listed here, with its exact revision, SHA-256, local path and licence, **before** it is used. Updated for W01-10 on 24 Sep 2026. The machine-readable twin is [`model_manifest.json`](model_manifest.json): per-file SHA-256 values, read by the future model loader (W03-07).
+Every model or trained artifact used by Nyayam must be listed here, with its exact revision, SHA-256, local path and licence, **before** it is used. Updated for W01-10 on 24 Sep 2026. The machine-readable twin is [`model_manifest.json`](model_manifest.json): per-file SHA-256 values, read by the model path resolver `backend/app/model_registry.py` (W03-07), which verifies every file before use.
 
 ## Rules (DEC-031, constraint C3)
 
@@ -31,6 +31,11 @@ Every model or trained artifact used by Nyayam must be listed here, with its exa
 | MR-3 | **Classifier head stores the encoder's Hub name** inside the pickle. | The product loader must inject `ks-embed-e5-small`'s verified local path. Never let it resolve the name; the offline test showed name resolution makes Hub requests. | WS3, W03-07/W03-08 |
 | MR-4 | **joblib pickles are scikit-learn-version-bound.** | Pin scikit-learn 1.9.1 in the ML/API environment, or retrain the artifacts under the pinned version (W09-03 retrains on dataset v2 anyway). | WS3, W03-08 |
 | MR-5 | Model weights are not in the repository (gitignored). | The build (X3) downloads by the pinned revision and verifies every SHA-256 in `model_manifest.json` before baking the image. | WS5, W02/W03 |
+
+**Status, 19 Nov 2026 (W03-07, W03-08):**
+- **MR-3 handled.** `backend/app/classify/` loads the encoder only from the verified `models/e5-small/` path, with `local_files_only=True` and the offline variables forced. The Hub name stored in the pickled head is ignored. A test checks the path that is passed.
+- **MR-4 handled.** `backend/pyproject.toml` pins scikit-learn 1.9.1, joblib 1.6.0 and numpy 2.5.3. Both artifacts load unchanged (same SHA-256), and reproduce the sprint's test-set metrics exactly.
+- **MR-5 still open (WS5).** The image build does not yet install the `encoder` extra or provide `/models`.
 
 ## Evaluated in the feasibility sprint, not used in the product (evaluation-only record, unchanged)
 

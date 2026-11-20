@@ -8,14 +8,11 @@ export const ApiClientContext = createContext(null);
 /** `{ draft, setDraft, consent, setConsent, result, setResult, confirmed, setConfirmed }` */
 export const useSituationFlow = () => useContext(SituationFlowContext);
 
-/**
- * `{ client, sample, setSample, copyReview, setCopyReview, seed }`. `sample` and `seed` are null when a real
- * client is injected: the review aids exist only on fixtures.
- */
+/** `{ client, sample, setSample }`; `sample` is null when a real client is injected. */
 export const useApiClient = () => useContext(ApiClientContext);
 
 /** The four stages shown in the progress path; W04-10 and W05-08 fill in stages 3 and 4. */
-export const FLOW_STEPS = ['What happened', 'Your situation', 'A few questions', 'Your route'];
+export const FLOW_STEPS = ['Describe', 'Confirm', 'Questions', 'Your route'];
 
 /** Stage index for each flow route (others show no progress path). */
 export const STEP_BY_PATH = {
@@ -25,5 +22,3 @@ export const STEP_BY_PATH = {
   '/not-covered': 1,
   '/confirmed': 2,
 };
-
-

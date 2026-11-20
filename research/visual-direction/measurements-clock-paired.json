@@ -1,0 +1,165 @@
+{
+  "note": "The Complaint Clock re-measured on 7 October 2026 between 02:06 and 02:16, on battery, as a same-session baseline for measurements-nyayam.json. measurements-clock.json holds the earlier measurement on mains power.",
+  "measured": "2026-10-06T20:36:03.282Z",
+  "runs": 5,
+  "browser": "Google Chrome 154.0.8037.98 (Playwright, headless)",
+  "rows": [
+    {
+      "width": 1440,
+      "cpu": "1×",
+      "fcpMs": 280,
+      "answerMs": 521,
+      "worldMs": 689,
+      "heapMb": 8.2,
+      "heapAfter": 13.5,
+      "drag": {
+        "median": 16.7,
+        "p95": 17,
+        "worst": 17.2
+      },
+      "step": {
+        "median": 16.7,
+        "p95": 17.1,
+        "worst": 18.3
+      },
+      "jump": {
+        "median": 16.7,
+        "p95": 17.2,
+        "worst": 33.3
+      },
+      "search": {
+        "median": 16.7,
+        "p95": 17.1,
+        "worst": 18.3
+      },
+      "view": {
+        "median": 16.7,
+        "p95": 17.2,
+        "worst": 17.9
+      },
+      "facts": {
+        "median": 16.7,
+        "p95": 17.1,
+        "worst": 18.2
+      }
+    },
+    {
+      "width": 1440,
+      "cpu": "6×",
+      "fcpMs": 4920,
+      "answerMs": 8718,
+      "worldMs": 11651,
+      "heapMb": 7.9,
+      "heapAfter": 11.2,
+      "drag": {
+        "median": 66.2,
+        "p95": 233.7,
+        "worst": 383.7
+      },
+      "step": {
+        "median": 33.2,
+        "p95": 116.6,
+        "worst": 166.6
+      },
+      "jump": {
+        "median": 33.4,
+        "p95": 283.2,
+        "worst": 550.3
+      },
+      "search": {
+        "median": 16.7,
+        "p95": 66.4,
+        "worst": 183
+      },
+      "view": {
+        "median": 16.8,
+        "p95": 83.5,
+        "worst": 117.1
+      },
+      "facts": {
+        "median": 33.4,
+        "p95": 183.4,
+        "worst": 366.4
+      }
+    },
+    {
+      "width": 360,
+      "cpu": "1×",
+      "fcpMs": 280,
+      "answerMs": 512,
+      "worldMs": 684,
+      "heapMb": 8,
+      "heapAfter": 14.2,
+      "drag": {
+        "median": 16.7,
+        "p95": 17.1,
+        "worst": 17.3
+      },
+      "step": {
+        "median": 16.7,
+        "p95": 17.1,
+        "worst": 17.2
+      },
+      "jump": {
+        "median": 16.7,
+        "p95": 17.1,
+        "worst": 33.3
+      },
+      "search": {
+        "median": 16.7,
+        "p95": 17.1,
+        "worst": 18
+      },
+      "view": {
+        "median": 16.7,
+        "p95": 17.1,
+        "worst": 17.2
+      },
+      "facts": {
+        "median": 16.7,
+        "p95": 17.1,
+        "worst": 17.4
+      }
+    },
+    {
+      "width": 360,
+      "cpu": "6×",
+      "fcpMs": 4196,
+      "answerMs": 7609,
+      "worldMs": 9556,
+      "heapMb": 7.8,
+      "heapAfter": 11.9,
+      "drag": {
+        "median": 50.1,
+        "p95": 216.6,
+        "worst": 216.8
+      },
+      "step": {
+        "median": 100,
+        "p95": 249.6,
+        "worst": 249.6
+      },
+      "jump": {
+        "median": 50,
+        "p95": 466.7,
+        "worst": 649.9
+      },
+      "search": {
+        "median": 66.7,
+        "p95": 150.2,
+        "worst": 216.7
+      },
+      "view": {
+        "median": 66.6,
+        "p95": 133.4,
+        "worst": 216.7
+      },
+      "facts": {
+        "median": 49.7,
+        "p95": 100.1,
+        "worst": 616.7
+      }
+    }
+  ],
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

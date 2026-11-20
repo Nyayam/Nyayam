@@ -13,12 +13,19 @@ Owner: WS2 (with WS3 for `classify`, `retrieval` and `explain`; WS5 for `auth`, 
   - `yaml_io.py` and `cli.py`: the `ks` command (see [content/FORMAT.md](../content/FORMAT.md)).
 - **W02-04:** Alembic migration `0001` (`migrations/`).
 
-There is still no journey or ML logic.
+## Status (Week 3)
+
+- **W03-07, `app/model_registry.py`:** model path resolver. Every model file is found through `ml/model_manifest.json` and verified against its size and SHA-256 before use. A missing or damaged file raises `ModelFileError`, with no download (T-OFF-03). `enforce_offline_env()` forces `HF_HUB_OFFLINE`, `TRANSFORMERS_OFFLINE` and `HF_HUB_DISABLE_TELEMETRY` to `1`. Settings: `KS_MODELS_MANIFEST`, `KS_MODELS_ROOT`, `KS_MODELS_LAYOUT` (`dev` or `container`). `tests/test_offline_policy.py` is T-OFF-05.
+
+- **W03-08, `app/classify/`:** the situation classifier package. `load_classifier()` verifies the e5-small encoder, the LR head and the TF-IDF fallback against the manifest. It then loads the primary, falling back to TF-IDF if the encoder cannot load or fails on a request. The team's joblib artifacts are unpickled with an allow-list. Both models reproduce the sprint's recorded test-set metrics exactly. The encoder needs `uv sync --extra encoder` (CPU-only PyTorch) and the e5-small files in `models/e5-small/`. Without them, those tests are skipped and the TF-IDF fallback still works.
+
+The API does not call the classifier yet (W04-09). There is still no journey logic.
 
 ## Commands
 
 ```bash
 uv sync                                   # create .venv from uv.lock
+uv sync --extra encoder                   # + the e5-small encoder (CPU-only PyTorch), for the primary classifier
 uv run uvicorn app.main:app --reload      # http://127.0.0.1:8000/healthz
 uv run pytest                             # tests (health, architecture contracts, dependency policy)
 uv run ruff check . && uv run ruff format --check .

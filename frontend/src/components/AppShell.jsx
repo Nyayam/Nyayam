@@ -1,63 +1,52 @@
-import { Suspense } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
+import { DISCLAIMER } from '../content/disclaimer.js';
 import { STEP_BY_PATH } from '../flow/state.js';
 import { ReducedMotionToggle } from '../motion/index.js';
-import DisclaimerStatement from './DisclaimerStatement.jsx';
+import BrandMark from './BrandMark.jsx';
+import FlowProgress from './FlowProgress.jsx';
 import PreviewBar from './PreviewBar.jsx';
-import { ThreadMark } from './SituationIcon.jsx';
-import ThreadProgress from './ThreadProgress.jsx';
-import { CONTAINER } from './styles.js';
 
 /**
- * Page frame for every screen: skip link, preview bar (fixtures only), header with the brand and, inside
- * the flow, the journey thread; the page itself; a quiet footer with the approved disclaimer (FR14) and the
- * reduce-motion switch. Pages own their composition and width (some have full-width moments). The shell
- * stays mounted across pages, so the thread moves when the stage changes.
+ * Page frame: skip link, preview bar (fixtures only), header with the flow progress, main landmark, and the
+ * disclaimer in the footer of every page (FR14). One column, left-aligned, at most 42rem wide; the landing page
+ * (DEC-065) is full width under a night header.
  */
 export default function AppShell() {
   const { pathname } = useLocation();
   const step = STEP_BY_PATH[pathname];
-  const night = pathname === '/';
+  const landing = pathname === '/'; // the landing page is full width, under a night header (DEC-065)
   return (
-    <div className="flex min-h-screen flex-col bg-canvas text-ink antialiased">
+    <div className="flex min-h-screen flex-col bg-surface-muted text-ink" data-landing={landing ? '' : undefined}>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-20 focus:rounded-chip focus:bg-surface focus:px-4 focus:py-2 focus:shadow-lift"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-10 focus:rounded-control focus:bg-surface focus:px-3 focus:py-2"
       >
         Skip to content
       </a>
       <PreviewBar />
-      <header className={night ? 'bg-night' : 'bg-canvas'}>
-        <div className={`${CONTAINER} flex flex-wrap items-center justify-between gap-x-10 gap-y-4 py-4 md:py-5`}>
+      <header
+        className={`app-header border-b ${landing ? 'border-night-rule bg-night text-night-text' : 'border-border bg-surface'}`}
+      >
+        <div className={`mx-auto flex flex-wrap items-center gap-x-3 px-4 py-3 ${landing ? 'max-w-[86rem]' : 'max-w-2xl'}`}>
           <Link
             to="/"
-            className={`-ms-1 flex min-h-target items-center gap-2.5 rounded-chip px-1 font-display text-[1.375rem] font-semibold tracking-tight ${
-              night ? 'text-on-night focus-visible:outline-focus-on-night' : 'text-navy'
-            }`}
+            aria-label="Nyayam, home"
+            className={`inline-flex min-h-target items-center gap-2 rounded-[4px] ${landing ? 'text-night-text' : 'text-ink'}`}
           >
-            <ThreadMark onNight={night} />
-            Nyayam
+            <BrandMark />
           </Link>
-          {step !== undefined && <ThreadProgress current={step} />}
+          <span className={`text-sm ${landing ? 'text-night-text-2' : 'text-ink-muted'}`}>Legal awareness &amp; action</span>
         </div>
+        {step !== undefined && <FlowProgress current={step} />}
       </header>
-
-      <main id="main" className={`flex-1 ${night ? '' : 'pb-16 lg:pb-24'}`}>
-        {/* Later screens are lazy chunks, prefetched in idle time; nothing shows while one loads. */}
-        <Suspense fallback={null}>
-          <Outlet />
-        </Suspense>
+      <main id="main" className={landing ? 'flex-1' : 'mx-auto w-full max-w-2xl flex-1 px-4 py-8'}>
+        <Outlet />
       </main>
-
-      <footer className="border-t border-line">
-        <div className={`${CONTAINER} grid gap-4 py-8 lg:grid-cols-[minmax(0,40rem)_auto] lg:justify-between lg:gap-10`}>
-          <div className="space-y-3">
-            <p className="flex items-center gap-2 font-display text-section font-semibold text-navy">
-              <ThreadMark className="size-5" />
-              Nyayam
-            </p>
-            <DisclaimerStatement />
-          </div>
+      <footer className="border-t border-border bg-surface">
+        <div className="mx-auto max-w-2xl space-y-2 px-4 py-4">
+          <p className="text-sm text-ink-muted" data-testid="disclaimer">
+            {DISCLAIMER}
+          </p>
           <ReducedMotionToggle />
         </div>
       </footer>

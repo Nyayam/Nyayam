@@ -8,7 +8,7 @@ beforeEach(() => window.sessionStorage.clear());
 
 describe('axe: no violations', () => {
   it('first-use disclaimer', async () => {
-    const { container } = renderApp('/', { disclaimerSeen: false });
+    const { container } = renderApp('/start', { disclaimerSeen: false });
     await expectNoAxeViolations(container);
   });
 

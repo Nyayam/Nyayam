@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Task | W03-10 (MEP §26; BACKLOG E6-1, E6-2, E6-8). Owner WS1. Dependencies W02-08 and W01-11 are both DONE. |
-| Branch | `ws1/W03-10-ui-fixtures`, from `w02-foundation` at `9d256c4`. It needs the W02-08 tokens and motion module, which are on that branch until PR #1 merges. Not pushed, not merged. |
+| Branch | `ws1/W03-10-ui-fixtures`, from `w02-foundation` at `9d256c4`. In `main` from 20 Nov 2026, through `ws1/landing-entry` (addendum of 20 Nov 2026). |
 | Built by | Swastik Singh (WS2 lead), in parallel with WS1's availability. **WS1 review is still required**; nothing here records a WS1 approval. |
-| Status | **IN PROGRESS: visual direction awaiting team approval** (addendum below). First recorded as DONE on branch `ws1/W03-10-ui-fixtures`; the visual-approval pass reopened it. Merge needs: team approval of the visual direction, WS1 review, PR #1 merged first, a rebase onto `main`. Week 3's Gate 2 dependency (MEP §7) is not signed. |
+| Status | **IN PROGRESS.** The pages run on sample data, and WS1 review is still required. First recorded as DONE on branch `ws1/W03-10-ui-fixtures`; the visual-approval pass reopened it. Merged into `main` on 20 Nov 2026 on the lead's go (DEC-064), without WS1 review and before Week 3's Gate 2 dependency (MEP §7) was signed. |
 
 ## What was built
 
@@ -110,3 +110,11 @@ Branch `ws1/W03-10-visual-approval`, from `ws1/W03-10-ui-fixtures`. The approval
   - no overflow at 1440, 1024, 768, 375 or 360 px, or at 320 px on the main path.
 - **Bundle:** initial JS 87.2 of 90 KB brotli. Later screens are lazy chunks, prefetched in idle time.
 - **Package:** [docs/design/approval/W03-10/](../design/approval/W03-10/README.md). W03-10 stays IN PROGRESS until the team approves.
+
+## Addendum — 20 Nov 2026: what is in `main`
+
+- **The screens.** The W03-10 screens reached `main` through `ws1/landing-entry` (DEC-065). They are this branch's screens, at `/start` onwards, in the landing page's look (`docs/status/LANDING_ENTRY_STATUS.md`).
+- **Direction 2 is in `main` as a record only** (the lead's choice, 20 Nov 2026). `ws1/W03-10-visual-approval` is merged so that its approval package, [docs/design/approval/W03-10/](../design/approval/W03-10/README.md), and the addenda above are kept.
+  - Its page code is not in `main`. It stays in the branch history at `3d9e412`.
+  - The package's `/review` screen index and its previews were part of that code. Its links to them do not work in `main`.
+- **Not recorded:** a team approval of any visual direction, or a WS1 review. The lead chose the landing page's look for the flow under DEC-065.

@@ -5,9 +5,6 @@ export const SITUATION_MIN = 3;
 export const SITUATION_MAX = 1000;
 export const PII_WARNING = "Don't enter names, phone numbers, account numbers or addresses.";
 
-/** A situation name for display: a no-break space keeps " /" with the word before it when the line wraps. */
-export const displayName = (name) => name.replaceAll(' / ', ' / ');
-
 /** The text the server will check: NFC-normalised and trimmed. */
 export const normaliseSituation = (text) => text.normalize('NFC').trim();
 

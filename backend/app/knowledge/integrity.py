@@ -36,7 +36,7 @@ from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 from typing import cast
 
-from app.knowledge.conditions import Answer, Truth, conjunction, evaluate
+from app.knowledge.conditions import Answer, Truth, conjunction, evaluate, same_value
 from app.knowledge.model import (
     Condition,
     ConditionExpression,
@@ -300,6 +300,11 @@ def _is_number(value: object) -> bool:
     return isinstance(value, int | float) and not isinstance(value, bool)
 
 
+def _possible(value: object, domain: set[Answer]) -> bool:
+    # Not ``value in domain``: Python's True == 1 would accept a value that the evaluator never matches.
+    return any(same_value(answer, value) for answer in domain)
+
+
 def g6_known_facts(s: Snapshot) -> list[Violation]:
     out: list[Violation] = []
     for cond in s.of_type(Condition):
@@ -313,12 +318,12 @@ def g6_known_facts(s: Snapshot) -> list[Violation]:
                 )
                 continue
             domain = facts[p.fact]
-            if p.op in ("eq", "neq") and p.value not in domain:
+            if p.op in ("eq", "neq") and not _possible(p.value, domain):
                 out.append(Violation("G6", cond.id, f"{p.fact} {p.op} {p.value!r}: not a possible answer"))
             elif (
                 p.op == "in"
                 and isinstance(p.value, list)
-                and (bad := [v for v in p.value if v not in domain])
+                and (bad := [v for v in p.value if not _possible(v, domain)])
             ):
                 out.append(Violation("G6", cond.id, f"{p.fact} in {bad!r}: not possible answers"))
             elif p.op in ("lt", "lte", "gt", "gte") and not all(_is_number(v) for v in domain):

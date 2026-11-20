@@ -76,7 +76,7 @@ clarifying_questions:
     why_we_ask: "Online purchases have an extra step through the platform's grievance officer."
 ```
 
-Rules: at most **five** questions per life event (report: "a small number"); every question must be referenced by at least one `Condition`, otherwise it does not change the journey and must be removed; free-text answers are not allowed (they would carry personal data and are not machine-checkable).
+Rules: at most **five** questions per life event (report: "a small number"); every question must be referenced by at least one `Condition`, otherwise it does not change the journey and must be removed; free-text answers are not allowed (they would carry personal data and are not machine-checkable). No option may have the value `unknown`: the API adds it to every question as "Not sure" (API_SPECIFICATION §3), and the evaluator reads it as no answer; a Condition tests it with `is_unknown` (added 20 Nov 2026, W03-03 review).
 
 ### 2.4 Condition expressions
 
