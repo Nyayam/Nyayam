@@ -108,3 +108,28 @@ describe('the opening centrepiece (DEC-066)', () => {
     expect(hero).not.toHaveAttribute('data-live'); // jsdom: no WebGL, nothing started
   });
 });
+
+describe('the Lion Capital beside the six lines (DEC-066)', () => {
+  it('stands in the same row as the lines, as content with a description', async () => {
+    await openLanding();
+    const row = document.querySelector('.hp-bridge-arc');
+    expect(row.querySelector('.hp-arc')).not.toBeNull();
+    const figure = row.querySelector('figure.hp-stambh');
+    expect(figure).not.toBeNull();
+    const img = screen.getByRole('img', { name: /lion capital from sarnath/i });
+    expect(figure).toContainElement(img);
+    expect(img.getAttribute('alt')).toMatch(/bell-shaped lotus base/);
+    expect(figure.querySelector('canvas')).toHaveAttribute('aria-hidden', 'true');
+    expect(figure.querySelector('.hp-stambh-object')).not.toHaveAttribute('data-live'); // jsdom: no WebGL
+  });
+
+  it('is labelled as the museum object and credits the photograph under its licence', async () => {
+    await openLanding();
+    const label = document.querySelector('.hp-stambh figcaption');
+    expect(label).toHaveTextContent('The Lion Capital, Sarnath, Mauryan period, about 250 BCE. Sarnath Museum.');
+    const credit = screen.getByRole('link', { name: 'Photograph: Chrisi1964, CC BY-SA 4.0' });
+    expect(label).toContainElement(credit);
+    expect(credit).toHaveAttribute('href', 'https://commons.wikimedia.org/wiki/File:Sarnath_capital.jpg');
+    expect(credit.getAttribute('rel')).toContain('noreferrer');
+  });
+});

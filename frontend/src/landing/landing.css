@@ -351,6 +351,36 @@
 .hp-arc-line[data-now] { color: var(--color-ink); }
 .hp-arc-line[data-now]:last-child span { background: linear-gradient(var(--color-mark), var(--color-mark)) no-repeat 0 92% / 100% 0.14em; }
 .hp-arc-img { flex: none; width: 1.5em; height: 0.92em; object-fit: cover; border-radius: 2px; filter: grayscale(1); }
+/* The Lion Capital (Stambh.jsx, stambh.js; DEC-066): the object itself, cut from its museum wall, on the page's own
+   paper. From 1024 px it stands beside the six lines, as tall as they are, on the last line's baseline, as if it were
+   one more word; its label hangs below like a museum label. Narrower, it stands under the lines on a hairline, the
+   label beneath. It waits in greyscale like the photographs beside the lines; the light brings its colour down with
+   the lines (stambh.js). The archaeological object, never the State Emblem: whole, with its lotus base; no motto. */
+.hp-bridge-arc {
+  --arc-size: clamp(2.25rem, 7.5vw, 5.25rem); /* .hp-arc-line's size */
+  --arc-cap: 0.2;      /* line top to the capitals' top, in ems of that size (Anek Latin 750, measured) */
+  --arc-descent: 0.16; /* baseline to line bottom, likewise */
+  margin-bottom: 5rem;
+}
+.hp-bridge-arc .hp-arc { margin-bottom: 3rem; }
+.hp-stambh { margin: 0; }
+.hp-stambh-object { position: relative; isolation: isolate; height: min(52vh, 22rem); aspect-ratio: 679 / 1400; }
+/* Its weight on the line. */
+.hp-stambh-object::after { content: ''; position: absolute; z-index: -1; left: 4%; right: 4%; bottom: -0.3rem; height: 0.6rem; background: radial-gradient(closest-side, rgb(23 24 28 / 0.2), transparent); }
+.hp-stambh-still, .hp-stambh-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hp-stambh-still { object-fit: contain; transition: opacity 700ms var(--ease-out); }
+.hp-stambh-canvas { opacity: 0; transition: opacity 900ms var(--ease-out); }
+.hp-stambh-object[data-live] .hp-stambh-canvas { opacity: 1; }
+.hp-stambh-object[data-live] .hp-stambh-still { opacity: 0; }
+.hp-stambh-label { max-width: 20rem; padding-top: 0.625rem; border-top: 1px solid var(--color-ink); font-size: 0.8125rem; line-height: 1.45; color: var(--color-ink-2); }
+@media (min-width: 1024px) {
+  .hp-bridge-arc { display: grid; grid-template-columns: max-content auto; justify-content: start; align-items: end; column-gap: clamp(3rem, 7vw, 8rem); }
+  .hp-bridge-arc .hp-arc { margin-bottom: 0; }
+  /* As tall as the six lines, from the first line's capitals to the last line's baseline. */
+  .hp-stambh { position: relative; margin-bottom: calc(var(--arc-size) * var(--arc-descent)); }
+  .hp-stambh-object { height: calc(var(--arc-size) * (6 - var(--arc-cap) - var(--arc-descent)) + 5 * 0.375rem); }
+  .hp-stambh-label { position: absolute; top: calc(100% + var(--arc-size) * var(--arc-descent) + 0.75rem); left: 0; width: 16rem; padding-top: 0; border-top: 0; }
+}
 /* The problem Nyayam answers, said once, just before its name. */
 .hp-bridge-turn { margin-bottom: 3rem; max-width: 22ch; font-stretch: 75%; font-weight: 700; font-size: clamp(1.75rem, 4vw, 3rem); line-height: 1.05; letter-spacing: -0.01em; color: var(--color-ink-2); text-wrap: balance; }
 .hp-ambedkar { max-width: 46rem; padding-bottom: 4.5rem; margin-bottom: 4rem; border-bottom: 3px solid var(--color-ink); }

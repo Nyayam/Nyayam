@@ -1,4 +1,6 @@
-> **Also used by the opening's lit manuscript (20 Nov 2026):** `manuscript-preamble`, unchanged, is the texture of `src/landing/hero.js`. No other image is added.
+> **Also used by the opening's lit manuscript (20 Nov 2026):** `manuscript-preamble`, unchanged, is the texture of `src/landing/hero.js`.
+>
+> **Added in the product (20 Nov 2026):** `sarnath-lion-capital`, the Lion Capital from Sarnath, beside the bridge's six lines. It is the only image under a licence that needs attribution and share-alike, and the only one cropped to an outline. See "The Lion Capital, Sarnath" at the end of this file.
 >
 > **Product copy (DEC-065).** Copied unchanged from `research/visual-direction/HOMEPAGE_IMAGE_PROVENANCE.md` (branch `research/nyayam-visual-direction`, `d23b4bb`) together with the images in `./img/`. Keep the two in step: every image added here gets its row here first. Paths below that start with `src/nyayam/home/img/` are `frontend/src/landing/img/` in the product.
 
@@ -153,3 +155,55 @@ All three quotations are from the Lok Sabha Secretariat's official scans (elibra
 - Public-domain portraits exist on Commons.
 - None was used, because the page has no sourced moment that needs them (the brief: "a person should appear because the current visual chapter needs them").
 - Adding the pre-1946 constitutional drafts (the Commonwealth of India Bill 1925, the Nehru Report 1928) would be the honest way to bring them in. It would need those texts retrieved and verified first.
+
+## The Lion Capital, Sarnath (product addition, 20 Nov 2026)
+
+**Key:** `sarnath-lion-capital` (`img/sarnath-lion-capital.webp`, 679 × 1400; `img/sarnath-lion-capital-760.webp`, 369 × 760).
+
+**Subject:** the Lion Capital from Sarnath, Mauryan period, about 250 BCE, in the Sarnath Museum. Four lions back to back on a drum carved with a wheel, a bull and an elephant, above a bell-shaped lotus base.
+
+**Source:**
+- [Wikimedia Commons, File:Sarnath_capital.jpg](https://commons.wikimedia.org/wiki/File:Sarnath_capital.jpg).
+- Photograph by Chrisi1964, 9 July 2011.
+- Licence: CC BY-SA 4.0.
+- The original is 2667 × 4760 px, 7,852,942 bytes, SHA-256 `d30ccf13c5fd9ab50bf7f766ffb1059554f85f42618d551cbf2ca2a64f761128`.
+- The lead downloaded it on 20 Nov 2026, after Commons refused automated downloads (HTTP 429).
+
+**What was done to it: a shaped crop, and nothing else.**
+- The object is cut from its museum wall along its own outline. A hand-traced outline was snapped to the photograph's edges by a graph cut, at two sizes.
+- The base is cut flat where the lotus meets its plinth.
+- It is resized and saved as RGBA WebP.
+- Pixels inside the outline are the photograph's own. Nothing is retouched, recoloured or painted in. The alpha edge is inset by one pixel, so no wall shows at the rim.
+- The method and the outline are in `frontend/scripts/lion_capital_cutout.py`. It is a one-off developer tool, kept as the record; it is not part of the build.
+
+**An exception to "kept as found", for the lead to confirm.**
+- Every other image is cropped to a rectangle. This one is cropped to the object's outline, because the lead asked that it feel part of the page rather than a photograph placed on it.
+- The reading taken is that a shaped crop changes nothing inside the outline.
+- That reading is recorded here. It has not been approved.
+
+**Colour.**
+- The file keeps the photograph's colour. The page's photographs are greyscale, but this one shows a material object, not a historical scene.
+- On the page, the optional WebGL layer (`src/landing/stambh.js`) shows it in greyscale until the light reaches each part, then in its own colour. This is a rendering effect; the file is unchanged.
+
+**Licence terms on the page.**
+- The cut-out is a derivative of a CC BY-SA 4.0 work, so it is shared under CC BY-SA 4.0 too.
+- Beside the object, the label credits the photographer and names the licence. It links to the Commons file page, which carries the full licence notice.
+- The Sources and images list gives the full credit, including the changes ("cut out from the museum wall, resized and converted to WebP").
+
+**Why it is here.**
+- The lead asked for the Ashok Stambh in the bridge section, beside "They fought. They debated. They drafted. They adopted it."
+- An earlier version showed the uncut photograph in a dark case. The lead found that it looked placed on the page, not part of it.
+
+**The State Emblem.**
+- The State Emblem of India (Prohibition of Improper Use) Act, 2005 protects the State Emblem: the government's adaptation of this capital, with the motto *Satyameva Jayate*.
+- The page shows the archaeological object, not the emblem:
+  - it is whole, with the bell-shaped lotus base that the emblem leaves out;
+  - the elephant on the drum is shown;
+  - there is no motto;
+  - it is captioned as the museum object, with its period;
+  - it stands beside the history lines, never beside Nyayam's name or its call to action.
+- This is a reading of the Act, not legal advice. A mentor or legal check is advised before any public release.
+
+**Uncertainty.**
+- "About 250 BCE" is the conventional dating to Ashoka's reign; the caption says "about".
+- The photograph's author, date and licence are as Commons gives them; they were not checked against another record.

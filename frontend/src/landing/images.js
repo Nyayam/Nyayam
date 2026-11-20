@@ -28,6 +28,8 @@ import signaturesDetail from './img/manuscript-signatures-detail.webp';
 import signatures from './img/manuscript-signatures.webp';
 import nehru from './img/nehru-1946.webp';
 import pledge from './img/pledge-1947.webp';
+import sarnath760 from './img/sarnath-lion-capital-760.webp';
+import sarnath from './img/sarnath-lion-capital.webp';
 import signing from './img/signing-1950.webp';
 
 const COMMONS = (f) => `https://commons.wikimedia.org/wiki/File:${f}`;
@@ -37,6 +39,20 @@ const GAZETTE = 'https://egazette.gov.in/WriteReadData/1948/E-2361-1948-0000-109
 const GAZETTE_CREDIT = (p) => `The Gazette of India Extraordinary, 26 February 1948, p. ${p}: official scan, Government of India e-Gazette (also on Wikimedia Commons). Public domain (Government of India edict).`;
 
 export const IMAGES = {
+  // The one image under a licence that needs attribution and share-alike (DEC-066 landing additions, 20 Nov 2026).
+  // The archaeological object, whole (its lotus base too), never the State Emblem: no motto; see IMAGE_PROVENANCE.md.
+  // A shaped crop: cut along the object's outline from its museum wall (scripts/lion_capital_cutout.py).
+  'sarnath-lion-capital': {
+    src: sarnath,
+    srcSet: `${sarnath760} 369w, ${sarnath} 679w`,
+    small: sarnath760,
+    w: 679,
+    h: 1400,
+    alt: 'The Lion Capital from Sarnath: four lions back to back on a drum carved with a wheel, a bull and an elephant, above a bell-shaped lotus base.',
+    caption: 'The Lion Capital, Sarnath, Mauryan period, about 250 BCE.',
+    credit: 'Photograph: Chrisi1964, 9 July 2011, via Wikimedia Commons. CC BY-SA 4.0; cut out from the museum wall, resized and converted to WebP (the cut-out is also CC BY-SA 4.0).',
+    page: COMMONS('Sarnath_capital.jpg'),
+  },
   'dandi-1930': {
     src: dandi,
     srcSet: `${dandi720} 720w, ${dandi} 1400w`,

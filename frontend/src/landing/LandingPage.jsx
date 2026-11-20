@@ -14,6 +14,7 @@ import { useReducedMotion } from '../motion/index.js';
 import { ARTICLES, IN_FORCE, PARTS, getPart } from './constitution.js';
 import Amendments from './Amendments.jsx';
 import Hero from './Hero.jsx';
+import Stambh from './Stambh.jsx';
 import { IMAGES } from './images.js';
 import Manuscript from './Manuscript.jsx';
 import register from './register.json';
@@ -657,11 +658,15 @@ function Arc() {
   );
 }
 
-function Bridge() {
+function Bridge({ reduced }) {
   return (
     <section className="hp-bridge" aria-labelledby="hp-bridge-title">
       <div className="hp-wrap">
-        <Arc />
+        {/* The six lines, with the Lion Capital standing on the last one's baseline (DEC-066). */}
+        <div className="hp-bridge-arc">
+          <Arc />
+          <Stambh reduced={reduced} />
+        </div>
         <figure className="hp-ambedkar">
           <blockquote data-src={AMBEDKAR.source}>
             <p>{AMBEDKAR.q}</p>
@@ -752,7 +757,7 @@ export default function LandingPage() {
       <Draft reduced={reduced} />
       <Manuscript />
       <Framework />
-      <Bridge />
+      <Bridge reduced={reduced} />
       <Sources />
     </div>
   );
