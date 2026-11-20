@@ -237,10 +237,12 @@ def test_identifier_formats(object_id: str, expected: ObjectType | None) -> None
         ("s. 35(1) and e.g. rule 4 apply.", []),
         ("Visit www.shop-refunds.com now", ["www.shop-refunds.com"]),
         ("Ask at http://egazette.gov.in.evil.example/x", ["http://egazette.gov.in.evil.example/x"]),
+        ("File at https://edaakhil.nic.in", []),  # added by P-1
+        ("Rules at consumeraffairs.gov.in/acts-and-rules", []),  # added by P-1
         (
-            "File at https://edaakhil.nic.in",
-            ["https://edaakhil.nic.in"],
-        ),  # not on the §11 allow-list (finding)
+            "Ask at https://consumeraffairs.gov.in.evil.example",
+            ["https://consumeraffairs.gov.in.evil.example"],
+        ),
     ],
 )
 def test_plain_summary_url_allow_list(text: str, foreign: list[str]) -> None:

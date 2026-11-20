@@ -138,6 +138,8 @@ OFFICIAL_DOMAINS = frozenset(
         "egazette.gov.in",
         "legislative.gov.in",
         "consumerhelpline.gov.in",
+        "consumeraffairs.gov.in",
+        "edaakhil.nic.in",
         "cybercrime.gov.in",
         "nalsa.gov.in",
         "doj.gov.in",
