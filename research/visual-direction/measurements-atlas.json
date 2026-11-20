@@ -1,0 +1,225 @@
+{
+  "measured": "2026-10-05T17:13:39.740Z",
+  "runs": 5,
+  "bundles": {
+    "three-webgl": {
+      "brotliKb": 152,
+      "files": [
+        "assets/three-webgl-E6Kh9CrA.js",
+        "assets/three.core-BoJD7UsQ.js",
+        "assets/three.module-DjotdaFN.js"
+      ]
+    },
+    "three-webgpu": {
+      "brotliKb": 234.6,
+      "files": [
+        "assets/three-webgpu-Bx8IUxHB.js",
+        "assets/three.core-BoJD7UsQ.js",
+        "assets/three.webgpu-Bt73v4eY.js"
+      ]
+    },
+    "r3f": {
+      "brotliKb": 198.7,
+      "files": [
+        "assets/r3f-BS-eeEQC.js",
+        "assets/three.core-BoJD7UsQ.js",
+        "assets/three.module-DjotdaFN.js"
+      ]
+    },
+    "ogl": {
+      "brotliKb": 12.7,
+      "files": [
+        "assets/ogl-X_W4E6IJ.js"
+      ]
+    },
+    "labEntry": {
+      "brotliKb": 67.2,
+      "files": [
+        "assets/index-CT_TdeSu.js",
+        "assets/rolldown-runtime-hePW80VL.js",
+        "assets/jsx-runtime-BNakU3Ej.js",
+        "assets/preload-helper-DjzSQ1t3.js"
+      ],
+      "three": false
+    },
+    "reliefRoute": {
+      "brotliKb": 107.1,
+      "files": [
+        "assets/Relief-CGG0-eRX.js",
+        "assets/constitution-DDLlZ9ew.js",
+        "assets/model-BzHBl2Re.js"
+      ],
+      "three": false
+    },
+    "reliefSpace": {
+      "brotliKb": 157.9,
+      "files": [
+        "assets/ReliefScene-Y9fJs9cT.js",
+        "assets/three.core-BoJD7UsQ.js",
+        "assets/three.module-DjotdaFN.js"
+      ],
+      "loaded": "dynamic import, after the route renders"
+    }
+  },
+  "lab": [
+    {
+      "tech": "three-webgl",
+      "cpu": "1×",
+      "backend": "WebGL 2",
+      "loadMs": 44,
+      "firstFrameMs": 83,
+      "median": 4.2,
+      "p95": 4.3,
+      "worst": 4.7,
+      "heapMb": 9.6
+    },
+    {
+      "tech": "three-webgpu",
+      "cpu": "1×",
+      "backend": "WebGPU",
+      "loadMs": 105,
+      "firstFrameMs": 230,
+      "median": 4.2,
+      "p95": 4.3,
+      "worst": 75.1,
+      "heapMb": 12.8
+    },
+    {
+      "tech": "r3f",
+      "cpu": "1×",
+      "backend": "WebGL 2 (via R3F)",
+      "loadMs": 64,
+      "firstFrameMs": 199,
+      "median": 4.2,
+      "p95": 4.3,
+      "worst": 7.8,
+      "heapMb": 10.7
+    },
+    {
+      "tech": "ogl",
+      "cpu": "1×",
+      "backend": "WebGL (OGL)",
+      "loadMs": 16,
+      "firstFrameMs": 53,
+      "median": 4.2,
+      "p95": 4.3,
+      "worst": 4.5,
+      "heapMb": 7.2
+    },
+    {
+      "tech": "three-webgl",
+      "cpu": "6×",
+      "backend": "WebGL 2",
+      "loadMs": 126,
+      "firstFrameMs": 351,
+      "median": 4.2,
+      "p95": 4.3,
+      "worst": 8.5,
+      "heapMb": 9.8
+    },
+    {
+      "tech": "three-webgpu",
+      "cpu": "6×",
+      "backend": "WebGPU",
+      "loadMs": 185,
+      "firstFrameMs": 711,
+      "median": 4.2,
+      "p95": 8.4,
+      "worst": 25.1,
+      "heapMb": 12.1
+    },
+    {
+      "tech": "r3f",
+      "cpu": "6×",
+      "backend": "WebGL 2 (via R3F)",
+      "loadMs": 175,
+      "firstFrameMs": 555,
+      "median": 4.2,
+      "p95": 4.3,
+      "worst": 8.5,
+      "heapMb": 10.4
+    },
+    {
+      "tech": "ogl",
+      "cpu": "6×",
+      "backend": "WebGL (OGL)",
+      "loadMs": 86,
+      "firstFrameMs": 227,
+      "median": 4.2,
+      "p95": 4.3,
+      "worst": 8.1,
+      "heapMb": 6.3
+    }
+  ],
+  "relief": [
+    {
+      "cpu": "1×",
+      "network": "local, cache off",
+      "fcpMs": 120,
+      "readingMs": 357,
+      "spaceMs": 460,
+      "transferKb": 539,
+      "firstFocus": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 12.6
+      },
+      "warmFocus": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 8.5
+      },
+      "search": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 9.4
+      },
+      "history": {
+        "median": 4.2,
+        "p95": 8.3,
+        "worst": 25.1
+      },
+      "heapMb": 15.7
+    },
+    {
+      "cpu": "6×",
+      "network": "local, cache off",
+      "fcpMs": 600,
+      "readingMs": 818,
+      "spaceMs": 1500,
+      "transferKb": 539,
+      "firstFocus": {
+        "median": 12.7,
+        "p95": 104.1,
+        "worst": 200
+      },
+      "warmFocus": {
+        "median": 16.7,
+        "p95": 87.5,
+        "worst": 233.3
+      },
+      "search": {
+        "median": 8.2,
+        "p95": 66.8,
+        "worst": 304.3
+      },
+      "history": {
+        "median": 20.7,
+        "p95": 112.6,
+        "worst": 220.9
+      },
+      "heapMb": 14.5
+    },
+    {
+      "cpu": "1×",
+      "network": "slow: 1.6 Mbps, 150 ms RTT, cache off",
+      "fcpMs": 868,
+      "readingMs": 2279,
+      "spaceMs": 3596,
+      "transferKb": 539
+    }
+  ],
+  "browser": "Google Chrome 153.0.8010.53 (Playwright, headless)",
+  "reliefNote": "Medians of fresh pages. Frame figures are intervals between frames (ms) during and after each action. Same machine and GPU as the lab (see browser, gpu).",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

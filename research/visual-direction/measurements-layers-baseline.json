@@ -1,0 +1,125 @@
+{
+  "note": "Baseline for the Layers performance fixes: the build of commit ba02366, measured with the same script in the same session, just before measurements-layers.json.",
+  "measured": "2026-10-06T18:16:23.076Z",
+  "runs": 5,
+  "browser": "Google Chrome 154.0.8037.98 (Playwright, headless)",
+  "rows": [
+    {
+      "width": 1440,
+      "cpu": "1×",
+      "fcpMs": 76,
+      "summaryMs": 394,
+      "strataMs": 442,
+      "heapMb": 8.3,
+      "heapAfter": 15.5,
+      "scrub": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 8.3
+      },
+      "jump": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 4.5
+      },
+      "inspect": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 16.9
+      },
+      "topic": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 15.6
+      }
+    },
+    {
+      "width": 1440,
+      "cpu": "6×",
+      "fcpMs": 524,
+      "summaryMs": 954,
+      "strataMs": 1186,
+      "heapMb": 7.1,
+      "heapAfter": 10,
+      "scrub": {
+        "median": 20.9,
+        "p95": 41.6,
+        "worst": 58.1
+      },
+      "jump": {
+        "median": 4.2,
+        "p95": 20.7,
+        "worst": 37.5
+      },
+      "inspect": {
+        "median": 4.2,
+        "p95": 20.9,
+        "worst": 121
+      },
+      "topic": {
+        "median": 4.2,
+        "p95": 8.5,
+        "worst": 108.3
+      }
+    },
+    {
+      "width": 360,
+      "cpu": "1×",
+      "fcpMs": 76,
+      "summaryMs": 379,
+      "strataMs": 435,
+      "heapMb": 7.4,
+      "heapAfter": 12.4,
+      "scrub": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 8.1
+      },
+      "jump": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 6.3
+      },
+      "inspect": {
+        "median": 4.2,
+        "p95": 4.4,
+        "worst": 33.3
+      },
+      "topic": {
+        "median": 4.2,
+        "p95": 4.3,
+        "worst": 16.8
+      }
+    },
+    {
+      "width": 360,
+      "cpu": "6×",
+      "fcpMs": 540,
+      "summaryMs": 959,
+      "strataMs": 1192,
+      "heapMb": 8.5,
+      "heapAfter": 10,
+      "scrub": {
+        "median": 20.8,
+        "p95": 29.3,
+        "worst": 45.9
+      },
+      "jump": {
+        "median": 4.2,
+        "p95": 16.8,
+        "worst": 29.3
+      },
+      "inspect": {
+        "median": 4.3,
+        "p95": 21,
+        "worst": 124.8
+      },
+      "topic": {
+        "median": 4.2,
+        "p95": 8.5,
+        "worst": 116.9
+      }
+    }
+  ],
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Laptop GPU (0x000028E0) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

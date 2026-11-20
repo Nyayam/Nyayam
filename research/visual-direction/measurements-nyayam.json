@@ -1,0 +1,127 @@
+{
+  "measured": "2026-10-06T20:54:24.642Z",
+  "runs": 5,
+  "browser": "Google Chrome 154.0.8037.98 (Playwright, headless)",
+  "rows": [
+    {
+      "width": 1440,
+      "cpu": "1×",
+      "fcpMs": 216,
+      "readyMs": 546,
+      "articleMs": 518,
+      "nextMs": 91,
+      "heapMb": 6.5,
+      "heapAfter": 9.4,
+      "lenses": {
+        "median": 16.7,
+        "p95": 17.1,
+        "worst": 50.2
+      },
+      "grid": {
+        "median": 16.7,
+        "p95": 17.1,
+        "worst": 17.6
+      },
+      "rail": {
+        "median": 16.7,
+        "p95": 17.1,
+        "worst": 17.7
+      },
+      "question": {
+        "median": 16.7,
+        "p95": 17.1,
+        "worst": 17.5
+      }
+    },
+    {
+      "width": 1440,
+      "cpu": "6×",
+      "fcpMs": 1844,
+      "readyMs": 5864,
+      "articleMs": 4714,
+      "nextMs": 844,
+      "heapMb": 6.4,
+      "heapAfter": 6.8,
+      "lenses": {
+        "median": 16.7,
+        "p95": 66.6,
+        "worst": 1032.9
+      },
+      "grid": {
+        "median": 16.9,
+        "p95": 166.7,
+        "worst": 283.2
+      },
+      "rail": {
+        "median": 16.7,
+        "p95": 100.2,
+        "worst": 333.4
+      },
+      "question": {
+        "median": 16.7,
+        "p95": 133.1,
+        "worst": 583.2
+      }
+    },
+    {
+      "width": 360,
+      "cpu": "1×",
+      "fcpMs": 184,
+      "readyMs": 538,
+      "articleMs": 493,
+      "nextMs": 97,
+      "heapMb": 6.6,
+      "heapAfter": 9.2,
+      "lenses": {
+        "median": 16.7,
+        "p95": 17.1,
+        "worst": 33.2
+      },
+      "grid": {
+        "median": 16.7,
+        "p95": 17.1,
+        "worst": 18
+      },
+      "rail": {
+        "median": 16.7,
+        "p95": 17.1,
+        "worst": 17.8
+      },
+      "question": {
+        "median": 16.7,
+        "p95": 17.1,
+        "worst": 17.7
+      }
+    },
+    {
+      "width": 360,
+      "cpu": "6×",
+      "fcpMs": 2500,
+      "readyMs": 6228,
+      "articleMs": 4837,
+      "nextMs": 874,
+      "heapMb": 6.5,
+      "heapAfter": 6.2,
+      "lenses": {
+        "median": 16.7,
+        "p95": 83.7,
+        "worst": 716.4
+      },
+      "grid": {
+        "median": 16.7,
+        "p95": 66.4,
+        "worst": 199.9
+      },
+      "rail": {
+        "median": 16.7,
+        "p95": 83.3,
+        "worst": 366.7
+      },
+      "question": {
+        "median": 16.7,
+        "p95": 133.1,
+        "worst": 549.6
+      }
+    }
+  ]
+}
