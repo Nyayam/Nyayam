@@ -1,7 +1,7 @@
 """SQLAlchemy 2.0 table definitions for the ``knowledge`` schema (W03-01).
 
-These mirror migration 0001 (docs/DATABASE_SCHEMA.md §3) so that the repository layer can build queries.
-They are **not** used to create or change tables: the migrations own the schema, and
+These mirror migrations 0001 and 0002 (docs/DATABASE_SCHEMA.md §3) so that the repository layer can build
+queries. They are **not** used to create or change tables: the migrations own the schema, and
 ``tests/test_knowledge_repository.py`` checks that these definitions match the migrated database.
 
 Constraints, triggers and defaults live in the database and are not repeated here, except where a query
@@ -112,6 +112,7 @@ knowledge_object = Table(
     Column("change_note", Text),
     Column("created_at", DateTime(timezone=True), nullable=False),
     Column("updated_at", DateTime(timezone=True), nullable=False),
+    Column("verify", ARRAY(Text), nullable=False),  # migration 0002 (DEC-059)
 )
 
 relation = Table(

@@ -61,3 +61,14 @@ Left to later tasks, as in the plan:
 1. **Passage key.** `knowledge.passage` has the primary key `(id, source_version)`, without `source_id`. Two sources whose passages share an id and a version number would collide; the repository reports this as `DuplicateError`. Passage ids embed the source short name (KNOWLEDGE_MODEL §4), so this needs a decision only if two sources can produce the same id.
 2. **Superseded versions in an old release.** Rollback re-activates an older release (KNOWLEDGE_MODEL §6.1). That release may pin versions that are `superseded` by then. The snapshot follows the pinned versions, as in the approved key query. W05-01 should confirm that this is the intended rollback behaviour.
 3. **Passages and source files of a reviewed source version.** The database does not lock them. The repository adds them only while the source version is a draft.
+
+## Addendum — 20 Nov 2026: W03-01 after DEC-059, before merging into `main`
+
+The rows above are kept as they were written. On 20 Nov 2026 the branch took in `main`, which by then had migration 0002 (DEC-059, P-2 option 1: `knowledge_object.verify`). An automated code review of the PR found two problems, both now fixed on the branch:
+
+- **`verify:` items were lost on read.** Migration 0002 adds `knowledge_object.verify`, but `tables.py` did not map it, so objects were rebuilt with no open items. The repository now maps the column, stores the items on `add_draft` and `replace_draft`, and reads them back. It no longer refuses objects with open items. The database still refuses to publish one (migration 0002). Two tests cover this: a store-and-read-back test, and a schema test that fails if a `knowledge_object` column is not mapped.
+- **The HTTP layer was outside the A2 contract.** `app.api` (citizen routers; staff routers belong in `app.admin`, TECHNICAL_SPECIFICATION §5) is now a source module of the "A2: citizen side" import contract. `tests/test_architecture.py` checks that it is listed and that a planted `app.api` import of the repository breaks the contract.
+
+The "Storing `verify:` items: P-2" dependency in the W03-01 row is closed by DEC-059. The second half of P-2 (Source-owned `SUPERSEDES` edges) is still open, so W03-02 stays blocked on it.
+
+W03-01 merges on the lead's go under DEC-064. Gate 2 is not signed, and no independent human review is recorded.

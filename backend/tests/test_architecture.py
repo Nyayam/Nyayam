@@ -63,6 +63,7 @@ def test_a2_contract_covers_the_citizen_read_path() -> None:
     a2 = next(c for c in contracts if c["name"].startswith("A2: citizen side"))
     assert a2["forbidden_modules"] == ["app.knowledge.repository"]
     for module in (
+        "app.api",
         "app.knowledge.active_release",
         "app.journey",
         "app.clarify",
@@ -85,6 +86,7 @@ def test_a2_contract_covers_the_citizen_read_path() -> None:
         ("app/journey/_violation.py", "from app.knowledge import repository  # noqa\n", "A2: citizen side"),
         ("app/clarify/_violation.py", "import app.knowledge.repository  # noqa\n", "A2: citizen side"),
         ("app/knowledge/active_release.py", "import app.knowledge.repository  # noqa\n", "A2: citizen side"),
+        ("app/api/_violation.py", "from app.knowledge import repository  # noqa\n", "A2: citizen side"),
     ],
 )
 def test_contract_fails_on_planted_violation(

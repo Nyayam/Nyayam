@@ -22,9 +22,8 @@ Rules:
 * The database is the last line of defence (triggers, CHECKs, partial unique indexes). Its integrity errors
   are raised as ``DuplicateError`` or ``ConstraintError``.
 
-``verify:`` items cannot be stored yet. The table has no column for them, and where they belong is proposal
-P-2 (docs/proposals/W02_DECISIONS_REQUIRED.md), which is not decided. An object that carries them is refused
-rather than stored without them.
+``verify:`` items (open legal facts, MEP §9.1) are stored in ``knowledge_object.verify``: DEC-059, migration
+0002. The database refuses to publish an object that still has one.
 """
 
 from __future__ import annotations
@@ -95,7 +94,7 @@ class NotPublishedError(RepositoryError):
 
 
 class NotStorableError(RepositoryError):
-    """The input cannot be stored as given (system fields set, not a draft, open ``verify:`` items...)."""
+    """The input cannot be stored as given (system fields set, not a draft, a Source...)."""
 
 
 class ConstraintError(RepositoryError):
@@ -159,6 +158,7 @@ def _content_values(obj: KnowledgeObjectBase) -> dict[str, Any]:
         "valid_to": obj.valid_to,
         "next_review_due": obj.next_review_due,
         "change_note": obj.change_note,
+        "verify": list(obj.verify),
     }
 
 
@@ -267,11 +267,6 @@ class ObjectRepository:
             for name in SYSTEM_FIELDS:
                 if getattr(obj, name) is not None:
                     raise NotStorableError(f"{obj.id}: {name} is set by the system, not by the caller")
-        if obj.verify:
-            raise NotStorableError(
-                f"{obj.id}: has open verify: items, which cannot be stored yet. Their storage is "
-                "proposal P-2 (docs/proposals/W02_DECISIONS_REQUIRED.md), not decided; they are not dropped."
-            )
 
     def _insert_edges(self, obj: KnowledgeObjectBase) -> None:
         for row in _edge_rows(obj):  # one by one: relation.id keeps the authored order

@@ -181,6 +181,10 @@ def test_tables_match_the_migrated_schema(db: Connection) -> None:
             if name not in table.columns and not c["nullable"] and c["default"] is None
         ]
         assert not unmapped_required, f"{table.fullname}: required columns not mapped: {unmapped_required}"
+        if table.name == "knowledge_object":
+            # Objects are rebuilt from the mapped columns, so an unmapped column would be lost on read.
+            unmapped = sorted(set(live) - {c.name for c in table.columns})
+            assert not unmapped, f"{table.fullname}: columns not mapped: {unmapped}"
         live_key = inspector.get_pk_constraint(table.name, schema=table.schema)["constrained_columns"]
         assert sorted(live_key) == sorted(c.name for c in table.primary_key), f"{table.fullname} primary key"
 
@@ -246,15 +250,23 @@ def test_condition_with_not_round_trips(db: Connection, people: tuple[uuid.UUID,
     assert content(objects.get("CD-TEST-0009", 1)) == content(original)
 
 
-def test_open_verify_items_are_refused_not_dropped(
+def test_open_verify_items_are_stored_and_read_back(
     db: Connection, people: tuple[uuid.UUID, uuid.UUID]
 ) -> None:
-    """Where ``verify`` is stored is proposal P-2 (not decided). Until then the repository refuses it."""
+    """``verify:`` items are kept in ``knowledge_object.verify`` (DEC-059, migration 0002), never dropped."""
     author, _ = people
-    flagged = fixture_object("RT-TEST-0001").model_copy(update={"verify": ["Fixture: confirm the period."]})
-    with pytest.raises(NotStorableError, match="verify"):
-        ObjectRepository(db).add_draft(flagged, authored_by=author)
-    assert row_count(db, "SELECT count(*) FROM knowledge.knowledge_object") == 0
+    items = ["Fixture: confirm the period.", "Fixture: confirm the fee."]
+    flagged = fixture_object("RT-TEST-0001").model_copy(update={"verify": items})
+    objects = ObjectRepository(db)
+    objects.add_draft(flagged, authored_by=author)
+    stored = objects.get(flagged.id, flagged.version)
+    assert stored.verify == items
+    assert content(stored) == content(flagged)
+    column = "SELECT verify FROM knowledge.knowledge_object WHERE id = :id"
+    assert db.execute(text(column), {"id": flagged.id}).scalar_one() == items
+    cleared = objects.replace_draft(stored.model_copy(update={"verify": []}))
+    assert cleared.verify == []
+    assert db.execute(text(column), {"id": flagged.id}).scalar_one() == []
 
 
 @pytest.mark.parametrize(
