@@ -199,6 +199,21 @@ def test_the_unpickler_refuses_anything_outside_the_allow_list(
     assert "unpickling ran code" not in capsys.readouterr().out
 
 
+def test_an_object_array_cannot_carry_code_past_the_allow_list(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    # Code review, 20 Nov 2026: joblib stores an object-dtype array as a nested pickle. joblib 1.6.0 (pinned,
+    # MR-4) reads it through the outer unpickler's find_class, so the allow-list applies inside it too. This
+    # test fails if a joblib upgrade loses that.
+    planted = np.empty(1, dtype=object)
+    planted[0] = _CallsPrint()
+    path = tmp_path / "planted-array.joblib"
+    joblib.dump({"classes_": planted}, path)
+    with pytest.raises(pickle.UnpicklingError, match="not on the allow-list"):
+        load_artifact(path)
+    assert "unpickling ran code" not in capsys.readouterr().out
+
+
 def test_only_the_two_prototype_names_are_mapped(tmp_path: Path) -> None:
     path = tmp_path / "planted.joblib"
     path.write_bytes(b"\x80\x04\x95\x1c\x00\x00\x00\x00\x00\x00\x00\x8c\ncandidates\x8c\x0cKeywordRules\x93.")
@@ -228,6 +243,27 @@ def test_an_encoder_that_cannot_load_leaves_the_fallback_serving(
     prediction = model.predict("my landlord kept the deposit")
     assert (prediction.model_id, prediction.fallback) == (TFIDF_ID, True)
     assert "TF-IDF fallback" in caplog.text
+
+
+def test_a_head_that_cannot_load_leaves_the_fallback_serving(
+    stand_in_encoder: ModelRegistry, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    # Code review, 20 Nov 2026: the LR head is part of the primary model, so ADR-0006 covers it too.
+    head_path = stand_in_encoder.verified_path(HEAD_ID)
+    real_load = classifier.load_artifact
+
+    def head_does_not_load(path: Path) -> Any:
+        if path == head_path:
+            raise pickle.UnpicklingError("stand-in: the head's pickle layout changed")
+        return real_load(path)
+
+    monkeypatch.setattr(classifier, "load_artifact", head_does_not_load)
+    with caplog.at_level(logging.WARNING, logger="app.classify.classifier"):
+        model = load_classifier(stand_in_encoder)
+    assert not model.primary_available
+    prediction = model.predict("my landlord kept the deposit")
+    assert (prediction.model_id, prediction.fallback) == (TFIDF_ID, True)
+    assert "UnpicklingError" in caplog.text
 
 
 def test_offline_env_is_set_before_the_encoder_loads(

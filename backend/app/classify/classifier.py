@@ -184,12 +184,14 @@ def load_classifier(registry: ModelRegistry) -> SituationClassifier:
     encoder_path = registry.verified_path(ENCODER_ID)
     head_path = registry.verified_path(HEAD_ID)
     fallback = load_fallback(registry)
-    head = load_artifact(head_path)
     try:
+        # The head and the encoder together are the primary model; ADR-0006 covers either failing to load.
+        # Their files were verified above, so a failure here is a load error, not tampering.
+        head = load_artifact(head_path)
         encoder = _load_encoder(encoder_path)
     except Exception as exc:  # ADR-0006: "used if the embedding model fails to load"
         log.warning(
-            "e5-small encoder could not be loaded (%s); the TF-IDF fallback serves", type(exc).__name__
+            "the e5-small primary could not be loaded (%s); the TF-IDF fallback serves", type(exc).__name__
         )
         return SituationClassifier(None, fallback)
     version = f"{_version(registry, HEAD_ID)}+{_version(registry, ENCODER_ID, 'model.safetensors')}"

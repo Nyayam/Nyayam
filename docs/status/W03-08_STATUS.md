@@ -15,7 +15,7 @@
   1. Forces offline mode.
   2. Verifies the SHA-256 of the e5-small encoder, the LR head and the TF-IDF fallback. A missing or damaged file stops the load with `ModelFileError` (T-OFF-03).
   3. Loads the encoder from its verified local path only (`local_files_only=True`, CPU). The Hub name stored inside the pickled head is ignored (MR-3).
-- **Fallback (ADR-0006).** TF-IDF serves if a *verified* encoder cannot load (for example, the `encoder` extra is not installed) or fails during a request. The prediction then says `fallback=True`. There is never a fallback over a damaged file.
+- **Fallback (ADR-0006).** TF-IDF serves if the *verified* primary cannot load (the encoder, for example because the `encoder` extra is not installed, or the LR head; the head was added after the code review of 20 Nov 2026) or fails during a request. The prediction then says `fallback=True`. There is never a fallback over a damaged file.
 - **`artifacts.py`.** The team's joblib pickles are unpickled only after verification, and only through an allow-list of the 11 classes they were found to contain. The prototype's `candidates.EmbeddingLR` and `candidates._normalise` map to backend equivalents; the prototype code is not imported.
 - **`Prediction`.** The ranked labels, the model, `fallback`, and `classifier_version`, which names the exact artifacts:
   - fallback: `ks-classifier-tfidf-wordchar-lr@35f67338e7b7`;
