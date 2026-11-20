@@ -1,8 +1,8 @@
 """Dependency policy (constraint C3, local-only runtime): no hosted-AI SDK may be a backend dependency.
 
 This complements the import-linter contract (which checks imports) by checking the declared and locked
-dependencies. The full static check T-OFF-05 (Hub model IDs, ``from_pretrained``) arrives with the
-model loader.
+dependencies. The static check of the source code, T-OFF-05 (Hub model IDs, ``from_pretrained``, external
+URLs, hosted-AI imports), is ``tests/test_offline_policy.py``.
 """
 
 from __future__ import annotations
