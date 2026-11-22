@@ -51,7 +51,9 @@ The concept matrix written before any code is in [CONCEPT_MATRIX.md](CONCEPT_MAT
 
 ### The homepage — *The Hand and the Word* (`#/`)
 
-**Concept — not approved.** The directions explored and rejected, and why this one was chosen: [HOMEPAGE_DIRECTIONS.md](HOMEPAGE_DIRECTIONS.md). Where every image comes from, and what about it is uncertain: [HOMEPAGE_IMAGE_PROVENANCE.md](HOMEPAGE_IMAGE_PROVENANCE.md).
+**One landing page (21 Nov 2026).** `#/` shows Nyayam's landing page itself: the product's, in `frontend/src/landing/` (DEC-065, DEC-066), loaded from the product's own files by `src/nyayam/Landing.jsx`. It adds two moments to the story below: the hand-lettered Preamble lit in the opening, and the Lion Capital beside the six lines. The lab's own copy of the page was removed, so the two can no longer differ; it stays in git history. Changes to the landing page are made in `frontend/src/landing/`. In the lab, its "Start with your situation" opens the prototype's consumer situation; in the product app it opens the citizen flow.
+
+The directions explored and rejected, and why this one was chosen: [HOMEPAGE_DIRECTIONS.md](HOMEPAGE_DIRECTIONS.md). Where every image comes from, and what about it is uncertain: `frontend/src/landing/IMAGE_PROVENANCE.md` (the lab's earlier record: [HOMEPAGE_IMAGE_PROVENANCE.md](HOMEPAGE_IMAGE_PROVENANCE.md)).
 
 **The story.** Each screen holds one image, one date and one line; the record behind it is one tap away (*Sources*).
 1. *WE, THE PEOPLE OF INDIA,*
@@ -68,10 +70,10 @@ The concept matrix written before any code is in [CONCEPT_MATRIX.md](CONCEPT_MAT
 12. The hand-lettered Preamble lifts into today's print, with the 1976 changes marked.
 13. The Constitution as a map of its 506 entries; everyday questions landing on Articles.
 14. *They fought. They debated. They drafted. They adopted it. We live under it. We should understand it.*
-15. Ambedkar on the working of a Constitution. Only then Nyayam: *Begin with the Constitution*, read one Article slowly, or ask.
+15. Ambedkar on the working of a Constitution. Only then Nyayam: *Start with your situation*.
 
 **What is verified, and how.**
-- Every quotation (78) is checked word for word against the passage it came from, kept in `src/nyayam/home/excerpts.json` by `scripts/home_sources.py`. The sources are:
+- Every quotation (78) is checked word for word against the passage it came from, kept in `src/data/landing-excerpts.json` by `scripts/home_sources.py`. The sources are:
   - the Lok Sabha Secretariat's official scans of the Constituent Assembly Debates (ten sitting days);
   - the Gazette of India of 26 February 1948 (egazette.gov.in);
   - the calligraphed Constitution's colophon;

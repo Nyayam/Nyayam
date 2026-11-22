@@ -25,11 +25,10 @@ const desk = (page) => page.getByRole('list', { name: 'The text, clause by claus
 const clause = (page, id) => page.locator(`#clause-${id}`);
 const narrow = (page) => page.viewportSize().width < 768;
 
-test('the complete flow: Home → Article 19 → the law, its questions, its deeper views → the next Article → where it lives', async ({ page }) => {
-  await page.goto('/#/');
-  await expect(h1(page)).toHaveText('WE, THE PEOPLE OF INDIA,');
-  // The home page's story ends at the Articles Nyayam explains (its own checks: e2e/home.spec.js).
-  await page.getByRole('link', { name: /^Article 19 Protection of certain rights/ }).click();
+test('the complete flow: Article 19 → the law, its questions, its deeper views → the next Article → where it lives', async ({ page }) => {
+  // The home page is the product's landing page (its own checks: e2e/home.spec.js). It names Articles as text
+  // (DEC-065), so the flow starts at the Article itself.
+  await page.goto('/#/constitution/19');
   await expect(h1(page)).toHaveText('Article 19');
   await expect(page.getByRole('navigation', { name: 'Where this is in the law' })).toContainText('Part III Fundamental Rights');
 
@@ -129,8 +128,8 @@ test('a question marks its words in the text and offers the view that explains i
 });
 
 test('Find names the question it matched before the reader follows it — including a paraphrase', async ({ page }) => {
-  await page.goto('/#/');
-  await page.getByRole('searchbox', { name: 'What would you like to understand?' }).fill('Is freedom of speech absolute?');
+  await page.goto('/#/understand'); // the front door's own field (the header's Find field has the same label)
+  await page.locator('#door-ask').fill('Is freedom of speech absolute?');
   await page.keyboard.press('Enter');
   const match = page.getByRole('region', { name: 'The closest question Nyayam holds' });
   await expect(match).toContainText('Is freedom of speech absolute?');
@@ -382,7 +381,8 @@ async function journey(page, go) {
   };
   const door = 'What would you like to understand?';
   await page.goto('/#/');
-  const cta = page.getByRole('link', { name: 'Begin with the Constitution' });
+  // The home page is the product's landing page, which links no research page; the prototype's header names the way in.
+  const cta = page.getByRole('navigation', { name: 'Explore' }).getByRole('link', { name: 'Understand the law' });
   await expect(cta).toHaveAttribute('href', '#/understand');
   await go(cta);
   await expect(h1(page)).toHaveText(door);

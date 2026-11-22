@@ -1,0 +1,215 @@
+/*
+ * Unfold: the lab redesign's first visual (LAB_REDESIGN_PLAN.md, Phase 0). Research only.
+ * The sheet is the picture: the law's own words, first as printed, then moved into the parts of the rule.
+ * Role colours are the lab's (index.css); every one is >= 4.5:1 on paper. Colour never works alone: each part
+ * carries its name.
+ */
+
+/*
+ * Page: on a phone, the question, then the sheet (the picture stays under the button), then the purchases as a bar
+ * held at the bottom of the screen while the sheet is in view. From 1024 px, the question and the purchases share a
+ * sticky column beside the sheet, so the sheet never moves when a purchase is picked.
+ */
+.uf-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.uf-side { display: contents; }
+.uf-hero { order: 1; }
+.uf-main { order: 2; margin-top: 1.5rem; }
+.uf-pick {
+  order: 3;
+  min-width: 0; /* a grid item is as wide as its content by default: the chip row would widen the page */
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  margin-inline: -1rem;
+  padding: 0.625rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  background: var(--color-table);
+  border-top: 1px solid var(--color-rule);
+  box-shadow: 0 -12px 24px -18px rgb(21 23 28 / 0.35);
+}
+.uf-chips { display: flex; gap: 0.5rem; overflow-x: auto; margin-inline: -1rem; padding: 0.125rem 1rem 0.375rem; scrollbar-width: thin; }
+@media (min-width: 640px) {
+  .uf-pick { margin-inline: -1.5rem; padding-inline: 1.5rem; }
+  .uf-chips { margin-inline: -1.5rem; padding-inline: 1.5rem; }
+}
+@media (min-width: 1024px) {
+  .uf-grid { grid-template-columns: 20rem minmax(0, 1fr); column-gap: 3rem; padding-top: 3rem; }
+  /* Sticky beside the sheet; if the column is taller than the screen, it scrolls on its own rather than hiding its end. */
+  .uf-side {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    top: 8rem;
+    align-self: start;
+    max-height: calc(100dvh - 9rem);
+    overflow-y: auto;
+    padding: 0.25rem;
+    margin: -0.25rem;
+  }
+  .uf-main { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .uf-pick { position: static; margin: 1.75rem 0 0; padding: 0; background: none; border: 0; box-shadow: none; }
+  .uf-chips { flex-wrap: wrap; overflow: visible; margin: 0.5rem 0 0; padding: 0; }
+}
+
+/* The answer for a picked purchase, at the top of the picture it explains. */
+.uf-answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-rule);
+  font-family: var(--font-sans);
+}
+.uf-outcome { font-size: 2rem; line-height: 1; }
+.uf-because { flex: 1 1 18rem; font-size: 1rem; line-height: 1.4; text-wrap: pretty; }
+@media (min-width: 640px) {
+  .uf-outcome { font-size: 2.5rem; }
+  .uf-because { font-size: 1.0625rem; }
+}
+@media (min-width: 1280px) {
+  .uf-grid { grid-template-columns: 22rem minmax(0, 1fr); column-gap: 4rem; }
+}
+
+.uf-sheet {
+  background: var(--color-paper);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 18px 48px -24px rgb(21 23 28 / 0.25);
+  padding: 1.125rem 1.125rem 1.5rem;
+}
+@media (min-width: 640px) {
+  .uf-sheet { padding: 1.75rem 2.5rem 2.5rem; }
+}
+.uf-sheet > figcaption {
+  font-size: 0.875rem;
+  color: var(--color-ink-2);
+  border-bottom: 1px solid var(--color-rule);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.uf-stage {
+  position: relative;
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+@media (min-width: 640px) {
+  .uf-stage { font-size: 1.25rem; }
+}
+/* Each word is its own box so it can travel to its place in the rule. */
+.uf-w { display: inline-block; }
+
+/* As printed: the Gazette's layout, with its two levels of indent; justified where the measure is wide enough
+   (on a phone, justifying ~30 characters a line opens holes between the words). */
+.uf-printed p + p { margin-top: 0.5rem; }
+@media (min-width: 640px) {
+  .uf-printed p { text-align: justify; }
+}
+.uf-in1 { padding-inline-start: 1.25rem; }
+.uf-in2 { padding-inline-start: 2.5rem; }
+@media (min-width: 640px) {
+  .uf-in1 { padding-inline-start: 2rem; }
+  .uf-in2 { padding-inline-start: 4rem; }
+}
+
+/* Unfolded: the opening words, then one part of the rule per row, children indented under what they qualify. */
+.uf-headline { display: flex; align-items: flex-start; gap: 0.6rem; }
+.uf-anchor {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-top: calc((1lh - 1.375rem) / 2);
+  border-radius: 999px;
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper); /* the route starts under the ring, not through it */
+}
+.uf-tree { list-style: none; margin: 0; padding: 0; }
+.uf-lane, .uf-aside { margin-top: 1.1rem; }
+.uf-lane .uf-tree { padding-inline-start: 2rem; }
+
+.uf-lane { --role: var(--color-ink); --role-text: var(--color-ink); }
+.uf-lane[data-role="include"] { --role: var(--color-include); --role-text: var(--color-include); }
+.uf-lane[data-role="exclude"] { --role: var(--color-exclude); --role-text: var(--color-exclude); }
+.uf-lane[data-role="except"] { --role: var(--color-except); --role-text: var(--color-except); }
+.uf-lane[data-role="clarify"] { --role: var(--color-clarify); --role-text: var(--color-clarify); }
+/* With a purchase picked, the parts that do not decide it step back: grey, still readable (>= 4.5:1). */
+.uf-lane[data-state="off"] { --role: var(--color-line); --role-text: var(--color-ink-2); }
+
+.uf-role {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  line-height: 1.375rem;
+  color: var(--role-text);
+  transition: color 280ms var(--ease-standard);
+}
+.uf-dot {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 999px;
+  background: var(--role);
+  color: var(--color-paper);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 280ms var(--ease-standard);
+}
+.uf-row { display: flex; flex-direction: column; }
+.uf-words { margin-top: 0.25rem; padding-inline-start: 1.975rem; transition: color 280ms var(--ease-standard); }
+/* A part that does not decide the picked purchase folds to one tight row: its name, then its first words. */
+.uf-lane[data-state="off"] { margin-top: 0.4rem; }
+.uf-lane[data-state="off"] > .uf-row { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 0.75rem; }
+.uf-lane[data-state="off"] > .uf-row > .uf-words {
+  margin-top: 0;
+  padding-inline-start: 0;
+  color: var(--color-ink-2);
+  font-size: 0.94em;
+  line-height: 1.45;
+}
+.uf-top:has(> .uf-lane[data-state]) > .uf-aside { margin-top: 0.5rem; line-height: 1.45; }
+@media (max-width: 639px) {
+  .uf-lane[data-state="off"] > .uf-row > .uf-words { padding-inline-start: 1.975rem; }
+}
+.uf-aside > .uf-words { color: var(--color-ink-2); font-size: 0.92em; }
+/* A part folded down to its first words (the rest stays in the text for screen readers). */
+.uf-more { color: var(--color-ink-2); }
+
+/* The words that decide the picked purchase: the lab's highlighter, drawn left to right (--mark: 0..100). */
+.uf-mark {
+  background-image: linear-gradient(var(--color-mark), var(--color-mark));
+  background-repeat: no-repeat;
+  background-position: 0 62%;
+  background-size: calc(var(--mark, 100) * 1%) 82%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* The logic between the parts, drawn in once the words have landed. Non-text lines: >= 3:1 on paper. The wires sit
+   behind the words and dots (earlier in the DOM), so each dot sits on its line like a station. */
+.uf-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.uf-wires path {
+  fill: none;
+  stroke: var(--color-line);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 280ms var(--ease-standard);
+}
+.uf-wires path.is-on { stroke: var(--color-ink); stroke-width: 2.5; }
+

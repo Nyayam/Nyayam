@@ -70,10 +70,11 @@ test('the prototype’s index of the Constitution is derived from the edition da
   expect(index.source).toEqual(data.source);
 });
 
-// ---------- The home page (src/nyayam/home/story.js): history and law in the sources' own words ----------
-const home = await import('../src/nyayam/home/story.js');
-const excerpts = JSON.parse(readFileSync(new URL('../src/nyayam/home/excerpts.json', import.meta.url), 'utf8')).excerpts;
-const register = JSON.parse(readFileSync(new URL('../src/nyayam/home/register.json', import.meta.url), 'utf8'));
+// ---------- The landing page (frontend/src/landing/story.js, the one landing page; DEC-065): history and law in the
+// sources' own words. The lab shows that page itself, so these checks guard it. ----------
+const home = await import('../../../frontend/src/landing/story.js');
+const excerpts = JSON.parse(readFileSync(new URL('../src/data/landing-excerpts.json', import.meta.url), 'utf8')).excerpts;
+const register = JSON.parse(readFileSync(new URL('../../../frontend/src/landing/register.json', import.meta.url), 'utf8'));
 const index = JSON.parse(readFileSync(new URL('../src/nyayam/data/constitution-index.json', import.meta.url), 'utf8'));
 // As scripts/home_sources.py normalises the source texts: straight quotes, single spaces.
 const plain = (s) => norm(s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"'));
@@ -115,15 +116,15 @@ test('home: the first day’s register is the record’s, and what the page says
 });
 
 test('home: every image the story shows is in the registry, on disk, and listed with its provenance', () => {
-  const registry = readFileSync(new URL('../src/nyayam/home/images.js', import.meta.url), 'utf8');
-  const provenance = readFileSync(new URL('../HOMEPAGE_IMAGE_PROVENANCE.md', import.meta.url), 'utf8');
+  const registry = readFileSync(new URL('../../../frontend/src/landing/images.js', import.meta.url), 'utf8');
+  const provenance = readFileSync(new URL('../../../frontend/src/landing/IMAGE_PROVENANCE.md', import.meta.url), 'utf8');
   const used = new Set(['dandi-1930', 'manuscript-preamble', home.CHAIRMAN.image, ...home.ARC.filter((a) => a.image).map((a) => a.image)]);
   for (const s of home.SCENES) for (const k of [s.image, s.inset, s.detail]) if (k) used.add(k);
   const bad = [];
   for (const k of used) {
     if (!registry.includes(`'${k}': {`)) bad.push(`${k}: not in images.js`);
-    if (!existsSync(new URL(`../src/nyayam/home/img/${k}.webp`, import.meta.url))) bad.push(`${k}: no file`);
-    if (!provenance.includes(`\`${k}\``)) bad.push(`${k}: not in HOMEPAGE_IMAGE_PROVENANCE.md`);
+    if (!existsSync(new URL(`../../../frontend/src/landing/img/${k}.webp`, import.meta.url))) bad.push(`${k}: no file`);
+    if (!provenance.includes(`\`${k}\``)) bad.push(`${k}: not in frontend/src/landing/IMAGE_PROVENANCE.md`);
   }
   // Every entry says where it is from and what its rights are.
   const entries = [...registry.matchAll(/'[a-z0-9-]+': \{([\s\S]*?)\n {2}\},/g)];
@@ -134,20 +135,13 @@ test('home: every image the story shows is in the registry, on disk, and listed 
   expect(bad).toEqual([]);
 });
 
-test('home: every question opens a place that exists, and lands on Articles that exist', () => {
+test('home: every question lands on Articles that exist, and every kind names a Part that exists', () => {
+  // The landing page names the Articles as text; only the refund question links, into the product's flow (DEC-065).
   const ns = new Set(index.articles.map((a) => a.n));
   const bad = [];
   for (const q of home.QUESTIONS) {
     for (const n of q.lands) if (!ns.has(n)) bad.push(`${q.id}: no Article ${n}`);
-    const m = q.to.match(/^#\/constitution\/([^?]+)(?:\?(.*))?$/);
-    if (!m) {
-      if (q.to !== '#/situations/defective-product') bad.push(`${q.id}: ${q.to}`);
-      continue;
-    }
-    const params = new URLSearchParams(m[2] ?? '');
-    const rec = RECORDS[m[1]];
-    if (params.get('q') && !rec?.questions.some((x) => x.id === params.get('q'))) bad.push(`${q.id}: no question ${params.get('q')}`);
-    for (const c of params.get('at')?.split(',') ?? []) if (!rec?.clauses.some((x) => x.id === c)) bad.push(`${q.id}: no clause ${c}`);
+    if (q.to) bad.push(`${q.id}: links to ${q.to}`);
   }
   for (const k of home.KINDS) if (!index.parts.some((p) => p.id === k.part)) bad.push(`no Part ${k.part}`);
   expect(bad).toEqual([]);

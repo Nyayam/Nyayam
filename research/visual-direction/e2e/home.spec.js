@@ -1,4 +1,5 @@
-// The home page, "The Hand and the Word" (src/nyayam/home; HOMEPAGE_DIRECTIONS.md). These checks walk the story:
+// The landing page, "The Hand and the Word": Nyayam's one landing page, the product's own (frontend/src/landing;
+// DEC-065, DEC-066), which the lab shows at #/ (src/nyayam/Landing.jsx). These checks walk the story:
 // the opening words → 1930 → a demand and a right → the Assembly → B. R. Ambedkar, the Draft and the many who
 // changed and signed it → the hand-written Preamble lifting into print → the living framework → the questions → the
 // story in six lines → Nyayam. They check that what the page shows is the sources'
@@ -21,8 +22,8 @@ async function axe(page) {
 }
 
 const json = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
-const excerpts = json('../src/nyayam/home/excerpts.json').excerpts;
-const register = json('../src/nyayam/home/register.json');
+const excerpts = json('../src/data/landing-excerpts.json').excerpts;
+const register = json('../../../frontend/src/landing/register.json');
 const index = json('../src/nyayam/data/constitution-index.json');
 const byN = Object.fromEntries(json('../src/data/constitution.json').articles.map((a) => [a.n, a.text]));
 const plain = (s) => s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
@@ -314,7 +315,7 @@ test('the living framework: one mark per entry; the steps and the questions ligh
   await expect(page.locator('.hp-cell[data-lit]')).toHaveCount(2);
 });
 
-test('keyboard: Begin leads into the story, focus drives the stage, and the invitation opens the Constitution’s front door', async ({ page }) => {
+test('keyboard: Begin leads into the story, focus drives the stage, and the invitation starts with the reader’s situation', async ({ page }) => {
   await open(page);
   await page.getByRole('button', { name: 'Begin' }).focus();
   await page.keyboard.press('Enter');
@@ -328,17 +329,17 @@ test('keyboard: Begin leads into the story, focus drives the stage, and the invi
   await page.keyboard.press('Enter');
   await expect(page.locator('#hp-scene-signed details')).toHaveAttribute('open', '');
   await expect(page.locator('#hp-scene-signed')).toContainText('(The Honourable Shri Jawaharlal Nehru then signed the copies of the Constitution.)');
-  // A question in the framework.
-  await page.getByRole('link', { name: 'Can I be held without a reason?' }).focus();
-  await expect(page.locator('.hp-map-cap')).toHaveText('Articles 21 and 22');
-  // The end of the story is the start of the product: the Constitution's front door.
-  await page.getByRole('link', { name: 'Begin with the Constitution' }).focus();
+  // The questions: the refund one is the product's first situation and leads into it; the others are answered by
+  // Articles, which the landing page names as text (DEC-065).
+  await expect(page.getByRole('link', { name: 'Can I say what I think?' })).toHaveCount(0);
+  await expect(page.getByText('Can I say what I think?', { exact: true })).toBeAttached();
+  await page.getByRole('link', { name: 'The shop won’t refund a faulty product.' }).focus();
+  await expect(page.locator('.hp-map-cap')).toHaveText('Article 245');
+  // The end of the story is the start of the product: the reader's own situation. (In the lab, /start opens the
+  // prototype's consumer situation; in the product app it is the citizen flow.)
+  await page.getByRole('link', { name: 'Start with your situation', exact: true }).focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('h1')).toHaveText('What would you like to understand?');
-  await page.goto('/#/');
-  await page.getByRole('link', { name: 'Can I say what I think?' }).click();
-  await expect(page.locator('h1')).toHaveText('Article 19');
-  await expect(page.locator('.answer')).toContainText('No. Clauses (2) to (6)');
+  await expect(page.locator('h1')).toHaveText('A faulty product, and the seller refuses a refund');
 });
 
 test('reduced motion: the same story in steps — nothing animates, no WebGL, every state still reachable', async ({ page }) => {
@@ -408,7 +409,7 @@ test('accessibility: no serious axe violations through the story', async ({ page
   await page.locator('.hp-chair').scrollIntoViewIfNeeded();
   await page.waitForTimeout(1500);
   expect(await axe(page)).toEqual([]);
-  await page.getByRole('link', { name: 'Begin with the Constitution' }).scrollIntoViewIfNeeded();
+  await page.getByRole('link', { name: 'Start with your situation', exact: true }).scrollIntoViewIfNeeded();
   await page.waitForTimeout(2500); // the six closing lines arrive one by one
   expect(await axe(page)).toEqual([]);
 });

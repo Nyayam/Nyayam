@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* The landing page is the product's own (frontend/src/landing, shown by src/nyayam/Landing.jsx): its class names are
+   generated here too. */
+@source "../../../frontend/src/landing";
 
 /* Self-hosted fonts (OFL-1.1, bundled by Vite; no external requests). */
 @import "@fontsource-variable/anek-latin/wdth.css";
@@ -151,7 +154,10 @@ html[data-reduced-motion="true"] *, html[data-reduced-motion="true"] *::before, 
 .ask-small .ask-go { min-height: 2.5rem; padding-inline: 0.875rem; font-size: 0.9375rem; }
 @media (hover: hover) { .ask-go:hover { background: #2b2f38; } }
 
-/* Home — "The Hand and the Word" (src/nyayam/home; HOMEPAGE_DIRECTIONS.md). Visual first: one image, one date, one
+/* Since 21 Nov 2026 the home page is the product's landing page itself (src/nyayam/Landing.jsx), styled by its own
+   frontend/src/landing/landing.css. The rules below began as that page's styles and stay because the prototype's
+   other pages (Door, Article, Results) use them.
+   Home — "The Hand and the Word" (HOMEPAGE_DIRECTIONS.md). Visual first: one image, one date, one
    line per screen; the record behind each is one tap away. One motif: the Constitution's words, from the people and
    hands that made them, into print. Grounds in order: night for the history (photographs as found, in greyscale),
    the manuscript's own paper and gold for the moment hand becomes print, warm paper for the living document, the

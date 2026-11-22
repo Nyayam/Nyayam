@@ -120,10 +120,7 @@ Two further pages sit below the line:
 - **It fits the strict CSP.** It is installed from npm and bundled, with no CDN and no inline script. Because it ships as ES modules, only the parts in use are bundled.
 - **Size:** the site lists 24.5 KB for the full library, and 0.35 KB (SVG) to 6.4 KB (Draggable) per module. It does not say whether these figures are compressed. Measure with the bundle report.
 - **Reduced motion:** each visual gets one scope that follows the system setting and the lab's Reduce motion switch. With either on, every visual shows its end state in steps.
-- **Still to check when installing:**
-  - the licence (the pages read did not state it);
-  - the exact v4.5 call forms;
-  - the measured size.
+- **Checked when installing (20 Nov 2026):** the licence is MIT, the v4.5 call forms were read from the installed type definitions, and the size was measured. Details are in the Phase 0 record at the end.
 - **Not for the product yet.** The product has its own motion rules, motion-lint and a 90 KB budget, so adding anime.js there needs its own decision.
 
 ## Order of work
@@ -182,3 +179,45 @@ The first option in each row is the recommended one.
 - **The depth that impressed could be lost.** The 3D builds and the measurements stay in the Archive and Research notes.
 - **Two motion libraries during the move.** Motion and GSAP leave the lab in Phase 3.
 - **Time.** Every phase ends with a working lab.
+
+## Phase 0 record: Unfold spike (20 Nov 2026)
+
+Built on branch `research/lab-visual-first`, from `main` at `46f7996`. The five decisions above are still open; nothing here decides them. The spike follows the recommended options only where Phase 0 needs one (anime.js, the lab only).
+
+**Where:** `#/unfold`, with the lab bar and without the concept frame. Code in `src/visuals/unfold/`; data and the six purchases are Plain Sight's, unchanged.
+
+**anime.js, checked on install:**
+- **Version:** 4.5.0, pinned exactly; npm's `latest` tag on 20 Nov 2026.
+- **Licence:** MIT (the installed `LICENSE.md`, copyright Julian Garnier).
+- **Call forms:** read from the installed type definitions, not from memory: `createLayout(root, { children })` with `record()` and `animate({ enterFrom, leaveTo, onUpdate, onComplete })`; `createDrawable(paths)` with `draw`; `animate` on a CSS custom property (`'--mark'`); `stagger`.
+- **CSP:** it writes styles only through `element.style` and the Web Animations API; no `<style>` tags, no `style` attributes. No violation under the production CSP.
+- **Size:** the Unfold chunk is 70.7 KB raw, 22.7 KB brotli (JS), plus 1.3 KB brotli (CSS). It holds anime.js's `animate`, `createLayout`, `createDrawable`, `stagger` and the visual. It loads only on `#/unfold`.
+- **splitText is not used.** React owns the words, and splitText rewrites the DOM React manages. The words are split in React instead, each with a stable id.
+- **createScope is not used for reduced motion,** unlike the plan above. The lab already has one source of truth for it (`useReducedMotion`: the system setting or the lab's switch), and with it on, the visual skips every anime.js call and shows each end state at once.
+
+**What a visitor sees:**
+1. The question and the sentence as printed.
+2. "Unfold the sentence": every word moves to the part of the rule it belongs to (Who counts, Also counts, Does not count, Exception, Clarification), then the lines between the parts are drawn in.
+3. "Try it on a purchase": the answer appears at the top of the picture, the deciding words are highlighted and numbered in the order the clause decides, and the other parts fold to their first words.
+
+**Measured against the plan's rules** (`e2e/unfold.spec.js`, 14 tests on desktop and a 360 px phone, all passing):
+- one question of 6 words; the picture and its action on the first screen;
+- our words on the first screen, the law's words not counted: at most 60 (tested);
+- every word kept, once, and in order within its part (tested);
+- the "done when": after the resale purchase, the part that excludes resale is marked and numbered (tested);
+- reduced motion: every change instant, nothing lifted or moving (tested);
+- no sideways scroll at 320, 360 and 390 px after picking (tested); axe clean after picking (tested).
+
+**Measured frame cost (open: must be fixed before Phase 0 can close).** Chrome on this laptop, the production build, the longest main-thread task while each change plays:
+
+| Change | Normal speed | 6× CPU slowdown (the lab's low-end phone) |
+|---|---|---|
+| Unfold the sentence | no long task; worst frame 54 ms (desktop), 73 ms (phone) | 384–483 ms |
+| Pick a purchase | one task of 62–67 ms | **1.1–1.4 s** |
+
+At 6× this is not acceptable: picking a purchase freezes the page for over a second. The likely cost is createLayout reading the computed style of every element of the sheet, before and after each change. Plain Sight met the same wall with GSAP Flip (1.45 s at 6×) and solved it with a hand-written FLIP on the Web Animations API. Next step: profile it, then either let createLayout track only the parts that change or move the words with a hand FLIP and anime.js's WAAPI path. Measure again before the mentor's review.
+
+**Found while building, kept for Phases 1–3:**
+- `createLayout` lifts every element under its root out of the flow while it moves. Text that must keep its place needs an element of its own (a bare text node slides under its neighbours).
+- A grid item and a `fieldset` are as wide as their content by default. A scrolling chip row inside either widened the page to 1,111 px on a phone until `min-width: 0` was set.
+- With anything inserted above the moving picture, the picture jumped. The answer now sits inside the picture, and the purchases sit beside it (desktop) or in a bar at the bottom of the screen (phone).
