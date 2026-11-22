@@ -1,0 +1,201 @@
+/*
+ * The Constitution in pictures (src/visuals/pictures). Research only. Concept — not approved.
+ * One colour per kind of sentence, from the lab's palette (index.css); every text colour is >= 4.5:1 on paper.
+ * Colour never works alone: each kind also has its own mark and name.
+ */
+[data-kind='prohibit'] { --k: var(--color-exclude); }
+[data-kind='right'] { --k: var(--color-k-right); }
+[data-kind='rule'] { --k: var(--color-ink); }
+[data-kind='power'] { --k: var(--color-include); }
+[data-kind='aim'] { --k: var(--color-time); }
+[data-kind='create'] { --k: var(--color-national); }
+[data-kind='define'] { --k: var(--color-clarify); }
+[data-kind='saving'] { --k: var(--color-except); }
+[data-kind='abolish'] { --k: var(--color-exclude); }
+[data-kind='statement'] { --k: var(--color-ink-2); }
+[data-kind='omitted'] { --k: var(--color-ink-2); }
+[data-kind='gate'] { --k: var(--color-k-right); }
+
+/* ---------- page ---------- */
+.pv-page { max-width: 64rem; margin-inline: auto; padding: 1.5rem 1rem 4rem; }
+@media (min-width: 640px) { .pv-page { padding-inline: 1.5rem; } }
+.pv-head { display: grid; gap: 0.5rem; justify-items: start; }
+.pv-eyebrow { font-size: 0.875rem; color: var(--color-ink-2); }
+.pv-title { font-size: clamp(2.25rem, 5vw, 3.5rem); line-height: 0.98; text-wrap: balance; max-width: 22ch; }
+.pv-heading { color: var(--color-ink-2); font-size: 1.0625rem; }
+.pv-lede { font-size: 1.125rem; color: var(--color-ink-2); max-width: 40rem; text-wrap: pretty; }
+
+.pv-modes { display: inline-flex; margin-top: 1rem; border: 1px solid var(--color-rule); border-radius: 999px; padding: 3px; background: var(--color-table); }
+.pv-modes button { min-height: 2.5rem; padding: 0 1rem; border-radius: 999px; font-size: 0.9375rem; color: var(--color-ink-2); }
+.pv-modes button[aria-pressed='true'] { background: var(--color-paper); color: var(--color-ink); font-weight: 600; box-shadow: 0 1px 2px rgb(21 23 28 / 0.12); }
+
+/* One Article: on a phone, the question, then the picture, then the rest, in one column (the side column's parts
+   join the page's grid and are ordered round the picture). From 1024 px, the side column is held beside the picture. */
+.pv-article { display: grid; grid-template-columns: minmax(0, 1fr); }
+.pv-side { display: contents; }
+.pv-head { order: 1; }
+.pv-figure { order: 2; margin-top: 1.25rem; min-width: 0; }
+.pv-caption { order: 3; margin-top: 0.75rem; }
+.pv-words { order: 4; }
+.pv-actions { order: 5; }
+.pv-law { order: 6; }
+.pv-nav { order: 7; }
+@media (max-width: 1023px) {
+  /* The chosen words stay in view at the bottom of the screen while the picture is read. */
+  .pv-words[data-picked] { position: sticky; bottom: 0.5rem; z-index: 20; box-shadow: 0 6px 24px -12px rgb(21 23 28 / 0.45); }
+}
+@media (min-width: 1024px) {
+  .pv-article { max-width: 84rem; grid-template-columns: minmax(19rem, 25rem) minmax(0, 1fr); column-gap: 3.5rem; align-items: start; }
+  .pv-side { display: block; grid-column: 1; grid-row: 1; position: sticky; top: 1rem; max-height: calc(100dvh - 2rem); overflow-y: auto; padding-bottom: 1rem; }
+  .pv-figure { grid-column: 2; grid-row: 1; margin-top: 0.5rem; }
+  .pv-figure[data-story] { max-width: 40rem; }
+  .pv-side > * + * { margin-top: 1rem; }
+  .pv-side .pv-law { max-height: 18rem; }
+  .pv-side .pv-nav { margin-top: 1.5rem; }
+}
+.pv-head .pv-modes { justify-self: start; }
+.pv-sentence { font-size: 1.1875rem; line-height: 1.4; max-width: 38rem; text-wrap: pretty; }
+.pv-sentence .draft-label { white-space: nowrap; }
+.pv-legend { display: flex; flex-wrap: wrap; gap: 0.375rem 1rem; font-size: 0.875rem; color: var(--color-ink-2); }
+.pv-legend li { display: inline-flex; align-items: center; gap: 0.375rem; }
+.pv-legend svg { color: var(--k); }
+
+.pv-words { margin-top: 1rem; min-height: 3.25rem; padding: 0.75rem 1rem; border-radius: 10px; background: var(--color-table); font-size: 1rem; display: flex; flex-wrap: wrap; gap: 0.25rem 0.75rem; align-items: baseline; }
+.pv-words-role { font-size: 0.8125rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-ink-2); }
+.pv-words q { font-size: 1.125rem; }
+
+.pv-actions { margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+.pv-button { min-height: 2.75rem; padding: 0 1.125rem; border-radius: 8px; border: 1.5px solid var(--color-ink); font-weight: 600; }
+.pv-button:hover { background: var(--color-table); }
+.pv-law { margin-top: 1rem; padding: 1.25rem; border: 1px solid var(--color-rule); border-radius: 10px; white-space: pre-line; font-size: 1.0625rem; line-height: 1.6; max-width: 46rem; max-height: 28rem; overflow: auto; }
+.pv-note { order: 6; font-size: 0.875rem; color: var(--color-ink-2); max-width: 36rem; }
+.pv-law mark { background: var(--color-mark); color: var(--color-ink); border-radius: 2px; }
+
+.pv-nav { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--color-rule); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; }
+.pv-nav > :last-child { justify-self: end; }
+.pv-step { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; font-weight: 600; }
+.pv-step:hover { text-decoration: underline; }
+
+/* ---------- the drawn sentences (AutoPicture) ---------- */
+.ap { display: grid; gap: 0.875rem; }
+.ap-clause { border: 1px solid var(--color-rule); border-inline-start: 4px solid var(--k); border-radius: 10px; padding: 0.75rem 0.875rem 0.875rem; background: var(--color-paper); }
+.ap-head { display: flex; align-items: center; gap: 0.625rem; font-size: 0.8125rem; color: var(--color-ink-2); }
+.ap-num { font-family: var(--font-serif); font-size: 1rem; color: var(--color-ink); }
+.ap-kind { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--k); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.ap-sentence + .ap-sentence { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed var(--color-rule); }
+.ap-sentence { margin-top: 0.5rem; }
+.ap-mods { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-bottom: 0.5rem; }
+.ap-row { display: grid; grid-template-columns: minmax(5rem, 9rem) 4.5rem minmax(0, 1fr); align-items: center; gap: 0.5rem; }
+@media (min-width: 640px) { .ap-row { grid-template-columns: minmax(7rem, 12rem) 6.5rem minmax(0, 1fr); gap: 0.75rem; } }
+.ap-row-plain { grid-template-columns: minmax(0, 1fr); }
+.ap-who { display: flex; justify-content: center; }
+.ap-verb { display: grid; justify-items: center; gap: 0.125rem; color: var(--k); }
+.ap-arrow { width: 100%; height: auto; transform-origin: left center; }
+.ap-what { display: grid; gap: 0.375rem; justify-items: start; min-width: 0; }
+
+.ap-part { display: inline-flex; flex-direction: column; align-items: center; gap: 0.25rem; text-align: center; border-radius: 8px; padding: 0.25rem 0.375rem; min-height: 2.75rem; min-width: 2.75rem; justify-content: center; }
+.ap-part:hover { background: var(--color-table); }
+.ap-part .ap-label { font-size: 0.9375rem; line-height: 1.2; text-wrap: balance; }
+.ap-who .ap-part { color: var(--color-ink); }
+.ap-who .ap-label { font-weight: 600; }
+.ap-what .ap-part { align-items: flex-start; text-align: start; flex-direction: row; gap: 0.5rem; }
+.ap-what .ap-part .ap-label { font-family: var(--font-serif); font-size: 1.0625rem; }
+.ap-verb-words { min-height: 2rem; padding-block: 0; }
+.ap-verb-words .ap-label { font-size: 0.8125rem; font-weight: 600; color: var(--k); }
+.ap-row-plain .ap-part { align-items: flex-start; text-align: start; }
+.ap-row-plain .ap-label { font-family: var(--font-serif); font-size: 1.0625rem; }
+.ap-spark { color: var(--k); }
+
+.ap-mod { flex-direction: row; gap: 0.375rem; border: 1px solid var(--color-rule); border-radius: 999px; padding: 0.25rem 0.75rem; min-height: 2.25rem; }
+.ap-mod-name { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--color-ink-2); }
+.ap-mod .ap-label { font-family: var(--font-serif); font-size: 0.9375rem; }
+
+.ap-except { color: var(--color-k-right); }
+.ap-except .ap-label { color: var(--color-ink); }
+.ap-gate { color: var(--color-k-right); flex: none; }
+
+.ap-items { margin-top: 0.625rem; display: flex; flex-wrap: wrap; gap: 0.375rem; padding-inline-start: 0.25rem; }
+.ap-items .ap-part { flex-direction: row; align-items: baseline; gap: 0.375rem; border: 1px solid var(--color-rule); border-radius: 8px; padding: 0.375rem 0.625rem; text-align: start; max-width: 22rem; }
+.ap-items .ap-label { font-family: var(--font-serif); font-size: 0.9375rem; }
+.ap-item-label { font-family: var(--font-serif); color: var(--k); font-size: 0.875rem; }
+.ap-item-omitted { border-style: dashed !important; color: var(--color-ink-2); }
+.ap-more { min-height: 2.75rem; padding: 0 0.75rem; border-radius: 8px; border: 1px dashed var(--color-line); font-size: 0.875rem; }
+
+.ap-tail, .ap-explanation { margin-top: 0.5rem; }
+.ap-tail .ap-part, .ap-explanation .ap-part { align-items: flex-start; text-align: start; }
+.ap-tail .ap-label, .ap-explanation .ap-label { font-family: var(--font-serif); }
+.ap-explanation .ap-label { color: var(--color-ink-2); }
+.ap-proviso { margin-top: 0.5rem; display: flex; align-items: center; gap: 0.25rem; padding-inline-start: 1rem; }
+.ap-branch { width: 1.25rem; height: 1.5rem; border-inline-start: 2px solid var(--color-k-right); border-bottom: 2px solid var(--color-k-right); border-end-start-radius: 8px; margin-top: -1rem; flex: none; }
+.ap-proviso .ap-part { flex-direction: row; gap: 0.5rem; align-items: center; text-align: start; }
+.ap-proviso .ap-label { font-family: var(--font-serif); }
+.ap-omitted { margin-top: 0.375rem; color: var(--color-ink-2); }
+.ap-empty { display: grid; justify-items: start; gap: 0.75rem; padding: 2rem 0; color: var(--color-ink-2); max-width: 32rem; }
+
+/* Until a clause is drawn, its parts are hidden; each is shown by its own step of play() (an inline style, which wins
+   over this rule), so nothing appears before its turn. */
+.ap-clause[data-play='wait'] :is(.ap-sentence, .ap-items, .ap-tail, .ap-proviso, .ap-explanation) { opacity: 0; }
+.ap-clause[data-play='run'] :is(.ap-mod, .ap-who > *, .ap-verb-words, .ap-what > .ap-part, .ap-row-plain > *, .ap-items > li, .ap-tail, .ap-proviso, .ap-explanation) { opacity: 0; }
+
+/* ---------- the scenes ---------- */
+.sc { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font-sans); }
+@media (max-width: 639px) { .pv-figure[data-story] { margin-inline: -0.75rem; } }
+/* Only what anime.js moves turns about its own centre; a figure's placement (its inner transform) is left alone. */
+.sc .sc-step, .sc .s14-stepbox, .sc .s17-brick { transform-box: fill-box; transform-origin: center; }
+.sc .sc-blue-fill { fill: var(--color-k-right); stroke: var(--color-paper); stroke-width: 3; }
+.sc path, .sc circle, .sc rect { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sc-fig { stroke: var(--color-ink); }
+.sc-t { fill: var(--color-ink); }
+.sc-strong { font-weight: 650; }
+.sc-law { font-family: var(--font-serif); fill: var(--color-ink); }
+.sc-muted { fill: var(--color-ink-2); }
+.sc-red { fill: var(--color-exclude); font-weight: 650; }
+.sc-blue { fill: var(--color-k-right); font-weight: 650; }
+.sc-teal { fill: var(--color-include); font-weight: 650; }
+.sc-amber { fill: var(--color-time); font-weight: 650; }
+.sc-red-stroke { stroke: var(--color-exclude); stroke-width: 4; }
+.sc-blue-stroke { stroke: var(--color-k-right); stroke-width: 4; }
+.sc-teal-stroke { stroke: var(--color-include); stroke-width: 4; }
+.sc-amber-stroke { stroke: var(--color-time); stroke-width: 3; }
+.sc-ink-stroke { stroke: var(--color-ink); stroke-width: 3; }
+.sc-line-stroke { stroke: var(--color-line); stroke-width: 2.5; }
+.sc .sc-paper { fill: var(--color-paper); }
+.sc .sc-token { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 2.5; }
+.sc-wall { stroke: var(--color-ink); stroke-width: 7; }
+.s14-stepbox { fill: var(--color-table) !important; stroke: var(--color-line); stroke-width: 2; transform-origin: bottom; }
+.s21-door { transform-origin: 0% 0%; }
+.sc-hot { cursor: pointer; outline: none; }
+.sc-hit { fill: transparent !important; stroke: none; }
+.sc-hot:hover .sc-hit { fill: rgb(21 23 28 / 0.04) !important; }
+.sc-hot:focus-visible .sc-hit { stroke: var(--color-focus); stroke-width: 3; }
+/* Before the scene starts, nothing shows; while it plays, its later steps stay hidden until their own step shows them
+   (an inline style, which wins over this rule). */
+.sc[data-play='wait'] > * { opacity: 0; }
+.sc[data-play='run'] .sc-step { opacity: 0; }
+
+/* ---------- the wall ---------- */
+.pv-filter { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.pv-filter button { display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; padding: 0 0.875rem; border: 1px solid var(--color-rule); border-radius: 999px; font-size: 0.9375rem; }
+.pv-filter button svg { color: var(--k); }
+.pv-filter button[aria-pressed='true'] { border-color: var(--k); box-shadow: inset 0 0 0 1px var(--k); font-weight: 600; }
+.pv-count { color: var(--color-ink-2); font-size: 0.8125rem; }
+.pv-wall { margin-top: 1.5rem; display: grid; gap: 1.5rem; }
+.pv-part-title { font-size: 1rem; font-weight: 600; }
+.pv-part-id { font-family: var(--font-serif); font-weight: 500; color: var(--color-ink-2); margin-inline-end: 0.25rem; }
+.pv-tiles { margin-top: 0.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(3.25rem, 1fr)); gap: 0.25rem; }
+.pv-tile a { display: grid; justify-items: center; gap: 0.125rem; padding: 0.375rem 0.125rem; border-radius: 8px; border: 1px solid var(--color-rule); font-size: 0.8125rem; min-height: 2.75rem; transition: opacity 200ms var(--ease-standard); }
+.pv-tile a:hover { border-color: var(--k); background: var(--color-table); }
+.pv-tile svg { color: var(--k); }
+.pv-tile[data-scene] a { border-color: var(--k); border-width: 2px; }
+.pv-wall[data-only] .pv-tile a { opacity: 0.18; }
+.pv-wall[data-only='prohibit'] .pv-tile[data-kind='prohibit'] a,
+.pv-wall[data-only='right'] .pv-tile[data-kind='right'] a,
+.pv-wall[data-only='rule'] .pv-tile[data-kind='rule'] a,
+.pv-wall[data-only='power'] .pv-tile[data-kind='power'] a,
+.pv-wall[data-only='aim'] .pv-tile[data-kind='aim'] a,
+.pv-wall[data-only='create'] .pv-tile[data-kind='create'] a,
+.pv-wall[data-only='define'] .pv-tile[data-kind='define'] a,
+.pv-wall[data-only='saving'] .pv-tile[data-kind='saving'] a,
+.pv-wall[data-only='abolish'] .pv-tile[data-kind='abolish'] a,
+.pv-wall[data-only='statement'] .pv-tile[data-kind='statement'] a,
+.pv-wall[data-only='omitted'] .pv-tile[data-kind='omitted'] a { opacity: 1; }

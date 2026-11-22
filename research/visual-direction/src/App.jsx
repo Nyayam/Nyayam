@@ -29,7 +29,10 @@ const LAZY = Object.fromEntries(CONCEPTS.map((c) => [c.id, lazy(c.load)]));
 // frame's six paragraphs. Each visual is its own chunk; anime.js loads only with them.
 const VISUALS = {
   '/unfold': lazy(() => import('./visuals/unfold/Unfold.jsx')),
+  // The Constitution in pictures: #/see (every Article) and #/see/21 (one Article, drawn).
+  '/see': lazy(() => import('./visuals/pictures/Pictures.jsx')),
 };
+const visualOf = (path) => VISUALS[path] ?? (path.startsWith('/see/') ? VISUALS['/see'] : null);
 
 function Loading() {
   return <p className="mx-auto max-w-[96rem] px-4 py-24 text-ink-2 sm:px-6">Loading the concept…</p>;
@@ -40,7 +43,7 @@ export default function App() {
   const path = useHashRoute();
   const concept = byPath(path);
   const Concept = useMemo(() => (concept ? LAZY[concept.id] : null), [concept]);
-  const Visual = VISUALS[path] ?? null;
+  const Visual = visualOf(path);
   const lab = path === '/lab' || path === '/atlas-lab' || Boolean(concept) || Boolean(Visual);
 
   return (
