@@ -221,3 +221,79 @@ At 6× this is not acceptable: picking a purchase freezes the page for over a se
 - `createLayout` lifts every element under its root out of the flow while it moves. Text that must keep its place needs an element of its own (a bare text node slides under its neighbours).
 - A grid item and a `fieldset` are as wide as their content by default. A scrolling chip row inside either widened the page to 1,111 px on a phone until `min-width: 0` was set.
 - With anything inserted above the moving picture, the picture jumped. The answer now sits inside the picture, and the purchases sit beside it (desktop) or in a bar at the bottom of the screen (phone).
+
+## The Constitution, drawn as you read (22–23 Nov 2026)
+
+On 22 Nov 2026 the lead asked for the Constitution to be learnt through animated illustration, Article by Article, with less written content. On 23 Nov they set the direction: *visual does not mean pictures only*. Every clause of every Article should have animation running beside it while the reader scrolls the Article.
+
+This is the work so far. It is in the lab only, on the same branch, and decides none of the five decisions above.
+
+**Where:**
+- `#/see/21` is one Article, read by scrolling. Code: `src/visuals/pictures/`; tests: `e2e/pictures.spec.js`.
+- `#/see` is the wall: all 506 entries by Part, each marked by what its first sentence does.
+
+**How an Article page works** (`ScrollArticle.jsx`):
+- **The words.** The Article's exact words appear clause by clause, the whole text and nothing else (tested on Articles 19, 22, 245 and 368).
+- **The stage.** Beside the words (below the bar on a phone), a stage stays on screen.
+- **Scrolling through a clause runs its drawing,** and lights its words in the same order: who, then *must / may / must not*, then what, then the exception, the proviso and the listed items.
+- **Scrolling on hands the stage to the next clause.** Scrolling back runs it all backwards. This is anime.js `onScroll` with `sync`: the scroll position is the animation's position. Nothing plays by itself, and nothing loops.
+
+**Every clause of every Article is drawn by rule** (`shape.js`, `Tableau.jsx`). The Constitution is written in a few sentence shapes, and each has one mark:
+
+| Shape | Example | Mark |
+|---|---|---|
+| shall not, No … shall | 14, 21 | arrow stopped by a bar |
+| shall have the right | 19 | double line |
+| shall | 52, 79 | solid arrow |
+| may | 245, 368 | dashed arrow |
+| shall endeavour | Part IV | dotted path to a target |
+| There shall be | 52, 124 | a burst |
+| means, includes | 12, 366 | a ring |
+| Nothing in … shall | 15(3), 19(2) | a gate in another rule |
+
+The drawing also shows:
+- the phrases that change a clause, as tags: "Notwithstanding" (overrides), "Subject to" (yields to), "If" or "When";
+- exceptions, as an opening gate;
+- provisos, as a branch;
+- listed items, as cards.
+
+**What is checked:**
+- Every part of every drawing is a span of the Article's exact text, tested for all 506 entries.
+- The rules read 929 of 1,082 clauses in force (85.9 %). The others are drawn as plain statements, never guessed.
+
+**Six Articles have an illustrated scene** that the scroll runs across all their clauses (`scenes.jsx`):
+- **14:** people on uneven steps are levelled under one canopy, and the State's "shall not deny" is stopped.
+- **17:** "Untouchability" is struck out, a wall falls, and the scales mark the offence.
+- **19:** the six freedoms around the citizens; their "reasonable restrictions" fences appear as clauses (2) to (6) are read.
+- **21:** an arrow is stopped at the person's ring. A door opens only for "procedure established by law", and a dot travels that path in (createMotionPath).
+- **21A:** an age line, the band "six to fourteen", and the children in it joined to the school.
+- **32:** the guaranteed road to the Supreme Court, with the dot travelling it, and the five writs.
+
+Each scene's question is the page heading. Its draft reading follows the Article, marked "Draft — not reviewed". Every word drawn in a scene is checked against the text.
+
+**Access:**
+- The words on the page are the text version. The stage only repeats their first words, so it is hidden from assistive technology and holds nothing that takes focus.
+- With reduced motion, nothing is driven by the scroll: each clause is shown drawn beside its words, and each scene is shown finished.
+
+**Why SVG and anime.js, not WebGL, for the Articles:**
+- the words stay real, sharp and exact at any zoom;
+- the drawings cost little on a low-end phone;
+- anime.js links them to the scroll in both directions.
+
+WebGL stays for what has thousands of things at once, such as the whole Constitution as one space (Relief, Atlas).
+
+**Measured at 6× CPU, 390 px** (`scripts/probe-pictures.mjs`, production build, before the scroll version):
+- **While a drawing plays:** 2–3 frames over 50 ms in seven seconds.
+- **On load:** tasks of 100–190 ms, mostly loading the edition's text (the same chunk the Article pages already load).
+- **Building the drawings:** all 506 at once was a task of about 110 ms. Now an Article's page builds only its own, and the wall builds its marks in batches between frames.
+- **The wall's tile entrance was removed.** It was decoration (rule 5), and it cost a 50–60 ms task every frame for half a second. The wall's worst frame went from 475 ms to 179 ms.
+- **Not yet measured:** scroll-driven frames on long Articles (366, 371D). Measure them next.
+
+**Found while building:**
+- **Article 395 in the research text** runs on into all the Schedules (79,637 characters). Its drawing stops at the First Schedule and says so. The fixture itself is unchanged.
+- **The first version drew pictures in place of the text.** The lead corrected it on 23 Nov: the words stay, and the motion runs beside them.
+
+**Open, for the lead:**
+- **Which Articles get a scene next.** Candidates: 15 (the five grounds and the special provisions), 51A (the duties), 368 (amending), and 352/356 (emergencies).
+- **The draft readings and the rule-read drawings need a legal reviewer** before anyone outside the team sees them. The rules read the words' grammar, not their legal effect.
+- **Whether the product's Article page should use this reading.** That is a product change and needs its own decision.

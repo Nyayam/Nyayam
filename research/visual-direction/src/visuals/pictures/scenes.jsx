@@ -1,37 +1,23 @@
 // Illustrated scenes for the Articles people ask about most. Concept — not approved.
 //
-// Each scene answers one question with one moving picture. Every word drawn in a scene is the Article's own, cut from
-// the 1 May 2024 edition (e2e/pictures.spec.js checks each against the text); choosing a part shows its words. The
-// one sentence beside each scene is Nyayam's draft reading, marked as such. The figures are generic line drawings.
-//
-// Motion shows the change the Article makes: an arrow stopped at a person, people brought level, a word struck out,
-// a road to a court. It plays once; "Play again" replays it. With reduced motion, the scene is shown finished.
-import { useContext, useEffect, useRef } from 'react';
-import { createDrawable, createMotionPath, createTimeline, stagger } from 'animejs';
-import { PickContext } from './AutoPicture.jsx';
+// Each scene answers one question with one moving picture, held on the stage beside the Article's words while the
+// reader scrolls (ScrollArticle.jsx): the scroll runs the scene forward through the Article's clauses and back again.
+// Every word drawn in a scene is the Article's own, cut from the 1 May 2024 edition (e2e/pictures.spec.js checks each
+// against the text). The one sentence after each scene is Nyayam's draft reading, marked as such. The figures are
+// generic line drawings. With reduced motion, the scene is shown finished.
+import { createContext, useContext, useEffect, useRef } from 'react';
+import { createDrawable, createMotionPath, createTimeline, onScroll, stagger } from 'animejs';
 import { ACTOR_PATHS } from './marks.jsx';
+
+/** The element whose scroll runs the scene (the Article's list of clauses); null: the scene is shown finished. */
+export const TrackContext = createContext(null);
 
 // ---------- kit ----------
 
-/** A part of a scene that can be chosen: its words are shown beside the picture. */
-function Hot({ words, name, box, children, className = '' }) {
-  const pick = useContext(PickContext);
-  const go = () => pick({ words, role: 'scene' });
+/** A part of a scene, named by the Article's words it draws (data-words, checked against the text). */
+function Hot({ words, children, className = '' }) {
   return (
-    <g
-      className={`sc-hot ${className}`}
-      role="button"
-      tabIndex={0}
-      aria-label={name ?? words}
-      onClick={go}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          go();
-        }
-      }}
-    >
-      {box && <rect className="sc-hit" x={box[0]} y={box[1]} width={box[2]} height={box[3]} rx="10" />}
+    <g className={`sc-hot ${className}`} data-words={words}>
       {children}
     </g>
   );
@@ -68,18 +54,19 @@ function Fig({ actor, x, y, s = 2, className = '' }) {
 /** The strokes of a figure, for createDrawable. */
 const strokes = (cls) => `.${cls} path, .${cls} circle, .${cls} rect`;
 
-/** The scene's timeline: built when the scene mounts, played once, reverted when it leaves. */
+/**
+ * The scene's timeline, linked to the reader's scroll through the Article's clauses (TrackContext), or shown finished
+ * when there is no track (reduced motion). Reverted when the scene leaves.
+ */
 function useScene(ref, reduced, build) {
+  const track = useContext(TrackContext);
   useEffect(() => {
     const el = ref.current;
-    if (!el || reduced) return undefined;
+    if (!el || reduced || !track?.current) return undefined;
     const q = (sel) => [...el.querySelectorAll(sel)];
     const tl = createTimeline({
-      autoplay: false,
       defaults: { ease: 'outQuart', duration: 500 },
-      onComplete: () => {
-        el.dataset.play = 'done';
-      },
+      autoplay: onScroll({ target: track.current, enter: '80% top', leave: '45% bottom', sync: 0.35 }),
     });
     // Every stroke drawn later in the scene starts undrawn, at time zero.
     const draw = (sel) => {
@@ -88,20 +75,17 @@ function useScene(ref, reduced, build) {
       return d;
     };
     build(tl, q, draw, el);
-    tl.seek(0);
-    el.dataset.play = 'run';
-    tl.play();
     return () => tl.revert();
-    // The scene is built once per mount; "Play again" mounts it afresh.
+    // The scene is built once per mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduced]);
+  }, [reduced, track]);
 }
 
 function Scene({ id, label, viewBox, reduced, build, children }) {
   const ref = useRef(null);
   useScene(ref, reduced, build);
   return (
-    <svg ref={ref} viewBox={viewBox} className={`sc sc-${id}`} role="group" aria-label={label} data-play={reduced ? undefined : 'wait'}>
+    <svg ref={ref} viewBox={viewBox} className={`sc sc-${id}`} aria-label={label} data-play={reduced ? undefined : 'sync'}>
       {children}
     </svg>
   );
@@ -174,6 +158,80 @@ function Scene21({ reduced }) {
         />
         <circle className="s21-traveller sc-step sc-blue-fill" r="10" cx={reduced ? 318 : 0} cy={reduced ? 252 : 0} />
         <Words x={20} y={496} lines={['except according to', 'procedure established by law']} size={26} anchor="start" className="sc-blue s21-proc sc-step" />
+      </Hot>
+    </Scene>
+  );
+}
+
+// ---------- Article 21A ----------
+
+// An age line from birth to 18; the Article covers the band from six to fourteen.
+const AGE = (y) => 40 + y * (520 / 18);
+const CHILDREN_21A = [
+  { age: 3, inside: false },
+  { age: 7.5, inside: true },
+  { age: 10, inside: true },
+  { age: 12.5, inside: true },
+  { age: 16, inside: false },
+];
+
+function Scene21A({ reduced }) {
+  return (
+    <Scene
+      id="21A"
+      viewBox="0 0 600 460"
+      label="Article 21A as a picture: the State provides free and compulsory education; on a line of ages, the band from six to fourteen is marked, and the children in it are joined to the school."
+      reduced={reduced}
+      build={(tl, q, draw) => {
+        tl.add(draw(strokes('s21a-state')), { ...DRAW, duration: 700 }, 0)
+          .add(q('.s21a-state-words'), { opacity: [0, 1] }, 300)
+          .add(draw('.s21a-provide'), { ...DRAW, duration: 600 }, 700)
+          .add(q('.s21a-provide-words, .s21a-head'), { opacity: [0, 1] }, 900)
+          .add(draw('.s21a-school'), { ...DRAW, duration: 800 }, 1200)
+          .add(q('.s21a-education'), RISE, 1500)
+          .add(draw('.s21a-ruler'), { ...DRAW, duration: 600 }, 1900)
+          .add(q('.s21a-child'), { ...RISE, delay: stagger(110) }, 2200)
+          .add(q('.s21a-band'), { opacity: [0, 1], scaleX: [0, 1], duration: 700, ease: 'inOutCubic' }, 2900)
+          .add(q('.s21a-ages'), RISE, 3300)
+          .add(q('.s21a-child[data-outside]'), { opacity: [1, 0.35] }, 3300)
+          .add(draw('.s21a-way'), { ...DRAW, duration: 800, delay: stagger(120) }, 3700)
+          .add(q('.s21a-manner'), { opacity: [0, 1] }, 4500);
+      }}
+    >
+      <Hot words="The State" box={[14, 18, 110, 136]}>
+        <Fig actor="state" x={64} y={62} s={1.4} className="s21a-state" />
+        <Words x={64} y={136} lines="The State" size={22} className="sc-strong s21a-state-words sc-step" />
+      </Hot>
+      <Hot words="shall provide" box={[120, 22, 300, 56]}>
+        <path className="s21a-provide sc-ink-stroke" d="M120 64H402" strokeWidth="4" />
+        <path className="s21a-head sc-ink-stroke sc-step" d="M392 54l12 10-12 10" strokeWidth="4" />
+        <Words x={262} y={48} lines="shall provide" size={22} className="sc-strong s21a-provide-words sc-step" />
+      </Hot>
+      <Hot words="free and compulsory education" box={[100, 76, 520, 60]}>
+        <path className="s21a-school sc-blue-stroke" d="M426 104V56l48-34 48 34v48zM460 104V78h28v26M474 50v.5" />
+        <Words x={262} y={102} lines="free and compulsory education" size={22} className="sc-blue s21a-education sc-step" />
+      </Hot>
+      <Hot words="all children" box={[60, 150, 480, 128]}>
+        {CHILDREN_21A.map((c) => (
+          <g key={c.age} className="s21a-child sc-step" data-outside={c.inside ? undefined : ''}>
+            <Fig actor="person" x={AGE(c.age)} y={250} s={1.05} />
+          </g>
+        ))}
+        {CHILDREN_21A.filter((c) => c.inside).map((c) => (
+          <path key={c.age} className="s21a-way sc-blue-stroke" d={`M${AGE(c.age)} 222C${AGE(c.age)} 170 474 180 474 110`} strokeWidth="3" />
+        ))}
+      </Hot>
+      <Hot words="all children of the age of six to fourteen years" box={[30, 280, 540, 128]}>
+        <rect className="s21a-band sc-step" x={AGE(6)} y="286" width={AGE(14) - AGE(6)} height="28" rx="4" style={{ transformOrigin: 'left center' }} />
+        <path className="s21a-ruler sc-ink-stroke" d={`M${AGE(0)} 300H${AGE(18)}${Array.from({ length: 19 }, (_, a) => `M${AGE(a)} ${a % 2 ? 294 : 290}V300`).join('')}`} />
+        <g className="s21a-ages sc-step">
+          <Words x={AGE(6)} y={338} lines="six" size={22} className="sc-blue" />
+          <Words x={AGE(14)} y={338} lines="fourteen" size={22} className="sc-blue" />
+          <Words x={(AGE(6) + AGE(14)) / 2} y={376} lines={['all children of the age of', 'six to fourteen years']} size={22} className="sc-strong" />
+        </g>
+      </Hot>
+      <Hot words="in such manner as the State may, by law, determine" box={[30, 414, 540, 42]}>
+        <Words x={300} y={444} lines="in such manner as the State may, by law, determine" size={20} className="sc-muted s21a-manner sc-step" />
       </Hot>
     </Scene>
   );
@@ -472,6 +530,12 @@ export const SCENES = {
     sentence: 'Only according to a procedure established by law. Otherwise, no person may be deprived of either.',
     Picture: Scene21,
     words: ['No person', 'his life or personal liberty', 'shall be deprived of', 'except according to procedure established by law', 'except according to', 'procedure established by law'],
+  },
+  '21A': {
+    question: 'Must the State educate every child?',
+    sentence: 'Every child aged six to fourteen: free and compulsory education, in the manner a law sets out.',
+    Picture: Scene21A,
+    words: ['The State', 'shall provide', 'free and compulsory education', 'all children', 'all children of the age of six to fourteen years', 'six', 'fourteen', 'in such manner as the State may, by law, determine'],
   },
   32: {
     question: 'Where can I go when a fundamental right is broken?',

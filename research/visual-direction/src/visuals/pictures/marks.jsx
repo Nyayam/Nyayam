@@ -3,7 +3,7 @@
 // (createDrawable). Concept — not approved. The figures are generic; none is the State Emblem or any real building.
 
 /** Each kind's mark, 24 x 24. */
-const KIND_PATHS = {
+export const KIND_PATHS = {
   prohibit: (
     <>
       <circle cx="12" cy="12" r="8.5" />

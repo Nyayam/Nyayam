@@ -8,8 +8,8 @@ const AXE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const ROUTES = ['/', '/understand', '/constitution', '/constitution/19', '/constitution/21', '/constitution/14', '/constitution/32', '/constitution/358', '/constitution/19/atlas', '/situations/defective-product', '/rules/e-commerce', '/ask?q=election', '/lab', '/unfold', '/see', '/see/21', '/see/19', '/see/368', '/plain-sight', '/situation-map', '/route', '/clock', '/layers', '/atlas', '/relief', '/codex', '/atlas-lab'];
 // '/': the landing page's opening words arrive one at a time (about 2 s); axe counts opacity, so it checks the settled
 // state, as the product's own e2e does (frontend/e2e/landing.spec.js).
-// '/see/21', '/see/19': an illustrated Article's scene plays once (about 5 s); axe checks it finished.
-const SETTLE = { '/': 2500, '/see/21': 6500, '/see/19': 4500, '/see/368': 1500, '/atlas': 2500, '/relief': 2500, '/codex': 2500, '/layers': 2500, '/constitution/19/atlas': 2500, '/rules/e-commerce': 2500 };
+// '/see/…': the scroll-synced drawings ease to the scroll position (about 1 s); axe checks them settled.
+const SETTLE = { '/': 2500, '/see/21': 1500, '/see/19': 1500, '/see/368': 1500, '/atlas': 2500, '/relief': 2500, '/codex': 2500, '/layers': 2500, '/constitution/19/atlas': 2500, '/rules/e-commerce': 2500 };
 
 /** Collect CSP violations, console errors and any request that leaves the origin. */
 async function watch(page) {
